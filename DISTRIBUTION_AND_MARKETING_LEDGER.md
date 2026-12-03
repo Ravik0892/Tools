@@ -4,7 +4,7 @@
 > **Repository:** `Ravik0892/Tools` (`https://github.com/Ravik0892/Tools`)  
 > **Production Live URL:** `https://omnitool.worldsneed.com/`  
 > **Brand Parent Hub:** `https://worldsneed.com/`  
-> **Last Updated:** November 2026  
+> **Last Updated:** December 2026  
 > **Primary Purpose:** Tracks every directory submission, external platform, launch attempt, GSC audit state, and step-by-step distribution strategy. Any human or AI can read this document to instantly know what has been tried, what succeeded, what was rejected, and what to execute next.
 
 ---
@@ -15,9 +15,9 @@
 |---|---|---|---|---|---|
 | **Product Hunt** | Product Directory | 🟢 **Claimed / Listed** | Nov 2026 | [omnitool-hub](https://www.producthunt.com/products/omnitool-hub) | Product hub page is active. Review collection link is live. Official "Launch Day" post still available to run. |
 | **AlternativeTo** | Software Directory | 🔴 **Denied (Anti-Collection Policy)** | Nov 2026 | Rejection by moderator `POX` | Rejection reason: Policy bans "collections of tools". Strategy: Re-submit as single dedicated tools (e.g. *OmniTool PDF Studio*). |
-| **GitHub: `awesome-pwa`** | Open Source Directory | 🟡 **Pending PR Review** | Nov 2026 | [PR #619](https://github.com/hemanth/awesome-pwa/pull/619) | Opened by `Ravik0892`: *"Add OmniTool Hub to Utilities"*. Awaiting maintainer merge into `hemanth/awesome-pwa`. |
+| **GitHub: `awesome-pwa`** | Open Source Directory | 🟢 **Merged & Live (#1 in Utilities)** | Nov 27, 2026 | [PR #619](https://github.com/hemanth/awesome-pwa/pull/619) | Merged by maintainer `hemanth` into `master` (`cfe8a79`). OmniTool Hub is now live at the very top of **Tools and Utilities** with direct website + Source Code backlinks! *(Harmless fork CI email "No jobs were run" can be ignored; safe to delete `patch-1` branch.)* |
 | **findPWA** | PWA Directory | 🟢 **App Successfully Sent** | Nov 23, 2026 | [findpwa.com](https://findpwa.com/) | findPWA verified PWA manifest & service worker ("App successfully sent"). Screenshots formatted to exact 1439x2881px Pixel 2 XL standard. |
-| **SaaSHub** | Software Directory | 🟢 **Verified & Live** | Nov 23, 2026 | [saashub.com](https://www.saashub.com/) | OmniTool Hub successfully verified! Profile 100% complete with 5 competitors (Smallpdf, CyberChef, DevToys, iLovePDF, PDF24), GitHub repo, and screenshots. Creator unlocked SaaSHub Experts nomination privileges. |
+| **SaaSHub** | Software Directory | 🟢 **Officially Approved & Live** | Nov–Dec 2026 | [omnitool-hub](https://www.saashub.com/omnitool-hub) | Officially approved by SaaSHub founder (featured under *Recently Verified*). Live DoFollow hero link (`rel=""`), *Officially Verified Details* badge, "Approved on SaaSHub" website badge unlocked, SaaSHub Submit tool unlocked, and Expert Rating 21 (#10 in Nov 24 Personal Finance round, 331 pts). |
 | **AppScope** | PWA Directory | ⚪ **Paused (Their Server Down)** | Nov 2026 | `appsco.pe/submit` | AppScope's third-party backend is currently down (Heroku 503 Application Error). Revisit once their server recovers. |
 | **Google Search Console** | Search Indexing | 🟢 **Active / Crawling** | Oct-Nov 2026 | `worldsneed.com` & `omnitool.worldsneed.com` | Both Domain & URL-prefix properties configured. 268 Discovered (queued), 122 Crawled, 291 Redirects, 169 Canonicals. |
 | **Google Analytics (GA4)** | Web Analytics | 🟢 **Active & Tracking** | Oct-Nov 2026 | ID: `G-7FG02T8BFR` | Embedded across `index.html`, `200.html`, `worldsneed.com`, and all 97 guide HTML pages with IP anonymization. |
@@ -88,9 +88,9 @@ Do not submit the homepage. Instead, submit single standalone tools under their 
 ### A. Active Submissions
 * **User**: `Ravik0892`
 * **Repository**: `https://github.com/Ravik0892/Tools`
-* **Active Pull Request**:  
-  `hemanth/awesome-pwa#619` — *"Add OmniTool Hub to Utilities"* (Created Nov 2026)  
-  *Status*: Awaiting review and merge by repository maintainer `hemanth`.
+* **Merged Pull Request**:  
+  `hemanth/awesome-pwa#619` — *"Add OmniTool Hub to Utilities"* (Merged Nov 27, 2026 by `hemanth` via commit `cfe8a79`)  
+  *Status*: 🟢 **Live on `master`** — Listed #1 under **Tools and Utilities** (`github.com/hemanth/awesome-pwa#tools-and-utilities`). *(Note: "CI: No jobs were run" was a benign fork workflow notice — 2 checks passed and PR merged cleanly.)*
 
 ### B. High-Impact Target "Awesome" Repositories to Submit Next
 GitHub "Awesome Lists" are goldmines for permanent US developer traffic and high-authority backlinks (DR 96):
@@ -166,7 +166,15 @@ The following platforms **specifically welcome and feature** web apps, PWAs, dev
 * **Submission Link**: `https://appsco.pe/submit`
 * **Current Status**: ⚠️ *Temporarily Paused*: AppScope's third-party backend is experiencing an internal Heroku 503 Service Unavailable crash on their server (`appsco.pe/submit`). Check back later when their server recovers.
 
-| **SaaSHub** | Software Directory | 🟢 **Verified & Live** | Nov 23, 2026 | [saashub.com](https://www.saashub.com/) | OmniTool Hub successfully verified! Profile 100% complete with 5 competitors (Smallpdf, CyberChef, DevToys, iLovePDF, PDF24), GitHub repo, and screenshots. Creator unlocked SaaSHub Experts nomination privileges. |
+### Platform 3: SaaSHub (Officially Approved & Live)
+* **Live Public Profile**: [`https://www.saashub.com/omnitool-hub`](https://www.saashub.com/omnitool-hub) (`HTTP 200 OK`, *Officially verified details* badge active, DoFollow hero link to `https://omnitool.worldsneed.com/`)
+* **Alternatives Page**: `https://www.saashub.com/omnitool-hub-alternatives`
+* **Unlocked Free Tools & Features**:
+  * **Approved Badge**: Embeddable `"Approved on SaaSHub"` badge available under the `#badges` section on your public SaaSHub page (`cdn-b.saashub.com/img/badges/approved-color.png?v=1`).
+  * **SaaSHub Submit** (`saashub.com/manage/omnitool-hub/submit`): Free directory distribution assistant inside your SaaSHub dashboard.
+  * **VibeVoted** (`vibevoted.com`): AI-model ranking directory (10 leading AI models evaluate and rank products with a permanent backlink).
+  * **SaaSHub Experts**: Ranked **10th out of 343 experts** (331 points) in the Nov 24 round (`Top 15 Personal Finance Products`), earning Expert Rating **21** (#1,162 overall). Keep voting in daily Expert rounds to boost rating and qualify OmniTool Hub for future Expert lists.
+* **Note on Paid Upsells**: Offers like *"Premium Featured Listing (1 month promo free if purchased within 3 days)"* or *"VibeVoted credits"* are optional paid promotions — **not required** for your permanent listing or SEO backlink.
 
 ### Platform 4: Toolify.ai & TheresAnAIForThat
 * **Submission**: Submit your AI PDF Summarizer & Translator tool (`https://omnitool.worldsneed.com/tool/pdf-ai`).
