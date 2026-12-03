@@ -7961,6 +7961,7 @@ body.app-embedded .footer-ecosystem-band {
   justify-content: center;
   align-items: center;
   gap: 12px;
+  min-height: 54px;
   margin: -10px auto 36px;
   padding: 8px;
   max-width: 900px;
@@ -8168,6 +8169,7 @@ body.app-embedded .footer-ecosystem-band {
     flex-wrap: wrap !important;
     justify-content: center !important;
     overflow-x: visible !important;
+    min-height: 108px;
     margin-bottom: 24px !important;
     border-radius: 16px !important;
   }

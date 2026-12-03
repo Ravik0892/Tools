@@ -1,20 +1,20 @@
 # OmniTool Hub
 
-> OmniTool Hub is a high-performance, privacy-first developer and creator workbench featuring **47 powerhouse suites (consolidating 70+ client-side utilities)**, 20 curated Everyday Utilities, Smart Chain Pipelines, 120 interactive documentation guides, and offline PWA capability with zero user payload logging.
+> OmniTool Hub is a high-performance, privacy-first developer and creator workbench featuring **49 public powerhouse suites (50 total suites including settings, consolidating 85+ client-side utilities)**, 20 curated Everyday Utilities, Smart Chain Pipelines, 122 interactive documentation guides, and offline PWA capability with zero user payload logging.
 
 ## Core System Architecture & AI Hierarchy
 
-- **47 Powerhouse Suites**: Modular client-side studio hubs running 100% locally in browser WebAssembly and JavaScript.
-- **70+ Consolidated Utilities**: Individual specialized micro-tools housed inside the 47 suites (e.g. PDF Merge/Split/Compress, AES-GCM Encrypt, Base64, Regex Extractor, Contrast Checker).
+- **49 Public Powerhouse Suites (50 Total)**: Modular client-side studio hubs running 100% locally in browser WebAssembly and JavaScript.
+- **85+ Consolidated Utilities**: Individual specialized micro-tools housed inside the suites (e.g. PDF Merge/Split/Compress, AES-GCM Encrypt, Base64, Regex Extractor, Contrast Checker, Chmod, Aspect Ratio).
 - **20 Everyday Utilities**: A distraction-free curated subset active in Everyday Mode for general tasks.
-- **120 Interactive Guides**: Complete offline tutorials and specifications hosted under `/guides/`.
+- **122 Interactive Guides**: Complete offline tutorials and multilingual hubs (`en`, `es`, `pt`, `de`, `fr`) hosted under `/guides/`.
 - **Zero Server Uploads**: 100% private, client-side execution — files and data never touch a remote server.
 
 ## Core Documentation & Metadata
 
 - [Master Project Knowledge Base](https://omnitool.worldsneed.com/PROJECT_KNOWLEDGE_BASE.md): Comprehensive system architecture, privacy reality, monetization, and AI specification guide.
 - [Home & Tool Hub](https://omnitool.worldsneed.com/): Instant access to all client-side tools and utilities.
-- [Sitemap](https://omnitool.worldsneed.com/sitemap.xml): Machine-readable XML sitemap of all 236 active routes, tool suites, and guides.
+- [Sitemap](https://omnitool.worldsneed.com/sitemap.xml): Machine-readable XML sitemap of all 233 active canonical routes, tool suites, and guides.
 - [Agentic Resource Discovery (ARD)](https://omnitool.worldsneed.com/.well-known/ard.json): Machine-readable ARD manifest for AI agents and WebMCP.
 - [AI Catalog (Legacy)](https://omnitool.worldsneed.com/.well-known/ai-catalog.json): Machine-readable tool catalog for AI agents.
 - [Tool Documentation & Guides](https://omnitool.worldsneed.com/guides/): Comprehensive offline tutorials, usage guides, and data flow specifications.
@@ -22,9 +22,9 @@
 
 ---
 
-## Complete Directory of All 47 Powerhouse Suites
+## Complete Directory of All 49 Public Powerhouse Suites
 
-### 💻 Developer Tools (14 Suites)
+### 💻 Developer Tools (15 Suites)
 
 - [Smart Chain Pipeline Builder](https://omnitool.worldsneed.com/tool/pipeline-builder): Connect multiple operations in series (e.g. Decode Base64 ➔ Format JSON ➔ Convert to Uppercase) to process text sequentially.
 - [Data Formatter & Converter Suite](https://omnitool.worldsneed.com/tool/formatter-suite): Beautify and validate JSON, format messy SQL database queries, and convert data bi-directionally between JSON, YAML, and CSV.
@@ -40,6 +40,7 @@
 - [JSON-to-Code Interface Converter](https://omnitool.worldsneed.com/tool/json-to-types): Convert JSON payloads into strongly-typed interfaces and models for TypeScript, Python Pydantic, Go structs, and Rust Serde.
 - [Robots.txt Visual Builder](https://omnitool.worldsneed.com/tool/robots-generator): Create crawl directive rules, block AI web scrapers (GPTBot, CCBot), declare XML sitemaps, configure crawl delays, and validate syntax.
 - [Disposable Temp Mail Client](https://omnitool.worldsneed.com/tool/temp-mail): Generate instant throwaway email addresses to verify accounts and avoid spam with 10s auto-refresh, notifications, and reader.
+- [Linux Chmod Permissions Calculator](https://omnitool.worldsneed.com/tool/chmod-calculator): Calculate POSIX permissions interactively between checkboxes, octal numbers (0755, 0644), symbolic strings (-rwxr-xr-x), and chmod terminal commands.
 
 ### 📝 Text & Document Tools (15 Suites)
 
@@ -59,7 +60,7 @@
 - [AI PDF Summarizer & Translator](https://omnitool.worldsneed.com/tool/pdf-ai): Generate executive summaries, extract actionable commitments, chat with documents in Q&A mode, or translate PDFs into 15+ languages via Gemini & offline NLP.
 - [Compare PDF Documents](https://omnitool.worldsneed.com/tool/compare-pdf): Compare two revisions of a PDF side-by-side, highlight layout differences with a pixel difference heatmap, wipe slider, or text clause diff.
 
-### 🎨 Design & Media Tools (12 Suites)
+### 🎨 Design & Media Tools (13 Suites)
 
 - [CSS Studio Suite](https://omnitool.worldsneed.com/tool/css-studio): Visually build linear & radial CSS gradients, complex box shadows with offset layers, and modern frosted glassmorphism cards.
 - [Color Lab & Contrast Suite](https://omnitool.worldsneed.com/tool/color-lab): Create WCAG-compliant color palettes, check contrast accessibility ratios, and generate shades, tints, and opacities.
@@ -73,6 +74,7 @@
 - [Video Playback Speed Controller](https://omnitool.worldsneed.com/tool/video-speed): Adjust playback rate from 0.1x to 4.0x, step frame-by-frame, preserve audio pitch, and create continuous A-B section repeat loops.
 - [Audio Studio & Extractor](https://omnitool.worldsneed.com/tool/audio-suite): Cross-convert sound files between MP3, WAV, and OGG formats with bitrates up to 320k, or extract audio tracks from video files with visual waveform trimming.
 - [Video to Animated GIF Converter](https://omnitool.worldsneed.com/tool/video-to-gif): Convert video clips into animated GIFs client-side with custom resolution, frame rate, duration clipping, and live progress monitor.
+- [Aspect Ratio & Social Media Studio](https://omnitool.worldsneed.com/tool/aspect-ratio-calculator): Calculate missing dimensions, simplify pixel aspect ratios (16:9, 4:3, 9:16), apply YouTube/Instagram/TikTok presets, and generate responsive CSS.
 
 ### 🔢 Math, Converters & Security Tools (6 Suites)
 

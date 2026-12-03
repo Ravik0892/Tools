@@ -2,7 +2,7 @@
   "name": "OmniTool Hub | All-in-One Utility Suite",
   "short_name": "OmniTool",
   "description": "Premium, offline-first client-side web utility tools with maximum privacy.",
-  "start_url": "index.html",
+  "start_url": "/",
   "display": "standalone",
   "background_color": "#07090e",
   "theme_color": "#07090e",

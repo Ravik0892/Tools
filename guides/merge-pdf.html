@@ -983,7 +983,7 @@ const finalBytes = await mergedDoc.save();</code></pre>
       showToast(msg, type) { console.log('[' + type + '] ' + msg); },
       playSynthSound() {},
       getConfigValue(k, d) { return localStorage.getItem(k) || d; },
-      navigateToTool(id) { window.location.href = '../index.html#tool/' + id; },
+      navigateToTool(id) { window.location.href = (window.location.protocol === 'file:' ? '../' + 'index.html#tool/' : '/tool/') + id; },
       syncSubtab(suiteId, tabId) {},
       registerTabSwitcher(suiteId, fn) {}
     };

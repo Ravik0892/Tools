@@ -304,7 +304,7 @@ export default {
               <li><strong>Zero-Cloud Privacy</strong>: All document rendering, parsing, and conversions occur 100% locally in your browser memory.</li>
             </ul>
             <div style="margin-top: 14px; padding-top: 10px; border-top: 1px dashed rgba(255, 255, 255, 0.05);">
-              <a href="guides/pdf-security-suite.html#pdf-security" target="_blank" style="display: inline-flex; align-items: center; gap: 6px; color: var(--accent-cyan); text-decoration: none; font-size: 12.5px; font-weight: 600;">
+              <a href="/guides/pdf-security-suite#pdf-security" target="_blank" style="display: inline-flex; align-items: center; gap: 6px; color: var(--accent-cyan); text-decoration: none; font-size: 12.5px; font-weight: 600;">
                 <span>📖 Read Detailed PDF Security &amp; Archival Guide</span>
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
               </a>

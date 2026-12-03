@@ -69,17 +69,6 @@
           hideSplash();
         }
       }
-
-      // Early Canonical URL Resolution for Dynamic SPA Routes (Googlebot & Pre-rendering)
-      try {
-        var path = window.location.pathname;
-        if (path && path !== '/' && path !== '/index.html' && path !== '/200.html') {
-          var canonicalLink = document.querySelector('link[rel="canonical"]');
-          if (canonicalLink) {
-            canonicalLink.setAttribute('href', 'https://omnitool.worldsneed.com' + path.replace(/\/$/, ''));
-          }
-        }
-      } catch (e) {}
     })();
 
     // Ensure base href is set for clean URL routing when running over HTTP/HTTPS
@@ -155,6 +144,41 @@
   <meta name="twitter:title" content="OmniTool Hub">
   <meta name="twitter:description"
     content="47+ suites & 70+ free developer tools. JSON, Base64, Crypto, Color, Math & more. 100% client-side.">
+  <script>
+    // Early Canonical, OG URL & Robots Resolution for Dynamic SPA Routes (runs after canonical/og tags are parsed)
+    (function() {
+      try {
+        var path = window.location.pathname || '/';
+        var cleanPath = path.replace(/\/+$/, '') || '/';
+        var params = new URLSearchParams(window.location.search || '');
+        var lang = params.get('lang');
+        var supportedLangs = ['es', 'pt', 'de', 'fr'];
+        var canonicalHref = 'https://omnitool.worldsneed.com/';
+
+        if (cleanPath === '/' || cleanPath === '/index.html' || cleanPath === '/200.html') {
+          if (lang && supportedLangs.indexOf(lang) !== -1) {
+            canonicalHref = 'https://omnitool.worldsneed.com/?lang=' + lang;
+          }
+        } else {
+          canonicalHref = 'https://omnitool.worldsneed.com' + cleanPath;
+          if (lang && supportedLangs.indexOf(lang) !== -1) {
+            canonicalHref += '?lang=' + lang;
+          }
+        }
+
+        var canonicalLink = document.querySelector('link[rel="canonical"]');
+        if (canonicalLink) canonicalLink.setAttribute('href', canonicalHref);
+
+        var ogUrl = document.querySelector('meta[property="og:url"]');
+        if (ogUrl) ogUrl.setAttribute('content', canonicalHref);
+
+        if (cleanPath === '/favorites' || cleanPath.indexOf('/guides') === 0 || cleanPath === '/ads.txt') {
+          var robotsMeta = document.querySelector('meta[name="robots"]');
+          if (robotsMeta) robotsMeta.setAttribute('content', 'noindex, follow');
+        }
+      } catch (e) {}
+    })();
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

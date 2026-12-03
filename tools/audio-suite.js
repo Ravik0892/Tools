@@ -223,9 +223,10 @@ export default {
     };
 
     if (appInstance && typeof appInstance.registerTabSwitcher === "function") { appInstance.registerTabSwitcher("audio-suite", (tabId) => loadSubtool(tabId, false, false, false)); }
-    const initial = appInstance.activeSubtab || this.activeSubtool || "audio-converter";
+    const requestedTab = appInstance.activeSubtab;
+    const initial = requestedTab || this.activeSubtool || "audio-converter";
     appInstance.activeSubtab = null;
     loadSubtool(initial, false, false, false);
-    if (appInstance && typeof appInstance.syncSubtab === "function") { appInstance.syncSubtab("audio-suite", initial, { pushHistory: false, replaceHistory: true }); }
+    if (requestedTab && appInstance && typeof appInstance.syncSubtab === "function") { appInstance.syncSubtab("audio-suite", requestedTab, { pushHistory: false, replaceHistory: true }); }
   }
 };

@@ -612,6 +612,32 @@
         "pdf difference",
         "visual diff"
       ]
+    },
+    {
+      "identifier": "urn:air:omnitool.worldsneed.com:tool:aspect-ratio-calculator",
+      "displayName": "Aspect Ratio & Social Media Studio",
+      "type": "application/webmcp-tool+json",
+      "url": "https://omnitool.worldsneed.com/tool/aspect-ratio-calculator",
+      "description": "Calculate missing dimensions, simplify pixel aspect ratios (16:9, 4:3, 9:16), apply 1-click YouTube/Instagram/TikTok presets, and generate responsive CSS aspect-ratio code.",
+      "representativeQueries": [
+        "aspect ratio calculator",
+        "16:9 dimension solver",
+        "social media image sizes",
+        "css aspect ratio generator"
+      ]
+    },
+    {
+      "identifier": "urn:air:omnitool.worldsneed.com:tool:chmod-calculator",
+      "displayName": "Linux Chmod Permissions Calculator",
+      "type": "application/webmcp-tool+json",
+      "url": "https://omnitool.worldsneed.com/tool/chmod-calculator",
+      "description": "Convert Linux POSIX file permissions interactively between checkboxes, octal numbers (0755, 0644, 0600), symbolic strings (-rwxr-xr-x), and chmod terminal commands.",
+      "representativeQueries": [
+        "chmod calculator",
+        "linux file permissions",
+        "chmod 755",
+        "octal to symbolic permissions"
+      ]
     }
   ]
 }

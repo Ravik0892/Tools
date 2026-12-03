@@ -2648,8 +2648,8 @@ const app = {
     const hash = window.location.hash || "";
     const pathname = window.location.pathname || "";
     const isDirectDevRoute = (
-      hash.startsWith("#category/dev") ||
-      pathname.startsWith("/category/dev") ||
+      hash.startsWith("#category/") ||
+      pathname.startsWith("/category/") ||
       (pathname.startsWith("/tool/") && !this.isBeginnerTool(pathname.replace(/^\/tool\//, "").replace(/\/$/, ""))) ||
       (hash.startsWith("#tool/") && !this.isBeginnerTool(hash.replace(/^#tool\//, "")))
     );
@@ -2939,7 +2939,7 @@ const app = {
     "jwt-debugger": { suiteId: "jwt-decoder" },
     "color-converter": { suiteId: "color-lab", subtab: "palette" },
     "diff-checker": { suiteId: "text-diff" },
-    "css-minifier": { suiteId: "css-studio", subtab: "minify" },
+    "css-minifier": { suiteId: "css-studio" },
     "html-encoder": { suiteId: "text-encoder-suite", subtab: "base64" },
     "clip-path-generator": { suiteId: "css-studio", subtab: "clippath" },
     "clip-path": { suiteId: "css-studio", subtab: "clippath" },
@@ -3785,6 +3785,25 @@ const app = {
     if (!meta) return;
 
     const effectiveId = subMeta ? subtoolId : toolId;
+    const canonicalAliasMap = {
+      "clip-path": "clip-path-generator",
+      "clippath": "clip-path-generator",
+      "unlock-pdf": "pdf-security",
+      "protect-pdf": "pdf-security",
+      "rotate-pdf": "pdf-organizer",
+      "cidr-calculator": "subnet-calculator",
+      "mac-address-lookup": "mac-lookup",
+      "path-morph": "svg-morph",
+      "font-generator": "fancy-font-generator",
+      "instagram-fonts": "fancy-font-generator",
+      "zalgo-text-generator": "fancy-font-generator",
+      "aspect-ratio": "aspect-ratio-calculator",
+      "social-media-resizer": "aspect-ratio-calculator",
+      "ratio-calculator": "aspect-ratio-calculator",
+      "chmod": "chmod-calculator",
+      "permissions-calculator": "chmod-calculator"
+    };
+    const canonicalId = canonicalAliasMap[effectiveId] || effectiveId;
     const currentLang = this.currentLanguage || "en";
     const tTrans = this.toolTranslations?.[currentLang]?.[effectiveId] || this.toolTranslations?.[currentLang]?.[toolId];
     const localizedName = tTrans?.name || meta.name;
@@ -3796,7 +3815,7 @@ const app = {
     if (metaDesc && localizedDesc) metaDesc.setAttribute("content", localizedDesc);
 
     const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute("href", `https://omnitool.worldsneed.com/tool/${effectiveId}`);
+    if (canonical) canonical.setAttribute("href", `https://omnitool.worldsneed.com/tool/${canonicalId}`);
 
     const ogTitle = document.querySelector('meta[property="og:title"]');
     if (ogTitle) ogTitle.setAttribute("content", fullTitle);
@@ -3805,7 +3824,7 @@ const app = {
     if (ogDesc && localizedDesc) ogDesc.setAttribute("content", localizedDesc);
 
     const ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) ogUrl.setAttribute("content", `https://omnitool.worldsneed.com/tool/${effectiveId}`);
+    if (ogUrl) ogUrl.setAttribute("content", `https://omnitool.worldsneed.com/tool/${canonicalId}`);
 
     const twTitle = document.querySelector('meta[name="twitter:title"]');
     if (twTitle) twTitle.setAttribute("content", fullTitle);
@@ -4935,17 +4954,26 @@ const app = {
           return;
         }
       }
+      // Unknown /tool/ path fell through to 200.html: mark noindex to prevent soft-404 indexing
+      const robotsMeta = document.querySelector('meta[name="robots"]');
+      if (robotsMeta) robotsMeta.setAttribute("content", "noindex, follow");
     }
 
-    // If the SPA loaded on a guide route (e.g. /guides/ or /guides/pt/), cleanly redirect to the static guide file
+    // If loaded via file:// on a guide route, redirect locally; over HTTP/HTTPS never redirect-loop to .html
     if (pathname.startsWith("/guides")) {
-      const stripped = pathname.replace(/\/index\.html$/, "").replace(/\/$/, "");
-      const isHub = stripped === "/guides" || stripped === "/guides/es" || stripped === "/guides/pt";
-      const cleanPath = isHub ? stripped + "/index.html" : (stripped.endsWith(".html") ? stripped : stripped + ".html");
-      if (typeof window !== "undefined" && window.location && window.location.replace) {
-        window.location.replace(cleanPath + window.location.search);
-        return;
+      if (window.location.protocol === "file:") {
+        const stripped = pathname.replace(/\/index\.html$/, "").replace(/\/$/, "");
+        const isHub = stripped === "/guides" || stripped === "/guides/es" || stripped === "/guides/pt" || stripped === "/guides/de" || stripped === "/guides/fr";
+        const cleanPath = isHub ? stripped + "/index.html" : (stripped.endsWith(".html") ? stripped : stripped + ".html");
+        if (typeof window !== "undefined" && window.location && window.location.replace) {
+          window.location.replace(cleanPath + window.location.search);
+          return;
+        }
       }
+      const robotsMeta = document.querySelector('meta[name="robots"]');
+      if (robotsMeta) robotsMeta.setAttribute("content", "noindex, follow");
+      const canonical = document.querySelector('link[rel="canonical"]');
+      if (canonical) canonical.setAttribute("href", "https://omnitool.worldsneed.com/guides/");
     }
 
     // 3. If navigating to a non-tool hash route while pathname still has /tool/, cleanly reset pathname to root
@@ -5041,9 +5069,11 @@ const app = {
     }
 
     if (hash.startsWith("#category/") || pathname.startsWith("/category/")) {
-      const filter = hash.startsWith("#category/")
+      const rawFilter = hash.startsWith("#category/")
         ? hash.replace("#category/", "")
         : pathname.replace(/^\/category\//, "").replace(/\/$/, "");
+      const topCats = ["dev", "text", "design", "math"];
+      const filter = topCats.includes(rawFilter) ? `${rawFilter}-all` : rawFilter;
       this.activeCategory = "subcategory-filter";
       this.activeSubcategory = filter;
       this.syncSidebarUI();
@@ -6464,7 +6494,7 @@ const app = {
         id: g.id,
         name: g.title,
         desc: g.description,
-        url: "guides/" + g.fileName,
+        url: this.getGuideUrl(g.fileName),
         tag: "Guide",
         icon: `<div style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: rgba(157, 78, 221, 0.15); border: 1px solid rgba(157, 78, 221, 0.3); border-radius: 8px; font-size: 16px; flex-shrink: 0;">📚</div>`
       }));
@@ -6509,7 +6539,7 @@ const app = {
           id: g.id,
           name: g.title,
           desc: g.description,
-          url: "guides/" + g.fileName,
+          url: this.getGuideUrl(g.fileName),
           tag: "Guide",
           icon: `<div style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: rgba(157, 78, 221, 0.15); border: 1px solid rgba(157, 78, 221, 0.3); border-radius: 8px; font-size: 16px; flex-shrink: 0;">📚</div>`
         }));
@@ -7289,7 +7319,15 @@ const app = {
 
     // Filter tools based on selections & current UI mode
     let activeList = [];
-    if (this.uiMode === "beginner") {
+    if (this.activeCategory === "subcategory-filter") {
+      const topCats = ["dev", "text", "design", "math"];
+      if (this.activeSubcategory.endsWith("-all") || topCats.includes(this.activeSubcategory)) {
+        const catPrefix = this.activeSubcategory.split("-")[0];
+        activeList = this.tools.filter(t => t.category === catPrefix);
+      } else {
+        activeList = this.tools.filter(t => t.subcategory === this.activeSubcategory);
+      }
+    } else if (this.uiMode === "beginner") {
       if (this.activeCategory === "fav") {
         activeList = this.tools.filter(t => this.isBeginnerTool(t.id) && this.favorites.has(t.id));
       } else if (this.activeCategory === "all") {
@@ -7303,13 +7341,6 @@ const app = {
         activeList = this.tools.filter(t => this.favorites.has(t.id));
       } else if (this.activeCategory === "all") {
         activeList = this.tools;
-    } else if (this.activeCategory === "subcategory-filter") {
-        if (this.activeSubcategory.endsWith("-all")) {
-          const catPrefix = this.activeSubcategory.split("-")[0];
-          activeList = this.tools.filter(t => t.category === catPrefix);
-        } else {
-          activeList = this.tools.filter(t => t.subcategory === this.activeSubcategory);
-        }
       }
     }
 
@@ -7381,7 +7412,8 @@ const app = {
       if (this.activeCategory === "fav") {
         catTools = this.tools.filter(t => this.favorites.has(t.id));
       } else {
-        if (this.activeSubcategory.endsWith("-all")) {
+        const topCats = ["dev", "text", "design", "math"];
+        if (this.activeSubcategory.endsWith("-all") || topCats.includes(this.activeSubcategory)) {
           const catPrefix = this.activeSubcategory.split("-")[0];
           catTools = this.tools.filter(t => t.category === catPrefix);
         } else {
@@ -7855,7 +7887,7 @@ const app = {
           </div>
           <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px;">
             ${matchingGuides.map(g => `
-              <a href="guides/${g.fileName}" class="guide-search-card" target="_blank" rel="noopener">
+              <a href="${this.getGuideUrl(g.fileName)}" class="guide-search-card" target="_blank" rel="noopener">
                 <div class="guide-search-card-header">
                   <span class="guide-search-tag">Guide</span>
                   <span style="font-size: 18px;">📚</span>
@@ -7937,7 +7969,7 @@ const app = {
             </div>
             <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px;">
               ${matchingGuides.map(g => `
-                <a href="guides/${g.fileName}" class="guide-search-card" target="_blank" rel="noopener">
+                <a href="${this.getGuideUrl(g.fileName)}" class="guide-search-card" target="_blank" rel="noopener">
                   <div class="guide-search-card-header">
                     <span class="guide-search-tag">Guide</span>
                     <span style="font-size: 18px;">📚</span>
@@ -9684,19 +9716,64 @@ const app = {
       }
     }
 
-    // Restore default SEO Meta Tags for main application (localized)
+    // Restore / Synchronize SEO Meta Tags for dashboard, category hubs, or favorites
     const btdLang = this.currentLanguage || "en";
-    document.title = this.i18n[btdLang]?.pageTitle || "OmniTool Hub | The Ultimate All-in-One Utility Suite";
     const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute("content", this.i18n[btdLang]?.metaDesc || "A premium, free, privacy-first developer and utility tools web application. 70+ free online tools consolidated across 47 master suites, running 100% client-side with zero data transmission.");
     const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute("href", "https://omnitool.worldsneed.com/");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute("content", this.i18n[btdLang]?.pageTitle || "OmniTool Hub | All-in-One Utility Suite");
     const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute("content", this.i18n[btdLang]?.metaDesc || "47+ suites (70+ tools) running 100% offline-first, client-side, no tracking.");
     const ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) ogUrl.setAttribute("content", "https://omnitool.worldsneed.com/");
+
+    if (this.activeCategory === "subcategory-filter" && this.activeSubcategory && this.activeSubcategory !== "all") {
+      const catMetaMap = {
+        dev: {
+          title: "Developer Tools & Code Utilities | OmniTool Hub",
+          desc: "Free client-side developer utilities: JSON formatter, SQL beautifier, JWT decoder, AES/RSA cryptography, cURL converter, Regex tester, and Cron builder."
+        },
+        text: {
+          title: "Text, Writing & PDF Document Tools | OmniTool Hub",
+          desc: "Client-side PDF toolbox, Word/Excel/PPTX to PDF converters, e-sign, OCR search, Markdown editor, text diff, and readability analyzer."
+        },
+        design: {
+          title: "Design, CSS & Media Studio Tools | OmniTool Hub",
+          desc: "Browser-native CSS gradient & shadow builders, WCAG color contrast lab, SVG animator, favicon maker, screen recorder, and audio/video utilities."
+        },
+        math: {
+          title: "Math, Finance, Subnet & Security Calculators | OmniTool Hub",
+          desc: "Scientific calculator, SIP & EMI loan amortization planner, IP subnet/CIDR calculator, unit converter, date calculator, and password generator."
+        }
+      };
+      const catBase = this.activeSubcategory.split("-")[0];
+      const catSlug = this.activeSubcategory.endsWith("-all") ? catBase : this.activeSubcategory;
+      const catSeo = catMetaMap[catBase] || {
+        title: `${this.getSubcategoryLabel(this.activeSubcategory)} | OmniTool Hub`,
+        desc: `Explore ${this.getSubcategoryLabel(this.activeSubcategory)} running 100% client-side in your browser with zero server uploads.`
+      };
+      const catCanonical = `https://omnitool.worldsneed.com/category/${catSlug}`;
+      document.title = catSeo.title;
+      if (metaDesc) metaDesc.setAttribute("content", catSeo.desc);
+      if (canonical) canonical.setAttribute("href", catCanonical);
+      if (ogTitle) ogTitle.setAttribute("content", catSeo.title);
+      if (ogDesc) ogDesc.setAttribute("content", catSeo.desc);
+      if (ogUrl) ogUrl.setAttribute("content", catCanonical);
+    } else if (this.activeCategory === "fav") {
+      const favTitle = "Your Favorite Tools | OmniTool Hub";
+      const favCanonical = "https://omnitool.worldsneed.com/favorites";
+      document.title = favTitle;
+      if (canonical) canonical.setAttribute("href", favCanonical);
+      if (ogTitle) ogTitle.setAttribute("content", favTitle);
+      if (ogUrl) ogUrl.setAttribute("content", favCanonical);
+    } else {
+      const homeUrl = (btdLang && btdLang !== "en")
+        ? `https://omnitool.worldsneed.com/?lang=${encodeURIComponent(btdLang)}`
+        : "https://omnitool.worldsneed.com/";
+      document.title = this.i18n[btdLang]?.pageTitle || "OmniTool Hub | The Ultimate All-in-One Utility Suite";
+      if (metaDesc) metaDesc.setAttribute("content", this.i18n[btdLang]?.metaDesc || "A premium, free, privacy-first developer and utility tools web application. 70+ free online tools consolidated across 47 master suites, running 100% client-side with zero data transmission.");
+      if (canonical) canonical.setAttribute("href", homeUrl);
+      if (ogTitle) ogTitle.setAttribute("content", this.i18n[btdLang]?.pageTitle || "OmniTool Hub | All-in-One Utility Suite");
+      if (ogDesc) ogDesc.setAttribute("content", this.i18n[btdLang]?.metaDesc || "47+ suites (70+ tools) running 100% offline-first, client-side, no tracking.");
+      if (ogUrl) ogUrl.setAttribute("content", homeUrl);
+    }
 
     // Always ensure the dashboard is rendered fresh and hero text is in sync with current UI mode
     this.updateHeroForUiMode?.();
@@ -12639,6 +12716,15 @@ const app = {
       if (ogDesc && this.i18n[lang]?.metaDesc) {
         ogDesc.setAttribute("content", this.i18n[lang].metaDesc);
       }
+      if (!this.activeTool && this.activeCategory === "all") {
+        const homeLangUrl = (lang && lang !== "en")
+          ? `https://omnitool.worldsneed.com/?lang=${encodeURIComponent(lang)}`
+          : "https://omnitool.worldsneed.com/";
+        const canonicalEl = document.querySelector('link[rel="canonical"]');
+        if (canonicalEl) canonicalEl.setAttribute("href", homeLangUrl);
+        const ogUrlEl = document.querySelector('meta[property="og:url"]');
+        if (ogUrlEl) ogUrlEl.setAttribute("content", homeLangUrl);
+      }
 
       // Automatically sync guide navigation links to localized guides
       document.querySelectorAll('a[href*="guides/"], a[href*="/guides"]').forEach(link => {
@@ -12945,6 +13031,21 @@ const app = {
     const plansView = document.getElementById("plans-view");
     if (plansView) {
       plansView.style.display = "block";
+
+      // Synchronize SEO metadata for /plans and /payment-guide routes
+      if (typeof document !== "undefined") {
+        const currentPath = (typeof window !== "undefined" && window.location?.pathname) ? window.location.pathname.replace(/\/+$/, "") : "";
+        const isPayGuide = currentPath === "/payment-guide";
+        const pTitle = isPayGuide ? "Payment & License Activation Guide | OmniTool Hub" : "Membership Pricing Plans & PRO Pass | OmniTool Hub";
+        const pDesc = "Unlock ad-free offline access to all OmniTool Hub suites and utilities with a one-time Lifetime Developer Pass or Monthly PRO plan.";
+        const pCanonical = isPayGuide ? "https://omnitool.worldsneed.com/payment-guide" : "https://omnitool.worldsneed.com/plans";
+        document.title = pTitle;
+        document.querySelector('meta[name="description"]')?.setAttribute("content", pDesc);
+        document.querySelector('link[rel="canonical"]')?.setAttribute("href", pCanonical);
+        document.querySelector('meta[property="og:title"]')?.setAttribute("content", pTitle);
+        document.querySelector('meta[property="og:description"]')?.setAttribute("content", pDesc);
+        document.querySelector('meta[property="og:url"]')?.setAttribute("content", pCanonical);
+      }
 
       // Update "Current Plan" status visual states and dynamic prices
       const userTier = this.validateSecurityTier();
