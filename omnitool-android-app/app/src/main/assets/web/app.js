@@ -119,6 +119,18 @@ const app = {
       icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM12 8v4M12 16h.01"/></svg>`
     },
     {
+      id: "chmod-calculator",
+      name: "Linux Chmod Permissions Calculator",
+      desc: "Convert Linux file permissions between interactive 3x3 checkboxes, octal numbers (0755, 0644), symbolic strings, and terminal bash chmod commands.",
+      category: "dev",
+      subcategory: "dev-crypto",
+      subLabel: "Crypto & Security",
+      accent: "#10b981",
+      accentRgb: "16, 185, 129",
+      monetization: "free",
+      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>`
+    },
+    {
       id: "markdown-preview",
       name: "Live Markdown Previewer",
       desc: "Write standard markdown syntax and preview output immediately as formatted HTML.",
@@ -249,6 +261,18 @@ const app = {
       accentRgb: "0, 242, 254",
       monetization: "premium",
       icon: `<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>`
+    },
+    {
+      id: "aspect-ratio-calculator",
+      name: "Aspect Ratio & Social Media Studio",
+      desc: "Calculate aspect ratios, solve missing dimensions, and generate CSS aspect-ratio code with 1-click social media presets for YouTube, Instagram, and TikTok.",
+      category: "design",
+      subcategory: "design-graphics",
+      subLabel: "Graphics & Screen Studio",
+      accent: "#00f2fe",
+      accentRgb: "0, 242, 254",
+      monetization: "free",
+      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>`
     },
     {
       id: "calculator",
@@ -1999,6 +2023,11 @@ const app = {
       { targetId: "regex-tester", hint: "Create custom regex rules to catch niche identifier patterns" },
       { targetId: "formatter-suite", hint: "Format and sanitize anonymized JSON/CSV logs" }
     ],
+    "chmod-calculator": [
+      { targetId: "crypto-suite", hint: "Generate cryptographic keypairs with secure 600 permissions" },
+      { targetId: "ip-subnet-calculator", hint: "Calculate server subnet CIDRs and firewall rules" },
+      { targetId: "code-playground", hint: "Test scripts and frontend code in a live sandbox" }
+    ],
     "text-encoder-suite": [
       { targetId: "fancy-font-generator", hint: "Transform text into 60+ aesthetic Unicode fonts and bio styles" },
       { targetId: "url-parser", hint: "Inspect and edit encoded query parameters" },
@@ -2052,8 +2081,14 @@ const app = {
       { targetId: "ip-subnet-calculator", hint: "Calculate network bandwidth and storage capacities" }
     ],
     "graphics-studio": [
+      { targetId: "aspect-ratio-calculator", hint: "Calculate aspect ratios and dimensions for YouTube and Instagram" },
       { targetId: "image-converter", hint: "Compress or convert captured graphics to WebP / PNG" },
       { targetId: "css-studio", hint: "Design glassmorphism cards and borders around graphics" }
+    ],
+    "aspect-ratio-calculator": [
+      { targetId: "graphics-studio", hint: "Capture, crop, and overlay graphics at calculated dimensions" },
+      { targetId: "image-converter", hint: "Optimize and resize images to match aspect ratio dimensions" },
+      { targetId: "css-studio", hint: "Generate CSS gradients and card styling for your media container" }
     ],
     "calculator": [
       { targetId: "finance-calculator", hint: "Calculate SIP returns, compound growth, and loan amortizations" },
@@ -2307,7 +2342,9 @@ const app = {
     { id: "glassmorphism-generator", fileName: "glassmorphism-generator.html", title: "Glassmorphism CSS Generator Guide", description: "Generate frosted glass effects with custom blur, border sheen, and transparency for modern web cards." },
     { id: "gradient-generator", fileName: "gradient-generator.html", title: "CSS Gradient Generator Guide", description: "Build linear, radial, and conic CSS gradients with multi-stop color controls and one-click CSS copy." },
     { id: "finance-calculator", fileName: "finance-calculator.html", title: "Financial Growth & Loan Calculator Suite Guide", description: "Learn how to calculate SIP mutual fund returns, compound interest, and loan EMI mortgage amortization schedules with interactive visual charts." },
-    { id: "fancy-font-generator", fileName: "fancy-font-generator.html", title: "Fancy Font & Bio Text Generator Guide", description: "Learn how to generate 60+ aesthetic Unicode fonts, Gothic Fraktur, cursive calligraphy, and social media bio styles with 100% client-side speed." }
+    { id: "fancy-font-generator", fileName: "fancy-font-generator.html", title: "Fancy Font & Bio Text Generator Guide", description: "Learn how to generate 60+ aesthetic Unicode fonts, Gothic Fraktur, cursive calligraphy, and social media bio styles with 100% client-side speed." },
+    { id: "aspect-ratio-calculator", fileName: "aspect-ratio-calculator.html", title: "Aspect Ratio & Social Media Studio Guide", description: "Calculate aspect ratios, solve missing image and video dimensions, and design responsive CSS aspect-ratio layouts for all social media platforms." },
+    { id: "chmod-calculator", fileName: "chmod-calculator.html", title: "Linux Chmod Permissions Calculator Guide", description: "Master Linux file permissions, calculate octal 755/644 values, decode symbolic notation, and generate recursive terminal commands securely." }
   ],
 
   // Utility classification helper: sorts items into Suites, Features, Standalone Tools, Pro, and Free
@@ -2611,8 +2648,8 @@ const app = {
     const hash = window.location.hash || "";
     const pathname = window.location.pathname || "";
     const isDirectDevRoute = (
-      hash.startsWith("#category/dev") ||
-      pathname.startsWith("/category/dev") ||
+      hash.startsWith("#category/") ||
+      pathname.startsWith("/category/") ||
       (pathname.startsWith("/tool/") && !this.isBeginnerTool(pathname.replace(/^\/tool\//, "").replace(/\/$/, ""))) ||
       (hash.startsWith("#tool/") && !this.isBeginnerTool(hash.replace(/^#tool\//, "")))
     );
@@ -2902,7 +2939,7 @@ const app = {
     "jwt-debugger": { suiteId: "jwt-decoder" },
     "color-converter": { suiteId: "color-lab", subtab: "palette" },
     "diff-checker": { suiteId: "text-diff" },
-    "css-minifier": { suiteId: "css-studio", subtab: "minify" },
+    "css-minifier": { suiteId: "css-studio" },
     "html-encoder": { suiteId: "text-encoder-suite", subtab: "base64" },
     "clip-path-generator": { suiteId: "css-studio", subtab: "clippath" },
     "clip-path": { suiteId: "css-studio", subtab: "clippath" },
@@ -2939,7 +2976,16 @@ const app = {
     // Fancy Font & Text Generator Aliases
     "font-generator": { suiteId: "fancy-font-generator" },
     "instagram-fonts": { suiteId: "fancy-font-generator" },
-    "zalgo-text-generator": { suiteId: "fancy-font-generator" }
+    "zalgo-text-generator": { suiteId: "fancy-font-generator" },
+
+    // Aspect Ratio & Social Media Studio Aliases
+    "aspect-ratio": { suiteId: "aspect-ratio-calculator" },
+    "social-media-resizer": { suiteId: "aspect-ratio-calculator" },
+    "ratio-calculator": { suiteId: "aspect-ratio-calculator" },
+
+    // Linux Chmod Permissions Calculator Aliases
+    "chmod": { suiteId: "chmod-calculator" },
+    "permissions-calculator": { suiteId: "chmod-calculator" }
   },
 
   
@@ -3651,6 +3697,26 @@ const app = {
       category: "text",
       subLabel: "PDF Page Studio",
       guideUrl: "guides/crop-pdf.html"
+    },
+    "aspect-ratio": {
+      suiteId: "aspect-ratio-calculator",
+      name: "Aspect Ratio Calculator",
+      title: "Aspect Ratio Calculator & Social Media Dimension Studio | OmniTool Hub",
+      desc: "Calculate aspect ratios, scale dimensions proportionally, and get exact social media sizes for YouTube, Instagram, TikTok, and Twitter.",
+      keywords: "aspect ratio calculator, 16:9 ratio, 4:3 ratio, image dimension calculator, video aspect ratio, social media dimensions",
+      category: "design",
+      subLabel: "Graphics & Screen Studio",
+      guideUrl: "guides/aspect-ratio-calculator.html"
+    },
+    "chmod": {
+      suiteId: "chmod-calculator",
+      name: "Linux Chmod Permissions Calculator",
+      title: "Linux Chmod Permissions Calculator & Generator | OmniTool Hub",
+      desc: "Convert Linux file permissions between interactive checkboxes, octal numbers (0755, 0644), symbolic strings, and terminal bash commands.",
+      keywords: "chmod calculator, linux permissions calculator, chmod 755, chmod 644, octal permissions, chmod command generator",
+      category: "dev",
+      subLabel: "Crypto & Security",
+      guideUrl: "guides/chmod-calculator.html"
     }
   },
 
@@ -3719,6 +3785,25 @@ const app = {
     if (!meta) return;
 
     const effectiveId = subMeta ? subtoolId : toolId;
+    const canonicalAliasMap = {
+      "clip-path": "clip-path-generator",
+      "clippath": "clip-path-generator",
+      "unlock-pdf": "pdf-security",
+      "protect-pdf": "pdf-security",
+      "rotate-pdf": "pdf-organizer",
+      "cidr-calculator": "subnet-calculator",
+      "mac-address-lookup": "mac-lookup",
+      "path-morph": "svg-morph",
+      "font-generator": "fancy-font-generator",
+      "instagram-fonts": "fancy-font-generator",
+      "zalgo-text-generator": "fancy-font-generator",
+      "aspect-ratio": "aspect-ratio-calculator",
+      "social-media-resizer": "aspect-ratio-calculator",
+      "ratio-calculator": "aspect-ratio-calculator",
+      "chmod": "chmod-calculator",
+      "permissions-calculator": "chmod-calculator"
+    };
+    const canonicalId = canonicalAliasMap[effectiveId] || effectiveId;
     const currentLang = this.currentLanguage || "en";
     const tTrans = this.toolTranslations?.[currentLang]?.[effectiveId] || this.toolTranslations?.[currentLang]?.[toolId];
     const localizedName = tTrans?.name || meta.name;
@@ -3730,7 +3815,7 @@ const app = {
     if (metaDesc && localizedDesc) metaDesc.setAttribute("content", localizedDesc);
 
     const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute("href", `https://omnitool.worldsneed.com/tool/${effectiveId}`);
+    if (canonical) canonical.setAttribute("href", `https://omnitool.worldsneed.com/tool/${canonicalId}`);
 
     const ogTitle = document.querySelector('meta[property="og:title"]');
     if (ogTitle) ogTitle.setAttribute("content", fullTitle);
@@ -3739,7 +3824,7 @@ const app = {
     if (ogDesc && localizedDesc) ogDesc.setAttribute("content", localizedDesc);
 
     const ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) ogUrl.setAttribute("content", `https://omnitool.worldsneed.com/tool/${effectiveId}`);
+    if (ogUrl) ogUrl.setAttribute("content", `https://omnitool.worldsneed.com/tool/${canonicalId}`);
 
     const twTitle = document.querySelector('meta[name="twitter:title"]');
     if (twTitle) twTitle.setAttribute("content", fullTitle);
@@ -3945,6 +4030,7 @@ const app = {
     this.initSearchFilters();
     this.checkFileProtocolWarning();
     this.initCheckoutModal();
+    this.initTimelineModal();
     this.syncToolCounts();
 
     // Pre-load utilities for pipeline builder integration and global helpers
@@ -4502,7 +4588,7 @@ const app = {
 
   syncToolCounts() {
     const isBeginner = this.uiMode === "beginner";
-    const beginnerCount = Object.keys(this.beginnerToolsConfig || {}).length || 18;
+    const beginnerCount = Object.keys(this.beginnerToolsConfig || {}).length || 20;
     const devToolsCount = this.tools.filter((t) => t.id !== "admin-settings" && !t.hidden).length;
     const count = isBeginner ? beginnerCount : devToolsCount;
     const countDisplay = isBeginner ? `${count}` : `${devToolsCount}+`;
@@ -4868,17 +4954,26 @@ const app = {
           return;
         }
       }
+      // Unknown /tool/ path fell through to 200.html: mark noindex to prevent soft-404 indexing
+      const robotsMeta = document.querySelector('meta[name="robots"]');
+      if (robotsMeta) robotsMeta.setAttribute("content", "noindex, follow");
     }
 
-    // If the SPA loaded on a guide route (e.g. /guides/ or /guides/pt/), cleanly redirect to the static guide file
+    // If loaded via file:// on a guide route, redirect locally; over HTTP/HTTPS never redirect-loop to .html
     if (pathname.startsWith("/guides")) {
-      const stripped = pathname.replace(/\/index\.html$/, "").replace(/\/$/, "");
-      const isHub = stripped === "/guides" || stripped === "/guides/es" || stripped === "/guides/pt";
-      const cleanPath = isHub ? stripped + "/index.html" : (stripped.endsWith(".html") ? stripped : stripped + ".html");
-      if (typeof window !== "undefined" && window.location && window.location.replace) {
-        window.location.replace(cleanPath + window.location.search);
-        return;
+      if (window.location.protocol === "file:") {
+        const stripped = pathname.replace(/\/index\.html$/, "").replace(/\/$/, "");
+        const isHub = stripped === "/guides" || stripped === "/guides/es" || stripped === "/guides/pt" || stripped === "/guides/de" || stripped === "/guides/fr";
+        const cleanPath = isHub ? stripped + "/index.html" : (stripped.endsWith(".html") ? stripped : stripped + ".html");
+        if (typeof window !== "undefined" && window.location && window.location.replace) {
+          window.location.replace(cleanPath + window.location.search);
+          return;
+        }
       }
+      const robotsMeta = document.querySelector('meta[name="robots"]');
+      if (robotsMeta) robotsMeta.setAttribute("content", "noindex, follow");
+      const canonical = document.querySelector('link[rel="canonical"]');
+      if (canonical) canonical.setAttribute("href", "https://omnitool.worldsneed.com/guides/");
     }
 
     // 3. If navigating to a non-tool hash route while pathname still has /tool/, cleanly reset pathname to root
@@ -4974,9 +5069,11 @@ const app = {
     }
 
     if (hash.startsWith("#category/") || pathname.startsWith("/category/")) {
-      const filter = hash.startsWith("#category/")
+      const rawFilter = hash.startsWith("#category/")
         ? hash.replace("#category/", "")
         : pathname.replace(/^\/category\//, "").replace(/\/$/, "");
+      const topCats = ["dev", "text", "design", "math"];
+      const filter = topCats.includes(rawFilter) ? `${rawFilter}-all` : rawFilter;
       this.activeCategory = "subcategory-filter";
       this.activeSubcategory = filter;
       this.syncSidebarUI();
@@ -6397,7 +6494,7 @@ const app = {
         id: g.id,
         name: g.title,
         desc: g.description,
-        url: "guides/" + g.fileName,
+        url: this.getGuideUrl(g.fileName),
         tag: "Guide",
         icon: `<div style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: rgba(157, 78, 221, 0.15); border: 1px solid rgba(157, 78, 221, 0.3); border-radius: 8px; font-size: 16px; flex-shrink: 0;">📚</div>`
       }));
@@ -6442,7 +6539,7 @@ const app = {
           id: g.id,
           name: g.title,
           desc: g.description,
-          url: "guides/" + g.fileName,
+          url: this.getGuideUrl(g.fileName),
           tag: "Guide",
           icon: `<div style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: rgba(157, 78, 221, 0.15); border: 1px solid rgba(157, 78, 221, 0.3); border-radius: 8px; font-size: 16px; flex-shrink: 0;">📚</div>`
         }));
@@ -7222,7 +7319,15 @@ const app = {
 
     // Filter tools based on selections & current UI mode
     let activeList = [];
-    if (this.uiMode === "beginner") {
+    if (this.activeCategory === "subcategory-filter") {
+      const topCats = ["dev", "text", "design", "math"];
+      if (this.activeSubcategory.endsWith("-all") || topCats.includes(this.activeSubcategory)) {
+        const catPrefix = this.activeSubcategory.split("-")[0];
+        activeList = this.tools.filter(t => t.category === catPrefix);
+      } else {
+        activeList = this.tools.filter(t => t.subcategory === this.activeSubcategory);
+      }
+    } else if (this.uiMode === "beginner") {
       if (this.activeCategory === "fav") {
         activeList = this.tools.filter(t => this.isBeginnerTool(t.id) && this.favorites.has(t.id));
       } else if (this.activeCategory === "all") {
@@ -7236,13 +7341,6 @@ const app = {
         activeList = this.tools.filter(t => this.favorites.has(t.id));
       } else if (this.activeCategory === "all") {
         activeList = this.tools;
-    } else if (this.activeCategory === "subcategory-filter") {
-        if (this.activeSubcategory.endsWith("-all")) {
-          const catPrefix = this.activeSubcategory.split("-")[0];
-          activeList = this.tools.filter(t => t.category === catPrefix);
-        } else {
-          activeList = this.tools.filter(t => t.subcategory === this.activeSubcategory);
-        }
       }
     }
 
@@ -7314,7 +7412,8 @@ const app = {
       if (this.activeCategory === "fav") {
         catTools = this.tools.filter(t => this.favorites.has(t.id));
       } else {
-        if (this.activeSubcategory.endsWith("-all")) {
+        const topCats = ["dev", "text", "design", "math"];
+        if (this.activeSubcategory.endsWith("-all") || topCats.includes(this.activeSubcategory)) {
           const catPrefix = this.activeSubcategory.split("-")[0];
           catTools = this.tools.filter(t => t.category === catPrefix);
         } else {
@@ -7788,7 +7887,7 @@ const app = {
           </div>
           <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px;">
             ${matchingGuides.map(g => `
-              <a href="guides/${g.fileName}" class="guide-search-card" target="_blank" rel="noopener">
+              <a href="${this.getGuideUrl(g.fileName)}" class="guide-search-card" target="_blank" rel="noopener">
                 <div class="guide-search-card-header">
                   <span class="guide-search-tag">Guide</span>
                   <span style="font-size: 18px;">📚</span>
@@ -7870,7 +7969,7 @@ const app = {
             </div>
             <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px;">
               ${matchingGuides.map(g => `
-                <a href="guides/${g.fileName}" class="guide-search-card" target="_blank" rel="noopener">
+                <a href="${this.getGuideUrl(g.fileName)}" class="guide-search-card" target="_blank" rel="noopener">
                   <div class="guide-search-card-header">
                     <span class="guide-search-tag">Guide</span>
                     <span style="font-size: 18px;">📚</span>
@@ -9617,19 +9716,64 @@ const app = {
       }
     }
 
-    // Restore default SEO Meta Tags for main application (localized)
+    // Restore / Synchronize SEO Meta Tags for dashboard, category hubs, or favorites
     const btdLang = this.currentLanguage || "en";
-    document.title = this.i18n[btdLang]?.pageTitle || "OmniTool Hub | The Ultimate All-in-One Utility Suite";
     const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute("content", this.i18n[btdLang]?.metaDesc || "A premium, free, privacy-first developer and utility tools web application. 70+ free online tools consolidated across 47 master suites, running 100% client-side with zero data transmission.");
     const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute("href", "https://omnitool.worldsneed.com/");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute("content", this.i18n[btdLang]?.pageTitle || "OmniTool Hub | All-in-One Utility Suite");
     const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute("content", this.i18n[btdLang]?.metaDesc || "47+ suites (70+ tools) running 100% offline-first, client-side, no tracking.");
     const ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) ogUrl.setAttribute("content", "https://omnitool.worldsneed.com/");
+
+    if (this.activeCategory === "subcategory-filter" && this.activeSubcategory && this.activeSubcategory !== "all") {
+      const catMetaMap = {
+        dev: {
+          title: "Developer Tools & Code Utilities | OmniTool Hub",
+          desc: "Free client-side developer utilities: JSON formatter, SQL beautifier, JWT decoder, AES/RSA cryptography, cURL converter, Regex tester, and Cron builder."
+        },
+        text: {
+          title: "Text, Writing & PDF Document Tools | OmniTool Hub",
+          desc: "Client-side PDF toolbox, Word/Excel/PPTX to PDF converters, e-sign, OCR search, Markdown editor, text diff, and readability analyzer."
+        },
+        design: {
+          title: "Design, CSS & Media Studio Tools | OmniTool Hub",
+          desc: "Browser-native CSS gradient & shadow builders, WCAG color contrast lab, SVG animator, favicon maker, screen recorder, and audio/video utilities."
+        },
+        math: {
+          title: "Math, Finance, Subnet & Security Calculators | OmniTool Hub",
+          desc: "Scientific calculator, SIP & EMI loan amortization planner, IP subnet/CIDR calculator, unit converter, date calculator, and password generator."
+        }
+      };
+      const catBase = this.activeSubcategory.split("-")[0];
+      const catSlug = this.activeSubcategory.endsWith("-all") ? catBase : this.activeSubcategory;
+      const catSeo = catMetaMap[catBase] || {
+        title: `${this.getSubcategoryLabel(this.activeSubcategory)} | OmniTool Hub`,
+        desc: `Explore ${this.getSubcategoryLabel(this.activeSubcategory)} running 100% client-side in your browser with zero server uploads.`
+      };
+      const catCanonical = `https://omnitool.worldsneed.com/category/${catSlug}`;
+      document.title = catSeo.title;
+      if (metaDesc) metaDesc.setAttribute("content", catSeo.desc);
+      if (canonical) canonical.setAttribute("href", catCanonical);
+      if (ogTitle) ogTitle.setAttribute("content", catSeo.title);
+      if (ogDesc) ogDesc.setAttribute("content", catSeo.desc);
+      if (ogUrl) ogUrl.setAttribute("content", catCanonical);
+    } else if (this.activeCategory === "fav") {
+      const favTitle = "Your Favorite Tools | OmniTool Hub";
+      const favCanonical = "https://omnitool.worldsneed.com/favorites";
+      document.title = favTitle;
+      if (canonical) canonical.setAttribute("href", favCanonical);
+      if (ogTitle) ogTitle.setAttribute("content", favTitle);
+      if (ogUrl) ogUrl.setAttribute("content", favCanonical);
+    } else {
+      const homeUrl = (btdLang && btdLang !== "en")
+        ? `https://omnitool.worldsneed.com/?lang=${encodeURIComponent(btdLang)}`
+        : "https://omnitool.worldsneed.com/";
+      document.title = this.i18n[btdLang]?.pageTitle || "OmniTool Hub | The Ultimate All-in-One Utility Suite";
+      if (metaDesc) metaDesc.setAttribute("content", this.i18n[btdLang]?.metaDesc || "A premium, free, privacy-first developer and utility tools web application. 70+ free online tools consolidated across 47 master suites, running 100% client-side with zero data transmission.");
+      if (canonical) canonical.setAttribute("href", homeUrl);
+      if (ogTitle) ogTitle.setAttribute("content", this.i18n[btdLang]?.pageTitle || "OmniTool Hub | All-in-One Utility Suite");
+      if (ogDesc) ogDesc.setAttribute("content", this.i18n[btdLang]?.metaDesc || "47+ suites (70+ tools) running 100% offline-first, client-side, no tracking.");
+      if (ogUrl) ogUrl.setAttribute("content", homeUrl);
+    }
 
     // Always ensure the dashboard is rendered fresh and hero text is in sync with current UI mode
     this.updateHeroForUiMode?.();
@@ -12572,6 +12716,15 @@ const app = {
       if (ogDesc && this.i18n[lang]?.metaDesc) {
         ogDesc.setAttribute("content", this.i18n[lang].metaDesc);
       }
+      if (!this.activeTool && this.activeCategory === "all") {
+        const homeLangUrl = (lang && lang !== "en")
+          ? `https://omnitool.worldsneed.com/?lang=${encodeURIComponent(lang)}`
+          : "https://omnitool.worldsneed.com/";
+        const canonicalEl = document.querySelector('link[rel="canonical"]');
+        if (canonicalEl) canonicalEl.setAttribute("href", homeLangUrl);
+        const ogUrlEl = document.querySelector('meta[property="og:url"]');
+        if (ogUrlEl) ogUrlEl.setAttribute("content", homeLangUrl);
+      }
 
       // Automatically sync guide navigation links to localized guides
       document.querySelectorAll('a[href*="guides/"], a[href*="/guides"]').forEach(link => {
@@ -12878,6 +13031,21 @@ const app = {
     const plansView = document.getElementById("plans-view");
     if (plansView) {
       plansView.style.display = "block";
+
+      // Synchronize SEO metadata for /plans and /payment-guide routes
+      if (typeof document !== "undefined") {
+        const currentPath = (typeof window !== "undefined" && window.location?.pathname) ? window.location.pathname.replace(/\/+$/, "") : "";
+        const isPayGuide = currentPath === "/payment-guide";
+        const pTitle = isPayGuide ? "Payment & License Activation Guide | OmniTool Hub" : "Membership Pricing Plans & PRO Pass | OmniTool Hub";
+        const pDesc = "Unlock ad-free offline access to all OmniTool Hub suites and utilities with a one-time Lifetime Developer Pass or Monthly PRO plan.";
+        const pCanonical = isPayGuide ? "https://omnitool.worldsneed.com/payment-guide" : "https://omnitool.worldsneed.com/plans";
+        document.title = pTitle;
+        document.querySelector('meta[name="description"]')?.setAttribute("content", pDesc);
+        document.querySelector('link[rel="canonical"]')?.setAttribute("href", pCanonical);
+        document.querySelector('meta[property="og:title"]')?.setAttribute("content", pTitle);
+        document.querySelector('meta[property="og:description"]')?.setAttribute("content", pDesc);
+        document.querySelector('meta[property="og:url"]')?.setAttribute("content", pCanonical);
+      }
 
       // Update "Current Plan" status visual states and dynamic prices
       const userTier = this.validateSecurityTier();
@@ -14754,6 +14922,324 @@ const app = {
       };
       img.src = `https://api.qrserver.com/v1/create-qr-code/?size=${w}x${h}&data=${encodeURIComponent(upiUri)}&margin=8&format=png`;
     });
+  },
+
+  timelineData: null,
+  activeTimelineFilter: "all",
+
+  initTimelineModal() {
+    const modal = document.getElementById("timeline-modal");
+    if (!modal) return;
+
+    const closeBtn = document.getElementById("timeline-modal-close");
+    if (closeBtn) {
+      closeBtn.onclick = () => this.closeTimelineModal();
+    }
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        this.closeTimelineModal();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.style.display !== "none") {
+        this.closeTimelineModal();
+      }
+    });
+
+    // Desktop and mobile trigger links
+    const desktopLink = document.getElementById("desktop-whats-new-link");
+    if (desktopLink) {
+      desktopLink.onclick = (e) => {
+        e.preventDefault();
+        this.openTimelineModal();
+      };
+    }
+
+    const sidebarLink = document.getElementById("sidebar-whats-new-btn");
+    if (sidebarLink) {
+      sidebarLink.onclick = (e) => {
+        e.preventDefault();
+        const sidebar = document.querySelector(".sidebar");
+        if (sidebar) sidebar.classList.remove("show");
+        this.openTimelineModal();
+      };
+    }
+
+    // Filter pills
+    const filterContainer = document.getElementById("timeline-filter-pills");
+    if (filterContainer) {
+      filterContainer.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-filter]");
+        if (!btn) return;
+        filterContainer.querySelectorAll(".keyboard-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        this.activeTimelineFilter = btn.getAttribute("data-filter") || "all";
+        this.renderTimelineContent();
+      });
+    }
+  },
+
+  async openTimelineModal() {
+    const modal = document.getElementById("timeline-modal");
+    if (!modal) return;
+
+    modal.style.display = "flex";
+    document.body.style.overflow = "hidden";
+
+    // Load data if not already cached
+    if (!this.timelineData) {
+      try {
+        const res = await fetch("tools-timeline.json");
+        if (res.ok) {
+          this.timelineData = await res.json();
+        }
+      } catch (err) {
+        console.warn("Could not load tools-timeline.json, using fallback data:", err);
+      }
+      if (!this.timelineData || !Array.isArray(this.timelineData)) {
+        this.timelineData = this.getTimelineFallbackData();
+      }
+    }
+
+    this.renderTimelineContent();
+  },
+
+  closeTimelineModal() {
+    const modal = document.getElementById("timeline-modal");
+    if (modal) {
+      modal.style.display = "none";
+      document.body.style.overflow = "";
+    }
+  },
+
+  renderTimelineContent() {
+    const container = document.getElementById("timeline-content-list");
+    if (!container || !this.timelineData) return;
+
+    const filter = this.activeTimelineFilter || "all";
+    let filtered = [];
+
+    this.timelineData.forEach(group => {
+      let matchingItems = group.items;
+      if (filter === "2026") {
+        if (!group.date.startsWith("2026")) return;
+      } else if (filter !== "all") {
+        matchingItems = group.items.filter(item => item.category === filter);
+        if (matchingItems.length === 0) return;
+      }
+
+      filtered.push({
+        ...group,
+        items: matchingItems
+      });
+    });
+
+    if (filtered.length === 0) {
+      container.innerHTML = `
+        <div style="text-align: center; padding: 32px 16px; color: var(--text-muted); font-size: 13px;">
+          No releases found matching the selected filter.
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = filtered.map(group => `
+      <div class="timeline-date-group" style="display: flex; flex-direction: column; gap: 8px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-color); padding-bottom: 4px;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="font-size: 13px; font-weight: 700; color: var(--text-main);">${group.displayDate}</span>
+            <span style="font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 4px; background: rgba(0, 242, 254, 0.15); color: ${group.badgeColor || 'var(--accent-cyan)'}; letter-spacing: 0.5px;">${group.badge || 'UPDATE'}</span>
+          </div>
+          <span style="font-size: 11px; color: var(--text-muted);">${group.items.length} ${group.items.length === 1 ? 'tool' : 'tools'}</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 4px;">
+          ${group.items.map(item => `
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 8px; transition: border-color 0.2s ease;">
+              <div style="display: flex; align-items: flex-start; gap: 10px; min-width: 0; flex: 1;">
+                <span style="font-size: 20px; line-height: 1; flex-shrink: 0; margin-top: 2px;">${item.icon || '🛠️'}</span>
+                <div style="min-width: 0; flex: 1;">
+                  <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                    <span style="font-weight: 700; font-size: 13px; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${item.name}</span>
+                    <span style="font-size: 10px; color: var(--text-muted); background: var(--bg-primary); padding: 1px 6px; border-radius: 4px; border: 1px solid var(--border-color);">${item.categoryLabel || item.category}</span>
+                  </div>
+                  <div style="font-size: 11.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.35;">${item.desc}</div>
+                </div>
+              </div>
+              <button type="button" class="btn-primary" style="padding: 5px 12px; font-size: 11.5px; font-weight: 700; white-space: nowrap; flex-shrink: 0;" onclick="app.navigateToTool('${item.id}'); app.closeTimelineModal();">
+                Open Tool
+              </button>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `).join('');
+  },
+
+  getTimelineFallbackData() {
+    return [
+      {
+        date: "2026-11-23",
+        displayDate: "Nov 23, 2026",
+        badge: "NEW",
+        badgeColor: "var(--accent-cyan)",
+        items: [
+          {
+            id: "aspect-ratio-calculator",
+            name: "Aspect Ratio & Social Media Studio",
+            category: "design",
+            categoryLabel: "Design & Graphics",
+            desc: "Calculate missing dimensions (16:9, 4:3, 9:16), social media presets (YouTube, Instagram, TikTok), and responsive CSS code.",
+            icon: "📐"
+          },
+          {
+            id: "chmod-calculator",
+            name: "Linux Chmod Permissions Calculator",
+            category: "dev",
+            categoryLabel: "Developer Tools",
+            desc: "Interactive 3x3 permission matrix, real-time octal (0755, 0644), symbolic (-rwxr-xr-x), and terminal command generator.",
+            icon: "🛡️"
+          },
+          {
+            id: "image-converter",
+            name: "Apple iPhone HEIC Support Upgrade",
+            category: "design",
+            categoryLabel: "Design & Graphics",
+            desc: "Transcode Apple iPhone .heic and .heif photos directly into JPG, PNG, and WebP 100% client-side.",
+            icon: "📱"
+          }
+        ]
+      },
+      {
+        date: "2026-11-08",
+        displayDate: "Nov 08, 2026",
+        badge: "FEATURED",
+        badgeColor: "var(--accent-emerald)",
+        items: [
+          {
+            id: "finance-calculator",
+            name: "Financial Growth & Loan Calculator Suite",
+            category: "math",
+            categoryLabel: "Math & Numbers",
+            desc: "SIP wealth accumulator, compound interest APY, and loan mortgage EMI amortization with interactive SVG charts and CSV export.",
+            icon: "💰"
+          },
+          {
+            id: "fancy-font-generator",
+            name: "Fancy Font & Aesthetic Text Studio",
+            category: "text",
+            categoryLabel: "Text & Writing",
+            desc: "30+ Unicode typography fonts, Gothic Fraktur, cursive calligraphy, small caps, and Zalgo glitch generator with 1-click copy.",
+            icon: "✨"
+          }
+        ]
+      },
+      {
+        date: "2026-11-01",
+        displayDate: "Nov 01, 2026",
+        badge: "SUITE",
+        badgeColor: "var(--accent-purple)",
+        items: [
+          {
+            id: "pdf-converter-hub",
+            name: "Universal Document & PDF Converter Hub",
+            category: "text",
+            categoryLabel: "Text & Writing",
+            desc: "Convert Word (.docx), Excel (.xlsx), PowerPoint (.pptx), Images, and HTML to high-fidelity PDF client-side.",
+            icon: "📄"
+          },
+          {
+            id: "pdf-editor-suite",
+            name: "PDF Editor, Sign & Vector Markup Studio",
+            category: "text",
+            categoryLabel: "Text & Writing",
+            desc: "Draw cursive e-signatures, fill AcroForms, annotate with vector shapes, stamp watermarks, and redact PII.",
+            icon: "✍️"
+          },
+          {
+            id: "pdf-security-suite",
+            name: "PDF Security, Repair & ISO Archival Suite",
+            category: "text",
+            categoryLabel: "Text & Writing",
+            desc: "AES-256 encryption, granular permissions, corrupted xref table repair, and ISO 19005 PDF/A format.",
+            icon: "🔒"
+          },
+          {
+            id: "pdf-ai",
+            name: "Client-Side AI PDF Summarizer & Translator",
+            category: "text",
+            categoryLabel: "Text & Writing",
+            desc: "Extract briefs, action items, and translate dense PDF documents into 15+ languages client-side.",
+            icon: "🤖"
+          },
+          {
+            id: "compare-pdf",
+            name: "PDF Document Diff Tool",
+            category: "text",
+            categoryLabel: "Text & Writing",
+            desc: "Side-by-side pixel diff heatmaps, swipe-wipe inspection slider, and inline text comparison.",
+            icon: "🔍"
+          }
+        ]
+      },
+      {
+        date: "2026-10-25",
+        displayDate: "Oct 25, 2026",
+        badge: "MEDIA",
+        badgeColor: "var(--accent-amber)",
+        items: [
+          {
+            id: "screen-recorder",
+            name: "Browser Screen & Tab Recorder",
+            category: "design",
+            categoryLabel: "Media & Audio",
+            desc: "Record desktop screens, windows, or tabs with mic audio mixing and WebM/MP4 export.",
+            icon: "🎥"
+          },
+          {
+            id: "voice-recorder",
+            name: "Voice Recorder & Audio Waveform Studio",
+            category: "design",
+            categoryLabel: "Media & Audio",
+            desc: "Studio-grade mic recording, live FFT spectrum analyzer, and uncompressed WAV export.",
+            icon: "🎙️"
+          },
+          {
+            id: "audio-suite",
+            name: "Audio Studio & Waveform Trimmer",
+            category: "design",
+            categoryLabel: "Media & Audio",
+            desc: "Transcode audio between MP3, WAV, AAC, and OGG with visual waveform trimming.",
+            icon: "🎵"
+          },
+          {
+            id: "video-speed",
+            name: "Video Speed & Pitch Controller",
+            category: "design",
+            categoryLabel: "Media & Audio",
+            desc: "Control playback speed from 0.1x to 4.0x with pitch preservation and A-B looping.",
+            icon: "⏩"
+          },
+          {
+            id: "video-to-gif",
+            name: "Video to Animated GIF Transcoder",
+            category: "design",
+            categoryLabel: "Media & Audio",
+            desc: "Convert video clips to animated GIFs with NeuQuant 256-color palette quantization.",
+            icon: "🎞️"
+          },
+          {
+            id: "favicon-generator",
+            name: "Favicon & PWA App Icon Suite",
+            category: "design",
+            categoryLabel: "Design & Graphics",
+            desc: "Multi-resolution .ICO bundle generation, Apple Touch icons, and Android PWA manifest assets.",
+            icon: "⭐"
+          }
+        ]
+      }
+    ];
   }
 };
 

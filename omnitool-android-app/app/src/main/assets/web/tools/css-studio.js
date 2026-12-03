@@ -784,6 +784,7 @@ export default {
 
     // --- Tab Switcher ---
     const switchTab = (tabId, updateRoute = true) => {
+      if (!guides[tabId]) tabId = "gradient";
       activeTab = tabId;
       tabs.forEach(t => t.classList.toggle("active", t.dataset.tab === tabId));
 

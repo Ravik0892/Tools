@@ -1265,7 +1265,7 @@
       },
       playSynthSound() {},
       getConfigValue(k, d) { return localStorage.getItem(k) || d; },
-      navigateToTool(id) { window.location.href = '../index.html#tool/' + id; }
+      navigateToTool(id) { window.location.href = (window.location.protocol === 'file:' ? '../' + 'index.html#tool/' : '/tool/') + id; }
     };
 
     const targetModule = 'pdf-security-suite.js';

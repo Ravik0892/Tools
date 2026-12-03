@@ -1,5 +1,5 @@
 // Service Worker for OmniTool Hub PWA (Network-First Core for Instant Updates)
-const CACHE_NAME = "omnitool-v88";
+const CACHE_NAME = "omnitool-v89";
 const ASSETS_TO_CACHE = [
   "./",
   "index.html",
@@ -14,11 +14,13 @@ const ASSETS_TO_CACHE = [
   "assets/icons/icon.svg",
   "tools/admin-settings.js",
   "tools/aes-crypto.js",
+  "tools/aspect-ratio-calculator.js",
   "tools/audio-converter.js",
   "tools/audio-suite.js",
   "tools/base64.js",
   "tools/box-shadow.js",
   "tools/calculator.js",
+  "tools/chmod-calculator.js",
   "tools/code-playground.js",
   "tools/color-extractor.js",
   "tools/color-lab.js",

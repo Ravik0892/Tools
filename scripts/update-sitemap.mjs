@@ -179,8 +179,14 @@ const guideEntries = guideHtmlFiles.map((file, idx) => {
   };
 });
 
-// 4.1 Scan Multilingual Localized Guides (Spanish, Portuguese, etc.)
-const localizedDirs = ['es', 'pt'];
+// 4.1 Scan Multilingual Localized Guides (Spanish, Portuguese, German, French)
+const localizedDirs = ['es', 'pt', 'de', 'fr'];
+const localizedCommentMap = {
+  es: 'Multilingual International SEO Guides (Spanish / Español)',
+  pt: 'Multilingual International SEO Guides (Portuguese / Português)',
+  de: 'Multilingual International SEO Guides (German / Deutsch)',
+  fr: 'Multilingual International SEO Guides (French / Français)'
+};
 const localizedGuideEntries = [];
 localizedDirs.forEach(lang => {
   const langDir = path.join(guidesDir, lang);
@@ -190,7 +196,7 @@ localizedDirs.forEach(lang => {
       lastmod: TODAY,
       changefreq: 'weekly',
       priority: '0.85',
-      comment: lang === 'es' ? 'Multilingual International SEO Guides (Spanish / Español)' : 'Multilingual International SEO Guides (Portuguese / Português)'
+      comment: localizedCommentMap[lang] || `Multilingual SEO Guides (${lang.toUpperCase()})`
     });
 
     const files = fs.readdirSync(langDir).filter(f => f.endsWith('.html') && f !== 'index.html').sort();
@@ -206,13 +212,24 @@ localizedDirs.forEach(lang => {
   }
 });
 
-// 5. Primary Tools from app.js
+// 5. Primary Tools from app.js (strictly scoped to tools: [ ... ])
 const appJsPath = path.join(projectRoot, 'app.js');
 const appJs = fs.readFileSync(appJsPath, 'utf8');
 const appTools = [];
-for (const m of appJs.matchAll(/\{\s*id:\s*["']([a-z0-9-]+)["'],\s*name:\s*["']/g)) {
-  if (m[1] !== 'admin-settings') {
-    appTools.push(m[1]);
+const toolsStart = appJs.indexOf('tools: [');
+if (toolsStart !== -1) {
+  let p = toolsStart + 'tools: ['.length;
+  let depth = 1;
+  while (depth > 0 && p < appJs.length) {
+    if (appJs[p] === '[') depth++;
+    else if (appJs[p] === ']') depth--;
+    p++;
+  }
+  const toolsBlock = appJs.slice(toolsStart, p);
+  for (const m of toolsBlock.matchAll(/\{\s*id:\s*["']([a-z0-9-]+)["'],\s*name:\s*["']/g)) {
+    if (m[1] !== 'admin-settings' && !appTools.includes(m[1])) {
+      appTools.push(m[1]);
+    }
   }
 }
 
@@ -235,7 +252,19 @@ const primaryToolEntries = appTools.map((id, index) => ({
   comment: index === 0 ? 'Direct Clean Primary Tool URLs for Maximum Google Search Indexing' : null
 }));
 
-const filteredAliases = [...new Set(aliasKeys.filter(id => !appTools.includes(id)))];
+// Exclude non-canonical synonym aliases so sitemap.xml only submits canonical self-referencing URLs
+const nonCanonicalSynonyms = new Set([
+  'browser-capture', 'screenshot', 'screen-capture',
+  'jwt-debugger', 'color-converter', 'diff-checker',
+  'css-minifier', 'html-encoder', 'clip-path', 'clippath',
+  'unlock-pdf', 'protect-pdf', 'rotate-pdf',
+  'cidr-calculator', 'mac-address-lookup', 'path-morph',
+  'font-generator', 'instagram-fonts', 'zalgo-text-generator',
+  'aspect-ratio', 'social-media-resizer', 'ratio-calculator',
+  'chmod', 'permissions-calculator'
+]);
+
+const filteredAliases = [...new Set(aliasKeys.filter(id => !appTools.includes(id) && !nonCanonicalSynonyms.has(id)))];
 
 const aliasEntries = filteredAliases.map((id, index) => ({
   loc: `https://omnitool.worldsneed.com/tool/${id}`,

@@ -217,9 +217,10 @@ export default {
     };
 
     if (appInstance && typeof appInstance.registerTabSwitcher === "function") { appInstance.registerTabSwitcher("qr-studio", (tabId) => loadSubtool(tabId, false, false, false)); }
-    const initial = appInstance.activeSubtab || this.activeSubtool || "qr-generator";
+    const requestedTab = appInstance.activeSubtab;
+    const initial = requestedTab || this.activeSubtool || "qr-generator";
     appInstance.activeSubtab = null;
     loadSubtool(initial, false, false, false);
-    if (appInstance && typeof appInstance.syncSubtab === "function") { appInstance.syncSubtab("qr-studio", initial, { pushHistory: false, replaceHistory: true }); }
+    if (requestedTab && appInstance && typeof appInstance.syncSubtab === "function") { appInstance.syncSubtab("qr-studio", requestedTab, { pushHistory: false, replaceHistory: true }); }
   }
 };
