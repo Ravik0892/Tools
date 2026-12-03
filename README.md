@@ -1,5 +1,9 @@
 # OmniTool Hub v2 (Masterpiece Edition) - Complete Project Manual
 
+<p align="left">
+  <a href="https://www.saashub.com/omnitool-hub?utm_source=badge&utm_campaign=badge&utm_content=omnitool-hub&badge_variant=color&badge_kind=approved" target="_blank"><img src="https://cdn-b.saashub.com/img/badges/approved-color.png?v=1" alt="OmniTool Hub badge" style="max-width: 150px;" height="44" /></a>
+</p>
+
 OmniTool Hub is a premium, privacy-focused, 100% client-side web utility hub containing **50 consolidated powerhouse master suites (housing 85+ specialized client-side utilities)** organized in smart tabbed suites and standalone engines. By executing all logic directly inside the user's browser, the application runs with absolute privacy, zero latency, and $0 hosting or API costs.
 
 > 📖 **Master Directory**: For an exhaustive, in-depth technical manual of all 50 core powerhouse suites, sub-tool tabs, operational inputs/outputs, and backward-compatible route aliases, see [TOOLS_CATALOG.md](file:///f:/Tools%20website/TOOLS_CATALOG.md).

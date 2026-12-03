@@ -15,7 +15,7 @@
 |---|---|---|---|---|---|
 | **Product Hunt** | Product Directory | 🟢 **Claimed / Listed** | Nov 2026 | [omnitool-hub](https://www.producthunt.com/products/omnitool-hub) | Product hub page is active. Review collection link is live. Official "Launch Day" post still available to run. |
 | **AlternativeTo** | Software Directory | 🔴 **Denied (Anti-Collection Policy)** | Nov 2026 | Rejection by moderator `POX` | Rejection reason: Policy bans "collections of tools". Strategy: Re-submit as single dedicated tools (e.g. *OmniTool PDF Studio*). |
-| **GitHub: `awesome-pwa`** | Open Source Directory | 🟡 **Pending PR Review** | Nov 2026 | [PR #619](https://github.com/hemanth/awesome-pwa/pull/619) | Opened by `Ravik0892`: *"Add OmniTool Hub to Utilities"*. Awaiting maintainer merge into `hemanth/awesome-pwa`. |
+| **GitHub: `awesome-pwa`** | Open Source Directory | 🟢 **Merged & Live (#1 in Utilities)** | Nov 27, 2026 | [PR #619](https://github.com/hemanth/awesome-pwa/pull/619) | Merged by maintainer `hemanth` into `master` (`cfe8a79`). OmniTool Hub is now live at the very top of **Tools and Utilities** with direct website + Source Code backlinks! *(Harmless fork CI email "No jobs were run" can be ignored; safe to delete `patch-1` branch.)* |
 | **findPWA** | PWA Directory | 🟢 **App Successfully Sent** | Nov 23, 2026 | [findpwa.com](https://findpwa.com/) | findPWA verified PWA manifest & service worker ("App successfully sent"). Screenshots formatted to exact 1439x2881px Pixel 2 XL standard. |
 | **SaaSHub** | Software Directory | 🟢 **Officially Approved & Live** | Nov–Dec 2026 | [omnitool-hub](https://www.saashub.com/omnitool-hub) | Officially approved by SaaSHub founder (featured under *Recently Verified*). Live DoFollow hero link (`rel=""`), *Officially Verified Details* badge, "Approved on SaaSHub" website badge unlocked, SaaSHub Submit tool unlocked, and Expert Rating 21 (#10 in Nov 24 Personal Finance round, 331 pts). |
 | **AppScope** | PWA Directory | ⚪ **Paused (Their Server Down)** | Nov 2026 | `appsco.pe/submit` | AppScope's third-party backend is currently down (Heroku 503 Application Error). Revisit once their server recovers. |
@@ -88,9 +88,9 @@ Do not submit the homepage. Instead, submit single standalone tools under their 
 ### A. Active Submissions
 * **User**: `Ravik0892`
 * **Repository**: `https://github.com/Ravik0892/Tools`
-* **Active Pull Request**:  
-  `hemanth/awesome-pwa#619` — *"Add OmniTool Hub to Utilities"* (Created Nov 2026)  
-  *Status*: Awaiting review and merge by repository maintainer `hemanth`.
+* **Merged Pull Request**:  
+  `hemanth/awesome-pwa#619` — *"Add OmniTool Hub to Utilities"* (Merged Nov 27, 2026 by `hemanth` via commit `cfe8a79`)  
+  *Status*: 🟢 **Live on `master`** — Listed #1 under **Tools and Utilities** (`github.com/hemanth/awesome-pwa#tools-and-utilities`). *(Note: "CI: No jobs were run" was a benign fork workflow notice — 2 checks passed and PR merged cleanly.)*
 
 ### B. High-Impact Target "Awesome" Repositories to Submit Next
 GitHub "Awesome Lists" are goldmines for permanent US developer traffic and high-authority backlinks (DR 96):
