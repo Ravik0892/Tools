@@ -20,23 +20,44 @@
   <meta property="og:title" content="OmniTool Hub — The Privacy-First Developer Utility Suite">
   <meta property="og:description"
     content="47 powerhouse suites (70+ tools) running 100% in your browser. Zero server uploads, zero latency, offline-ready PWA.">
-  <meta property="og:image" content="https://omnitool.worldsneed.com/social_media_assets/opengraph_landscape_1200x630.png">
+  <meta property="og:image" content="https://omnitool.worldsneed.com/social_media_assets/opengraph_landscape_1200x630.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="OmniTool Hub — 47 Powerhouse Suites & 70+ Offline Tools">
   <meta name="twitter:description"
     content="Format code, inspect JWTs, generate crypto keys, and edit PDFs 100% in-browser. Zero server uploads, free forever.">
-  <meta name="twitter:image" content="https://omnitool.worldsneed.com/social_media_assets/opengraph_landscape_1200x630.png">
+  <meta name="twitter:image" content="https://omnitool.worldsneed.com/social_media_assets/opengraph_landscape_1200x630.png?v=2">
 
+  <!-- Google Analytics 4 Opt-Out & Developer Exclusion Guard -->
+  <script>
+    try {
+      var h = window.location.hostname || '';
+      if (localStorage.getItem('omnitool_ga_optout') === 'true' ||
+          window.location.protocol === 'file:' || h === 'localhost' || h === '127.0.0.1' ||
+          h.startsWith('192.168.') || h.endsWith('.local') ||
+          (navigator.userAgent && (navigator.userAgent.includes('OmniToolAndroid') || navigator.userAgent.includes('wv'))) ||
+          window.location.search.includes('no_track=1') || window.location.search.includes('optout=1')) {
+        window['ga-disable-G-7FG02T8BFR'] = true;
+        window.__GA_DISABLED__ = true;
+      }
+    } catch (_) {}
+  </script>
+  <script src="/ga-guard.js" defer></script>
   <!-- Google Analytics (GA4) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-7FG02T8BFR"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
+    function gtag(){
+      if (window['ga-disable-G-7FG02T8BFR'] || window.__GA_DISABLED__) return;
+      dataLayer.push(arguments);
+    }
     gtag('js', new Date());
 
-    if (window.location.protocol.startsWith('http') && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+    if (!window['ga-disable-G-7FG02T8BFR'] && !window.__GA_DISABLED__ && window.location.protocol.startsWith('http') && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
       gtag('config', 'G-7FG02T8BFR', {
         anonymize_ip: true
       });
@@ -3476,10 +3497,41 @@ ${parts[2] ? 'Signature payload present (' + parts[2].length + ' bytes)' : 'Unsi
         closeModal();
       }
     });
+    // Privacy-safe interaction telemetry (respects ga-guard opt-out)
+    document.addEventListener('click', (e) => {
+      if (window['ga-disable-G-7FG02T8BFR'] || window.__GA_DISABLED__) return;
+      const target = e.target.closest('a[href], button.poster-filter-btn, button.cat-pill');
+      if (!target) return;
+      try {
+        const label = (target.textContent || '').trim().slice(0, 60);
+        const href = target.getAttribute('href') || '';
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', target.tagName === 'A' ? 'landing_cta_click' : 'landing_filter_click', {
+            event_category: 'landing_page',
+            event_label: label,
+            link_url: href || undefined
+          });
+        }
+        if (typeof window.va === 'function' && target.tagName === 'A') {
+          window.va('event', { name: 'landing_cta', label });
+        }
+      } catch (_) {}
+    });
+  </script>
+  <!-- Vercel Web Analytics -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    if (!window['ga-disable-G-7FG02T8BFR'] && !window.__GA_DISABLED__ &&
+        (window.location.hostname === 'omnitool.worldsneed.com' || window.location.hostname === 'omnitool-hub.vercel.app' || window.location.hostname.endsWith('.vercel.app'))) {
+      const vaScript = document.createElement('script');
+      vaScript.src = '/_vercel/insights/script.js';
+      vaScript.defer = true;
+      document.head.appendChild(vaScript);
+    }
   </script>
   <!-- Cloudflare Web Analytics -->
   <script>
-    if (window.location.protocol.startsWith('http') && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+    if (!window['ga-disable-G-7FG02T8BFR'] && !window.__GA_DISABLED__ && window.location.protocol.startsWith('http') && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
       const cfScript = document.createElement('script');
       cfScript.src = 'https://static.cloudflareinsights.com/beacon.min.js';
       cfScript.setAttribute('data-cf-beacon', '{"token": "04e4415908c74ea3b38523f900e7a225"}');

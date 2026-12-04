@@ -133,14 +133,14 @@
   <meta property="og:description"
     content="47+ powerhouse suites & 70+ free developer and utility tools. 100% offline-first, client-side, no tracking.">
   <meta property="og:url" content="https://omnitool.worldsneed.com/">
-  <meta property="og:image" content="https://omnitool.worldsneed.com/social_media_assets/opengraph_landscape_1200x630.png">
+  <meta property="og:image" content="https://omnitool.worldsneed.com/social_media_assets/opengraph_landscape_1200x630.png?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/png">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://omnitool.worldsneed.com/social_media_assets/opengraph_landscape_1200x630.png">
+  <meta name="twitter:image" content="https://omnitool.worldsneed.com/social_media_assets/opengraph_landscape_1200x630.png?v=2">
   <meta name="twitter:title" content="OmniTool Hub">
   <meta name="twitter:description"
     content="47+ suites & 70+ free developer tools. JSON, Base64, Crypto, Color, Math & more. 100% client-side.">
@@ -1673,6 +1673,37 @@
                 <button type="button" class="hero-mode-banner-btn" onclick="app.setUiMode('developer')">Switch to Developer Mode ➔</button>
               </div>
             </div>
+            <!-- 100% Client-Side Local Usage & Privacy Meter -->
+            <div class="local-activity-strip" id="local-activity-strip" aria-label="Local Workspace Activity">
+              <div class="local-activity-item" title="Browser sessions started on this device">
+                <span class="activity-dot" aria-hidden="true"></span>
+                <span class="activity-num" id="local-stat-visits">1</span>
+                <span class="activity-lbl" data-i18n="activityVisits">Visits</span>
+              </div>
+              <div class="hero-metric-sep"></div>
+              <div class="local-activity-item" title="Total tool launches tracked locally on this device">
+                <span class="activity-num" id="local-stat-tools">0</span>
+                <span class="activity-lbl" data-i18n="activityTools">Tools Used</span>
+              </div>
+              <div class="hero-metric-sep"></div>
+              <div class="local-activity-item" title="Tool actions, searches, and clicks run locally">
+                <span class="activity-num" id="local-stat-actions">0</span>
+                <span class="activity-lbl" data-i18n="activityActions">Local Clicks</span>
+              </div>
+              <div class="hero-metric-sep"></div>
+              <button type="button" class="activity-top-btn" id="local-stat-top-btn" title="Open your most frequently used tool">
+                <span class="activity-top-prefix" data-i18n="activityTopTool">Top:</span>
+                <span class="activity-top-name" id="local-stat-top-name" data-i18n="activityNoneYet">Explore tools</span>
+              </button>
+              <div class="hero-metric-sep"></div>
+              <span class="activity-shield-pill" title="Activity stays strictly inside local browser storage">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                <span data-i18n="activityZeroUploads">0 KB Uploaded</span>
+              </span>
+              <button type="button" class="activity-reset-btn" id="local-stats-reset-btn" title="Reset local device activity counters" aria-label="Reset local device activity counters">
+                <span data-i18n="activityReset">Reset</span>
+              </button>
+            </div>
           </div>
 
           <!-- Dashboard Search Bar -->
@@ -2726,7 +2757,8 @@
   <!-- Vercel Web Analytics -->
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-    if (window.location.hostname === 'omnitool-hub.vercel.app' || window.location.hostname.endsWith('.vercel.app')) {
+    if (!window['ga-disable-G-7FG02T8BFR'] && !window.__GA_DISABLED__ &&
+        (window.location.hostname === 'omnitool.worldsneed.com' || window.location.hostname === 'omnitool-hub.vercel.app' || window.location.hostname.endsWith('.vercel.app'))) {
       const script = document.createElement('script');
       script.src = '/_vercel/insights/script.js';
       script.defer = true;

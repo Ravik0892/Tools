@@ -193,4 +193,28 @@ document.addEventListener("DOMContentLoaded", () => {
   if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
   }
+
+  // 8. Privacy-Safe Outbound & Filter Interaction Telemetry (Respects opt-out)
+  document.addEventListener("click", (e) => {
+    if (window["ga-disable-G-7FG02T8BFR"] || window.__GA_DISABLED__) return;
+    const target = e.target.closest("a[href], button.filter-tab");
+    if (!target || typeof window.gtag !== "function") return;
+    try {
+      if (target.classList.contains("filter-tab")) {
+        window.gtag("event", "ecosystem_filter_click", {
+          event_category: "worldsneed_hub",
+          event_label: target.getAttribute("data-filter") || "all"
+        });
+      } else {
+        const href = target.getAttribute("href") || "";
+        if (/^https?:\/\//i.test(href)) {
+          window.gtag("event", "outbound_product_click", {
+            event_category: "worldsneed_hub",
+            event_label: (target.textContent || href).trim().slice(0, 60),
+            link_url: href
+          });
+        }
+      }
+    } catch (_) {}
+  });
 });
