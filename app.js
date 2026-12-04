@@ -3763,13 +3763,23 @@ const app = {
     this.injectGuideBenefits(activeViewport, suiteId, subtool ? subtool.slug : null);
     this.syncActiveCapabilityChip(activeViewport, subtool ? subtool.slug : null);
 
+    const currentLang = this.currentLanguage || "en";
+    const tTrans = this.toolTranslations?.[currentLang]?.[subtool ? subtool.slug : suiteId] || this.toolTranslations?.[currentLang]?.[suiteId];
+    const parentMeta = this.tools.find(t => t.id === suiteId);
+    const headingText = subtool
+      ? (tTrans?.name || subtool.name)
+      : ((this.uiMode === "beginner" && this.beginnerToolsConfig?.[suiteId]) ? this.beginnerToolsConfig[suiteId].name : (tTrans?.name || parentMeta?.name));
+    const headingEl = activeViewport?.querySelector?.(".tool-title-info h2");
+    if (headingEl && headingText) {
+      headingEl.innerText = headingText;
+    }
+
     // Update Header View Title smoothly
     const titleEl = document.getElementById("header-view-title");
     if (titleEl) {
       if (subtool) {
         titleEl.innerText = `${subtool.subLabel} / ${subtool.name}`;
       } else {
-        const parentMeta = this.tools.find(t => t.id === suiteId);
         if (parentMeta) {
           titleEl.innerText = `${parentMeta.subLabel} / ${parentMeta.name}`;
         }
@@ -3778,11 +3788,61 @@ const app = {
     }
   },
 
+  isCleanWebOrigin() {
+    if (typeof window === "undefined" || !window.location) return false;
+    const proto = window.location.protocol || "";
+    const host = window.location.hostname || "";
+    const href = window.location.href || "";
+    return proto.startsWith("http") && host !== "appassets.androidplatform.net" && !href.includes("android_asset");
+  },
+
+  getSpaHref(cleanSubpath) {
+    const normalized = String(cleanSubpath || "").replace(/^\/+/, "");
+    if (this.isCleanWebOrigin()) {
+      return normalized ? `/${normalized}` : "/";
+    }
+    return normalized ? `#${normalized}` : "#dashboard";
+  },
+
+  syncRootHreflangs(includeRootAlternates) {
+    if (typeof document === "undefined" || typeof document.querySelectorAll !== "function") return;
+    const existing = Array.from(document.querySelectorAll('link[rel="alternate"][hreflang]') || []);
+    if (!includeRootAlternates) {
+      existing.forEach(el => el.remove?.());
+      return;
+    }
+    if (existing.length > 0 || !document.head || typeof document.createElement !== "function") return;
+    const alternates = [
+      ["x-default", "https://omnitool.worldsneed.com/"],
+      ["en", "https://omnitool.worldsneed.com/"],
+      ["es", "https://omnitool.worldsneed.com/?lang=es"],
+      ["pt", "https://omnitool.worldsneed.com/?lang=pt"],
+      ["de", "https://omnitool.worldsneed.com/?lang=de"],
+      ["fr", "https://omnitool.worldsneed.com/?lang=fr"]
+    ];
+    alternates.forEach(([langCode, href]) => {
+      const link = document.createElement("link");
+      link.setAttribute("rel", "alternate");
+      link.setAttribute("hreflang", langCode);
+      link.setAttribute("href", href);
+      document.head.appendChild(link);
+    });
+  },
+
+  setRobotsMeta(content) {
+    if (typeof document === "undefined" || typeof document.querySelector !== "function") return;
+    const robotsMeta = document.querySelector('meta[name="robots"]');
+    if (robotsMeta) robotsMeta.setAttribute("content", content);
+  },
+
   updateToolSEO(toolId, subtoolId = null) {
     const subMeta = subtoolId && this.subtoolsRegistry ? this.subtoolsRegistry[subtoolId] : null;
     const parentMeta = this.tools.find(t => t.id === toolId);
     const meta = subMeta || parentMeta;
     if (!meta) return;
+
+    this.setRobotsMeta("index, follow");
+    this.syncRootHreflangs(false);
 
     const effectiveId = subMeta ? subtoolId : toolId;
     const canonicalAliasMap = {
@@ -4680,7 +4740,11 @@ const app = {
     const logBox = document.getElementById("splash-logs");
     if (!splash) return;
 
-    if (this.isEmbeddedApp || document.body?.classList?.contains("app-embedded") || document.documentElement?.classList?.contains("app-embedded")) {
+    const isBot = (typeof navigator !== "undefined") && (
+      Boolean(navigator.webdriver) ||
+      (navigator.userAgent && /bot|googlebot|google-inspectiontool|googleother|adsbot-google|mediapartners-google|storebot-google|crawler|spider|robot|crawling|lighthouse|pagespeed|chrome-lighthouse|slurp|ia_archiver/i.test(navigator.userAgent))
+    );
+    if (isBot || this.isEmbeddedApp || document.body?.classList?.contains("app-embedded") || document.documentElement?.classList?.contains("app-embedded")) {
       splash.style.display = "none";
       return;
     }
@@ -4756,13 +4820,14 @@ const app = {
       const toolName = tTrans?.name || tool.name;
       const li = document.createElement("li");
       li.innerHTML = `
-        <a href="#tool/${tool.id}" class="sidebar-tool-link mega-item" data-tool="${tool.id}">
+        <a href="${this.getSpaHref('tool/' + tool.id)}" class="sidebar-tool-link mega-item" data-tool="${tool.id}">
           ${tool.icon}
           <span>${toolName}</span>
         </a>
       `;
 
       li.querySelector(".sidebar-tool-link").addEventListener("click", (e) => {
+        if (this.isCleanWebOrigin() && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)) return;
         e.preventDefault();
         e.stopPropagation();
         this.navigateToTool(tool.id);
@@ -5134,8 +5199,9 @@ const app = {
         const tTrans = this.toolTranslations?.[currentLang]?.[tool.id];
         const toolName = tTrans?.name || tool.name;
         const toolLi = document.createElement("li");
-        toolLi.innerHTML = `<a href="#tool/${tool.id}" class="sidebar-tool-link" data-tool="${tool.id}">${toolName}</a>`;
+        toolLi.innerHTML = `<a href="${this.getSpaHref('tool/' + tool.id)}" class="sidebar-tool-link" data-tool="${tool.id}">${toolName}</a>`;
         toolLi.querySelector(".sidebar-tool-link").addEventListener("click", (e) => {
+          if (this.isCleanWebOrigin() && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)) return;
           e.preventDefault();
           e.stopPropagation();
           this.navigateToTool(tool.id);
@@ -5367,10 +5433,11 @@ const app = {
           const tool = this.tools.find(t => t.id === id);
           if (tool) {
             const item = document.createElement("a");
-            item.href = `#tool/${id}`;
+            item.href = this.getSpaHref(`tool/${id}`);
             item.className = "mega-recent-pill";
             item.innerHTML = `${tool.icon} <span>${tool.name}</span>`;
             item.addEventListener("click", (e) => {
+              if (this.isCleanWebOrigin() && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)) return;
               e.preventDefault();
               this.navigateToTool(id);
             });
@@ -5390,10 +5457,11 @@ const app = {
         const tool = this.tools.find(t => t.id === id);
         if (tool) {
           const item = document.createElement("a");
-          item.href = `#tool/${id}`;
+          item.href = this.getSpaHref(`tool/${id}`);
           item.className = "recent-link";
           item.innerHTML = `${tool.icon} <span>${tool.name}</span>`;
           item.addEventListener("click", (e) => {
+            if (this.isCleanWebOrigin() && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)) return;
             e.preventDefault();
             this.navigateToTool(id);
           });
@@ -5520,9 +5588,52 @@ const app = {
       link.addEventListener("click", (e) => {
         const cat = link.getAttribute("data-category");
         if (cat) {
+          if (this.isCleanWebOrigin() && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)) return;
           e.preventDefault();
           this.selectCategory(cat);
         }
+      });
+    });
+
+    // Clean SPA route links (/plans, /category/*, /about, /privacy, /contact, /terms, /refund, /cookies, /)
+    document.querySelectorAll("a[data-spa-route]").forEach(link => {
+      const spaRoute = link.getAttribute("data-spa-route");
+      if (!spaRoute) return;
+      if (!this.isCleanWebOrigin()) {
+        if (spaRoute === "/") link.setAttribute("href", "#dashboard");
+        else if (spaRoute.startsWith("/category/")) link.setAttribute("href", "#category/" + (link.getAttribute("data-filter") || spaRoute.replace("/category/", "") + "-all"));
+        else link.setAttribute("href", "#" + spaRoute.replace(/^\/+/, ""));
+      }
+      link.addEventListener("click", (e) => {
+        if (this.isCleanWebOrigin() && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)) return;
+        e.preventDefault();
+        if (spaRoute === "/") {
+          this.selectCategory("all");
+          return;
+        }
+        if (spaRoute === "/plans") {
+          if (this.isCleanWebOrigin() && window.history?.pushState) {
+            try {
+              window.history.pushState({ page: "plans" }, "", "/plans" + this.getLangQueryString());
+            } catch (_) {}
+          } else {
+            window.location.hash = "plans";
+          }
+          this.renderPlansPage();
+          return;
+        }
+        if (spaRoute.startsWith("/category/")) {
+          const filter = link.getAttribute("data-filter") || (spaRoute.replace("/category/", "") + "-all");
+          if (this.isCleanWebOrigin() && window.history?.pushState) {
+            try {
+              window.history.pushState({ category: spaRoute }, "", spaRoute + this.getLangQueryString());
+            } catch (_) {}
+          }
+          this.selectSubcategory(filter, !this.isCleanWebOrigin());
+          return;
+        }
+        const legalPage = spaRoute.replace(/^\/+/, "");
+        this.renderLegalPage(legalPage);
       });
     });
 
@@ -5578,6 +5689,7 @@ const app = {
     // Subnav-link clicks
     document.querySelectorAll(".subnav-link").forEach(subnav => {
       subnav.addEventListener("click", (e) => {
+        if (subnav.hasAttribute("data-spa-route")) return;
         e.preventDefault();
         const filter = subnav.getAttribute("data-filter");
 
@@ -6314,11 +6426,20 @@ const app = {
       } catch (_) {}
     }
 
-    // Dynamically update canonical link
+    // Dynamically update canonical link & SEO tags
+    this.setRobotsMeta("index, follow");
+    this.syncRootHreflangs(false);
+    const legalCanonical = `https://omnitool.worldsneed.com/${page}`;
     let canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) {
-      canonical.setAttribute("href", `https://omnitool.worldsneed.com/${page}`);
+      canonical.setAttribute("href", legalCanonical);
     }
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute("content", `${pg.title} | OmniTool Hub`);
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc && pg.metaDesc) ogDesc.setAttribute("content", pg.metaDesc);
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) ogUrl.setAttribute("content", legalCanonical);
 
     const titleEl = document.getElementById("header-view-title");
     if (titleEl) {
@@ -7568,7 +7689,10 @@ const app = {
       const card = document.createElement("div");
       card.className = "tool-card";
       card.setAttribute("style", `--card-accent: ${tool.accent}; --card-accent-rgb: ${tool.accentRgb};`);
-      card.addEventListener("click", () => this.navigateToTool(tool.id));
+      card.addEventListener("click", (e) => {
+        if (e.target?.closest?.(".launch-action") || e.target?.closest?.(".card-fav-btn")) return;
+        this.navigateToTool(tool.id);
+      });
 
       const isBeginner = this.uiMode === "beginner";
       const bConfig = this.beginnerToolsConfig ? this.beginnerToolsConfig[tool.id] : null;
@@ -7579,6 +7703,7 @@ const app = {
       const toolDesc = tTrans?.desc || ((isBeginner && bConfig) ? bConfig.desc : tool.desc);
       const badgeText = (isBeginner && bConfig) ? bConfig.badge : tool.subLabel.toUpperCase();
       const actionText = isBeginner ? (this.i18n[lang]?.openUtility || "Open Utility") : (this.i18n[lang]?.launchTool || "Launch Tool");
+      const toolHref = this.getSpaHref(`tool/${tool.id}`);
 
       const effectiveMonetization = overrides[tool.id] || tool.monetization || "free";
 
@@ -7604,12 +7729,19 @@ const app = {
               </span>
             ` : ''}
           </div>
-          <span class="launch-action">
+          <a href="${toolHref}" class="launch-action" style="text-decoration: none;">
             <span>${actionText}</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
-          </span>
+          </a>
         </div>
       `;
+
+      card.querySelector(".launch-action")?.addEventListener("click", (e) => {
+        if (this.isCleanWebOrigin() && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)) return;
+        e.preventDefault();
+        e.stopPropagation();
+        this.navigateToTool(tool.id);
+      });
 
       card.querySelector(".card-fav-btn").addEventListener("click", (e) => {
         this.toggleFavorite(tool.id, e);
@@ -8372,11 +8504,14 @@ const app = {
 
       const isFav = this.favorites.has(toolId);
       const currentLang = this.currentLanguage || "en";
-      const tTrans = this.toolTranslations?.[currentLang]?.[toolId];
+      const activeSubMeta = this.activeSubtool && this.subtoolsRegistry ? this.subtoolsRegistry[this.activeSubtool] : null;
+      const tTrans = (this.activeSubtool && this.toolTranslations?.[currentLang]?.[this.activeSubtool]) || this.toolTranslations?.[currentLang]?.[toolId];
       const backText = this.i18n[currentLang]?.back || "Back";
-      const displayName = (this.uiMode === "beginner" && this.beginnerToolsConfig && this.beginnerToolsConfig[toolId]) 
-        ? this.beginnerToolsConfig[toolId].name 
-        : (tTrans?.name || toolInstance.name);
+      const displayName = activeSubMeta
+        ? (tTrans?.name || activeSubMeta.name)
+        : ((this.uiMode === "beginner" && this.beginnerToolsConfig && this.beginnerToolsConfig[toolId])
+          ? this.beginnerToolsConfig[toolId].name
+          : (tTrans?.name || toolInstance.name));
 
       const toolbarHtml = `
         <div class="tool-bar">
@@ -8690,9 +8825,17 @@ const app = {
       "datetime-suite": "datetime-suite.html",
       "security-suite": "security-suite.html",
       "screenshot-capture": "graphics-studio.html",
-      "code-playground": "code-playground.html"
+      "code-playground": "code-playground.html",
+      "svg-morph": "svg-animator.html",
+      "sip-calculator": "finance-calculator.html",
+      "compound-interest-calculator": "finance-calculator.html",
+      "emi-calculator": "finance-calculator.html"
     };
-    const guideFile = guideMap[effectiveId] || `${effectiveId}.html`;
+    const subRegistryGuide = this.subtoolsRegistry?.[effectiveId]?.guideUrl
+      ? this.subtoolsRegistry[effectiveId].guideUrl.replace(/#.*$/, "").replace(/^\/?guides\//, "")
+      : null;
+    const isSynonymWithoutOwnGuide = Boolean(this.toolRedirects?.[effectiveId] && !subRegistryGuide && effectiveId !== toolId);
+    const guideFile = guideMap[effectiveId] || subRegistryGuide || guideMap[isSynonymWithoutOwnGuide ? toolId : effectiveId] || `${isSynonymWithoutOwnGuide ? toolId : effectiveId}.html`;
 
     const existing = guideCard.querySelector(".tool-guide-benefits");
     if (existing) existing.remove();
@@ -9750,6 +9893,8 @@ const app = {
         desc: `Explore ${this.getSubcategoryLabel(this.activeSubcategory)} running 100% client-side in your browser with zero server uploads.`
       };
       const catCanonical = `https://omnitool.worldsneed.com/category/${catSlug}`;
+      this.setRobotsMeta("index, follow");
+      this.syncRootHreflangs(false);
       document.title = catSeo.title;
       if (metaDesc) metaDesc.setAttribute("content", catSeo.desc);
       if (canonical) canonical.setAttribute("href", catCanonical);
@@ -9759,6 +9904,8 @@ const app = {
     } else if (this.activeCategory === "fav") {
       const favTitle = "Your Favorite Tools | OmniTool Hub";
       const favCanonical = "https://omnitool.worldsneed.com/favorites";
+      this.setRobotsMeta("noindex, follow");
+      this.syncRootHreflangs(false);
       document.title = favTitle;
       if (canonical) canonical.setAttribute("href", favCanonical);
       if (ogTitle) ogTitle.setAttribute("content", favTitle);
@@ -9767,6 +9914,8 @@ const app = {
       const homeUrl = (btdLang && btdLang !== "en")
         ? `https://omnitool.worldsneed.com/?lang=${encodeURIComponent(btdLang)}`
         : "https://omnitool.worldsneed.com/";
+      this.setRobotsMeta("index, follow");
+      this.syncRootHreflangs(true);
       document.title = this.i18n[btdLang]?.pageTitle || "OmniTool Hub | The Ultimate All-in-One Utility Suite";
       if (metaDesc) metaDesc.setAttribute("content", this.i18n[btdLang]?.metaDesc || "A premium, free, privacy-first developer and utility tools web application. 70+ free online tools consolidated across 47 master suites, running 100% client-side with zero data transmission.");
       if (canonical) canonical.setAttribute("href", homeUrl);
@@ -12818,18 +12967,20 @@ const app = {
           this.renderWorkflowBridges(activeVp, this.activeTool);
         }
         const toolMetadata = this.tools.find(t => t.id === this.activeTool);
-        const tTrans = this.toolTranslations?.[lang]?.[this.activeTool];
-        const categoryTitle = (toolMetadata && this.i18n[lang]?.[toolMetadata.category + "Tools"]) || toolMetadata?.subLabel || "";
+        const subMeta = this.activeSubtool && this.subtoolsRegistry ? this.subtoolsRegistry[this.activeSubtool] : null;
+        const tTrans = (this.activeSubtool && this.toolTranslations?.[lang]?.[this.activeSubtool]) || this.toolTranslations?.[lang]?.[this.activeTool];
+        const categoryTitle = (toolMetadata && this.i18n[lang]?.[toolMetadata.category + "Tools"]) || subMeta?.subLabel || toolMetadata?.subLabel || "";
         const titleEl = document.getElementById("header-view-title");
         if (titleEl && toolMetadata) {
-          titleEl.innerText = `${categoryTitle || toolMetadata.subLabel} / ${tTrans?.name || toolMetadata.name}`;
+          titleEl.innerText = `${categoryTitle || toolMetadata.subLabel} / ${tTrans?.name || subMeta?.name || toolMetadata.name}`;
         }
         const toolTitleHeading = document.querySelector("#active-tool-viewport .tool-title-info h2");
         if (toolTitleHeading && toolMetadata) {
-          toolTitleHeading.innerText = tTrans?.name || 
-            ((this.uiMode === "beginner" && this.beginnerToolsConfig && this.beginnerToolsConfig[this.activeTool])
+          toolTitleHeading.innerText = subMeta
+            ? (tTrans?.name || subMeta.name)
+            : (tTrans?.name || ((this.uiMode === "beginner" && this.beginnerToolsConfig && this.beginnerToolsConfig[this.activeTool])
               ? this.beginnerToolsConfig[this.activeTool].name
-              : toolMetadata.name);
+              : toolMetadata.name));
         }
         const backBtnSpan = document.querySelector("#active-tool-viewport .back-btn span");
         if (backBtnSpan) {
@@ -13034,6 +13185,8 @@ const app = {
 
       // Synchronize SEO metadata for /plans and /payment-guide routes
       if (typeof document !== "undefined") {
+        this.setRobotsMeta("index, follow");
+        this.syncRootHreflangs(false);
         const currentPath = (typeof window !== "undefined" && window.location?.pathname) ? window.location.pathname.replace(/\/+$/, "") : "";
         const isPayGuide = currentPath === "/payment-guide";
         const pTitle = isPayGuide ? "Payment & License Activation Guide | OmniTool Hub" : "Membership Pricing Plans & PRO Pass | OmniTool Hub";

@@ -53,7 +53,7 @@
                        window.location.hash.includes('embed=1') ||
                        window.location.hostname === 'appassets.androidplatform.net' ||
                        (navigator.userAgent && navigator.userAgent.includes('OmniToolAndroid'));
-      var isBot = Boolean(navigator.webdriver) || (navigator.userAgent && /bot|googlebot|crawler|spider|robot|crawling|lighthouse|pagespeed|chrome-lighthouse/i.test(navigator.userAgent));
+      var isBot = Boolean(navigator.webdriver) || (navigator.userAgent && /bot|googlebot|google-inspectiontool|googleother|adsbot-google|mediapartners-google|storebot-google|crawler|spider|robot|crawling|lighthouse|pagespeed|chrome-lighthouse|slurp|ia_archiver/i.test(navigator.userAgent));
       if (isEmbedded || isBot) {
         document.documentElement.classList.add('app-embedded');
         var vpMeta = document.querySelector('meta[name="viewport"]');
@@ -133,14 +133,14 @@
   <meta property="og:description"
     content="47+ powerhouse suites & 70+ free developer and utility tools. 100% offline-first, client-side, no tracking.">
   <meta property="og:url" content="https://omnitool.worldsneed.com/">
-  <meta property="og:image" content="https://omnitool.worldsneed.com/social_media_assets/opengraph_landscape_1200x630.svg">
+  <meta property="og:image" content="https://omnitool.worldsneed.com/social_media_assets/opengraph_landscape_1200x630.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:type" content="image/svg+xml">
+  <meta property="og:image:type" content="image/png">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://omnitool.worldsneed.com/social_media_assets/opengraph_landscape_1200x630.svg">
+  <meta name="twitter:image" content="https://omnitool.worldsneed.com/social_media_assets/opengraph_landscape_1200x630.png">
   <meta name="twitter:title" content="OmniTool Hub">
   <meta name="twitter:description"
     content="47+ suites & 70+ free developer tools. JSON, Base64, Crypto, Color, Math & more. 100% client-side.">
@@ -155,7 +155,8 @@
         var supportedLangs = ['es', 'pt', 'de', 'fr'];
         var canonicalHref = 'https://omnitool.worldsneed.com/';
 
-        if (cleanPath === '/' || cleanPath === '/index.html' || cleanPath === '/200.html') {
+        var isRootHome = (cleanPath === '/' || cleanPath === '/index.html' || cleanPath === '/200.html');
+        if (isRootHome) {
           if (lang && supportedLangs.indexOf(lang) !== -1) {
             canonicalHref = 'https://omnitool.worldsneed.com/?lang=' + lang;
           }
@@ -163,6 +164,11 @@
           canonicalHref = 'https://omnitool.worldsneed.com' + cleanPath;
           if (lang && supportedLangs.indexOf(lang) !== -1) {
             canonicalHref += '?lang=' + lang;
+          }
+          // Remove homepage hreflang alternates on non-root SPA routes to prevent canonical/hreflang conflicts
+          var altLinks = document.querySelectorAll('link[rel="alternate"][hreflang]');
+          for (var i = 0; i < altLinks.length; i++) {
+            altLinks[i].parentNode.removeChild(altLinks[i]);
           }
         }
 
@@ -172,7 +178,7 @@
         var ogUrl = document.querySelector('meta[property="og:url"]');
         if (ogUrl) ogUrl.setAttribute('content', canonicalHref);
 
-        if (cleanPath === '/favorites' || cleanPath.indexOf('/guides') === 0 || cleanPath === '/ads.txt') {
+        if (cleanPath === '/favorites' || cleanPath === '/200.html' || cleanPath.indexOf('/guides') === 0 || cleanPath === '/ads.txt') {
           var robotsMeta = document.querySelector('meta[name="robots"]');
           if (robotsMeta) robotsMeta.setAttribute('content', 'noindex, follow');
         }
@@ -998,7 +1004,7 @@
           <div class="nav-section-title">Navigation</div>
           <ul class="nav-links">
             <li>
-              <a class="nav-link active" href="#dashboard" data-category="all" id="cat-all">
+              <a class="nav-link active" href="/" data-category="all" id="cat-all">
                 <svg viewBox="0 0 24 24">
                   <rect x="3" y="3" width="7" height="7"></rect>
                   <rect x="14" y="3" width="7" height="7"></rect>
@@ -1050,7 +1056,7 @@
               </a>
             </li>
             <li>
-              <a class="nav-link" href="#plans" id="mobile-plans-link"
+              <a class="nav-link" href="/plans" data-spa-route="/plans" id="mobile-plans-link"
                 style="color: var(--accent-purple); font-weight: 700;">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                   style="width: 18px; height: 18px; display: inline-block; vertical-align: middle; margin-right: 6px;">
@@ -1081,7 +1087,7 @@
                 </svg>
               </button>
               <ul class="accordion-content" style="display: none;">
-                <li><a class="subnav-link" href="#category/dev-all" data-filter="dev-all">All Developer Tools</a></li>
+                <li><a class="subnav-link" href="/category/dev" data-spa-route="/category/dev" data-filter="dev-all">All Developer Tools</a></li>
                 <li><a class="subnav-link" href="#category/dev-formatters" data-filter="dev-formatters">Formatters &amp; Parsers</a></li>
                 <li><a class="subnav-link" href="#category/dev-encoders" data-filter="dev-encoders">Encoders &amp; Decoders</a></li>
                 <li><a class="subnav-link" href="#category/dev-crypto" data-filter="dev-crypto">Crypto &amp; Security</a></li>
@@ -1102,7 +1108,7 @@
                 </svg>
               </button>
               <ul class="accordion-content" style="display: none;">
-                <li><a class="subnav-link" href="#category/text-all" data-filter="text-all">All Text Utilities</a></li>
+                <li><a class="subnav-link" href="/category/text" data-spa-route="/category/text" data-filter="text-all">All Text Utilities</a></li>
                 <li><a class="subnav-link" href="#category/text-case" data-filter="text-case">Transformations</a></li>
                 <li><a class="subnav-link" href="#category/text-markdown" data-filter="text-markdown">Writers &amp; Parsers</a></li>
                 <li><a class="subnav-link" href="#category/text-regex" data-filter="text-regex">Pattern Analysis</a></li>
@@ -1124,7 +1130,7 @@
                 </svg>
               </button>
               <ul class="accordion-content" style="display: none;">
-                <li><a class="subnav-link" href="#category/design-all" data-filter="design-all">All Design Tools</a></li>
+                <li><a class="subnav-link" href="/category/design" data-spa-route="/category/design" data-filter="design-all">All Design Tools</a></li>
                 <li><a class="subnav-link" href="#category/design-color" data-filter="design-color">Color Management</a></li>
                 <li><a class="subnav-link" href="#category/design-css" data-filter="design-css">CSS Builders</a></li>
                 <li><a class="subnav-link" href="#category/design-graphics" data-filter="design-graphics">Graphics &amp; Screens</a></li>
@@ -1146,7 +1152,7 @@
                 </svg>
               </button>
               <ul class="accordion-content" style="display: none;">
-                <li><a class="subnav-link" href="#category/math-all" data-filter="math-all">All Math Tools</a></li>
+                <li><a class="subnav-link" href="/category/math" data-spa-route="/category/math" data-filter="math-all">All Math Tools</a></li>
                 <li><a class="subnav-link" href="#category/math-calc" data-filter="math-calc">Scientific Calculator</a></li>
                 <li><a class="subnav-link" href="#category/math-conversion" data-filter="math-conversion">Conversion</a></li>
                 <li><a class="subnav-link" href="#category/math-security" data-filter="math-security">Security &amp; Pass</a></li>
@@ -1265,7 +1271,7 @@
 
         <!-- Desktop Centered Floating Navigation Capsule -->
         <nav class="desktop-nav-menu" aria-label="Main Navigation">
-          <a class="nav-link active" href="#dashboard" data-category="all" id="desktop-cat-all">
+          <a class="nav-link active" href="/" data-category="all" id="desktop-cat-all">
             <span class="nav-active-dot"></span>
             <svg class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
@@ -1292,7 +1298,7 @@
                 <!-- Developer Tools Column -->
                 <div class="mega-menu-col">
                   <div class="mega-col-title dev-accent">
-                    <a href="#category/dev-all" class="mega-col-link">
+                    <a href="/category/dev" data-spa-route="/category/dev" data-filter="dev-all" class="mega-col-link">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <polyline points="16 18 22 12 16 6"></polyline>
                         <polyline points="8 6 2 12 8 18"></polyline>
@@ -1308,7 +1314,7 @@
                 <!-- Text & Writing Column -->
                 <div class="mega-menu-col">
                   <div class="mega-col-title text-accent">
-                    <a href="#category/text-all" class="mega-col-link">
+                    <a href="/category/text" data-spa-route="/category/text" data-filter="text-all" class="mega-col-link">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"></path>
                       </svg>
@@ -1323,7 +1329,7 @@
                 <!-- Design & Styling Column -->
                 <div class="mega-menu-col">
                   <div class="mega-col-title design-accent">
-                    <a href="#category/design-all" class="mega-col-link">
+                    <a href="/category/design" data-spa-route="/category/design" data-filter="design-all" class="mega-col-link">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <circle cx="12" cy="12" r="10"></circle>
                         <path
@@ -1342,7 +1348,7 @@
                 <!-- Math & Converter Column -->
                 <div class="mega-menu-col">
                   <div class="mega-col-title math-accent">
-                    <a href="#category/math-all" class="mega-col-link">
+                    <a href="/category/math" data-spa-route="/category/math" data-filter="math-all" class="mega-col-link">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <line x1="4" y1="9" x2="20" y2="9"></line>
                         <line x1="4" y1="15" x2="20" y2="15"></line>
@@ -1399,7 +1405,7 @@
             <span class="favorites-indicator" id="desktop-fav-count" style="display: none;">0</span>
           </a>
 
-          <a href="#plans" class="nav-link plans-link" id="desktop-plans-link">
+          <a href="/plans" data-spa-route="/plans" class="nav-link plans-link" id="desktop-plans-link">
             <svg class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5"></polygon>
               <line x1="12" y1="22" x2="12" y2="12"></line>
@@ -2648,23 +2654,23 @@
               <div class="footer-links">
                 <a href="/landing" class="footer-link" data-i18n="tour" style="color: var(--accent-cyan); font-weight: 700;">Product Tour</a>
                 <span class="footer-divider">•</span>
-                <a href="#dashboard" class="footer-link" data-i18n="dashboard" onclick="event.preventDefault(); app.selectCategory('all');">Dashboard</a>
+                <a href="/" class="footer-link" data-i18n="dashboard" data-spa-route="/">Dashboard</a>
                 <span class="footer-divider">•</span>
                 <a href="/guides/" class="footer-link" data-i18n="guides" style="color: var(--accent-cyan); font-weight: 700;">Guides &amp; Tutorials</a>
                 <span class="footer-divider">•</span>
                 <a href="#favorites" class="footer-link" data-i18n="favorites" onclick="event.preventDefault(); app.selectCategory('fav');">Favorites</a>
                 <span class="footer-divider">•</span>
-                <a href="#about" class="footer-link" data-i18n="about">About</a>
+                <a href="/about" class="footer-link" data-i18n="about" data-spa-route="/about">About</a>
                 <span class="footer-divider">•</span>
-                <a href="#contact" class="footer-link" data-i18n="contact">Contact</a>
+                <a href="/contact" class="footer-link" data-i18n="contact" data-spa-route="/contact">Contact</a>
                 <span class="footer-divider">•</span>
-                <a href="#privacy" class="footer-link" data-i18n="privacy">Privacy Policy</a>
+                <a href="/privacy" class="footer-link" data-i18n="privacy" data-spa-route="/privacy">Privacy Policy</a>
                 <span class="footer-divider">•</span>
-                <a href="#terms" class="footer-link" data-i18n="terms">Terms</a>
+                <a href="/terms" class="footer-link" data-i18n="terms" data-spa-route="/terms">Terms</a>
                 <span class="footer-divider">•</span>
-                <a href="#refund" class="footer-link" data-i18n="refund">Refund Policy</a>
+                <a href="/refund" class="footer-link" data-i18n="refund" data-spa-route="/refund">Refund Policy</a>
                 <span class="footer-divider">•</span>
-                <a href="#cookies" class="footer-link" data-i18n="cookies">Cookie Policy</a>
+                <a href="/cookies" class="footer-link" data-i18n="cookies" data-spa-route="/cookies">Cookie Policy</a>
                 <span class="footer-divider">•</span>
                 <a href="https://www.amazon.com/gp/product/B0HRJWNPDK" target="_blank" rel="noopener" class="footer-link" style="color: #ff9900; font-weight: 600;" title="Get OmniTool Hub on Amazon Appstore for Android & Fire Tablets">Amazon Appstore</a>
               </div>

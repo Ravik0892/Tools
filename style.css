@@ -7194,6 +7194,7 @@ body.app-embedded .footer-ecosystem-band {
   font-size: 10px !important;
 }
 
+.compact-layout .tool-card-footer .launch-action,
 .compact-layout .tool-card-footer span:last-child {
   display: none !important;
 }

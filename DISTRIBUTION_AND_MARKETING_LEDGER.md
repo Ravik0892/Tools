@@ -68,12 +68,15 @@ AlternativeTo does **NOT** ban single-purpose tools. They actively approve and r
 Do not submit the homepage. Instead, submit single standalone tools under their specific software categories:
 
 1. **Submission #1: "OmniTool PDF Studio"**
-   * **URL to submit**: `https://omnitool.worldsneed.com/tool/pdf-editor-suite` (or guide: `https://omnitool.worldsneed.com/guides/pdf-editor-suite`)
+   * **URL to submit**: `https://omnitool.worldsneed.com/tool/pdf-editor-suite`
    * **Name**: OmniTool PDF Studio
-   * **Category**: *PDF Editor / Document Management*
-   * **Alternative to**: *Adobe Acrobat*, *SmallPDF*, *iLovePDF*, *PDF24*
-   * **Short Pitch**: *A 100% client-side, browser-based PDF editor, AcroForm filler, electronic signature, and redaction suite that runs locally in your device memory with zero server uploads.*
-   * **License**: Free / Open Web
+   * **Category / Tags**: *PDF Editor / Document Management* (`pdf-editor`, `pdf-signer`, `pdf-annotation`, `pdf-form-filler`, `pdf-watermark`, `pdf-redaction`, `electronic-signature`, `privacy-focused`)
+   * **Platforms**: `Online`
+   * **Pricing**: `Free` • **Source Code**: `Source available` • **Release Date**: `2026-11-01`
+   * **Alternative to**: *Adobe Acrobat*, *Smallpdf*, *iLovePDF*, *PDF24*
+   * **Short Pitch**: *100% client-side browser PDF editor, e-signature, AcroForm filler, watermark, and redaction studio with zero server uploads.*
+   * **Ready Media Assets**: `alternativeto_assets/omnitool_icon_512.png`, `alternativeto_assets/pdf_studio_1_sign.png`, `alternativeto_assets/pdf_studio_2_redact.png`
+   * **Status**: Form prepared (Dec 3, 2026). Ready to complete tags/fields/screenshots and submit via free queue.
 
 2. **Submission #2: "OmniTool Markdown Live"**
    * **URL to submit**: `https://omnitool.worldsneed.com/tool/markdown-preview`
@@ -171,7 +174,10 @@ The following platforms **specifically welcome and feature** web apps, PWAs, dev
 * **Alternatives Page**: `https://www.saashub.com/omnitool-hub-alternatives`
 * **Unlocked Free Tools & Features**:
   * **Approved Badge**: Embeddable `"Approved on SaaSHub"` badge available under the `#badges` section on your public SaaSHub page (`cdn-b.saashub.com/img/badges/approved-color.png?v=1`).
-  * **SaaSHub Submit** (`saashub.com/manage/omnitool-hub/submit`): Free directory distribution assistant inside your SaaSHub dashboard.
+  * **SaaSHub Submit** (`saashub.com/manage/omnitool-hub/submit`): Free 56-directory distribution tracker inside SaaSHub dashboard.
+    * **Wave 1 Free + DoFollow (`Follow: Yes`, `Free: Yes`)**: `Nick Launches` (DS 57), `TechImply` (DS 54), `PeerPush` (DS 46), `TOOOLS.design` (DS 33), `Productivity Directory` (DS 24), `Awesome Indie` (DS 16), `AppRater` (DS 16), `CyberSecTools` (DS 10).
+    * **Wave 2 Free High-DS (`DS 28–93`, `Free: Yes`)**: `r/SideProject` (DS 93), `StartupRanking` (DS 70), `Siteefy` (DS 63), `SideProjectors` (DS 48), `Launching Next` (DS 43), `Startup Buffer` (DS 42), `OpenHunts` (DS 36), `StartupInspire` (DS 30), `CtrlAlt.CC` (DS 28).
+    * **Skip Paid Slots**: `Capterra`, `Tool Battles`, `Uneed.best`, `Prodpapa`, `MicroLaunch.net`, `BetaList`, `Startup Stash`, `Startups.fyi`, `1000.tools`, `SaasGenius`.
   * **VibeVoted** (`vibevoted.com`): AI-model ranking directory (10 leading AI models evaluate and rank products with a permanent backlink).
   * **SaaSHub Experts**: Ranked **10th out of 343 experts** (331 points) in the Nov 24 round (`Top 15 Personal Finance Products`), earning Expert Rating **21** (#1,162 overall). Keep voting in daily Expert rounds to boost rating and qualify OmniTool Hub for future Expert lists.
 * **Note on Paid Upsells**: Offers like *"Premium Featured Listing (1 month promo free if purchased within 3 days)"* or *"VibeVoted credits"* are optional paid promotions — **not required** for your permanent listing or SEO backlink.

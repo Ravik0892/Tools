@@ -3941,9 +3941,41 @@ select optgroup,
 
 .footer-right {
   display: flex;
-  justify-content: flex-end;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 10px;
   flex: 1;
   min-width: 220px;
+}
+
+.footer-badges-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.footer-saashub-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+}
+
+.footer-saashub-badge:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+}
+
+.footer-saashub-badge img {
+  height: 32px;
+  width: auto;
+  max-width: 150px;
+  display: block;
 }
 
 .footer-status-badge {
@@ -4271,6 +4303,11 @@ body.app-embedded .footer-ecosystem-band {
   }
 
   .footer-right {
+    align-items: center;
+    justify-content: center;
+  }
+
+  .footer-badges-row {
     justify-content: center;
   }
 }
@@ -7157,6 +7194,7 @@ body.app-embedded .footer-ecosystem-band {
   font-size: 10px !important;
 }
 
+.compact-layout .tool-card-footer .launch-action,
 .compact-layout .tool-card-footer span:last-child {
   display: none !important;
 }
