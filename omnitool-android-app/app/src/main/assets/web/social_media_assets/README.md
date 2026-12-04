@@ -32,7 +32,7 @@ Open **[`index.html`](file:///f:/Tools%20website/social_media_assets/index.html)
 | [`facebook_cover_820x312.svg`](file:///f:/Tools%20website/social_media_assets/facebook_cover_820x312.svg) | Facebook Page | Cover Photo | 820 x 312 px | PNG / SVG |
 | [`instagram_story_1080x1920.svg`](file:///f:/Tools%20website/social_media_assets/instagram_story_1080x1920.svg) | Instagram / TikTok / YouTube Shorts | Vertical Promo Card (9:16) | 1080 x 1920 px | PNG / SVG |
 | [`opengraph_landscape_1200x630.svg`](file:///f:/Tools%20website/social_media_assets/opengraph_landscape_1200x630.svg) | OpenGraph / Web / Link Previews | Social Sharing Link Preview | 1200 x 630 px | PNG / SVG |
-| [`logo_transparent_horizontal.svg`](file:///f:/Tools%20website/social_media_assets/logo_transparent_horizontal.svg) | Website Header / Decks | Horizontal Logo (Icon + Text) | 1200 x 400 px | PNG / SVG |
+| [`logo_transparent_horizontal.svg`](file:///f:/Tools%20website/social_media_assets/logo_transparent_horizontal.svg) | Website Header / Decks | Horizontal Logo (Icon + Text) | 1000 x 260 px | PNG / SVG |
 | [`logo_icon_only_transparent.svg`](file:///f:/Tools%20website/social_media_assets/logo_icon_only_transparent.svg) | Favicon / App Mark | Transparent Vector Icon Mark | 512 x 512 px | PNG / SVG |
 | [`privacy_architecture_infographic_1200x630.svg`](privacy_architecture_infographic_1200x630.svg) | Website Guides & Social Promo | Privacy Architecture Flowchart (Browser vs Cloud) | 1200 x 630 px | PNG / SVG |
 | [`regex_cheat_sheet_poster_1200x800.svg`](regex_cheat_sheet_poster_1200x800.svg) | Developer Guides & Image SEO | Regex Master Quick-Reference Poster (Syntax, Lookarounds, Patterns) | 1200 x 800 px | PNG / SVG |

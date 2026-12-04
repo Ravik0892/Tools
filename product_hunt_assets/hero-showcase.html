@@ -215,16 +215,23 @@
   <div class="hero-center">
     <div class="brand-row">
       <svg class="brand-logo" viewBox="0 0 48 48" fill="none">
-        <rect width="48" height="48" rx="12" fill="rgba(0, 242, 254, 0.1)"/>
-        <path d="M12 12L24 24L36 12" stroke="#00f2fe" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M36 36L24 24L12 36" stroke="#c084fc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="24" cy="24" r="3.5" fill="#ffffff"/>
+        <defs>
+          <linearGradient id="phBrandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FF007A"/>
+            <stop offset="50%" stop-color="#A855F7"/>
+            <stop offset="100%" stop-color="#00F2FE"/>
+          </linearGradient>
+        </defs>
+        <rect width="48" height="48" rx="12" fill="rgba(168, 85, 247, 0.12)" stroke="rgba(168, 85, 247, 0.35)" stroke-width="1.2"/>
+        <g transform="translate(8, 8) scale(1.3333)">
+          <path d="M9.813 15.904L9 21L14.907 18M21 3L13.882 10.118M3 21L10.118 13.882M10.118 10.118L13.882 13.882M10.118 10.118L3 3M13.882 10.118L21 21" stroke="url(#phBrandGrad)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
       </svg>
       <h1 class="brand-title">OmniTool Hub</h1>
     </div>
     <h2 class="hero-tagline">The Zero-Trace, Client-Side Developer Sandbox</h2>
     <p class="hero-desc">
-      50+ high-power developer utilities executing 100% locally in your browser memory.
+      47+ powerhouse suites and 70+ offline developer, PDF, media, and design utilities executing 100% locally in your browser memory.
       Zero server uploads, zero corporate data harvesting, zero tracking, and fully offline-capable.
     </p>
   </div>
@@ -243,7 +250,7 @@
     </div>
     <div class="pillar-card">
       <div class="pillar-icon">🛠️</div>
-      <div class="pillar-title">50+ Integrated Tools</div>
+      <div class="pillar-title">47+ Suites &amp; 70+ Tools</div>
       <div class="pillar-text">All-in-one suite: PDF Split/Compress, JWT Debugger, AES/RSA Keys, Diff Comparer, Regex Studio, Color Lab.</div>
     </div>
     <div class="pillar-card">
@@ -263,7 +270,7 @@
       <span class="footer-badge">🛡️ Zero-Log Architecture</span>
     </div>
     <div class="footer-right">
-      🚀 Live at omnitool-hub.vercel.app
+      🚀 Live at omnitool.worldsneed.com
     </div>
   </div>
 </body>
