@@ -18,14 +18,30 @@
   <!-- Google Search Console Verification -->
   <meta name="google-site-verification" content="4bEsJjJQ8GSVSuFFDlyRgme443SglAPR_HW1D3oderU">
 
+  <!-- Google Analytics 4 Opt-Out & Developer Exclusion Guard -->
+  <script>
+    try {
+      var h = window.location.hostname || '';
+      if (localStorage.getItem('omnitool_ga_optout') === 'true' ||
+          window.location.protocol === 'file:' || h === 'localhost' || h === '127.0.0.1' ||
+          h.startsWith('192.168.') || h.endsWith('.local') ||
+          window.location.search.includes('no_track=1') || window.location.search.includes('optout=1')) {
+        window['ga-disable-G-7FG02T8BFR'] = true;
+        window.__GA_DISABLED__ = true;
+      }
+    } catch (_) {}
+  </script>
   <!-- Google Analytics (GA4) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-7FG02T8BFR"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
+    function gtag(){
+      if (window['ga-disable-G-7FG02T8BFR'] || window.__GA_DISABLED__) return;
+      dataLayer.push(arguments);
+    }
     gtag('js', new Date());
 
-    if (window.location.protocol.startsWith('http') && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+    if (!window['ga-disable-G-7FG02T8BFR'] && !window.__GA_DISABLED__ && window.location.protocol.startsWith('http') && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
       gtag('config', 'G-7FG02T8BFR', {
         anonymize_ip: true
       });
@@ -38,13 +54,17 @@
   <meta property="og:title" content="WorldsNeed — For a World That Needs Everything">
   <meta property="og:description"
     content="A unified digital ecosystem building privacy-first developer tools, vocabulary exploration, and creative digital solutions.">
-  <meta property="og:image" content="https://worldsneed.com/og-image.png">
+  <meta property="og:image" content="https://worldsneed.com/og-image.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="WorldsNeed — For a World That Needs Everything">
   <meta name="twitter:description"
     content="Explore our live and upcoming projects: OmniTool Hub, WordsNeed Dictionary, and future creative platforms.">
+  <meta name="twitter:image" content="https://worldsneed.com/og-image.png?v=2">
 
   <!-- Google Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -154,7 +174,7 @@
 
           <div class="hero-metrics-strip">
             <div class="metric-item">
-              <span class="metric-val">50+</span>
+              <span class="metric-val">70+</span>
               <span class="metric-lbl">In-Browser Tools</span>
             </div>
             <div class="metric-sep"></div>
@@ -269,11 +289,11 @@
               </div>
               <h3 class="card-title">OmniTool Hub</h3>
               <p class="card-desc">
-                An all-in-one developer and utility suite featuring 50+ modular tools running 100% client-side. Zero cloud uploads, zero latency, offline PWA support, and military-grade privacy.
+                An all-in-one developer and utility platform featuring 47+ powerhouse suites (70+ tools) running 100% client-side. Zero cloud uploads, zero latency, offline PWA support, and military-grade privacy.
               </p>
 
               <div class="card-specs">
-                <span class="spec-tag">50+ Modular Tools</span>
+                <span class="spec-tag">47+ Suites (70+ Tools)</span>
                 <span class="spec-tag">Wasm & Web Crypto</span>
                 <span class="spec-tag">Offline PWA</span>
                 <span class="spec-tag">Zero Ads Distraction</span>

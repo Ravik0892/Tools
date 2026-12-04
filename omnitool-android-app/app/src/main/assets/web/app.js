@@ -2720,6 +2720,8 @@ const app = {
         el.addEventListener("click", (e) => {
           e.preventDefault();
           this.setUiMode(mode);
+          this.trackEvent?.("ui_mode_switch", { mode });
+          this.recordLocalAction?.();
           this.showToast(mode === "beginner" ? "🟢 Switched to Everyday Mode" : "⚡ Switched to Developer Mode", "info");
         });
       }
@@ -4071,6 +4073,8 @@ const app = {
     this.registerServiceWorker();
     this.loadFavorites();
     this.loadRecents();
+    this.loadLocalStats();
+    this.recordLocalVisit();
     this.renderFavoritesCount();
     this.initClock();
     this.initTheme();
@@ -5360,14 +5364,18 @@ const app = {
   toggleFavorite(toolId, event) {
     if (event) event.stopPropagation();
 
+    let addedFav = false;
     if (this.favorites.has(toolId)) {
       this.favorites.delete(toolId);
       this.showToast("Removed from favorites", "info");
     } else {
       this.favorites.add(toolId);
+      addedFav = true;
       this.showToast("Added to favorites!", "success");
     }
     this.saveFavorites();
+    this.trackEvent?.("toggle_favorite", { tool_id: toolId, action: addedFav ? "add" : "remove" });
+    this.recordLocalAction?.();
 
     if (this.activeTool) {
       const toolBtn = document.querySelector(`.tool-bar-right [data-tool="${this.activeTool}"]`);
@@ -5410,6 +5418,7 @@ const app = {
     this.recents.unshift(toolId);
     if (this.recents.length > 5) this.recents.pop();
     localStorage.setItem("omnitool_recents", JSON.stringify(this.recents));
+    this.recordLocalToolOpen(toolId);
     this.renderRecents();
   },
 
@@ -5469,6 +5478,125 @@ const app = {
         }
       });
     });
+  },
+
+  // Privacy-Safe Telemetry Dispatcher & 100% Client-Side Activity Ledger
+  trackEvent(eventName, params = {}) {
+    if (typeof window === "undefined") return;
+    if (window["ga-disable-G-7FG02T8BFR"] || window.__GA_DISABLED__) return;
+    try {
+      if (typeof window.gtag === "function") {
+        window.gtag("event", eventName, params);
+      }
+      if (typeof window.va === "function" && eventName !== "page_view") {
+        window.va("event", Object.assign({ name: eventName }, params));
+      }
+    } catch (_) {}
+  },
+
+  loadLocalStats() {
+    const defaults = { visits: 0, toolsOpened: 0, actions: 0, toolCounts: {} };
+    try {
+      const raw = localStorage.getItem("omnitool_local_activity");
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        this.localStats = {
+          visits: Number(parsed?.visits) || 0,
+          toolsOpened: Number(parsed?.toolsOpened) || 0,
+          actions: Number(parsed?.actions) || 0,
+          toolCounts: (parsed?.toolCounts && typeof parsed.toolCounts === "object") ? parsed.toolCounts : {}
+        };
+      } else {
+        this.localStats = defaults;
+      }
+    } catch (_) {
+      this.localStats = defaults;
+    }
+    this.renderLocalStats();
+  },
+
+  saveLocalStats() {
+    try {
+      if (!this.localStats) return;
+      localStorage.setItem("omnitool_local_activity", JSON.stringify(this.localStats));
+    } catch (_) {}
+  },
+
+  recordLocalVisit() {
+    if (!this.localStats) this.loadLocalStats();
+    try {
+      const alreadyCounted = typeof sessionStorage !== "undefined" && sessionStorage.getItem("omnitool_session_counted") === "1";
+      if (!alreadyCounted) {
+        this.localStats.visits += 1;
+        if (typeof sessionStorage !== "undefined") {
+          sessionStorage.setItem("omnitool_session_counted", "1");
+        }
+        this.saveLocalStats();
+      }
+    } catch (_) {
+      if (this.localStats.visits === 0) {
+        this.localStats.visits = 1;
+        this.saveLocalStats();
+      }
+    }
+    this.renderLocalStats();
+  },
+
+  recordLocalToolOpen(toolId) {
+    if (!toolId) return;
+    if (!this.localStats) this.loadLocalStats();
+    this.localStats.toolsOpened += 1;
+    this.localStats.toolCounts[toolId] = (this.localStats.toolCounts[toolId] || 0) + 1;
+    this.saveLocalStats();
+    this.renderLocalStats();
+  },
+
+  recordLocalAction() {
+    if (!this.localStats) this.loadLocalStats();
+    this.localStats.actions += 1;
+    this.saveLocalStats();
+    this.renderLocalStats();
+  },
+
+  resetLocalStats() {
+    this.localStats = { visits: 1, toolsOpened: 0, actions: 0, toolCounts: {} };
+    this.saveLocalStats();
+    this.renderLocalStats();
+    this.showToast("🧹 Local device activity counters reset.", "info");
+  },
+
+  renderLocalStats() {
+    if (typeof document === "undefined" || !this.localStats) return;
+    const visitsEl = document.getElementById("local-stat-visits");
+    const toolsEl = document.getElementById("local-stat-tools");
+    const actionsEl = document.getElementById("local-stat-actions");
+    const topBtn = document.getElementById("local-stat-top-btn");
+    const topNameEl = document.getElementById("local-stat-top-name");
+
+    if (visitsEl) visitsEl.textContent = String(this.localStats.visits || 0);
+    if (toolsEl) toolsEl.textContent = String(this.localStats.toolsOpened || 0);
+    if (actionsEl) actionsEl.textContent = String(this.localStats.actions || 0);
+
+    if (topBtn && topNameEl) {
+      let topId = null;
+      let maxCount = 0;
+      for (const [id, cnt] of Object.entries(this.localStats.toolCounts || {})) {
+        if (cnt > maxCount && this.tools.some(t => t.id === id)) {
+          maxCount = cnt;
+          topId = id;
+        }
+      }
+      const lang = this.currentLanguage || "en";
+      if (topId) {
+        const toolObj = this.tools.find(t => t.id === topId);
+        const label = this.toolTranslations?.[lang]?.[topId]?.name || toolObj?.name || topId;
+        topBtn.dataset.toolId = topId;
+        topNameEl.textContent = label;
+      } else {
+        delete topBtn.dataset.toolId;
+        topNameEl.textContent = this.i18n?.[lang]?.activityNoneYet || "Explore tools";
+      }
+    }
   },
 
   // Accidental Reload & Data Loss Protection Engine
@@ -5780,11 +5908,34 @@ const app = {
       });
     }
 
+    const triggerSearchTelemetry = (rawQuery) => {
+      const q = (rawQuery || "").trim();
+      clearTimeout(this._searchTelemetryTimer);
+      if (q.length < 3) return;
+      this._searchTelemetryTimer = setTimeout(() => {
+        this.trackEvent?.("search", { search_term: q.slice(0, 80) });
+        this.recordLocalAction?.();
+      }, 1200);
+    };
+
     document.getElementById("tool-search")?.addEventListener("input", (e) => {
       this.filterDashboard(e.target.value);
+      triggerSearchTelemetry(e.target.value);
     });
     document.getElementById("tool-search-mobile")?.addEventListener("input", (e) => {
       this.filterDashboard(e.target.value);
+      triggerSearchTelemetry(e.target.value);
+    });
+    document.getElementById("local-stat-top-btn")?.addEventListener("click", (e) => {
+      const topId = e.currentTarget.dataset.toolId;
+      if (topId) {
+        this.navigateToTool(topId);
+      } else {
+        document.getElementById("tools-card-grid")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+    document.getElementById("local-stats-reset-btn")?.addEventListener("click", () => {
+      this.resetLocalStats();
     });
     document.getElementById("header-search-btn")?.addEventListener("click", () => {
       this.toggleCommandPalette(true);
@@ -6445,6 +6596,12 @@ const app = {
     if (titleEl) {
       titleEl.innerText = pg.title;
       titleEl.style.display = "block";
+    }
+    if (!this.isInitialLoad) {
+      this.trackEvent?.("page_view", {
+        page_path: "/" + page,
+        page_title: `${pg.title} | OmniTool Hub`
+      });
     }
 
     // Build the navigation tabs HTML
@@ -8221,6 +8378,11 @@ const app = {
         });
       } catch (err) {}
     }
+    if (typeof window !== "undefined" && typeof window.va === "function" && !window["ga-disable-G-7FG02T8BFR"] && !window.__GA_DISABLED__) {
+      try {
+        window.va("event", { name: "tool_open", tool_id: toolId });
+      } catch (_) {}
+    }
 
     this.playSynthSound('click');
 
@@ -8607,13 +8769,24 @@ const app = {
       // Initialize tool module
       await toolInstance.init(viewport, this);
 
-      // Global tactile click feedback for all suite tabs (like CSS Studio Suite)
+      // Global tactile click feedback and privacy-safe action metering inside tool viewport
       if (!viewport.dataset.keyboardTabSoundBound) {
         viewport.dataset.keyboardTabSoundBound = "true";
         viewport.addEventListener("click", (e) => {
           const tabBtn = e.target.closest(".keyboard-tab, .date-subtab-btn, .util-tab, .mode-segment-btn");
           if (tabBtn) {
             this.playSynthSound("click");
+          }
+          const interactiveBtn = e.target.closest("button:not(.back-btn):not(.card-fav-btn):not(.guide-scroll-arrow)");
+          if (interactiveBtn) {
+            this.recordLocalAction?.();
+            const label = (interactiveBtn.textContent || interactiveBtn.getAttribute("aria-label") || "action").trim().slice(0, 48);
+            if (/copy|download|export|save|generate|convert|format|decode|encode|hash|split|merge|compress|sign|redact/i.test(label)) {
+              this.trackEvent?.("tool_action", {
+                tool_id: this.activeTool || toolId,
+                action_label: label
+              });
+            }
           }
         });
       }
@@ -9924,6 +10097,16 @@ const app = {
       if (ogUrl) ogUrl.setAttribute("content", homeUrl);
     }
 
+    if (!this.isInitialLoad) {
+      const dashPath = this.activeCategory === "subcategory-filter" && this.activeSubcategory && this.activeSubcategory !== "all"
+        ? `/category/${this.activeSubcategory.endsWith("-all") ? this.activeSubcategory.split("-")[0] : this.activeSubcategory}`
+        : (this.activeCategory === "fav" ? "/favorites" : "/");
+      this.trackEvent?.("page_view", {
+        page_path: dashPath,
+        page_title: typeof document !== "undefined" ? document.title : "OmniTool Hub"
+      });
+    }
+
     // Always ensure the dashboard is rendered fresh and hero text is in sync with current UI mode
     this.updateHeroForUiMode?.();
     this.renderDashboard();
@@ -10445,7 +10628,14 @@ const app = {
       "copied": "Copied!",
       "close": "Close",
       "noCommandsMatch": "No commands or items match \"{query}\"",
-      "pwaReady": "Offline-First / PWA Ready"
+      "pwaReady": "Offline-First / PWA Ready",
+      "activityVisits": "Visits",
+      "activityTools": "Tools Used",
+      "activityActions": "Local Clicks",
+      "activityTopTool": "Top:",
+      "activityNoneYet": "Explore tools",
+      "activityZeroUploads": "0 KB Uploaded",
+      "activityReset": "Reset"
     },
     "es": {
       "connectedWorkflows": "Flujos Conectados",
@@ -10560,7 +10750,14 @@ const app = {
       "copied": "¡Copiado!",
       "close": "Cerrar",
       "noCommandsMatch": "No hay comandos ni elementos que coincidan con \"{query}\"",
-      "pwaReady": "100% Offline / Compatible con PWA"
+      "pwaReady": "100% Offline / Compatible con PWA",
+      "activityVisits": "Visitas",
+      "activityTools": "Herramientas",
+      "activityActions": "Clics Locales",
+      "activityTopTool": "Favorita:",
+      "activityNoneYet": "Explorar",
+      "activityZeroUploads": "0 KB Subidos",
+      "activityReset": "Reiniciar"
     },
     "pt": {
       "connectedWorkflows": "Fluxos Conectados",
@@ -10675,7 +10872,14 @@ const app = {
       "copied": "Copiado!",
       "close": "Fechar",
       "noCommandsMatch": "Nenhum comando ou item corresponde a \"{query}\"",
-      "pwaReady": "100% Offline / Pronto para PWA"
+      "pwaReady": "100% Offline / Pronto para PWA",
+      "activityVisits": "Visitas",
+      "activityTools": "Ferramentas",
+      "activityActions": "Cliques Locais",
+      "activityTopTool": "Mais Usada:",
+      "activityNoneYet": "Explorar",
+      "activityZeroUploads": "0 KB Enviados",
+      "activityReset": "Zerar"
     },
     "de": {
       "connectedWorkflows": "Verbundene Workflows",
@@ -10790,7 +10994,14 @@ const app = {
       "copied": "Kopiert!",
       "close": "Schließen",
       "noCommandsMatch": "Keine Befehle oder Elemente entsprechen \"{query}\"",
-      "pwaReady": "100% Offline / PWA-fähig"
+      "pwaReady": "100% Offline / PWA-fähig",
+      "activityVisits": "Besuche",
+      "activityTools": "Tools genutzt",
+      "activityActions": "Lokale Klicks",
+      "activityTopTool": "Top:",
+      "activityNoneYet": "Tools entdecken",
+      "activityZeroUploads": "0 KB hochgeladen",
+      "activityReset": "Zurücksetzen"
     },
     "fr": {
       "connectedWorkflows": "Flux Connectés",
@@ -10905,7 +11116,14 @@ const app = {
       "copied": "Copié !",
       "close": "Fermer",
       "noCommandsMatch": "Aucune commande ou élément ne correspond à \"{query}\"",
-      "pwaReady": "100% Hors Ligne / Prêt pour PWA"
+      "pwaReady": "100% Hors Ligne / Prêt pour PWA",
+      "activityVisits": "Visites",
+      "activityTools": "Outils lancés",
+      "activityActions": "Clics Locaux",
+      "activityTopTool": "Top :",
+      "activityNoneYet": "Explorer",
+      "activityZeroUploads": "0 Ko envoyé",
+      "activityReset": "Réinitialiser"
     }
   },
 
@@ -12907,6 +13125,7 @@ const app = {
       if (searchInput && this.i18n[lang]?.searchPlaceholder) {
         searchInput.placeholder = this.i18n[lang].searchPlaceholder;
       }
+      this.renderLocalStats?.();
       const cpSearchInput = document.getElementById("cp-search-input");
       if (cpSearchInput && this.i18n[lang]?.searchCpPlaceholder) {
         cpSearchInput.placeholder = this.i18n[lang].searchCpPlaceholder;
@@ -13198,6 +13417,12 @@ const app = {
         document.querySelector('meta[property="og:title"]')?.setAttribute("content", pTitle);
         document.querySelector('meta[property="og:description"]')?.setAttribute("content", pDesc);
         document.querySelector('meta[property="og:url"]')?.setAttribute("content", pCanonical);
+        if (!this.isInitialLoad) {
+          this.trackEvent?.("page_view", {
+            page_path: isPayGuide ? "/payment-guide" : "/plans",
+            page_title: pTitle
+          });
+        }
       }
 
       // Update "Current Plan" status visual states and dynamic prices
