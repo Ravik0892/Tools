@@ -14,6 +14,12 @@
 /(llms.txt|.well-known/llms.txt)
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=86400
+  Access-Control-Allow-Origin: *
+
+/(ard.json|.well-known/ard.json)
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=86400
+  Access-Control-Allow-Origin: *
 
 /(ai-catalog.json|.well-known/ai-catalog.json)
   Content-Type: application/json; charset=utf-8
