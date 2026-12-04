@@ -4498,7 +4498,7 @@ const app = {
           "Try 'Date, Age & Time Calculator'"
         ],
         dev: [
-          "Search 47+ developer suites (70+ tools)... (e.g. 'JSON', 'JWT', 'Base64', 'Regex')",
+          "Search 49+ developer suites (85+ tools)... (e.g. 'JSON', 'JWT', 'Base64', 'Regex')",
           "Try 'Smart Chain Pipeline Builder'",
           "Try 'JWT Token Decoder & Inspector'",
           "Try 'Cryptography & AES-256 Suite'",
@@ -4521,7 +4521,7 @@ const app = {
           "Prueba 'Calculadora de Fechas y Tiempo'"
         ],
         dev: [
-          "Buscar 47+ suites de desarrollo... (ej. 'JSON', 'JWT', 'Base64')",
+          "Buscar 49+ suites de desarrollo... (ej. 'JSON', 'JWT', 'Base64')",
           "Prueba 'Constructor de Pipeline en Cadena'",
           "Prueba 'Decodificador e Inspector JWT'",
           "Prueba 'Suite de Criptografía y AES-256'",
@@ -4544,7 +4544,7 @@ const app = {
           "Experimente 'Calculadora de Datas e Idade'"
         ],
         dev: [
-          "Pesquisar 47+ suítes de desenvolvedor... (ex: 'JSON', 'JWT', 'Base64')",
+          "Pesquisar 49+ suítes de desenvolvedor... (ex: 'JSON', 'JWT', 'Base64')",
           "Experimente 'Criador de Fluxos em Cadeia'",
           "Experimente 'Decodificador e Inspetor JWT'",
           "Experimente 'Suíte de Criptografia e AES-256'",
@@ -4567,7 +4567,7 @@ const app = {
           "Probieren Sie 'Datums- und Zeitrechner'"
         ],
         dev: [
-          "47+ Entwickler-Suiten durchsuchen... (z. B. 'JSON', 'JWT', 'Base64')",
+          "49+ Entwickler-Suiten durchsuchen... (z. B. 'JSON', 'JWT', 'Base64')",
           "Probieren Sie 'Pipeline-Ketten-Builder'",
           "Probieren Sie 'JWT-Token-Decoder & Inspektor'",
           "Probieren Sie 'Kryptographie- & AES-256-Suite'",
@@ -4590,7 +4590,7 @@ const app = {
           "Essayez 'Calculateur de dates et durées'"
         ],
         dev: [
-          "Rechercher 47+ suites pour développeurs... (ex. 'JSON', 'JWT', 'Base64')",
+          "Rechercher 49+ suites pour développeurs... (ex. 'JSON', 'JWT', 'Base64')",
           "Essayez 'Créateur de pipelines en chaîne'",
           "Essayez 'Décodeur et inspecteur de jetons JWT'",
           "Essayez 'Suite de cryptographie & AES-256'",
@@ -4628,12 +4628,12 @@ const app = {
     if (btn) {
       btn.innerHTML = isHidden
         ? `<span>▴ Collapse to Featured Guides</span>`
-        : `<span>✨ Show All <span class="dynamic-guides-count">${this.guidesList ? this.guidesList.length : 92}</span> Guides &amp; Full Catalog</span> <span style="font-size: 11px;">▾</span>`;
+        : `<span>✨ Show All <span class="dynamic-guides-count">${this.guidesList ? this.guidesList.length : 97}</span> Guides &amp; Full Catalog</span> <span style="font-size: 11px;">▾</span>`;
     }
   },
 
   syncGuidesUI() {
-    const count = this.guidesList ? this.guidesList.length : 92;
+    const count = this.guidesList ? this.guidesList.length : 97;
 
     // 1. Guides count in metrics / badges
     const sfcGuides = document.getElementById("sfc-count-guides");
