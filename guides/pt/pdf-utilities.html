@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
   <title>Juntar, Dividir e Organizar PDF Online Grátis | OmniTool Hub</title>
   <meta name="description" content="Junte múltiplos arquivos PDF, separe páginas em arquivos avulsos, gire folhas invertidas e organize seus documentos com total privacidade no navegador.">
   <meta name="keywords" content="juntar pdf, unir pdf gratis, dividir pdf online, extrair paginas pdf, combinar pdf, girar pdf">
@@ -119,7 +120,9 @@
           "name": "OmniTool Hub",
           "logo": {
             "@type": "ImageObject",
-            "url": "https://omnitool.worldsneed.com/social_media_assets/profile_avatar_icon_1080x1080.svg"
+            "url": "https://omnitool.worldsneed.com/social_media_assets/omnitool_icon_512x512.png",
+            "width": 512,
+            "height": 512
           }
         },
         "image": "https://omnitool.worldsneed.com/social_media_assets/opengraph_landscape_1200x630.png",
@@ -530,7 +533,7 @@
           <a href="/guides/fr/pdf-utilities" class="lang-btn" title="Français">FR</a>
         </div>
         <a href="/guides/pt/" class="nav-link-btn">← Todos os Guias</a>
-        <a href="/?lang=pt#tool/pdf-utilities" class="nav-launch-btn">🚀 Abrir na Aplicação Completa</a>
+        <a href="/tool/pdf-utilities?lang=pt" class="nav-launch-btn">🚀 Abrir na Aplicação Completa</a>
       </div>
     </div>
   </nav>
@@ -569,7 +572,7 @@
           <button type="button" class="toggle-tool-collapse-btn" id="toggle-tool-collapse-btn" aria-expanded="true">
             <span class="toggle-icon">▾</span> <span class="toggle-text">Recolher Ferramenta</span>
           </button>
-          <a href="/#tool/pdf-utilities" class="live-fullscreen-link">🚀 Abrir na Aplicação Completa</a>
+          <a href="/tool/pdf-utilities?lang=pt" class="live-fullscreen-link">🚀 Abrir na Aplicação Completa</a>
         </div>
       </div>
       <div id="live-guide-tool-viewport" class="live-guide-tool-viewport">
@@ -616,7 +619,7 @@
       showToast(msg, type) { console.log('[' + type + '] ' + msg); },
       playSynthSound() {},
       getConfigValue(k, d) { return localStorage.getItem(k) || d; },
-      navigateToTool(id) { window.location.href = (window.location.protocol === 'file:' ? '../../' + 'index.html#tool/' : '/tool/') + id; },
+      navigateToTool(id) { window.location.href = (window.location.protocol === 'file:' ? '../../index.html#tool/' + id : '/tool/' + id + '?lang=pt'); },
       syncSubtab() {},
       registerTabSwitcher() {}
     };
@@ -638,7 +641,7 @@
         viewport.innerHTML = `
           <div style="padding: 24px; text-align: center; color: var(--text-muted); font-size: 14px;">
             <p style="margin-bottom: 12px;">Esta herramienta está lista para usarse en la aplicación completa.</p>
-            <a href="/#tool/pdf-utilities" class="nav-launch-btn" style="display: inline-block;">🚀 Abrir Herramienta</a>
+            <a href="/tool/pdf-utilities?lang=pt" class="nav-launch-btn" style="display: inline-block;">🚀 Abrir Herramienta</a>
           </div>
         `;
       }

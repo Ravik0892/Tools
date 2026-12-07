@@ -429,6 +429,7 @@ function renderLocalizedGuideHtml(guide, langKey) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
   <title>${l.title}</title>
   <meta name="description" content="${l.description}">
   <meta name="keywords" content="${l.keywords}">
@@ -518,7 +519,9 @@ function renderLocalizedGuideHtml(guide, langKey) {
           "name": "OmniTool Hub",
           "logo": {
             "@type": "ImageObject",
-            "url": "https://omnitool.worldsneed.com/social_media_assets/profile_avatar_icon_1080x1080.svg"
+            "url": "https://omnitool.worldsneed.com/social_media_assets/omnitool_icon_512x512.png",
+            "width": 512,
+            "height": 512
           }
         },
         "image": "https://omnitool.worldsneed.com/social_media_assets/opengraph_landscape_1200x630.png",
@@ -910,7 +913,7 @@ function renderLocalizedGuideHtml(guide, langKey) {
           <a href="${ptNavHref}" class="lang-btn ${langKey === 'pt' ? 'active' : ''}" title="Português">PT</a>
         </div>
         <a href="/guides/${langKey}/" class="nav-link-btn">${l.backToHub}</a>
-        <a href="/?lang=${langKey}#tool/${guide.id}" class="nav-launch-btn">${l.launchTool}</a>
+        <a href="/tool/${guide.id}?lang=${langKey}" class="nav-launch-btn">${l.launchTool}</a>
       </div>
     </div>
   </nav>
@@ -949,7 +952,7 @@ function renderLocalizedGuideHtml(guide, langKey) {
           <button type="button" class="toggle-tool-collapse-btn" id="toggle-tool-collapse-btn" aria-expanded="true">
             <span class="toggle-icon">▾</span> <span class="toggle-text">${l.collapseTool}</span>
           </button>
-          <a href="/#tool/${guide.id}" class="live-fullscreen-link">${l.launchTool}</a>
+          <a href="/tool/${guide.id}?lang=${langKey}" class="live-fullscreen-link">${l.launchTool}</a>
         </div>
       </div>
       <div id="live-guide-tool-viewport" class="live-guide-tool-viewport">
@@ -988,7 +991,7 @@ function renderLocalizedGuideHtml(guide, langKey) {
       showToast(msg, type) { console.log('[' + type + '] ' + msg); },
       playSynthSound() {},
       getConfigValue(k, d) { return localStorage.getItem(k) || d; },
-      navigateToTool(id) { window.location.href = '../../index.html#tool/' + id; },
+      navigateToTool(id) { window.location.href = (window.location.protocol === 'file:' ? '../../index.html#tool/' + id : '/tool/' + id + '?lang=${langKey}'); },
       syncSubtab() {},
       registerTabSwitcher() {}
     };
@@ -1010,7 +1013,7 @@ function renderLocalizedGuideHtml(guide, langKey) {
         viewport.innerHTML = \`
           <div style="padding: 24px; text-align: center; color: var(--text-muted); font-size: 14px;">
             <p style="margin-bottom: 12px;">Esta herramienta está lista para usarse en la aplicación completa.</p>
-            <a href="/#tool/${guide.id}" class="nav-launch-btn" style="display: inline-block;">🚀 Abrir Herramienta</a>
+            <a href="/tool/${guide.id}?lang=${langKey}" class="nav-launch-btn" style="display: inline-block;">🚀 Abrir Herramienta</a>
           </div>
         \`;
       }
@@ -1066,6 +1069,7 @@ function renderLocalizedHubHtml(langKey) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
   <title>${title}</title>
   <meta name="description" content="${desc}">
   <link rel="canonical" href="${canonicalUrl}">
@@ -1082,6 +1086,49 @@ function renderLocalizedHubHtml(langKey) {
   <meta property="og:description" content="${desc}">
   <meta property="og:url" content="${canonicalUrl}">
   <meta property="og:site_name" content="OmniTool Hub">
+  <meta property="og:image" content="https://omnitool.worldsneed.com/social_media_assets/opengraph_landscape_1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${title}">
+  <meta name="twitter:description" content="${desc}">
+  <meta name="twitter:image" content="https://omnitool.worldsneed.com/social_media_assets/opengraph_landscape_1200x630.png">
+
+  <script type="application/ld+json">
+  ${JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        name: title,
+        description: desc,
+        url: canonicalUrl,
+        inLanguage: langKey,
+        isPartOf: {
+          '@type': 'WebSite',
+          name: 'OmniTool Hub',
+          url: 'https://omnitool.worldsneed.com/'
+        }
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'OmniTool Hub', item: 'https://omnitool.worldsneed.com/' },
+          { '@type': 'ListItem', position: 2, name: isEs ? 'Guías' : 'Guias', item: canonicalUrl }
+        ]
+      },
+      {
+        '@type': 'ItemList',
+        name: h1,
+        numberOfItems: localizedGuides.length,
+        itemListElement: localizedGuides.map((g, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: g[langKey].h1,
+          url: `https://omnitool.worldsneed.com/guides/${langKey}/${g.id}`
+        }))
+      }
+    ]
+  }, null, 2)}
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1243,6 +1290,15 @@ function renderLocalizedHubHtml(langKey) {
         </a>`;
       }).join('\n')}
     </div>
+
+    <section style="margin-top: 40px; padding: 24px; border-radius: 14px; background: var(--bg-card); border: 1px solid var(--border-color);">
+      <h2 style="font-size: 18px; margin-bottom: 10px;">${isEs ? 'Arquitectura 100% Privada en tu Navegador' : 'Arquitetura 100% Privada no Navegador'}</h2>
+      <p style="font-size: 14px; color: var(--text-muted); line-height: 1.65;">
+        ${isEs
+          ? 'Todas las guías de OmniTool Hub incluyen la herramienta interactiva en vivo usando WebAssembly, Web Crypto API y Canvas sin enviar archivos a servidores externos. Explora también el catálogo completo de 97 guías en inglés o abre cualquier utilidad directamente sin registro.'
+          : 'Todos os guias do OmniTool Hub incluem a ferramenta interativa ao vivo usando WebAssembly, Web Crypto API e Canvas sem enviar arquivos para servidores externos. Explore também o catálogo completo de 97 guias em inglês ou abra qualquer utilitário diretamente sem cadastro.'}
+      </p>
+    </section>
   </div>
   <script>
     try { localStorage.setItem('omnitool_language', '${langKey}'); } catch (e) {}

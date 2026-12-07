@@ -71,6 +71,20 @@ const mainPages = [
     changefreq: 'monthly',
     priority: '0.70',
     comment: 'Terms of Service and Licensing Conditions'
+  },
+  {
+    loc: 'https://omnitool.worldsneed.com/refund',
+    lastmod: TODAY,
+    changefreq: 'monthly',
+    priority: '0.60',
+    comment: 'Refund and Cancellation Policy'
+  },
+  {
+    loc: 'https://omnitool.worldsneed.com/cookies',
+    lastmod: TODAY,
+    changefreq: 'monthly',
+    priority: '0.60',
+    comment: 'Cookie and Local Storage Policy'
   }
 ];
 
@@ -364,11 +378,13 @@ const manifestTools = {};
 for (const tool of appToolsList) {
   const guideSlug = fs.existsSync(path.join(guidesDir, `${tool.id}.html`)) ? `/guides/${tool.id}` : null;
   manifestTools[tool.id] = {
+    isPrimary: true,
     canonicalId: canonicalAliasMap[tool.id] || tool.id,
     name: tool.name,
     title: `${tool.name} | OmniTool Hub`,
     desc: tool.desc || '',
     category: tool.category || 'dev',
+    subcategory: tool.subcategory || '',
     subLabel: tool.subLabel || 'Developer Utilities',
     keywords: `${tool.id.replace(/-/g, ' ')}, ${tool.name.toLowerCase()}, free online tool, privacy-first utility`,
     guidePath: guideSlug
@@ -492,7 +508,7 @@ for (const lang of ['en', 'es', 'pt', 'de', 'fr']) {
   const dict = appObj?.i18n?.[lang] || {};
   langHome[lang] = {
     title: dict.pageTitle || 'OmniTool Hub | The Ultimate All-in-One Utility Suite',
-    desc: dict.heroSubtitle || 'A premium, free, privacy-first developer and utility tools web application running 100% client-side.',
+    desc: dict.metaDesc || dict.heroSubtitle || 'A premium, free, privacy-first developer and utility tools web application running 100% client-side.',
     heading: String(dict.heroTitle || 'All-in-One OmniTool Hub').replace(/<[^>]+>/g, '').trim()
   };
 }

@@ -4,6 +4,15 @@ Disallow: /api/
 Disallow: /functions/
 Disallow: /scripts/
 Disallow: /tests/
+Disallow: /omnitool-android-app/
+Disallow: /samples/
+Disallow: /product_hunt_assets/
+Disallow: /alternativeto_assets/
+Disallow: /findpwa_screenshots/
+Disallow: /promo_videos/
+Disallow: /worldsneed-landing-page/
+Disallow: /OmniTool_Hub_Showcase_Presentation.html
+Disallow: /PDF_Toolbox_Master_Tutorial_Guide.html
 
 Sitemap: https://omnitool.worldsneed.com/sitemap.xml
 # Agentmap: https://omnitool.worldsneed.com/.well-known/ard.json

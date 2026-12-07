@@ -231,4 +231,43 @@ localStore.set('omnitool_user_tier', 'lifetime');
 localStore.set('omnitool_license_token', serverToken);
 check(app.validateSecurityTier() === 'lifetime', 'Authentic server HMAC-SHA256 license token unlocks lifetime PRO');
 
+// 5. Trailing-slash 301 canonicalization, Soft-404 asset guard & enriched JSON-LD checks
+for (const [reqPath, expectedLoc] of [
+  ['/index.html', 'https://omnitool.worldsneed.com/'],
+  ['/landing/', 'https://omnitool.worldsneed.com/landing'],
+  ['/guides', 'https://omnitool.worldsneed.com/guides/'],
+  ['/guides/es', 'https://omnitool.worldsneed.com/guides/es/'],
+  ['/guides/compress-pdf/', 'https://omnitool.worldsneed.com/guides/compress-pdf'],
+  ['/tool/json-formatter/', 'https://omnitool.worldsneed.com/tool/json-formatter'],
+  ['/category/dev/', 'https://omnitool.worldsneed.com/category/dev'],
+  ['/plans/', 'https://omnitool.worldsneed.com/plans'],
+]) {
+  const { res } = await runMiddleware(`https://omnitool.worldsneed.com${reqPath}`);
+  check(res.status === 301, `Edge 301 redirect for ${reqPath} (got ${res.status})`);
+  check(res.headers.get('location') === expectedLoc, `Edge 301 Location for ${reqPath} -> ${expectedLoc}`);
+}
+{
+  const { res, body } = await runMiddleware('https://omnitool.worldsneed.com/200.html');
+  check(res.status === 200 && body.includes('<meta name="robots" content="noindex, follow">'), '/200.html sets noindex, follow');
+  check(!body.includes('<link rel="canonical"'), '/200.html omits conflicting canonical tag');
+
+  const adsRes = await runMiddleware('https://omnitool.worldsneed.com/ads.txt');
+  check(adsRes.res.status === 404 && adsRes.res.headers.get('x-robots-tag') === 'noindex, follow', 'Missing non-HTML asset /ads.txt fallback returns real 404 + noindex');
+}
+{
+  const { res, body } = await runMiddleware('https://omnitool.worldsneed.com/tool/pdf-editor-suite');
+  check(res.status === 200 && body.includes('"isAccessibleForFree": true'), 'Edge JSON-LD for /tool/pdf-editor-suite includes isAccessibleForFree: true');
+  check(body.includes('omnitool_icon_512x512.png') && body.includes('opengraph_landscape_1200x630.png'), 'Edge JSON-LD uses raster PNG logo & screenshot');
+  const plansRes = await runMiddleware('https://omnitool.worldsneed.com/plans');
+  check(plansRes.res.status === 200 && plansRes.body.includes('"inLanguage": "en"'), 'Edge JSON-LD for /plans includes inLanguage');
+  const devCatRes = await runMiddleware('https://omnitool.worldsneed.com/category/dev');
+  check(devCatRes.res.status === 200 && devCatRes.body.includes('/tool/pipeline-builder'), 'Edge SSR for /category/dev renders primary tool links');
+}
+{
+  check(!SEO_MANIFEST.langHome.es.desc.startsWith('A premium, free'), 'SEO_MANIFEST.langHome.es.desc uses localized Spanish description');
+  check(SEO_MANIFEST.tools['crop-pdf'].title !== SEO_MANIFEST.tools['split-pdf'].title, 'crop-pdf and split-pdf have distinct <title> tags');
+  const staticToolLinks = [...new Set([...indexHtml.matchAll(/href="\/tool\/([^"#?]+)"/g)].map(m => m[1]))];
+  check(staticToolLinks.length >= 49, `index.html exposes all ${staticToolLinks.length} primary /tool/* links in pre-JS Wave-1 HTML`);
+}
+
 console.log(`\nSUMMARY: ${passed} checks passed (0 failures)!`);

@@ -1,0 +1,19 @@
+1
+00:00:00,120 --> 00:00:05,940
+Deja de subir tus PDFs confidenciales, claves API y contraseñas a sitios web desconocidos.
+
+2
+00:00:06,060 --> 00:00:14,810
+Conoce OmniTool Hub: 49 suites y más de 85 herramientas en un solo espacio — gratis y sin registro.
+
+3
+00:00:14,930 --> 00:00:22,600
+Une, firma, aplica OCR y censura PDFs confidenciales en tu propia memoria — nunca en la nube.
+
+4
+00:00:22,720 --> 00:00:32,210
+Decodifica JWTs, formatea JSON y SQL, prueba regex y encadena flujos completos localmente en segundos.
+
+5
+00:00:32,330 --> 00:00:40,646
+Instala OmniTool Hub como app offline (PWA). Pruébalo gratis en omnitool.worldsneed.com.

@@ -1,0 +1,19 @@
+1
+00:00:00,120 --> 00:00:05,940
+Laden Sie vertrauliche PDFs, API-Keys und Passwörter nicht mehr auf fremde Websites hoch.
+
+2
+00:00:06,060 --> 00:00:14,810
+OmniTool Hub: 49 Suiten und über 85 Tools in einem Workspace — kostenlos und ohne Registrierung.
+
+3
+00:00:14,930 --> 00:00:22,600
+PDFs direkt im Gerätespeicher zusammenführen, signieren, OCR ausführen und schwärzen — niemals in der Cloud.
+
+4
+00:00:22,720 --> 00:00:32,210
+JWTs dekodieren, JSON und SQL formatieren, Regex testen und Pipelines in Sekunden lokal verketten.
+
+5
+00:00:32,330 --> 00:00:40,646
+Als Offline-PWA installieren. Jetzt kostenlos testen auf omnitool.worldsneed.com.

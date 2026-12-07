@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
   <title>Voice Recorder & Audio Waveform Studio Guide | OmniTool Hub</title>
   <meta name="description" content="Record studio-grade voice audio, analyze live FFT spectrum waveforms, and export uncompressed 16-bit PCM WAV audio files client-side.">
   <meta name="keywords" content="Audio Recording, Voice Recorder & Waveform Studio Guide, OmniTool Hub, developer tools, client-side, offline, privacy">
@@ -14,13 +15,13 @@
   <meta property="og:description" content="Record studio-grade voice audio, analyze live FFT spectrum waveforms, and export uncompressed 16-bit PCM WAV audio files client-side.">
   <meta property="og:url" content="https://omnitool.worldsneed.com/guides/voice-recorder">
   <meta property="og:site_name" content="OmniTool Hub">
-  <meta property="og:image" content="https://omnitool.worldsneed.com/social_media_assets/voice_audio_waveform_poster_1200x800.svg">
+  <meta property="og:image" content="https://omnitool.worldsneed.com/social_media_assets/opengraph_landscape_1200x630.png">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Voice Recorder & Audio Waveform Studio Guide | OmniTool Hub">
   <meta name="twitter:description" content="Record studio-grade voice audio, analyze live FFT spectrum waveforms, and export uncompressed 16-bit PCM WAV audio files client-side.">
-  <meta name="twitter:image" content="https://omnitool.worldsneed.com/social_media_assets/voice_audio_waveform_poster_1200x800.svg">
+  <meta name="twitter:image" content="https://omnitool.worldsneed.com/social_media_assets/opengraph_landscape_1200x630.png">
 
   <!-- Google Analytics (GA4) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-7FG02T8BFR"></script>
@@ -80,12 +81,14 @@
           "name": "OmniTool Hub",
           "logo": {
             "@type": "ImageObject",
-            "url": "https://omnitool.worldsneed.com/social_media_assets/profile_avatar_icon_1080x1080.svg"
+            "url": "https://omnitool.worldsneed.com/social_media_assets/omnitool_icon_512x512.png",
+            "width": 512,
+            "height": 512
           }
         },
         "image": {
           "@type": "ImageObject",
-          "url": "https://omnitool.worldsneed.com/social_media_assets/voice_audio_waveform_poster_1200x800.svg",
+          "url": "https://omnitool.worldsneed.com/social_media_assets/omnitool_icon_512x512.png",
           "width": 1200,
           "height": 630,
           "caption": "Voice Recording & Audio Analysis: Real-time FFT frequency spectrum analysis and lossless 16-bit linear PCM WAV export."
@@ -1018,9 +1021,9 @@
           <a href="/guides/de/" class="lang-btn" title="Deutsch">DE</a>
           <a href="/guides/fr/" class="lang-btn" title="Français">FR</a>
         </div>
-        <a href="/guides/" class="nav-link-btn">📚 All 50 Guides</a>
-        <a href="/#dashboard" class="nav-link-btn">🏠 Suite Dashboard</a>
-        <a href="#tool/voice-recorder" class="nav-launch-btn">🚀 Launch Voice Recorder</a>
+        <a href="/guides/" class="nav-link-btn">📚 All 97 Guides</a>
+        <a href="/" class="nav-link-btn">🏠 Suite Dashboard</a>
+        <a href="/tool/voice-recorder" class="nav-launch-btn">🚀 Launch Voice Recorder</a>
       </div>
     </div>
   </nav>
@@ -1059,7 +1062,7 @@
           <button type="button" class="toggle-tool-collapse-btn" id="toggle-tool-collapse-btn" title="Toggle Live Tool Viewport" aria-expanded="true">
             <span class="toggle-icon">▾</span> <span class="toggle-text">Collapse Tool</span>
           </button>
-          <a href="/#tool/voice-recorder" class="live-fullscreen-link">🚀 Open Fullscreen in Main Suite</a>
+          <a href="/tool/voice-recorder" class="live-fullscreen-link">🚀 Open Fullscreen in Main Suite</a>
         </div>
       </div>
       <div id="live-guide-tool-viewport" class="live-guide-tool-viewport">
@@ -1162,16 +1165,16 @@
     <div class="cta-container">
       <h3 style="font-size: 20px; font-weight: 800; margin-bottom: 8px;">Try this tool right now in your browser</h3>
       <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 20px;">Zero server uploads. 100% private, instant execution.</p>
-      <a href="#tool/voice-recorder" class="cta-btn">🚀 Launch Voice Recorder</a>
+      <a href="/tool/voice-recorder" class="cta-btn">🚀 Launch Voice Recorder</a>
       <br>
-      <a href="/guides/" class="all-guides-cta">📚 Browse All 50 Tool Guides &rarr;</a>
+      <a href="/guides/" class="all-guides-cta">📚 Browse All 97 Tool Guides &rarr;</a>
     </div>
 
     <!-- Related Guides & Internal Links -->
     <section class="related-section">
       <div class="related-heading">
         <span>Explore Related Guides</span>
-        <a href="/guides/">View All 50 Guides &rarr;</a>
+        <a href="/guides/">View All 97 Guides &rarr;</a>
       </div>
       <div class="related-grid">
         
@@ -1208,10 +1211,10 @@
     <p style="margin-top: 8px;">
       <a href="/">Home</a> &bull;
       <a href="/guides/">Guides Hub</a> &bull;
-      <a href="/#privacy">Privacy Policy</a> &bull;
-      <a href="/#terms">Terms of Service</a> &bull;
-      <a href="/#refund">Refund Policy</a> &bull;
-      <a href="/#cookies">Cookie Policy</a> &bull;
+      <a href="/privacy">Privacy Policy</a> &bull;
+      <a href="/terms">Terms of Service</a> &bull;
+      <a href="/refund">Refund Policy</a> &bull;
+      <a href="/cookies">Cookie Policy</a> &bull;
       <a href="https://github.com/Ravik0892/Tools" target="_blank" rel="noopener">GitHub</a>
     </p>
   </footer>
@@ -1286,7 +1289,7 @@
         viewport.innerHTML = `
           <div style="padding: 24px; text-align: center; color: var(--text-muted); font-size: 14px;">
             <p style="margin-bottom: 12px;">This tool is ready to use in the full application workspace.</p>
-            <a href="/#tool/voice-recorder" class="cta-btn" style="display: inline-block;">🚀 Launch Tool in Main Suite</a>
+            <a href="/tool/voice-recorder" class="cta-btn" style="display: inline-block;">🚀 Launch Tool in Main Suite</a>
           </div>
         `;
       }

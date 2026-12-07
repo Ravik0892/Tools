@@ -1,0 +1,19 @@
+1
+00:00:00,120 --> 00:00:05,940
+Stop uploading your confidential PDFs, API keys, and passwords to random websites.
+
+2
+00:00:06,060 --> 00:00:14,810
+Meet OmniTool Hub: 49 powerhouse suites & 85+ tools in one workspace — free, with zero signup.
+
+3
+00:00:14,930 --> 00:00:22,600
+Merge, e-sign, OCR, and redact sensitive PDFs right inside your device memory — never on someone else's cloud.
+
+4
+00:00:22,720 --> 00:00:32,210
+Decode JWTs, format JSON and SQL, test regex, and chain entire multi-step pipelines locally in seconds.
+
+5
+00:00:32,330 --> 00:00:40,646
+Install OmniTool Hub offline as a PWA. Try it free today at omnitool.worldsneed.com.

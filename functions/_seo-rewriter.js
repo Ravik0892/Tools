@@ -66,6 +66,10 @@ function buildToolJsonLd(meta, canonicalUrl, origin) {
     operatingSystem: 'All (Web Browser, PWA)',
     applicationCategory: CATEGORY_SCHEMA_MAP[meta.category] || 'DeveloperApplication',
     url: canonicalUrl,
+    mainEntityOfPage: canonicalUrl,
+    isAccessibleForFree: true,
+    softwareVersion: '2.2',
+    screenshot: `${origin}/social_media_assets/opengraph_landscape_1200x630.png`,
     offers: {
       '@type': 'Offer',
       price: '0',
@@ -74,18 +78,25 @@ function buildToolJsonLd(meta, canonicalUrl, origin) {
     publisher: {
       '@type': 'Organization',
       name: 'OmniTool Hub',
-      url: `${origin}/`
+      url: `${origin}/`,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${origin}/social_media_assets/omnitool_icon_512x512.png`,
+        width: 512,
+        height: 512
+      }
     },
     description: meta.desc
   };
 }
 
-function buildPageJsonLd(title, desc, canonicalUrl, schemaType = 'WebPage', origin) {
+function buildPageJsonLd(title, desc, canonicalUrl, schemaType = 'WebPage', origin, inLanguage = 'en') {
   return {
     '@context': 'https://schema.org',
     '@type': schemaType,
     name: title,
     url: canonicalUrl,
+    inLanguage,
     description: desc,
     isPartOf: {
       '@type': 'WebSite',
@@ -95,7 +106,7 @@ function buildPageJsonLd(title, desc, canonicalUrl, schemaType = 'WebPage', orig
   };
 }
 
-function buildSsrBodyMarkup({ heading, badge, desc, ctaLabel, ctaHref, guidePath, origin }) {
+function buildSsrBodyMarkup({ heading, badge, desc, ctaLabel, ctaHref, guidePath, extraLinks = [], origin }) {
   const safeHeading = escapeHtml(heading);
   const safeBadge = escapeHtml(badge || '100% Client-Side • Privacy-First');
   const safeDesc = escapeHtml(desc);
@@ -103,12 +114,18 @@ function buildSsrBodyMarkup({ heading, badge, desc, ctaLabel, ctaHref, guidePath
     ? `<a href="${escapeHtml(guidePath)}" style="display:inline-flex;align-items:center;padding:10px 16px;border-radius:8px;border:1px solid rgba(148,163,184,0.3);color:#e2e8f0;text-decoration:none;font-weight:600;font-size:14px;">Read Step-by-Step Guide &rarr;</a>`
     : '';
   const homeLink = `<a href="${escapeHtml(ctaHref || '/')}" style="display:inline-flex;align-items:center;padding:10px 16px;border-radius:8px;background:#00f2fe;color:#05060a;text-decoration:none;font-weight:700;font-size:14px;">${escapeHtml(ctaLabel || 'Browse All 49 Utility Suites')}</a>`;
+  const linksHtml = extraLinks.length > 0
+    ? `<ul style="margin:18px 0 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px 14px;">${extraLinks
+        .map(item => `<li><a href="${escapeHtml(item.href)}" style="color:#7dd3fc;text-decoration:none;font-size:13.5px;font-weight:600;">&bull; ${escapeHtml(item.label)}</a></li>`)
+        .join('')}</ul>`
+    : '';
 
   return `<article id="edge-seo-ssr-shell" style="max-width:860px;margin:24px auto;padding:28px;border-radius:16px;background:rgba(15,23,42,0.72);border:1px solid rgba(148,163,184,0.18);">
     <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00f2fe;margin-bottom:10px;">${safeBadge}</div>
     <h1 style="margin:0 0 12px 0;font-size:28px;line-height:1.25;color:#f8fafc;">${safeHeading}</h1>
     <p style="margin:0 0 18px 0;font-size:16px;line-height:1.65;color:#cbd5e1;">${safeDesc}</p>
     <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">${homeLink}${guideLink}</div>
+    ${linksHtml}
     <p style="margin:18px 0 0 0;font-size:13px;color:#94a3b8;">Powered by <a href="${escapeHtml(origin)}/" style="color:#00f2fe;">OmniTool Hub</a> — runs directly in your browser with zero server uploads.</p>
   </article>`;
 }
@@ -131,16 +148,46 @@ export function resolveRouteSeo(requestUrl, manifest) {
     return { action: 'pass' };
   }
 
-  // Explicitly prevent /index.html or /200.html from indexing directly
-  if (pathname === '/200.html' || pathname === '/index.html') {
+  // Normalize trailing-slash mismatches on static hubs & guides with 301 instead of returning 404
+  const searchSuffix = url.search || '';
+  if (pathname === '/guides' || /^\/guides\/(es|pt|de|fr)$/.test(pathname)) {
+    return { action: 'redirect', status: 301, location: `${origin}${pathname}/${searchSuffix}` };
+  }
+  if (pathname === '/landing/' || pathname === '/welcome/' || pathname === '/showcase/') {
+    return { action: 'redirect', status: 301, location: `${origin}/landing${searchSuffix}` };
+  }
+  if (pathname.startsWith('/guides/') && pathname.endsWith('/') && pathname.length > '/guides/'.length) {
+    const withoutSlash = pathname.slice(0, -1);
+    if (staticSet.has(withoutSlash)) {
+      return { action: 'redirect', status: 301, location: `${origin}${withoutSlash}${searchSuffix}` };
+    }
+  }
+
+  // Redirect /index.html -> / and prevent /200.html from indexing directly (without conflicting canonical)
+  if (pathname === '/index.html') {
+    return { action: 'redirect', status: 301, location: `${origin}/${searchSuffix}` };
+  }
+  if (pathname === '/200.html') {
     return {
       action: 'rewrite',
       status: 200,
       noindex: true,
-      removeCanonical: false,
-      canonical: `${origin}/`,
-      removeHreflang: false
+      removeCanonical: true,
+      removeHreflang: true
     };
+  }
+
+  // Normalize trailing slashes on valid non-guide SPA routes (e.g. /tool/json-formatter/ -> /tool/json-formatter)
+  if (pathname.length > 1 && pathname.endsWith('/') && !pathname.startsWith('/guides')) {
+    const trimmed = pathname.replace(/\/+$/, '');
+    const isKnownSpaSlashRoute =
+      (trimmed.startsWith('/tool/') && Boolean(manifest.tools?.[trimmed.slice('/tool/'.length)])) ||
+      (trimmed.startsWith('/category/') && Boolean(manifest.categories?.[trimmed.slice('/category/'.length).replace(/-all$/, '')] || manifest.categories?.[trimmed.slice('/category/'.length)])) ||
+      ['plans', 'payment-guide', 'favorites', 'dashboard'].includes(trimmed.slice(1)) ||
+      Boolean(manifest.pages?.[PAGE_ALIASES[trimmed.slice(1)] || trimmed.slice(1)]);
+    if (isKnownSpaSlashRoute) {
+      return { action: 'redirect', status: 301, location: `${origin}${trimmed}${searchSuffix}` };
+    }
   }
 
   // Handle unmatched /guides/* paths cleanly as 404 noindex instead of Soft 404
@@ -174,7 +221,7 @@ export function resolveRouteSeo(requestUrl, manifest) {
         canonical,
         title: langMeta.title,
         desc: langMeta.desc,
-        jsonLd: buildPageJsonLd(langMeta.title, langMeta.desc, canonical, 'WebSite', origin),
+        jsonLd: buildPageJsonLd(langMeta.title, langMeta.desc, canonical, 'WebSite', origin, lang),
         heroText: langMeta.heading
       };
     }
@@ -261,6 +308,9 @@ export function resolveRouteSeo(requestUrl, manifest) {
       };
     }
     const canonical = `${origin}/category/${normalizedCat}`;
+    const categoryLinks = Object.entries(manifest.tools || {})
+      .filter(([, t]) => t && t.isPrimary && (t.category === normalizedCat || t.subcategory === normalizedCat))
+      .map(([id, t]) => ({ href: `/tool/${id}`, label: t.name }));
     return {
       action: 'rewrite',
       status: 200,
@@ -276,6 +326,7 @@ export function resolveRouteSeo(requestUrl, manifest) {
         desc: meta.desc,
         ctaLabel: 'Explore All Categories',
         ctaHref: '/',
+        extraLinks: categoryLinks,
         origin
       })
     };
