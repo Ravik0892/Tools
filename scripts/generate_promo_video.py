@@ -834,10 +834,14 @@ async def main():
     parser.add_argument("--lang", default="all", choices=["en", "es", "all"])
     parser.add_argument("--formats", default="both", choices=["vertical", "landscape", "both"])
     parser.add_argument("--srt", action="store_true", help="Export 6-language SRT/VTT subtitle files synced to English timing")
+    parser.add_argument("--thumbnails-only", action="store_true", help="Only render crisp 9:16 and 16:9 cover thumbnails")
     args = parser.parse_args()
 
     out_dir = ROOT / "promo_videos"
     out_dir.mkdir(parents=True, exist_ok=True)
+    generate_cover_thumbnails(out_dir)
+    if args.thumbnails_only:
+        return
     work_dir = Path(r"C:\Users\DELL\.gemini\antigravity\brain\0738a76e-d9d6-4e8d-aab4-01b58947db84\scratch\video_build")
     if work_dir.exists():
         shutil.rmtree(work_dir)
@@ -875,6 +879,127 @@ async def main():
         write_multilingual_subtitles(out_dir, spans)
 
     write_social_copy(out_dir)
+
+
+def generate_cover_thumbnails(out_dir: Path):
+    """Render clean, zero-clutter 9:16 Reels cover (1:1 center-safe) & 16:9 LinkedIn/YouTube thumbnail."""
+    icon_path = ROOT / "social_media_assets" / "omnitool_icon_512x512.png"
+    dash_path = ROOT / "product_hunt_assets" / "01_dashboard.png"
+    pdf_path = ROOT / "alternativeto_assets" / "pdf_studio_2_redact.png"
+
+    # 1. Instagram Reels / TikTok Cover (1080x1920, key hook kept inside center 1080x1080 y=420..1500)
+    w, h = 1080, 1920
+    c = create_base_canvas(w, h)
+    draw = ImageDraw.Draw(c)
+    pad_x = 74
+
+    # Draw subtle 1:1 grid highlight frame subtly behind center area
+    draw_rounded_box(c, (42, 430, w - 42, 1490), radius=28, fill=(11, 16, 28, 225), outline=(0, 242, 254, 155), width=3)
+    draw = ImageDraw.Draw(c)
+
+    if icon_path.exists():
+        icon = Image.open(icon_path).convert("RGBA").resize((76, 76), Image.Resampling.LANCZOS)
+        mask = Image.new("L", (76, 76), 0)
+        ImageDraw.Draw(mask).rounded_rectangle((0, 0, 76, 76), radius=16, fill=255)
+        c.paste(icon, (pad_x, 480), mask)
+
+    brand_f = get_font(FONT_BOLD, 34)
+    url_f = get_font(FONT_MONO, 20)
+    draw.text((pad_x + 96, 482), "OmniTool Hub", font=brand_f, fill=(248, 250, 252, 255))
+    draw.text((pad_x + 96, 524), "omnitool.worldsneed.com", font=url_f, fill=(0, 242, 254, 235))
+
+    pill_f = get_font(FONT_BOLD, 21)
+    badge_txt = "ZERO SERVER UPLOADS  •  100% FREE"
+    pb = draw.textbbox((0, 0), badge_txt, font=pill_f)
+    pw = pb[2] - pb[0] + 54
+    draw_rounded_box(c, (pad_x, 594, pad_x + pw, 638), radius=22, fill=(0, 242, 254, 34), outline=(0, 242, 254, 175), width=2)
+    draw = ImageDraw.Draw(c)
+    draw.ellipse((pad_x + 18, 611, pad_x + 28, 621), fill=(0, 242, 254, 255))
+    draw.text((pad_x + 38, 603), badge_txt, font=pill_f, fill=(165, 243, 252, 255))
+
+    hero_f = get_font(FONT_BOLD, 74)
+    cur_y = 670
+    for line in wrap_text(draw, "Stop Uploading Private PDFs & Keys", hero_f, w - pad_x * 2):
+        draw.text((pad_x, cur_y), line, font=hero_f, fill=(248, 250, 252, 255))
+        cur_y += 84
+
+    # High-contrast 0 KB vs Other Sites pills cleanly inside center square
+    row_y = cur_y + 26
+    draw_rounded_box(c, (pad_x, row_y, w - pad_x, row_y + 76), radius=16, fill=(32, 14, 22, 235), outline=(244, 63, 94, 140), width=2)
+    draw = ImageDraw.Draw(c)
+    draw_vector_status_icon(draw, pad_x + 34, row_y + 38, False)
+    rf = get_font(FONT_BOLD, 28)
+    draw.text((pad_x + 68, row_y + 21), "Other Sites: Upload files to unknown servers", font=rf, fill=(254, 205, 211, 255))
+
+    row_y2 = row_y + 96
+    draw_rounded_box(c, (pad_x, row_y2, w - pad_x, row_y2 + 86), radius=16, fill=(10, 28, 40, 245), outline=(0, 242, 254, 195), width=2)
+    draw = ImageDraw.Draw(c)
+    draw_vector_status_icon(draw, pad_x + 34, row_y2 + 43, True)
+    gf = get_font(FONT_BOLD, 30)
+    draw.text((pad_x + 68, row_y2 + 24), "OmniTool Hub: 0 KB Uploaded (Runs Offline)", font=gf, fill=(167, 243, 208, 255))
+
+    # Mini real UI preview strip at bottom of 1:1 square
+    if pdf_path.exists():
+        place_framed_screenshot(c, pdf_path, (pad_x, row_y2 + 112, w - pad_x, 1455), url_label="49 suites  •  85+ free browser tools")
+
+    c.convert("RGB").save(out_dir / "omnitool_cover_reels_9x16.png", quality=95)
+
+    # 2. LinkedIn / YouTube / X Thumbnail (1920x1080)
+    tw, th = 1920, 1080
+    t = create_base_canvas(tw, th)
+    td = ImageDraw.Draw(t)
+    lx = 86
+
+    if icon_path.exists():
+        icon = Image.open(icon_path).convert("RGBA").resize((68, 68), Image.Resampling.LANCZOS)
+        mask = Image.new("L", (68, 68), 0)
+        ImageDraw.Draw(mask).rounded_rectangle((0, 0, 68, 68), radius=14, fill=255)
+        t.paste(icon, (lx, 86), mask)
+
+    td.text((lx + 86, 86), "OmniTool Hub", font=get_font(FONT_BOLD, 34), fill=(248, 250, 252, 255))
+    td.text((lx + 86, 128), "omnitool.worldsneed.com", font=get_font(FONT_MONO, 20), fill=(0, 242, 254, 235))
+
+    tag_txt = "WHY USE OMNITOOL INSTEAD OF OTHER SITES?"
+    tb_font = get_font(FONT_BOLD, 20)
+    tb = td.textbbox((0, 0), tag_txt, font=tb_font)
+    draw_rounded_box(t, (lx, 210, lx + tb[2] - tb[0] + 48, 254), radius=22, fill=(0, 242, 254, 34), outline=(0, 242, 254, 175), width=2)
+    td = ImageDraw.Draw(t)
+    td.ellipse((lx + 16, 227, lx + 26, 237), fill=(0, 242, 254, 255))
+    td.text((lx + 36, 220), tag_txt, font=tb_font, fill=(165, 243, 252, 255))
+
+    big_t = get_font(FONT_BOLD, 82)
+    cy = 290
+    for line in ["0 KB Uploaded.", "49 Free Suites."]:
+        td.text((lx, cy), line, font=big_t, fill=(0, 242, 254, 255) if "0 KB" in line else (248, 250, 252, 255))
+        cy += 96
+
+    sub_t = get_font(FONT_SEMI, 34)
+    cy += 16
+    for line in wrap_text(td, "PDF Sign & Redact, JWT Debugger & Formatters running 100% offline in your browser.", sub_t, 820):
+        td.text((lx, cy), line, font=sub_t, fill=(203, 213, 225, 255))
+        cy += 44
+
+    # Comparison badges bottom-left
+    by = cy + 44
+    draw_rounded_box(t, (lx, by, lx + 780, by + 68), radius=14, fill=(32, 14, 22, 235), outline=(244, 63, 94, 145), width=2)
+    td = ImageDraw.Draw(t)
+    draw_vector_status_icon(td, lx + 32, by + 34, False)
+    td.text((lx + 62, by + 18), "Other sites: Server uploads, popups & login walls", font=get_font(FONT_BOLD, 25), fill=(254, 205, 211, 255))
+
+    by2 = by + 84
+    draw_rounded_box(t, (lx, by2, lx + 780, by2 + 72), radius=14, fill=(10, 28, 40, 245), outline=(0, 242, 254, 195), width=2)
+    td = ImageDraw.Draw(t)
+    draw_vector_status_icon(td, lx + 32, by2 + 36, True)
+    td.text((lx + 62, by2 + 19), "OmniTool Hub: Private, Instant & Works Without Wi-Fi", font=get_font(FONT_BOLD, 25), fill=(167, 243, 208, 255))
+
+    # Right column crisp showcase frames
+    if dash_path.exists():
+        place_framed_screenshot(t, dash_path, (960, 120, tw - 76, 610), url_label="omnitool.worldsneed.com")
+    if pdf_path.exists():
+        place_framed_screenshot(t, pdf_path, (1040, 480, tw - 76, th - 84), url_label="/tool/pdf-editor-suite", glow_color=(16, 185, 129, 115))
+
+    t.convert("RGB").save(out_dir / "omnitool_thumbnail_16x9.png", quality=95)
+    print(f"  Generated covers in {out_dir}")
 
 
 if __name__ == "__main__":
