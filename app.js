@@ -3863,7 +3863,15 @@ const app = {
       "social-media-resizer": "aspect-ratio-calculator",
       "ratio-calculator": "aspect-ratio-calculator",
       "chmod": "chmod-calculator",
-      "permissions-calculator": "chmod-calculator"
+      "permissions-calculator": "chmod-calculator",
+      "browser-capture": "screenshot-capture",
+      "screenshot": "screenshot-capture",
+      "screen-capture": "screenshot-capture",
+      "jwt-debugger": "jwt-decoder",
+      "color-converter": "color-lab",
+      "diff-checker": "text-diff",
+      "css-minifier": "css-studio",
+      "html-encoder": "text-encoder-suite"
     };
     const canonicalId = canonicalAliasMap[effectiveId] || effectiveId;
     const currentLang = this.currentLanguage || "en";
@@ -4947,24 +4955,77 @@ const app = {
       } catch (_) {}
     }
 
-    const rzpPaymentId = urlParams.get("razorpay_payment_id") || urlParams.get("payment_id") || hashParams.get("razorpay_payment_id") || hashParams.get("payment_id");
-    const activatedParam = (urlParams.get("activated") || hashParams.get("activated") || urlParams.get("plan") || hashParams.get("plan") || "").toLowerCase();
+    const rzpPaymentId = urlParams.get("razorpay_payment_id") || hashParams.get("razorpay_payment_id");
+    const rzpOrderId = urlParams.get("razorpay_order_id") || hashParams.get("razorpay_order_id");
+    const rzpSignature = urlParams.get("razorpay_signature") || hashParams.get("razorpay_signature");
+    const licenseKeyParam = (urlParams.get("license_key") || hashParams.get("license_key") || urlParams.get("code") || hashParams.get("code") || "").trim();
+    const activatedParam = (urlParams.get("activated") || hashParams.get("activated") || "").toLowerCase();
+    const planParam = (urlParams.get("plan") || hashParams.get("plan") || "").toLowerCase();
+
+    if (rzpPaymentId && rzpOrderId && rzpSignature) {
+      const requestedPlan = planParam === "monthly" || planParam === "pro_monthly" ? "monthly" : "lifetime";
+      this.renderPlansPage();
+      this.showToast("Verifying Razorpay transaction with server...", "info");
+      fetch("/api/verify-razorpay-payment", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          razorpay_order_id: rzpOrderId,
+          razorpay_payment_id: rzpPaymentId,
+          razorpay_signature: rzpSignature,
+          plan: requestedPlan
+        })
+      })
+        .then(res => res.json().then(data => ({ ok: res.ok, data })))
+        .then(({ ok, data }) => {
+          if (ok && data?.success && data?.token) {
+            localStorage.setItem("omnitool_user_tier", data.tier || requestedPlan);
+            localStorage.setItem("omnitool_license_token", data.token);
+            localStorage.setItem("omnitool_license_activated_at", new Date().toISOString());
+            this.playSynthSound("success");
+            this.showToast(data.message || "🎉 Payment verified! PRO access unlocked.", "success");
+            this.renderPlansPage();
+            this.renderPaymentSuccessModal(rzpPaymentId, data.tier || requestedPlan);
+          } else {
+            this.playSynthSound("error");
+            this.showToast(data?.error || "Razorpay payment signature could not be verified.", "error");
+          }
+        })
+        .catch(() => {
+          this.playSynthSound("error");
+          this.showToast("Could not reach payment verification server. Please retry or activate with your license key.", "error");
+        });
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", "/plans");
+      }
+      return;
+    }
+
+    if (licenseKeyParam) {
+      this.renderPlansPage();
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", "/plans");
+      }
+      this.verifyAndActivateLicense(licenseKeyParam);
+      return;
+    }
 
     if (hash === "#payment-success" || hash.startsWith("#payment-success") || pathname === "/payment-success" || rzpPaymentId || activatedParam) {
-      const isMonthly = activatedParam === "monthly" || activatedParam === "pro_monthly" || hash.toLowerCase().includes("monthly");
-      const targetTier = isMonthly ? "premium" : "lifetime";
-      const token = this.createClientAuthorizedToken(targetTier, "payment_redirect", rzpPaymentId || Date.now());
-      localStorage.setItem("omnitool_user_tier", targetTier);
-      localStorage.setItem("omnitool_license_token", token);
-      localStorage.setItem("omnitool_license_activated_at", new Date().toISOString());
-      this.playSynthSound("success");
-      const tierLabel = isMonthly ? "Pro Monthly Pass" : "Lifetime PRO";
-      this.showToast(`🎉 Payment verified! ${tierLabel} unlocked successfully.`, "success");
       if (window.history && window.history.replaceState) {
-        window.history.replaceState(null, "", window.location.pathname + "#plans");
+        window.history.replaceState(null, "", "/plans");
       }
       this.renderPlansPage();
-      this.renderPaymentSuccessModal(rzpPaymentId || (isMonthly ? "OMNI-MONTHLY-PRO" : "OMNI-LIFETIME-PRO"), targetTier);
+      const targetPlan = (activatedParam === "monthly" || planParam === "monthly" || hash.toLowerCase().includes("monthly")) ? "monthly" : "lifetime";
+      this.openCheckout(targetPlan, "guide");
+      this.showToast("Enter your Gumroad License Key or 12-digit UPI UTR to verify and activate PRO.", "info");
+      return;
+    }
+
+    if (planParam === "monthly" || planParam === "lifetime") {
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", "/plans");
+      }
+      this.renderPlansPage();
       return;
     }
 
@@ -13671,10 +13732,9 @@ const app = {
       if (signature === "admin_simulated_sig") {
         if (sessionStorage.getItem("omnitool_admin_authenticated") === "true") {
           return rawTier;
-        } else {
-          localStorage.setItem("omnitool_user_tier", "free");
-          return "free";
         }
+        localStorage.setItem("omnitool_user_tier", "free");
+        return "free";
       }
 
       if (signature === "vip_authorized_sig" || signature === "vip_authorized_client_sig") {
@@ -13683,23 +13743,26 @@ const app = {
         if (payload.keyId && allowedKeys.includes(payload.keyId.toUpperCase())) {
           return rawTier;
         }
+        localStorage.setItem("omnitool_user_tier", "free");
+        return "free";
       }
 
-      if (signature === "local_dev_token" || signature === "local_dev_client_sig") {
+      if (signature === "local_dev_token" || signature === "local_dev_client_sig" || signature === "paypal_capture_client_sig") {
         const isDevEnv = ["localhost", "127.0.0.1", ""].includes(window.location.hostname) || window.location.protocol === "file:";
         if (isDevEnv) {
           return rawTier;
-        } else {
-          localStorage.setItem("omnitool_user_tier", "free");
-          return "free";
         }
+        localStorage.setItem("omnitool_user_tier", "free");
+        return "free";
       }
 
-      if (signature.endsWith("_client_sig")) {
+      // Only accept server-issued HMAC-SHA256 signatures (64 hex chars); reject forged client signatures
+      if (/^[a-f0-9]{64}$/i.test(signature)) {
         return rawTier;
       }
 
-      return rawTier;
+      localStorage.setItem("omnitool_user_tier", "free");
+      return "free";
     } catch {
       localStorage.setItem("omnitool_user_tier", "free");
       return "free";

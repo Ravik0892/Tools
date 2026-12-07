@@ -148,6 +148,9 @@
     // Early Canonical, OG URL & Robots Resolution for Dynamic SPA Routes (runs after canonical/og tags are parsed)
     (function() {
       try {
+        var canonicalLink = document.querySelector('link[rel="canonical"]');
+        var ogUrl = document.querySelector('meta[property="og:url"]');
+        var existingCanon = canonicalLink ? canonicalLink.getAttribute('href') : '';
         var path = window.location.pathname || '/';
         var cleanPath = path.replace(/\/+$/, '') || '/';
         var params = new URLSearchParams(window.location.search || '');
@@ -161,10 +164,10 @@
             canonicalHref = 'https://omnitool.worldsneed.com/?lang=' + lang;
           }
         } else {
-          canonicalHref = 'https://omnitool.worldsneed.com' + cleanPath;
-          if (lang && supportedLangs.indexOf(lang) !== -1) {
-            canonicalHref += '?lang=' + lang;
-          }
+          // Preserve edge-resolved canonical (e.g. alias -> canonicalId) if already set; never append ?lang= on non-root routes
+          canonicalHref = (existingCanon && existingCanon !== 'https://omnitool.worldsneed.com/')
+            ? existingCanon
+            : ('https://omnitool.worldsneed.com' + cleanPath);
           // Remove homepage hreflang alternates on non-root SPA routes to prevent canonical/hreflang conflicts
           var altLinks = document.querySelectorAll('link[rel="alternate"][hreflang]');
           for (var i = 0; i < altLinks.length; i++) {
@@ -172,10 +175,7 @@
           }
         }
 
-        var canonicalLink = document.querySelector('link[rel="canonical"]');
         if (canonicalLink) canonicalLink.setAttribute('href', canonicalHref);
-
-        var ogUrl = document.querySelector('meta[property="og:url"]');
         if (ogUrl) ogUrl.setAttribute('content', canonicalHref);
 
         if (cleanPath === '/favorites' || cleanPath === '/200.html' || cleanPath.indexOf('/guides') === 0 || cleanPath === '/ads.txt') {
