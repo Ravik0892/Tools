@@ -47,7 +47,7 @@ const toolsData = [
       "Click **Execute Pipeline** in the Live Execution tab to parse inputs.",
       "View intermediate step results and copy the final output from the **Output Pane**."
     ],
-    ctaHref: "/#tool/pipeline-builder",
+    ctaHref: "/tool/pipeline-builder",
     ctaLabel: "Launch Pipeline Builder"
   },
   {
@@ -90,7 +90,7 @@ const toolsData = [
       "Configure parameters (such as separator flags) and click the primary action button.",
       "Copy the result instantly from the **Output** textarea."
     ],
-    ctaHref: "/#tool/text-encoder-suite",
+    ctaHref: "/tool/text-encoder-suite",
     ctaLabel: "Launch Encoder Suite"
   },
   {
@@ -133,7 +133,7 @@ const toolsData = [
       "Explore formatted JSON payloads and metadata tree views in the **Claims** and **Header** tabs.",
       "Check token expiration warnings and verify signature structures."
     ],
-    ctaHref: "/#tool/jwt-decoder",
+    ctaHref: "/tool/jwt-decoder",
     ctaLabel: "Launch JWT Decoder"
   },
   {
@@ -176,7 +176,7 @@ const toolsData = [
       "Configure keys, passphrases, or bit-strengths.",
       "Click the action button and copy your generated hashes, ciphertext, or PEM keypairs."
     ],
-    ctaHref: "/#tool/crypto-suite",
+    ctaHref: "/tool/crypto-suite",
     ctaLabel: "Launch Cryptography Suite"
   },
   {
@@ -219,7 +219,7 @@ const toolsData = [
       "Click the **Raw HTML** tab to inspect and copy the generated markup.",
       "Use the quick-action buttons to clear, copy, or download your drafts."
     ],
-    ctaHref: "/#tool/markdown-preview",
+    ctaHref: "/tool/markdown-preview",
     ctaLabel: "Launch Markdown Editor"
   },
   {
@@ -262,7 +262,7 @@ const toolsData = [
       "Click **Compare Texts** and select your layout mode (**Split View** or **Unified**).",
       "Inspect highlighted lines and copy diff logs or export changes."
     ],
-    ctaHref: "/#tool/text-diff",
+    ctaHref: "/tool/text-diff",
     ctaLabel: "Launch Text Diff Tool"
   },
   {
@@ -305,7 +305,7 @@ const toolsData = [
       "For scanned pages, toggle **OCR Engine** to parse images into editable text.",
       "Export highlights, copy extracted texts, or download search logs."
     ],
-    ctaHref: "/#tool/pdf-searcher",
+    ctaHref: "/tool/pdf-searcher",
     ctaLabel: "Launch PDF Searcher"
   },
   {
@@ -353,7 +353,7 @@ const toolsData = [
       "Select your output format (PDF, separate PDFs in ZIP, PNG, JPG, WebP, Text, or JSON) and resolution.",
       "Click the action button to process and download your clean, private files immediately."
     ],
-    ctaHref: "/#tool/pdf-utilities",
+    ctaHref: "/tool/pdf-utilities",
     ctaLabel: "Launch PDF Toolbox"
   },
   {
@@ -391,7 +391,7 @@ const toolsData = [
       "Review matches highlighted in real time, and inspect captured groups.",
       "Copy extracted variables or export results."
     ],
-    ctaHref: "/#tool/regex-tester",
+    ctaHref: "/tool/regex-tester",
     ctaLabel: "Launch Regex Suite"
   },
   {
@@ -434,7 +434,7 @@ const toolsData = [
       "Review the live output rendered on preview components.",
       "Click **Copy CSS Code** to copy the generated styles to your clipboard."
     ],
-    ctaHref: "/#tool/css-studio",
+    ctaHref: "/tool/css-studio",
     ctaLabel: "Launch CSS Studio"
   },
   {
@@ -477,7 +477,7 @@ const toolsData = [
       "Review WCAG compliance indicators.",
       "Copy color codes or export your complete palette schema."
     ],
-    ctaHref: "/#tool/color-lab",
+    ctaHref: "/tool/color-lab",
     ctaLabel: "Launch Color Lab"
   },
   {
@@ -515,7 +515,7 @@ const toolsData = [
       "Review entropy and security strength ratings.",
       "Click the action button and copy the generated credentials or keys."
     ],
-    ctaHref: "/#tool/security-suite",
+    ctaHref: "/tool/security-suite",
     ctaLabel: "Launch Security Suite"
   },
   {
@@ -553,7 +553,7 @@ const toolsData = [
       "Configure parameters (seconds/milliseconds or date offsets).",
       "Review formatted date outputs or duration summaries."
     ],
-    ctaHref: "/#tool/datetime-suite",
+    ctaHref: "/tool/datetime-suite",
     ctaLabel: "Launch Date-Time Suite"
   },
   {
@@ -596,7 +596,7 @@ const toolsData = [
       "Choose the source unit and target unit options.",
       "Copy the converted value instantly."
     ],
-    ctaHref: "/#tool/unit-converter",
+    ctaHref: "/tool/unit-converter",
     ctaLabel: "Launch Unit Converter"
   },
   {
@@ -634,7 +634,7 @@ const toolsData = [
       "Select and preview vintage filters on your assets.",
       "Click **Download Image** or copy it directly to your clipboard."
     ],
-    ctaHref: "/#tool/graphics-studio",
+    ctaHref: "/tool/graphics-studio",
     ctaLabel: "Launch Graphics Studio"
   },
   {
@@ -672,7 +672,7 @@ const toolsData = [
       "Press **Enter** or click `=` to compile the result.",
       "Inspect or copy previous results from the **History Log**."
     ],
-    ctaHref: "/#tool/calculator",
+    ctaHref: "/tool/calculator",
     ctaLabel: "Launch Calculator"
   },
   {
@@ -710,7 +710,7 @@ const toolsData = [
       "Upload your company logo to center in the matrix.",
       "Verify code readability and click **Download SVG/PNG**."
     ],
-    ctaHref: "/#tool/qr-generator",
+    ctaHref: "/tool/qr-generator",
     ctaLabel: "Launch QR Studio"
   },
   {
@@ -748,7 +748,7 @@ const toolsData = [
       "Click **Generate Tags** to compile the HTML meta block.",
       "Copy the code snippet and paste it into the `<head>` of your website project."
     ],
-    ctaHref: "/#tool/seo-previewer",
+    ctaHref: "/tool/seo-previewer",
     ctaLabel: "Launch SEO Previewer"
   },
   {
@@ -786,7 +786,7 @@ const toolsData = [
       "Set target dimensions if resizing.",
       "Click **Convert Image** and download the optimized output."
     ],
-    ctaHref: "/#tool/image-converter",
+    ctaHref: "/tool/image-converter",
     ctaLabel: "Launch Image Optimizer"
   },
   {
@@ -824,7 +824,7 @@ const toolsData = [
       "Adjust stroke colors, animation durations, and easing styles.",
       "Verify the output and click **Export Animated SVG**."
     ],
-    ctaHref: "/#tool/svg-animator",
+    ctaHref: "/tool/svg-animator",
     ctaLabel: "Launch SVG Studio"
   },
   {
@@ -873,7 +873,7 @@ const toolsData = [
       "Toggle Bulk Edit mode to paste list items or edit parameters as plain text.",
       "Reorder rows using up/down controls, clean tracking parameters in one click, and copy the rebuilt URL or scan the QR Code."
     ],
-    ctaHref: "/#tool/url-parser",
+    ctaHref: "/tool/url-parser",
     ctaLabel: "Launch URL Parser"
   },
   {
@@ -911,7 +911,7 @@ const toolsData = [
       "Inspect word frequency tables to identify overused terms.",
       "Copy your polished, analyzed text drafts."
     ],
-    ctaHref: "/#tool/text-analyzer",
+    ctaHref: "/tool/text-analyzer",
     ctaLabel: "Launch Text Analyzer"
   },
   {
@@ -949,7 +949,7 @@ const toolsData = [
       "Choose output formats (**JSON** or **CSV**).",
       "Click **Generate Data** and download the generated file."
     ],
-    ctaHref: "/#tool/mock-data-generator",
+    ctaHref: "/tool/mock-data-generator",
     ctaLabel: "Launch Mock Generator"
   },
   {
@@ -998,7 +998,7 @@ const toolsData = [
       "Filter simulated console outputs by level (Logs, Warns, Errs) to catch variables or syntax warnings.",
       "Click **Download** to save your compiled work as a single, portable HTML file."
     ],
-    ctaHref: "/#tool/code-playground",
+    ctaHref: "/tool/code-playground",
     ctaLabel: "Launch Live Playground"
   },
   {
@@ -1047,7 +1047,7 @@ const toolsData = [
       "Select your preferred masking strategy: **Redact**, **Hash**, or **Mask**.",
       "Inspect the live output and click **Copy Output** or **Download File** to save your clean logs."
     ],
-    ctaHref: "/#tool/pii-anonymizer",
+    ctaHref: "/tool/pii-anonymizer",
     ctaLabel: "Launch PII Anonymizer"
   },
   {
@@ -1090,7 +1090,7 @@ const toolsData = [
       "Configure formatting preferences (2-space, 4-space, tabs, or minify).",
       "Click **Format** or **Convert** and copy the cleaned output instantly."
     ],
-    ctaHref: "/#tool/json-formatter",
+    ctaHref: "/tool/json-formatter",
     ctaLabel: "Launch Data Formatter"
   },
   {
@@ -1133,7 +1133,7 @@ const toolsData = [
       "Switch to the MAC / OUI tab to format hardware addresses or search device manufacturers.",
       "Copy calculated network parameters directly to your clipboard."
     ],
-    ctaHref: "/#tool/ip-subnet-calculator",
+    ctaHref: "/tool/ip-subnet-calculator",
     ctaLabel: "Launch Subnet Calculator"
   }
 ];
@@ -1192,6 +1192,7 @@ const template = (tool, allTools) => {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
   <title>${tool.title}</title>
   <meta name="description" content="${tool.description}">
   <meta name="keywords" content="${tool.tag}, ${tool.h1}, OmniTool Hub, developer tools, client-side, offline, privacy">
@@ -1203,13 +1204,13 @@ const template = (tool, allTools) => {
   <meta property="og:description" content="${tool.description}">
   <meta property="og:url" content="${cleanGuideUrl}">
   <meta property="og:site_name" content="OmniTool Hub">
-  <meta property="og:image" content="${tool.diagram ? 'https://omnitool.worldsneed.com/' + tool.diagram.src.replace(/^\.\.\//, '') : 'https://omnitool.worldsneed.com/social_media_assets/opengraph_landscape_1200x630.svg'}">
+  <meta property="og:image" content="https://omnitool.worldsneed.com/social_media_assets/opengraph_landscape_1200x630.png">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${tool.title}">
   <meta name="twitter:description" content="${tool.description}">
-  <meta name="twitter:image" content="${tool.diagram ? 'https://omnitool.worldsneed.com/' + tool.diagram.src.replace(/^\.\.\//, '') : 'https://omnitool.worldsneed.com/social_media_assets/twitter_header_1500x500.svg'}">
+  <meta name="twitter:image" content="https://omnitool.worldsneed.com/social_media_assets/opengraph_landscape_1200x630.png">
 
   <!-- Google Analytics (GA4) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-7FG02T8BFR"></script>
@@ -1269,16 +1270,17 @@ const template = (tool, allTools) => {
           "name": "OmniTool Hub",
           "logo": {
             "@type": "ImageObject",
-            "url": "https://omnitool.worldsneed.com/social_media_assets/profile_avatar_icon_1080x1080.svg"
+            "url": "https://omnitool.worldsneed.com/social_media_assets/omnitool_icon_512x512.png",
+            "width": 512,
+            "height": 512
           }
         },
-        ${tool.diagram ? `"image": {
+        "image": {
           "@type": "ImageObject",
-          "url": "https://omnitool.worldsneed.com/` + tool.diagram.src.replace(/^\.\.\//, '') + `",
+          "url": "https://omnitool.worldsneed.com/social_media_assets/opengraph_landscape_1200x630.png",
           "width": 1200,
-          "height": 630,
-          "caption": "` + tool.diagram.caption.replace(/"/g, '\\"') + `"
-        },` : ''}
+          "height": 630${tool.diagram ? `,\n          "caption": "` + tool.diagram.caption.replace(/"/g, '\\"') + `"` : ''}
+        },
         "datePublished": "2026-06-27",
         "dateModified": "2026-10-13",
         "mainEntityOfPage": "${cleanGuideUrl}"
@@ -2182,7 +2184,7 @@ const template = (tool, allTools) => {
           <a href="${fs.existsSync(path.join(__dirname, '..', 'guides', 'pt', tool.fileName)) ? `/guides/pt/${tool.id}` : '/guides/pt/'}" class="lang-btn" title="Português">PT</a>
         </div>
         <a href="/guides/" class="nav-link-btn">📚 All ${allTools.length} Guides</a>
-        <a href="/#dashboard" class="nav-link-btn">🏠 Suite Dashboard</a>
+        <a href="/" class="nav-link-btn">🏠 Suite Dashboard</a>
         <a href="${tool.ctaHref.replace(/^\.\.\/index\.html/, '')}" class="nav-launch-btn">🚀 ${tool.ctaLabel}</a>
       </div>
     </div>
@@ -2328,10 +2330,10 @@ const template = (tool, allTools) => {
     <p style="margin-top: 8px;">
       <a href="/">Home</a> &bull;
       <a href="/guides/">Guides Hub</a> &bull;
-      <a href="/#privacy">Privacy Policy</a> &bull;
-      <a href="/#terms">Terms of Service</a> &bull;
-      <a href="/#refund">Refund Policy</a> &bull;
-      <a href="/#cookies">Cookie Policy</a> &bull;
+      <a href="/privacy">Privacy Policy</a> &bull;
+      <a href="/terms">Terms of Service</a> &bull;
+      <a href="/refund">Refund Policy</a> &bull;
+      <a href="/cookies">Cookie Policy</a> &bull;
       <a href="https://github.com/Ravik0892/Tools" target="_blank" rel="noopener">GitHub</a>
     </p>
   </footer>
@@ -2385,7 +2387,7 @@ const template = (tool, allTools) => {
       },
       playSynthSound() {},
       getConfigValue(k, d) { return localStorage.getItem(k) || d; },
-      navigateToTool(id) { window.location.href = '/#tool/' + id; }
+      navigateToTool(id) { window.location.href = (window.location.protocol === 'file:' ? '../index.html#tool/' : '/tool/') + id; }
     };
 
     const targetModule = '${tool.id === 'json-formatter' ? 'formatter-suite.js' : tool.id + '.js'}';
@@ -2654,13 +2656,13 @@ const generateGuidesHub = (allTools) => {
   <meta property="og:description" content="Master ${allTools.length}+ offline-first developer, cryptography, PDF, and utility tools with comprehensive guides and tutorials.">
   <meta property="og:url" content="https://omnitool.worldsneed.com/guides/">
   <meta property="og:site_name" content="OmniTool Hub">
-  <meta property="og:image" content="https://omnitool.worldsneed.com/social_media_assets/opengraph_landscape_1200x630.svg">
+  <meta property="og:image" content="https://omnitool.worldsneed.com/social_media_assets/opengraph_landscape_1200x630.png">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="OmniTool Hub Guides & Documentation Hub">
   <meta name="twitter:description" content="Comprehensive guides and tutorials for ${allTools.length}+ in-browser utility tools. Zero server uploads.">
-  <meta name="twitter:image" content="https://omnitool.worldsneed.com/social_media_assets/twitter_header_1500x500.svg">
+  <meta name="twitter:image" content="https://omnitool.worldsneed.com/social_media_assets/opengraph_landscape_1200x630.png">
 
   <!-- Google Analytics (GA4) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-7FG02T8BFR"></script>
@@ -3323,8 +3325,8 @@ const generateGuidesHub = (allTools) => {
           <a href="/guides/es/" class="lang-btn" title="Español">ES</a>
           <a href="/guides/pt/" class="lang-btn" title="Português">PT</a>
         </div>
-        <a href="/#dashboard" class="nav-link-btn">🏠 Suite Dashboard</a>
-        <a href="/#plans" class="nav-link-btn">💎 Plans</a>
+        <a href="/" class="nav-link-btn">🏠 Suite Dashboard</a>
+        <a href="/plans" class="nav-link-btn">💎 Plans</a>
         <a href="https://github.com/Ravik0892/Tools" target="_blank" rel="noopener" class="nav-link-btn">⭐ GitHub</a>
         <a href="/" class="nav-launch-btn">🚀 Open Suite</a>
       </div>
@@ -3474,9 +3476,9 @@ const generateGuidesHub = (allTools) => {
     <p>&copy; 2026 OmniTool Hub. The Ultimate Offline-First Client-Side Utility Suite.</p>
     <p style="margin-top: 10px;">
       <a href="/">Main Suite</a> &bull;
-      <a href="/#plans">Membership Plans</a> &bull;
-      <a href="/#privacy">Privacy Policy</a> &bull;
-      <a href="/#terms">Terms of Service</a> &bull;
+      <a href="/plans">Membership Plans</a> &bull;
+      <a href="/privacy">Privacy Policy</a> &bull;
+      <a href="/terms">Terms of Service</a> &bull;
       <a href="https://github.com/Ravik0892/Tools" target="_blank" rel="noopener">GitHub Repository</a>
     </p>
   </footer>
@@ -3573,7 +3575,7 @@ const extraGuides = [
       { badge: "Cards & PayPal" },
       { badge: "Instant Unlock" }
     ],
-    ctaHref: "/#plans",
+    ctaHref: "/plans",
     ctaLabel: "View Membership Plans"
   }
 ];

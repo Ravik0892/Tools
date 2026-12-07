@@ -15,7 +15,32 @@ export async function onRequest(context) {
 
   const routeSeo = resolveRouteSeo(request.url, SEO_MANIFEST);
   if (routeSeo.action === 'pass') {
-    return context.next();
+    const passRes = await context.next();
+    const passPath = new URL(request.url).pathname || '/';
+    const lastSeg = passPath.split('/').pop() || '';
+    const isNonHtmlAssetPath = lastSeg.includes('.') && !lastSeg.toLowerCase().endsWith('.html');
+    const passContentType = (passRes.headers.get('content-type') || '').toLowerCase();
+    // Prevent Cloudflare Pages SPA fallback from serving 200 HTML for missing static files (e.g. /ads.txt)
+    if (isNonHtmlAssetPath && passRes.status === 200 && passContentType.includes('text/html')) {
+      return new Response('Not Found', {
+        status: 404,
+        headers: {
+          'content-type': 'text/plain; charset=utf-8',
+          'cache-control': 'no-store',
+          'x-robots-tag': 'noindex, follow'
+        }
+      });
+    }
+    return passRes;
+  }
+  if (routeSeo.action === 'redirect' && routeSeo.location) {
+    return new Response(null, {
+      status: routeSeo.status || 301,
+      headers: {
+        Location: routeSeo.location,
+        'Cache-Control': 'public, max-age=3600'
+      }
+    });
   }
 
   const response = await context.next();

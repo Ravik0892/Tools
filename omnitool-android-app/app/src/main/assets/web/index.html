@@ -148,6 +148,9 @@
     // Early Canonical, OG URL & Robots Resolution for Dynamic SPA Routes (runs after canonical/og tags are parsed)
     (function() {
       try {
+        var canonicalLink = document.querySelector('link[rel="canonical"]');
+        var ogUrl = document.querySelector('meta[property="og:url"]');
+        var existingCanon = canonicalLink ? canonicalLink.getAttribute('href') : '';
         var path = window.location.pathname || '/';
         var cleanPath = path.replace(/\/+$/, '') || '/';
         var params = new URLSearchParams(window.location.search || '');
@@ -155,16 +158,16 @@
         var supportedLangs = ['es', 'pt', 'de', 'fr'];
         var canonicalHref = 'https://omnitool.worldsneed.com/';
 
-        var isRootHome = (cleanPath === '/' || cleanPath === '/index.html' || cleanPath === '/200.html');
+        var isRootHome = (cleanPath === '/' || cleanPath === '/dashboard' || cleanPath === '/index.html' || cleanPath === '/200.html');
         if (isRootHome) {
           if (lang && supportedLangs.indexOf(lang) !== -1) {
             canonicalHref = 'https://omnitool.worldsneed.com/?lang=' + lang;
           }
         } else {
-          canonicalHref = 'https://omnitool.worldsneed.com' + cleanPath;
-          if (lang && supportedLangs.indexOf(lang) !== -1) {
-            canonicalHref += '?lang=' + lang;
-          }
+          // Preserve edge-resolved canonical (e.g. alias -> canonicalId) if already set; never append ?lang= on non-root routes
+          canonicalHref = (existingCanon && existingCanon !== 'https://omnitool.worldsneed.com/')
+            ? existingCanon
+            : ('https://omnitool.worldsneed.com' + cleanPath);
           // Remove homepage hreflang alternates on non-root SPA routes to prevent canonical/hreflang conflicts
           var altLinks = document.querySelectorAll('link[rel="alternate"][hreflang]');
           for (var i = 0; i < altLinks.length; i++) {
@@ -172,13 +175,10 @@
           }
         }
 
-        var canonicalLink = document.querySelector('link[rel="canonical"]');
         if (canonicalLink) canonicalLink.setAttribute('href', canonicalHref);
-
-        var ogUrl = document.querySelector('meta[property="og:url"]');
         if (ogUrl) ogUrl.setAttribute('content', canonicalHref);
 
-        if (cleanPath === '/favorites' || cleanPath === '/200.html' || cleanPath.indexOf('/guides') === 0 || cleanPath === '/ads.txt') {
+        if (cleanPath === '/favorites' || cleanPath === '/index.html' || cleanPath === '/200.html' || cleanPath.indexOf('/guides') === 0 || cleanPath === '/ads.txt') {
           var robotsMeta = document.querySelector('meta[name="robots"]');
           if (robotsMeta) robotsMeta.setAttribute('content', 'noindex, follow');
         }
@@ -209,21 +209,53 @@
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "Organization",
+        "@id": "https://omnitool.worldsneed.com/#organization",
+        "name": "OmniTool Hub",
+        "url": "https://omnitool.worldsneed.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://omnitool.worldsneed.com/social_media_assets/omnitool_icon_512x512.png",
+          "width": 512,
+          "height": 512
+        },
+        "sameAs": [
+          "https://github.com/Ravik0892/Tools",
+          "https://www.producthunt.com/products/omnitool-hub",
+          "https://www.saashub.com/omnitool-hub"
+        ]
+      },
+      {
         "@type": "WebSite",
         "@id": "https://omnitool.worldsneed.com/#website",
         "url": "https://omnitool.worldsneed.com/",
         "name": "OmniTool Hub",
         "description": "49 public suites & 85+ free client-side developer and utility tools running 100% in-browser.",
         "publisher": {
-          "@type": "Organization",
-          "name": "OmniTool Hub"
+          "@id": "https://omnitool.worldsneed.com/#organization"
+        },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://omnitool.worldsneed.com/?q={search_term_string}"
+          },
+          "query-input": "required name=search_term_string"
         }
       },
       {
         "@type": "SoftwareApplication",
         "name": "OmniTool Hub",
+        "url": "https://omnitool.worldsneed.com/",
         "operatingSystem": "All (Web Browser, PWA)",
         "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "UtilityApplication",
+        "softwareVersion": "2.2",
+        "isAccessibleForFree": true,
+        "screenshot": "https://omnitool.worldsneed.com/social_media_assets/opengraph_landscape_1200x630.png",
+        "publisher": {
+          "@id": "https://omnitool.worldsneed.com/#organization"
+        },
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -471,6 +503,16 @@
             <span>🌐 USD ($)</span>
           </button>
         </div>
+      </div>
+
+      <!-- Checkout Discount Promo Code Bar -->
+      <div class="checkout-promo-bar" id="checkout-promo-bar">
+        <div class="chk-promo-row">
+          <input type="text" id="chk-promo-input" class="form-input chk-promo-input" placeholder="Promo code (try PHLAUNCH for 20% OFF)" autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter'){event.preventDefault();app.applyCheckoutPromo();}">
+          <button type="button" class="chk-promo-apply-btn" id="chk-promo-apply-btn" onclick="app.applyCheckoutPromo()">Apply</button>
+          <button type="button" class="chk-promo-quick-btn" id="chk-promo-quick-btn" onclick="app.applyCheckoutPromo('PHLAUNCH')" title="Apply Product Hunt launch code (20% OFF)">🏷️ PHLAUNCH (-20%)</button>
+        </div>
+        <div class="chk-promo-status" id="chk-promo-status" style="display: none;"></div>
       </div>
 
       <!-- Plan Switcher Pills -->
@@ -940,6 +982,7 @@
             <span>Payment Guide &amp; FAQ &rarr;</span>
           </a>
         </div>
+        <div class="caf-promo-note">💡 Use promo code <code>PHLAUNCH</code> in the discount box above before paying via UPI QR, PayPal, or Gumroad. Paste paid UTRs or keys here to unlock.</div>
       </div>
     </div>
   </div>
@@ -1052,7 +1095,7 @@
                   <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
                 </svg>
                 <span>What's New</span>
-                <span class="theme-badge" style="font-size: 9px; padding: 1px 5px; color: var(--accent-cyan); background: rgba(0, 242, 254, 0.15); margin-left: auto; font-weight: 800;">Nov 23</span>
+                <span class="theme-badge" style="font-size: 9px; padding: 1px 5px; color: var(--accent-cyan); background: rgba(0, 242, 254, 0.15); margin-left: auto; font-weight: 800;">Dec 2026</span>
               </a>
             </li>
             <li>
@@ -1088,11 +1131,10 @@
               </button>
               <ul class="accordion-content" style="display: none;">
                 <li><a class="subnav-link" href="/category/dev" data-spa-route="/category/dev" data-filter="dev-all">All Developer Tools</a></li>
-                <li><a class="subnav-link" href="#category/dev-formatters" data-filter="dev-formatters">Formatters &amp; Parsers</a></li>
-                <li><a class="subnav-link" href="#category/dev-encoders" data-filter="dev-encoders">Encoders &amp; Decoders</a></li>
-                <li><a class="subnav-link" href="#category/dev-crypto" data-filter="dev-crypto">Crypto &amp; Security</a></li>
-                <li><a class="subnav-link" href="#category/dev-generators" data-filter="dev-generators">Generators</a></li>
-                <li><a class="subnav-link" href="#category/dev-pipelines" data-filter="dev-pipelines">Data Pipelines</a></li>
+                <li><a class="subnav-link" href="/category/dev-formatters" data-spa-route="/category/dev-formatters" data-filter="dev-formatters">Formatters &amp; Parsers</a></li>
+                <li><a class="subnav-link" href="/category/dev-crypto" data-spa-route="/category/dev-crypto" data-filter="dev-crypto">Crypto &amp; Security</a></li>
+                <li><a class="subnav-link" href="/category/dev-generators" data-spa-route="/category/dev-generators" data-filter="dev-generators">Generators</a></li>
+                <li><a class="subnav-link" href="/category/dev-pipelines" data-spa-route="/category/dev-pipelines" data-filter="dev-pipelines">Data Pipelines</a></li>
               </ul>
             </li>
 
@@ -1109,9 +1151,9 @@
               </button>
               <ul class="accordion-content" style="display: none;">
                 <li><a class="subnav-link" href="/category/text" data-spa-route="/category/text" data-filter="text-all">All Text Utilities</a></li>
-                <li><a class="subnav-link" href="#category/text-case" data-filter="text-case">Transformations</a></li>
-                <li><a class="subnav-link" href="#category/text-markdown" data-filter="text-markdown">Writers &amp; Parsers</a></li>
-                <li><a class="subnav-link" href="#category/text-regex" data-filter="text-regex">Pattern Analysis</a></li>
+                <li><a class="subnav-link" href="/category/text-case" data-spa-route="/category/text-case" data-filter="text-case">Transformations</a></li>
+                <li><a class="subnav-link" href="/category/text-markdown" data-spa-route="/category/text-markdown" data-filter="text-markdown">Writers &amp; Parsers</a></li>
+                <li><a class="subnav-link" href="/category/text-regex" data-spa-route="/category/text-regex" data-filter="text-regex">Pattern Analysis</a></li>
               </ul>
             </li>
 
@@ -1131,9 +1173,9 @@
               </button>
               <ul class="accordion-content" style="display: none;">
                 <li><a class="subnav-link" href="/category/design" data-spa-route="/category/design" data-filter="design-all">All Design Tools</a></li>
-                <li><a class="subnav-link" href="#category/design-color" data-filter="design-color">Color Management</a></li>
-                <li><a class="subnav-link" href="#category/design-css" data-filter="design-css">CSS Builders</a></li>
-                <li><a class="subnav-link" href="#category/design-graphics" data-filter="design-graphics">Graphics &amp; Screens</a></li>
+                <li><a class="subnav-link" href="/category/design-color" data-spa-route="/category/design-color" data-filter="design-color">Color Management</a></li>
+                <li><a class="subnav-link" href="/category/design-css" data-spa-route="/category/design-css" data-filter="design-css">CSS Builders</a></li>
+                <li><a class="subnav-link" href="/category/design-graphics" data-spa-route="/category/design-graphics" data-filter="design-graphics">Graphics &amp; Screens</a></li>
               </ul>
             </li>
 
@@ -1153,9 +1195,9 @@
               </button>
               <ul class="accordion-content" style="display: none;">
                 <li><a class="subnav-link" href="/category/math" data-spa-route="/category/math" data-filter="math-all">All Math Tools</a></li>
-                <li><a class="subnav-link" href="#category/math-calc" data-filter="math-calc">Scientific Calculator</a></li>
-                <li><a class="subnav-link" href="#category/math-conversion" data-filter="math-conversion">Conversion</a></li>
-                <li><a class="subnav-link" href="#category/math-security" data-filter="math-security">Security &amp; Pass</a></li>
+                <li><a class="subnav-link" href="/category/math-calc" data-spa-route="/category/math-calc" data-filter="math-calc">Scientific Calculator</a></li>
+                <li><a class="subnav-link" href="/category/math-conversion" data-spa-route="/category/math-conversion" data-filter="math-conversion">Conversion</a></li>
+                <li><a class="subnav-link" href="/category/math-security" data-spa-route="/category/math-security" data-filter="math-security">Security &amp; Pass</a></li>
               </ul>
             </li>
           </ul>
@@ -1772,11 +1814,550 @@
             </div>
           </div>
 
+          <!-- Popular Workflows & Instant Smart-Paste Discovery Strip -->
+          <section class="promo-workflows-strip" id="promo-workflows-strip" aria-label="Popular Workflows and Smart Paste Demo">
+            <div class="smart-demo-bar">
+              <div class="smart-demo-label">
+                <span class="smart-demo-bolt" aria-hidden="true">⚡</span>
+                <span><strong>Smart Paste Auto-Detect:</strong> Paste JSON, JWT, HEX or Epoch anywhere — or try a 1-click demo:</span>
+              </div>
+              <div class="smart-demo-pills" role="group" aria-label="Try Smart Paste sample payloads">
+                <button type="button" class="smart-demo-pill" data-smart-sample="json" onclick="app.trySmartSample('json')">{ } Sample JSON</button>
+                <button type="button" class="smart-demo-pill" data-smart-sample="jwt" onclick="app.trySmartSample('jwt')">🔐 Sample JWT</button>
+                <button type="button" class="smart-demo-pill" data-smart-sample="hex" onclick="app.trySmartSample('hex')">🎨 #00F2FE</button>
+                <button type="button" class="smart-demo-pill" data-smart-sample="epoch" onclick="app.trySmartSample('epoch')">⏱️ Live Epoch</button>
+              </div>
+            </div>
+            <div class="promo-workflow-grid">
+              <a href="/tool/pdf-editor-suite" class="pw-card" onclick="if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey){event.preventDefault();app.navigateToTool('pdf-editor-suite');}">
+                <div class="pw-card-top">
+                  <span class="pw-icon" aria-hidden="true">📄</span>
+                  <span class="pw-badge">Most Popular</span>
+                </div>
+                <div class="pw-title">PDF Editor &amp; Sign Suite</div>
+                <div class="pw-desc">Merge, redact, OCR &amp; e-sign locally</div>
+              </a>
+              <a href="/tool/pipeline-builder" class="pw-card" onclick="if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey){event.preventDefault();app.navigateToTool('pipeline-builder');}">
+                <div class="pw-card-top">
+                  <span class="pw-icon" aria-hidden="true">🔀</span>
+                  <span class="pw-badge">Workflow</span>
+                </div>
+                <div class="pw-title">Visual Data Pipeline</div>
+                <div class="pw-desc">Chain Base64 &rarr; JSON &rarr; Hash in 1 click</div>
+              </a>
+              <a href="/tool/jwt-decoder" class="pw-card" onclick="if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey){event.preventDefault();app.navigateToTool('jwt-decoder');}">
+                <div class="pw-card-top">
+                  <span class="pw-icon" aria-hidden="true">🛡️</span>
+                  <span class="pw-badge">Zero-Upload</span>
+                </div>
+                <div class="pw-title">JWT &amp; Claims Inspector</div>
+                <div class="pw-desc">Verify tokens offline with zero leaks</div>
+              </a>
+              <a href="/landing#posters" class="pw-card pw-external">
+                <div class="pw-card-top">
+                  <span class="pw-icon" aria-hidden="true">🗺️</span>
+                  <span class="pw-badge accent">Free Assets</span>
+                </div>
+                <div class="pw-title">Dev Cheat Sheet Posters</div>
+                <div class="pw-desc">Interactive &amp; printable engineering posters</div>
+              </a>
+            </div>
+          </section>
+
           <div class="category-tabs-container" id="category-tabs-bar"></div>
 
-          <!-- Tools Cards Grid -->
+          <!-- Tools Cards Grid (Pre-populated with all 49 crawlable tool links for Wave-1 SEO; hydrated by app.js) -->
           <div class="tools-grid" id="tools-card-grid">
-            <!-- JavaScript will populate cards here dynamically -->
+            <a href="/tool/pipeline-builder" class="tool-card" style="--card-accent: #00f2fe; --card-accent-rgb: 0, 242, 254; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>Smart Chain Pipeline Builder</h3>
+                <p>Connect multiple operations in series (e.g. Decode Base64 ➔ Format JSON ➔ Convert to Uppercase) to process text sequentially.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">DATA PIPELINES</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/formatter-suite" class="tool-card" style="--card-accent: #00f2fe; --card-accent-rgb: 0, 242, 254; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>Data Formatter &amp; Converter Suite</h3>
+                <p>Beautify and validate JSON, format messy SQL database queries, and convert data bi-directionally between JSON, YAML, and CSV.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">FORMATTERS &amp; PARSERS</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/text-encoder-suite" class="tool-card" style="--card-accent: #9d4edd; --card-accent-rgb: 157, 78, 221; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>Text Cases &amp; Encoder Suite</h3>
+                <p>Convert text case representations (UPPER, lower, camel, snake, kebab) and run Base64 or URL encoding and decoding operations.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">TRANSFORMATIONS</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/fancy-font-generator" class="tool-card" style="--card-accent: #9d4edd; --card-accent-rgb: 157, 78, 221; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>Fancy Font &amp; Bio Text Generator</h3>
+                <p>Transform standard text into 60+ aesthetic Unicode fonts, Gothic Fraktur, cursive calligraphy, small caps, bio templates, and glitch text for Instagram, Discord, and TikTok.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">TRANSFORMATIONS</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/jwt-decoder" class="tool-card" style="--card-accent: #f43f5e; --card-accent-rgb: 244, 63, 94; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>JWT Decoder</h3>
+                <p>Decode JSON Web Tokens instantly to view their header parameters, claim payload and validity.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">CRYPTO &amp; SECURITY</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/crypto-suite" class="tool-card" style="--card-accent: #10b981; --card-accent-rgb: 16, 185, 129; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>Cryptography Suite</h3>
+                <p>Generate MD5, SHA-1, SHA-256, SHA-512 hashes, encrypt/decrypt using AES-256 GCM symmetric cipher, and generate asymmetric RSA private/public keys.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">CRYPTO &amp; SECURITY</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/pii-anonymizer" class="tool-card" style="--card-accent: #10b981; --card-accent-rgb: 16, 185, 129; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>Client-Side PII Masker &amp; Anonymizer</h3>
+                <p>Scan and mask sensitive personal identifiable information (PII) like emails, phone numbers, IP addresses, and credit cards from logs or text files client-side.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">CRYPTO &amp; SECURITY</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/chmod-calculator" class="tool-card" style="--card-accent: #10b981; --card-accent-rgb: 16, 185, 129; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>Linux Chmod Permissions Calculator</h3>
+                <p>Convert Linux file permissions between interactive 3x3 checkboxes, octal numbers (0755, 0644), symbolic strings, and terminal bash chmod commands.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">CRYPTO &amp; SECURITY</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/markdown-preview" class="tool-card" style="--card-accent: #9d4edd; --card-accent-rgb: 157, 78, 221; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>Live Markdown Previewer</h3>
+                <p>Write standard markdown syntax and preview output immediately as formatted HTML.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">WRITERS &amp; PARSERS</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/text-diff" class="tool-card" style="--card-accent: #f59e0b; --card-accent-rgb: 245, 158, 11; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>Text Diff Comparison</h3>
+                <p>Compare two strings side-by-side or line-by-line and visually highlight differences.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">WRITERS &amp; PARSERS</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/pdf-searcher" class="tool-card" style="--card-accent: #00f2fe; --card-accent-rgb: 0, 242, 254; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>Multi-PDF Searcher &amp; OCR</h3>
+                <p>Import multiple PDF files, search for words, sentences or data, and run client-side OCR on scanned pages.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">WRITERS &amp; PARSERS</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/pdf-utilities" class="tool-card" style="--card-accent: #00f2fe; --card-accent-rgb: 0, 242, 254; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>PDF Page Studio &amp; Organizer</h3>
+                <p>Split into PDF/Images/Text, merge multiple PDFs, rearrange pages visually, crop margins, and compress documents 100% client-side.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">PDF PAGE STUDIO</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/regex-tester" class="tool-card" style="--card-accent: #10b981; --card-accent-rgb: 16, 185, 129; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>Visual Regex &amp; Extractor Suite</h3>
+                <p>Test regular expressions visually, capture match groups, and batch-extract or replace phone numbers, emails, IPs, and URLs.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">PATTERN ANALYSIS</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/css-studio" class="tool-card" style="--card-accent: #10b981; --card-accent-rgb: 16, 185, 129; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>CSS Studio Suite</h3>
+                <p>Visually build linear &amp; radial CSS gradients, complex box shadows with offset layers, and modern frosted glassmorphism cards.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">CSS BUILDERS</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/color-lab" class="tool-card" style="--card-accent: #f43f5e; --card-accent-rgb: 244, 63, 94; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>Color Lab &amp; Contrast Suite</h3>
+                <p>Create WCAG-compliant color palettes, check contrast accessibility ratios, and generate shades, tints, and opacities.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">COLOR MANAGEMENT</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/security-suite" class="tool-card" style="--card-accent: #00f2fe; --card-accent-rgb: 0, 242, 254; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>Security &amp; Passwords Suite</h3>
+                <p>Generate highly secure random passwords with entropy strength analysis and create bulk RFC 4122 v4 UUID keys client-side.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">SECURITY &amp; PASS</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/datetime-suite" class="tool-card" style="--card-accent: #f59e0b; --card-accent-rgb: 245, 158, 11; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>Date &amp; Time Suite</h3>
+                <p>Convert Unix epoch timestamps to human dates, compute durations between two times, and add/subtract time fields dynamically.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">CALCULATOR</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/unit-converter" class="tool-card" style="--card-accent: #9d4edd; --card-accent-rgb: 157, 78, 221; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>Unit Converter</h3>
+                <p>Instantly convert storage sizes, lengths, weights, and temperatures across global units.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">CONVERSION</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/graphics-studio" class="tool-card" style="--card-accent: #00f2fe; --card-accent-rgb: 0, 242, 254; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>Graphics Designer &amp; Screenshot Studio</h3>
+                <p>Capture webcam snapshots, crop screen captures, design banners, overlay text, apply vintage cyberpunk filters, and download or copy images to clipboard without AI.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">GRAPHICS &amp; SCREEN STUDIO</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/aspect-ratio-calculator" class="tool-card" style="--card-accent: #00f2fe; --card-accent-rgb: 0, 242, 254; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>Aspect Ratio &amp; Social Media Studio</h3>
+                <p>Calculate aspect ratios, solve missing dimensions, and generate CSS aspect-ratio code with 1-click social media presets for YouTube, Instagram, and TikTok.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">GRAPHICS &amp; SCREEN STUDIO</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/calculator" class="tool-card" style="--card-accent: #f43f5e; --card-accent-rgb: 244, 63, 94; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>Scientific Calculator</h3>
+                <p>Perform advanced arithmetic, trigonometric, logarithmic, and factorial calculations with a live history log, constants library, and keyboard shortcuts.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">CALCULATOR</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/finance-calculator" class="tool-card" style="--card-accent: #10b981; --card-accent-rgb: 16, 185, 129; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>Financial Growth &amp; Loan Calculator Suite</h3>
+                <p>Calculate SIP mutual fund returns, future compound interest growth, and complete loan EMI / mortgage amortization schedules with interactive SVG charts.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">CALCULATOR</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/qr-studio" class="tool-card" style="--card-accent: #f43f5e; --card-accent-rgb: 244, 63, 94; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>Dynamic QR &amp; Barcode Studio</h3>
+                <p>Generate highly customized art QR codes with linear gradients, custom dot patterns, and logos, or scan QR codes and barcodes live via camera or upload.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">GENERATORS</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/seo-previewer" class="tool-card" style="--card-accent: #10b981; --card-accent-rgb: 16, 185, 129; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>Meta Tag &amp; SEO Previewer</h3>
+                <p>Design and preview page meta tags with live Google, Facebook, Twitter, and Discord mockup cards.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">GENERATORS</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/image-converter" class="tool-card" style="--card-accent: #f59e0b; --card-accent-rgb: 245, 158, 11; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>Image Optimizer &amp; Converter</h3>
+                <p>Optimize dimensions, adjust quality, and convert image formats (PNG, JPG, WebP) client-side in seconds.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">GRAPHICS &amp; SCREEN STUDIO</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/svg-animator" class="tool-card" style="--card-accent: #9d4edd; --card-accent-rgb: 157, 78, 221; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>SVG Animation Studio</h3>
+                <p>Import SVG vectors, visualize paths, apply keyframe presets (self-drawing, spin, float, neon pulse), and export animated SVGs client-side.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">GRAPHICS &amp; SCREEN STUDIO</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/url-parser" class="tool-card" style="--card-accent: #00f2fe; --card-accent-rgb: 0, 242, 254; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>URL Query Parser &amp; Builder</h3>
+                <p>Parse web addresses, extract parameters into a key-value grid, edit variables, and build clean query strings.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">TRANSFORMATIONS</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/text-analyzer" class="tool-card" style="--card-accent: #10b981; --card-accent-rgb: 16, 185, 129; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>Text Readability &amp; Analyzer</h3>
+                <p>Calculate Flesch Reading Ease score, evaluate sentence counts, estimate reading time, and check keyword density.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">PATTERN ANALYSIS</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/mock-data-generator" class="tool-card" style="--card-accent: #f43f5e; --card-accent-rgb: 244, 63, 94; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>Private CSV/JSON Mock Data Generator</h3>
+                <p>Design custom schemas, configure column types (names, emails, dates, numbers), and bulk-generate up to 50,000 rows of mock data entirely client-side.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">GENERATORS</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/code-playground" class="tool-card" style="--card-accent: #9d4edd; --card-accent-rgb: 157, 78, 221; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>HTML/CSS/JS Live Playground</h3>
+                <p>Write front-end HTML, CSS, and JavaScript in real-time, see live rendering in a sandbox iframe, and catch output logs in a simulated console.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">GENERATORS</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/ip-subnet-calculator" class="tool-card" style="--card-accent: #00f2fe; --card-accent-rgb: 0, 242, 254; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>IP Subnet &amp; MAC Address Suite</h3>
+                <p>Calculate subnet CIDR parameters, inspect host ranges, format MAC addresses, and perform local manufacturer OUI lookups.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">CALCULATOR</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/curl-converter" class="tool-card" style="--card-accent: #00f2fe; --card-accent-rgb: 0, 242, 254; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>cURL to Code Converter</h3>
+                <p>Convert cURL commands directly into modern Fetch (ES6 async/await), Axios, Python Requests, and Go HTTP client code.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">GENERATORS</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/cron-builder" class="tool-card" style="--card-accent: #10b981; --card-accent-rgb: 16, 185, 129; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>Visual Cron Expression Builder &amp; Explainer</h3>
+                <p>Build 5-field cron schedules visually, translate complex expressions into plain English sentences, and preview upcoming execution times.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">GENERATORS</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/json-to-types" class="tool-card" style="--card-accent: #9d4edd; --card-accent-rgb: 157, 78, 221; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>JSON-to-Code Interface Converter</h3>
+                <p>Convert JSON payloads into strongly-typed interfaces and models for TypeScript, Python Pydantic, Go structs, and Rust Serde.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">FORMATTERS &amp; PARSERS</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/robots-generator" class="tool-card" style="--card-accent: #10b981; --card-accent-rgb: 16, 185, 129; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>Robots.txt Visual Builder</h3>
+                <p>Create crawl directive rules, block AI web scrapers (GPTBot, CCBot), declare XML sitemaps, configure crawl delays, and validate syntax.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">GENERATORS</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/lorem-generator" class="tool-card" style="--card-accent: #9d4edd; --card-accent-rgb: 157, 78, 221; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>Smart Lorem Ipsum Generator</h3>
+                <p>Generate customizable placeholder copy with classical Latin, Cyberpunk Tech, or Corporate jargon in paragraphs, lists, HTML, Markdown, or JSON.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">WRITERS &amp; PARSERS</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/favicon-generator" class="tool-card" style="--card-accent: #f59e0b; --card-accent-rgb: 245, 158, 11; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>Favicon &amp; App Icon Suite</h3>
+                <p>Generate complete icon packages (multi-res 16/32 .ico, Apple Touch 180px, Android 192/512px) with shape customizer, tab preview, and ZIP export.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">GRAPHICS &amp; SCREEN STUDIO</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/screenshot-capture" class="tool-card" style="--card-accent: #00f2fe; --card-accent-rgb: 0, 242, 254; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>Browser Screen &amp; Window Screenshot Studio</h3>
+                <p>Capture full screen, tabs, or app windows with countdown timer, wrap with macOS/Windows/Cyberpunk browser frames, redact PII passwords, and add step-by-step annotation callouts.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">GRAPHICS &amp; SCREEN STUDIO</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/screen-recorder" class="tool-card" style="--card-accent: #00f2fe; --card-accent-rgb: 0, 242, 254; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>Browser Screen &amp; Tab Recorder</h3>
+                <p>Capture your full screen, window, or browser tab with microphone audio commentary, real-time timer, and instant WebM/MP4 download.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">AUDIO &amp; VIDEO MEDIA</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/voice-recorder" class="tool-card" style="--card-accent: #10b981; --card-accent-rgb: 16, 185, 129; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>Voice Recorder &amp; Audio Waveform Studio</h3>
+                <p>Record mic memos or inspect audio files with live spectrum &amp; radial visualizers, range trimming, peak normalization, EQ filters, speech-to-text, and lossless WAV export.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">AUDIO &amp; VIDEO MEDIA</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/video-speed" class="tool-card" style="--card-accent: #f59e0b; --card-accent-rgb: 245, 158, 11; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>Video Playback Speed Controller</h3>
+                <p>Adjust playback rate from 0.1x to 4.0x, step frame-by-frame, preserve audio pitch, and create continuous A-B section repeat loops.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">AUDIO &amp; VIDEO MEDIA</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/audio-suite" class="tool-card" style="--card-accent: #10b981; --card-accent-rgb: 16, 185, 129; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>Audio Studio &amp; Extractor</h3>
+                <p>Cross-convert sound files between MP3, WAV, and OGG formats with bitrates up to 320k, or extract audio tracks from video files with visual waveform trimming.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">AUDIO &amp; VIDEO MEDIA</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/video-to-gif" class="tool-card" style="--card-accent: #ec4899; --card-accent-rgb: 236, 72, 153; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>Video to Animated GIF Converter</h3>
+                <p>Convert video clips into animated GIFs client-side with custom resolution, frame rate, duration clipping, and live progress monitor.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">AUDIO &amp; VIDEO MEDIA</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/temp-mail" class="tool-card" style="--card-accent: #00f2fe; --card-accent-rgb: 0, 242, 254; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>Disposable Temp Mail Client</h3>
+                <p>Generate instant throwaway email addresses to verify accounts and avoid spam with 10s auto-refresh, notifications, and reader.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">PRIVACY &amp; MAIL</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/pdf-converter-hub" class="tool-card" style="--card-accent: #10b981; --card-accent-rgb: 16, 185, 129; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>Document &amp; PDF Converter Hub</h3>
+                <p>Convert bi-directionally between Word (.docx), Excel (.xlsx/.csv), PowerPoint (.pptx), Images, Camera Scans, HTML/CSS, and Markdown.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">DOCUMENT CONVERTERS</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/pdf-editor-suite" class="tool-card" style="--card-accent: #9d4edd; --card-accent-rgb: 157, 78, 221; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>PDF Editor, Sign &amp; Markup Studio</h3>
+                <p>E-sign documents with cursive signatures, fill AcroForms, draw vector annotations, stamp watermarks, and permanently redact PII.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">PDF POWER TOOLS</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/pdf-security-suite" class="tool-card" style="--card-accent: #f43f5e; --card-accent-rgb: 244, 63, 94; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>PDF Security, Repair &amp; Archival Suite</h3>
+                <p>Protect PDFs with AES encryption, remove passwords, repair corrupted xref tables &amp; headers, and export ISO 19005 PDF/A archives.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">PDF SECURITY &amp; REPAIR</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/pdf-ai" class="tool-card" style="--card-accent: #ec4899; --card-accent-rgb: 236, 72, 153; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>AI PDF Summarizer &amp; Translator</h3>
+                <p>Generate executive summaries, extract actionable commitments, chat with documents in Q&amp;A mode, or translate PDFs into 15+ languages via Gemini &amp; offline NLP.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">AI &amp; INTELLIGENCE</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
+            <a href="/tool/compare-pdf" class="tool-card" style="--card-accent: #6366f1; --card-accent-rgb: 99, 102, 241; text-decoration: none; color: inherit;">
+              <div class="tool-card-body">
+                <h3>Compare PDF Documents</h3>
+                <p>Compare two revisions of a PDF side-by-side, highlight layout differences with a pixel difference heatmap, wipe slider, or text clause diff.</p>
+              </div>
+              <div class="tool-card-footer">
+                <span class="tool-badge">PDF POWER TOOLS</span>
+                <span class="launch-action">Launch Tool</span>
+              </div>
+            </a>
           </div>
 
           <!-- Static SEO & Navigation Links for Googlebot / Users -->
@@ -1791,7 +2372,7 @@
                 <h2 style="font-size: 18px; font-weight: 800; color: var(--text-main); margin-top: 4px;">Comprehensive In-Browser Tool Guides &amp; Tutorials</h2>
                 <p style="font-size: 13.5px; color: var(--text-muted); margin-top: 4px; max-width: 620px;">Learn how to convert Word/Excel to PDF, encrypt with AES-256, format code, and generate RSA keys locally with zero server uploads.</p>
               </div>
-              <a href="/guides/" style="background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple)); color: #000; font-weight: 800; font-size: 13.5px; text-decoration: none; padding: 10px 20px; border-radius: 8px; box-shadow: 0 4px 14px rgba(0, 242, 254, 0.35); white-space: nowrap;">Browse All <span class="dynamic-guides-count">92</span> Guides &rarr;</a>
+              <a href="/guides/" style="background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple)); color: #000; font-weight: 800; font-size: 13.5px; text-decoration: none; padding: 10px 20px; border-radius: 8px; box-shadow: 0 4px 14px rgba(0, 242, 254, 0.35); white-space: nowrap;">Browse All <span class="dynamic-guides-count">97</span> Guides &rarr;</a>
             </div>
 
             <!-- Header with Title & Live Badge -->
@@ -1805,7 +2386,7 @@
                 </svg>
                 Detailed Tool Documentation &amp; Help Guides
               </h2>
-              <span style="font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 20px; background: rgba(0, 242, 254, 0.1); color: var(--accent-cyan); border: 1px solid rgba(0, 242, 254, 0.25);">⭐ 16 Featured &bull; <span class="dynamic-guides-count">92</span> Total</span>
+              <span style="font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 20px; background: rgba(0, 242, 254, 0.1); color: var(--accent-cyan); border: 1px solid rgba(0, 242, 254, 0.25);">⭐ 16 Featured &bull; <span class="dynamic-guides-count">97</span> Total</span>
             </div>
 
             <!-- Featured Guides (16 Curated Cards in 4 Sleek Categorized Columns) -->
@@ -1936,17 +2517,17 @@
 
             </div>
 
-            <!-- Collapsible Section with ALL 92 Guides Categorized (Directly in DOM for 100% SEO Crawlability) -->
+            <!-- Collapsible Section with ALL 97 Guides Categorized (Directly in DOM for 100% SEO Crawlability) -->
             <div id="home-guides-expandable" style="display: none; margin-top: 18px; padding-top: 20px; border-top: 1px dashed rgba(255, 255, 255, 0.12);">
               <div style="font-size: 13px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 14px;">
-                📚 Complete Indexed Catalog of All <span class="dynamic-guides-count">92</span> Technical Guides
+                📚 Complete Indexed Catalog of All <span class="dynamic-guides-count">97</span> Technical Guides
               </div>
               <div style="display: flex; flex-direction: column; gap: 14px;">
 
                 <div style="margin-bottom: 18px;">
                   <div style="font-size: 13px; font-weight: 700; color: var(--accent-cyan); display: flex; align-items: center; gap: 8px; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid rgba(255, 255, 255, 0.06);">
                     <span>📄</span>
-                    <span>PDFs & Document Workflows (26)</span>
+                    <span>PDFs & Document Workflows (27)</span>
                   </div>
                   <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px 14px;">
                     
@@ -2050,6 +2631,10 @@
                         &bull; Visual & Textual PDF Document Diff Tool
                       </a>
                     
+                      <a href="/guides/crop-pdf" style="color: var(--text-muted); text-decoration: none; font-size: 12.5px; transition: color 0.15s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; padding: 3px 0;" onmouseover="this.style.color='var(--accent-cyan)';" onmouseout="this.style.color='var(--text-muted)';">
+                        &bull; Crop &amp; Trim PDF Margins
+                      </a>
+
                       <a href="/guides/word-pdf" style="color: var(--text-muted); text-decoration: none; font-size: 12.5px; transition: color 0.15s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; padding: 3px 0;" onmouseover="this.style.color='var(--accent-cyan)';" onmouseout="this.style.color='var(--text-muted)';">
                         &bull; Word to PDF & PDF to Word Converter
                       </a>
@@ -2104,7 +2689,7 @@
                 <div style="margin-bottom: 18px;">
                   <div style="font-size: 13px; font-weight: 700; color: var(--accent-cyan); display: flex; align-items: center; gap: 8px; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid rgba(255, 255, 255, 0.06);">
                     <span>🎨</span>
-                    <span>Design, Color & CSS Studio (12)</span>
+                    <span>Design, Color & CSS Studio (14)</span>
                   </div>
                   <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px 14px;">
                     
@@ -2152,6 +2737,14 @@
                         &bull; Multi-Resolution Favicon & PWA App Icon Suite
                       </a>
                     
+                      <a href="/guides/aspect-ratio-calculator" style="color: var(--text-muted); text-decoration: none; font-size: 12.5px; transition: color 0.15s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; padding: 3px 0;" onmouseover="this.style.color='var(--accent-cyan)';" onmouseout="this.style.color='var(--text-muted)';">
+                        &bull; Aspect Ratio &amp; Screen Scaling Calculator
+                      </a>
+
+                      <a href="/guides/fancy-font-generator" style="color: var(--text-muted); text-decoration: none; font-size: 12.5px; transition: color 0.15s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; padding: 3px 0;" onmouseover="this.style.color='var(--accent-cyan)';" onmouseout="this.style.color='var(--text-muted)';">
+                        &bull; Fancy Unicode Font &amp; Text Styler
+                      </a>
+
                       <a href="/guides/svg-animator" style="color: var(--text-muted); text-decoration: none; font-size: 12.5px; transition: color 0.15s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; padding: 3px 0;" onmouseover="this.style.color='var(--accent-cyan)';" onmouseout="this.style.color='var(--text-muted)';">
                         &bull; SVG Animation Studio
                       </a>
@@ -2163,7 +2756,7 @@
                 <div style="margin-bottom: 18px;">
                   <div style="font-size: 13px; font-weight: 700; color: var(--accent-cyan); display: flex; align-items: center; gap: 8px; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid rgba(255, 255, 255, 0.06);">
                     <span>⚡</span>
-                    <span>Developer Tools & Code Utilities (30)</span>
+                    <span>Developer Tools & Code Utilities (31)</span>
                   </div>
                   <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px 14px;">
                     
@@ -2283,6 +2876,10 @@
                         &bull; Visual Cron Expression Builder & Explainer
                       </a>
                     
+                      <a href="/guides/chmod-calculator" style="color: var(--text-muted); text-decoration: none; font-size: 12.5px; transition: color 0.15s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; padding: 3px 0;" onmouseover="this.style.color='var(--accent-cyan)';" onmouseout="this.style.color='var(--text-muted)';">
+                        &bull; Linux Chmod Permissions Calculator
+                      </a>
+
                       <a href="/guides/regex-tester" style="color: var(--text-muted); text-decoration: none; font-size: 12.5px; transition: color 0.15s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; padding: 3px 0;" onmouseover="this.style.color='var(--accent-cyan)';" onmouseout="this.style.color='var(--text-muted)';">
                         &bull; Visual Regex & Extractor Suite
                       </a>
@@ -2294,7 +2891,7 @@
                 <div style="margin-bottom: 18px;">
                   <div style="font-size: 13px; font-weight: 700; color: var(--accent-cyan); display: flex; align-items: center; gap: 8px; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid rgba(255, 255, 255, 0.06);">
                     <span>🧮</span>
-                    <span>Math, Time, Networks & Converters (8)</span>
+                    <span>Math, Time, Networks & Converters (9)</span>
                   </div>
                   <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px 14px;">
                     
@@ -2302,6 +2899,10 @@
                         &bull; Date & Time Suite
                       </a>
                     
+                      <a href="/guides/finance-calculator" style="color: var(--text-muted); text-decoration: none; font-size: 12.5px; transition: color 0.15s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; padding: 3px 0;" onmouseover="this.style.color='var(--accent-cyan)';" onmouseout="this.style.color='var(--text-muted)';">
+                        &bull; Financial Loan, SIP &amp; EMI Calculator
+                      </a>
+
                       <a href="/guides/date-calculator" style="color: var(--text-muted); text-decoration: none; font-size: 12.5px; transition: color 0.15s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; padding: 3px 0;" onmouseover="this.style.color='var(--accent-cyan)';" onmouseout="this.style.color='var(--text-muted)';">
                         &bull; Date Duration & Business Days Calculator
                       </a>
@@ -2382,7 +2983,7 @@
             <!-- Action Bar: Toggle Button + Direct Hub Link -->
             <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.06); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
               <button id="toggle-home-guides-btn" onclick="app.toggleHomeGuides()" style="background: rgba(255, 255, 255, 0.05); color: var(--accent-cyan); border: 1px solid rgba(0, 242, 254, 0.3); font-size: 13px; font-weight: 700; padding: 8px 16px; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s;" onmouseover="this.style.background='rgba(0, 242, 254, 0.1)'; this.style.borderColor='var(--accent-cyan)';" onmouseout="this.style.background='rgba(255, 255, 255, 0.05)'; this.style.borderColor='rgba(0, 242, 254, 0.3)';">
-                <span>✨ Show All <span class="dynamic-guides-count">92</span> Guides &amp; Full Catalog</span>
+                <span>✨ Show All <span class="dynamic-guides-count">97</span> Guides &amp; Full Catalog</span>
                 <span style="font-size: 11px;">▾</span>
               </button>
               <a href="/guides/" style="color: var(--text-muted); text-decoration: none; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; transition: color 0.2s;" onmouseover="this.style.color='var(--accent-cyan)'" onmouseout="this.style.color='var(--text-muted)'">
@@ -2403,12 +3004,12 @@
             </button>
           </div>
           <div class="plans-header" style="margin-bottom: 40px;">
-            <h2 style="font-size: 32px; font-weight: 800; color: var(--text-main); margin-bottom: 12px;">Choose Your
+            <h1 style="font-size: 32px; font-weight: 800; color: var(--text-main); margin-bottom: 12px;">Choose Your
               <span
                 style="background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">Membership
-                Plan</span></h2>
-            <p style="font-size: 14.5px; color: var(--text-muted); max-width: 600px; margin: 0 auto; line-height: 1.5;">
-              Get unlimited access to all <span class="dynamic-tool-count">49+</span> developer suites with your preferred level of ad configuration.</p>
+                Plan</span></h1>
+            <p style="font-size: 14.5px; color: var(--text-muted); max-width: 660px; margin: 0 auto; line-height: 1.55;">
+              🎉 <strong style="color: var(--accent-cyan);">Early-Access Launch Bonus:</strong> All <span class="dynamic-tool-count">49+</span> suites &amp; 85+ utilities are currently unlocked <strong>100% free</strong> (ad-supported). Upgrade anytime to go 100% ad-free forever and lock in early-bird Lifetime pricing before PRO limits activate.</p>
           </div>
 
           <!-- STEP-BY-STEP PAYMENT & ACTIVATION GUIDE BANNER -->
@@ -2434,7 +3035,7 @@
                 <img alt="OmniTool Hub" src="https://ph-files.imgix.net/1c48fc67-eb5c-4a88-ab5e-e2c50f417b3a.svg?auto=compress,format&amp;codec=mozjpeg&amp;cs=strip&amp;fit=crop&amp;h=80&amp;w=80" style="width: 56px; height: 56px; border-radius: 8px; object-fit: cover; flex-shrink: 0;">
                 <div style="flex: 1 1 0%; min-width: 0px;">
                   <h3 style="margin: 0px; font-size: 17px; font-weight: 600; color: var(--text-main); line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">OmniTool Hub</h3>
-                  <p style="margin: 4px 0px 0px; font-size: 13.5px; color: var(--text-muted); line-height: 1.4; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;">47+ powerhouse suites (70+ tools) running 100% client-side</p>
+                  <p style="margin: 4px 0px 0px; font-size: 13.5px; color: var(--text-muted); line-height: 1.4; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;">49 powerhouse suites (85+ tools) running 100% client-side</p>
                 </div>
               </div>
               <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 8px;">
@@ -2477,13 +3078,13 @@
                 <ul
                   style="list-style: none; padding: 0; margin: 0 0 30px 0; display: flex; flex-direction: column; gap: 12px; font-size: 13.5px; color: var(--text-main);">
                   <li style="display: flex; gap: 8px; align-items: center;"><span
-                      style="color: var(--accent-cyan);">✔</span> Access to standard free tools</li>
+                      style="color: var(--accent-cyan);">✔</span> All 49 suites &amp; 85+ tools free during launch</li>
                   <li style="display: flex; gap: 8px; align-items: center;"><span
-                      style="color: var(--accent-cyan);">✔</span> Instant sponsor pass for locked utilities</li>
+                      style="color: var(--accent-cyan);">✔</span> 100% offline PWA &amp; zero server uploads</li>
                   <li style="display: flex; gap: 8px; align-items: center;"><span
                       style="color: var(--accent-rose);">❌</span> Non-intrusive sponsor blocks shown</li>
                   <li style="display: flex; gap: 8px; align-items: center;"><span
-                      style="color: var(--accent-rose);">❌</span> Standard batch size limits</li>
+                      style="color: var(--accent-rose);">❌</span> Future PRO tier batch limits apply later</li>
                 </ul>
               </div>
               <button class="tool-btn secondary" id="plan-btn-free"
@@ -2512,7 +3113,7 @@
                   <li style="display: flex; gap: 8px; align-items: center;"><span
                       style="color: var(--accent-cyan);">✔</span> Lifetime access to all <span class="dynamic-tool-count">49+</span> tools</li>
                   <li style="display: flex; gap: 8px; align-items: center;"><span
-                      style="color: var(--accent-cyan);">✔</span> Bypass all sponsor lock screens</li>
+                      style="color: var(--accent-cyan);">✔</span> Early-bird lock-in for all future PRO features</li>
                   <li style="display: flex; gap: 8px; align-items: center;"><span
                       style="color: var(--accent-cyan);">✔</span> No monthly recurring subscription fees</li>
                   <li style="display: flex; gap: 8px; align-items: center;"><span
@@ -2553,7 +3154,7 @@
                   <li style="display: flex; gap: 8px; align-items: center;"><span
                       style="color: var(--accent-cyan);">✔</span> Full access to all <span class="dynamic-paid-tool-count">49+</span> suites (85+ tools)</li>
                   <li style="display: flex; gap: 8px; align-items: center;"><span
-                      style="color: var(--accent-cyan);">✔</span> Bypass all video ads/lock screens</li>
+                      style="color: var(--accent-cyan);">✔</span> Lock in PRO perks &amp; future priority features</li>
                   <li style="display: flex; gap: 8px; align-items: center;"><span
                       style="color: var(--accent-cyan);">✔</span> <strong>100% Ad-Free Experience</strong></li>
                   <li style="display: flex; gap: 8px; align-items: center;"><span
@@ -2601,6 +3202,57 @@
 
         <!-- PREMIUM CYBER-AESTHETIC FOOTER -->
         <footer class="app-footer">
+          <!-- COMMUNITY SPOTLIGHT & VERIFIED TRUST BAND -->
+          <div class="community-spotlight-band" id="community-spotlight-band" aria-label="Verified Listings and Community Sharing">
+            <div class="csb-proof">
+              <div class="csb-header">
+                <span class="csb-pill">Verified Directories</span>
+                <h3 class="csb-title">Openly Verified, Installable &amp; Community Supported</h3>
+              </div>
+              <div class="csb-badges">
+                <a href="https://www.producthunt.com/products/omnitool-hub" target="_blank" rel="noopener" class="csb-trust-chip" title="View OmniTool Hub on Product Hunt">
+                  <span class="csb-chip-dot ph">P</span>
+                  <span>Featured on Product Hunt</span>
+                </a>
+                <a href="https://www.producthunt.com/products/omnitool-hub/reviews/new" target="_blank" rel="noopener" class="csb-trust-chip accent" title="Leave a quick Product Hunt review">
+                  <span>⭐ Review on PH &nearr;</span>
+                </a>
+                <a href="https://www.saashub.com/omnitool-hub" target="_blank" rel="noopener" class="csb-trust-chip" title="Approved Listing on SaaSHub">
+                  <span>✓ SaaSHub Approved</span>
+                </a>
+                <a href="https://github.com/hemanth/awesome-pwa" target="_blank" rel="noopener" class="csb-trust-chip" title="Listed in awesome-pwa on GitHub">
+                  <span>📦 awesome-pwa Listed</span>
+                </a>
+                <a href="https://www.amazon.com/gp/product/B0HRJWNPDK" target="_blank" rel="noopener" class="csb-trust-chip" title="Available on Amazon Appstore">
+                  <span>📱 Amazon Appstore</span>
+                </a>
+              </div>
+              <div class="csb-perk-row">
+                <button type="button" class="csb-code-btn" onclick="app.copyText('PHLAUNCH', 'Copied PHLAUNCH — apply at checkout for 20% OFF PRO!');" title="Copy launch discount code">
+                  <span>🏷️ Launch Perk: <code>PHLAUNCH</code> (20% OFF PRO)</span>
+                </button>
+                <a href="/plans" data-spa-route="/plans" class="csb-plans-link">Explore Membership &rarr;</a>
+              </div>
+            </div>
+            <div class="csb-actions">
+              <div class="csb-actions-label">Take OmniTool Everywhere</div>
+              <div class="csb-action-buttons">
+                <button type="button" class="csb-btn primary" onclick="app.triggerPwaInstall()">
+                  <span>⚡ Install Free Offline App</span>
+                </button>
+                <button type="button" class="csb-btn" onclick="app.copySiteUrl(this)">
+                  <span>🔗 Copy URL</span>
+                </button>
+              </div>
+              <div class="csb-share-row" aria-label="Share OmniTool Hub on social platforms">
+                <span class="csb-share-hint">Share with your team:</span>
+                <a href="https://twitter.com/intent/tweet?text=OmniTool%20Hub%20%E2%80%94%2049%20privacy-first%20client-side%20dev%20%26%20PDF%20suites%20running%20100%25%20offline%20in%20your%20browser%20with%20zero%20uploads.&amp;url=https%3A%2F%2Fomnitool.worldsneed.com%2F" target="_blank" rel="noopener" class="csb-share-pill">Share on X</a>
+                <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fomnitool.worldsneed.com%2F" target="_blank" rel="noopener" class="csb-share-pill">LinkedIn</a>
+                <a href="https://www.reddit.com/submit?url=https%3A%2F%2Fomnitool.worldsneed.com%2F&amp;title=OmniTool%20Hub%20%E2%80%94%2085%2B%20100%25%20client-side%20dev%20%26%20PDF%20tools%20running%20offline%20in-browser" target="_blank" rel="noopener" class="csb-share-pill">Reddit</a>
+              </div>
+            </div>
+          </div>
+
           <!-- WORLDSNEED DIGITAL ECOSYSTEM NETWORK -->
           <div class="footer-ecosystem-band">
             <div class="feb-header">

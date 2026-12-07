@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
   <title>PDF Online Komprimieren - PDF Dateigröße Kostenlos Verringern | OmniTool Hub</title>
   <meta name="description" content="Verringern Sie die Größe Ihrer PDF-Dokumente für E-Mail-Anhänge und Web-Uploads mit intelligenter client-seitiger Optimierung direkt im Browser.">
   <meta name="keywords" content="pdf komprimieren, pdf verkleinern, pdf dateigröße reduzieren, pdf kompressor kostenlos, pdf kleiner machen">
@@ -119,7 +120,9 @@
           "name": "OmniTool Hub",
           "logo": {
             "@type": "ImageObject",
-            "url": "https://omnitool.worldsneed.com/social_media_assets/profile_avatar_icon_1080x1080.svg"
+            "url": "https://omnitool.worldsneed.com/social_media_assets/omnitool_icon_512x512.png",
+            "width": 512,
+            "height": 512
           }
         },
         "image": "https://omnitool.worldsneed.com/social_media_assets/opengraph_landscape_1200x630.png",
@@ -525,7 +528,7 @@
           <a href="/guides/fr/compress-pdf" class="lang-btn " title="Français">FR</a>
         </div>
         <a href="/guides/de/" class="nav-link-btn">← Alle Leitfäden</a>
-        <a href="/?lang=de#tool/compress-pdf" class="nav-launch-btn">🚀 Vollständige App Öffnen</a>
+        <a href="/tool/compress-pdf?lang=de" class="nav-launch-btn">🚀 Vollständige App Öffnen</a>
       </div>
     </div>
   </nav>
@@ -564,7 +567,7 @@
           <button type="button" class="toggle-tool-collapse-btn" id="toggle-tool-collapse-btn" aria-expanded="true">
             <span class="toggle-icon">▾</span> <span class="toggle-text">Werkzeug Einklappen</span>
           </button>
-          <a href="/?lang=de#tool/compress-pdf" class="live-fullscreen-link">🚀 Vollständige App Öffnen</a>
+          <a href="/tool/compress-pdf?lang=de" class="live-fullscreen-link">🚀 Vollständige App Öffnen</a>
         </div>
       </div>
       <div id="live-guide-tool-viewport" class="live-guide-tool-viewport">
@@ -604,6 +607,11 @@
           <p>Ja, sofern Sie das Passwort eingeben, um das Dokument vor der Optimierung im Speicher zu entsperren.</p>
         </div>
       </div>
+
+      <section style="margin-top: 28px; padding: 20px; border-radius: 12px; background: rgba(18, 24, 38, 0.55); border: 1px solid var(--border-color);">
+        <h2 style="margin-top: 0;">Datenschutz, Offline-Nutzung &amp; Browser-Architektur</h2>
+        <p style="margin-bottom: 0;">Alle Berechnungen, Konvertierungen und Dokumenten-Operationen laufen vollständig lokal in Ihrem Browser über moderne Web-Standards (WebAssembly, Web Crypto API und HTML5 Canvas). Keine Dateien, Passwörter, JSON-Payloads oder PDFs werden jemals an einen Server übertragen — ideal für sensible Geschäftsdaten, DSGVO-konforme Workflows und sofortige Ergebnisse ohne Wartezeit.</p>
+      </section>
     </article>
   </div>
 
@@ -616,7 +624,7 @@
       showToast(msg, type) { console.log('[' + type + '] ' + msg); },
       playSynthSound() {},
       getConfigValue(k, d) { return localStorage.getItem(k) || d; },
-      navigateToTool(id) { window.location.href = '../../index.html?lang=de#tool/' + id; },
+      navigateToTool(id) { window.location.href = (window.location.protocol === 'file:' ? '../../index.html?lang=de#tool/' + id : '/tool/' + id + '?lang=de'); },
       syncSubtab() {},
       registerTabSwitcher() {}
     };

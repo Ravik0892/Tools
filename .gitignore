@@ -58,3 +58,7 @@ scratch/
 .env
 .env.*
 .env.local
+promo_videos/*.mp4
+promo_videos/*.mov
+promo_videos/*.wav
+promo_videos/*.mp3

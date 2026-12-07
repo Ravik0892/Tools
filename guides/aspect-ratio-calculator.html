@@ -4,21 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aspect Ratio &amp; Social Media Studio Guide | 16:9, 4:3, Instagram &amp; YouTube | OmniTool Hub</title>
-  <meta name="description" content="Calculate aspect ratios, solve missing dimensions, and generate CSS aspect-ratio code with 1-click social media presets for YouTube, Instagram, and TikTok client-side.">
-  <meta name="keywords" content="Aspect Ratio Calculator, 16:9 Calculator, Social Media Dimensions, Instagram Aspect Ratio, YouTube Thumbnail Size, CSS Aspect Ratio, OmniTool Hub, client-side, zero-upload">
+  <meta name="description" content="Calculate aspect ratios, solve missing pixel dimensions, and generate responsive CSS aspect-ratio code with 1-click social media presets for YouTube, Instagram, and TikTok client-side.">
+  <meta name="keywords" content="aspect ratio calculator, 16:9 calculator, social media dimensions, instagram aspect ratio, youtube thumbnail size, css aspect-ratio, omnitool hub, client-side">
+  <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://omnitool.worldsneed.com/guides/aspect-ratio-calculator">
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Aspect Ratio &amp; Social Media Studio Guide | OmniTool Hub">
-  <meta property="og:description" content="Calculate missing dimensions, solve ratios (16:9, 4:3, 9:16), and export CSS aspect-ratio code.">
+  <meta property="og:description" content="Calculate missing dimensions, solve pixel ratios (16:9, 4:3, 9:16, 4:5), and export CSS aspect-ratio code 100% client-side.">
   <meta property="og:url" content="https://omnitool.worldsneed.com/guides/aspect-ratio-calculator">
   <meta property="og:site_name" content="OmniTool Hub">
+  <meta property="og:image" content="https://omnitool.worldsneed.com/social_media_assets/opengraph_landscape_1200x630.png">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Aspect Ratio &amp; Social Media Studio Guide | OmniTool Hub">
-  <meta name="twitter:description" content="Calculate missing dimensions, solve ratios (16:9, 4:3, 9:16), and export CSS aspect-ratio code.">
+  <meta name="twitter:description" content="Calculate missing dimensions, solve pixel ratios (16:9, 4:3, 9:16), and export CSS aspect-ratio code offline.">
+  <meta name="twitter:image" content="https://omnitool.worldsneed.com/social_media_assets/opengraph_landscape_1200x630.png">
 
   <!-- Google Analytics (GA4) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-7FG02T8BFR"></script>
@@ -35,7 +38,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=1.3.4">
+  <link rel="stylesheet" href="../style.css?v=2.1.5">
 
   <!-- JSON-LD Structured Data for Rich Search Snippets -->
   <script type="application/ld+json">
@@ -66,34 +69,89 @@
         ]
       },
       {
-        "@type": "SoftwareApplication",
-        "name": "Aspect Ratio & Social Media Studio",
-        "operatingSystem": "Any (Web Browser)",
-        "applicationCategory": "DesignApplication",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
+        "@type": "TechArticle",
+        "headline": "Aspect Ratio & Social Media Studio Guide",
+        "description": "Calculate aspect ratios, solve missing pixel dimensions, and generate CSS aspect-ratio code with 1-click social media presets client-side.",
+        "author": {
+          "@type": "Organization",
+          "name": "OmniTool Hub"
         },
-        "description": "Calculate missing dimensions, simplify pixel ratios, and generate CSS aspect-ratio code for social media platforms client-side."
+        "publisher": {
+          "@type": "Organization",
+          "name": "OmniTool Hub",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://omnitool.worldsneed.com/social_media_assets/omnitool_icon_512x512.png",
+            "width": 512,
+            "height": 512
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://omnitool.worldsneed.com/social_media_assets/opengraph_landscape_1200x630.png",
+          "width": 1200,
+          "height": 630
+        },
+        "datePublished": "2026-10-18",
+        "dateModified": "2026-12-07",
+        "mainEntityOfPage": "https://omnitool.worldsneed.com/guides/aspect-ratio-calculator"
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Calculate Aspect Ratios and Generate Responsive CSS",
+        "description": "Step-by-step instructions to simplify pixel dimensions, lock aspect ratios, and export CSS code.",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Enter Original Resolution",
+            "text": "Type your source width and height in pixels (for example 1920 by 1080) or select a social media preset."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Solve Target Width or Height",
+            "text": "Enter a new target width or height to automatically calculate the matching proportional dimension."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Inspect Visual Aspect Frame",
+            "text": "Preview orientation, decimal ratio, and total pixel area inside the interactive proportional stage."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 4,
+            "name": "Copy Responsive CSS",
+            "text": "Copy the generated modern CSS aspect-ratio rule directly into your stylesheet or component."
+          }
+        ]
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How is aspect ratio calculated?",
+            "name": "How is an aspect ratio calculated mathematically?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "An aspect ratio is calculated by dividing both the width and height by their greatest common divisor (GCD). For example, 1920 / 120 = 16 and 1080 / 120 = 9, yielding 16:9."
+              "text": "An aspect ratio is calculated by dividing both width and height by their Greatest Common Divisor (GCD). For example, 1920 / 120 = 16 and 1080 / 120 = 9, giving a simplified ratio of 16:9."
             }
           },
           {
             "@type": "Question",
-            "name": "What is the best aspect ratio for Instagram?",
+            "name": "What is the best aspect ratio for Instagram and TikTok?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "For Instagram feed posts, 4:5 portrait (1080x1350 px) occupies the most vertical mobile screen space and generates higher engagement than 1:1 square. For Instagram Stories and Reels, 9:16 vertical (1080x1920 px) is standard."
+              "text": "For Instagram feed posts, 4:5 portrait (1080x1350 px) maximizes vertical screen space. For Instagram Reels, Stories, TikTok, and YouTube Shorts, 9:16 vertical (1080x1920 px) is the recommended standard."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does CSS aspect-ratio prevent Cumulative Layout Shift (CLS)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Declaring aspect-ratio: 16 / 9; on responsive containers reserves exact vertical height before images or video frames finish loading, eliminating layout jumps for Core Web Vitals."
             }
           }
         ]
@@ -120,7 +178,7 @@
 
     body {
       background-color: var(--bg-app);
-      background-image: 
+      background-image:
         radial-gradient(circle at 15% 15%, rgba(0, 242, 254, 0.06) 0%, transparent 40%),
         radial-gradient(circle at 85% 85%, rgba(16, 185, 129, 0.06) 0%, transparent 40%);
       color: var(--text-main);
@@ -137,6 +195,7 @@
       width: 100%;
       background: rgba(7, 9, 14, 0.85);
       backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border-color);
       position: sticky;
       top: 0;
@@ -162,30 +221,26 @@
       color: var(--text-main);
       font-weight: 800;
       font-size: 16px;
+      flex-shrink: 0;
     }
 
-    .nav-brand svg { width: 22px; height: 22px; color: var(--accent-cyan); }
-
-    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .nav-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 
     .nav-link-btn {
       color: var(--text-muted);
       text-decoration: none;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 6px;
+      padding: 6px 14px;
+      border-radius: 8px;
       border: 1px solid var(--border-color);
-      transition: all 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      transition: all 0.2s;
     }
 
     .nav-link-btn:hover {
-      color: var(--accent-cyan);
-      border-color: rgba(0, 242, 254, 0.3);
-      background: rgba(0, 242, 254, 0.04);
+      color: var(--text-main);
+      border-color: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.04);
     }
 
     .nav-launch-btn {
@@ -194,24 +249,22 @@
       text-decoration: none;
       font-size: 13px;
       font-weight: 800;
-      padding: 7px 16px;
-      border-radius: 6px;
-      transition: all 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      padding: 7px 18px;
+      border-radius: 8px;
+      box-shadow: 0 4px 14px rgba(0, 242, 254, 0.25);
+      transition: all 0.2s;
     }
 
     .nav-launch-btn:hover {
       transform: translateY(-1px);
-      box-shadow: 0 4px 14px rgba(0, 242, 254, 0.4);
+      box-shadow: 0 6px 20px rgba(0, 242, 254, 0.35);
     }
 
     .breadcrumbs-wrap {
-      width: 100%;
       max-width: 1240px;
+      width: 100%;
       margin: 20px auto 0 auto;
-      padding: 0 20px;
+      padding: 0 24px;
     }
 
     .breadcrumbs {
@@ -225,47 +278,155 @@
 
     .breadcrumbs a { color: var(--text-muted); text-decoration: none; }
     .breadcrumbs a:hover { color: var(--accent-cyan); }
+    .breadcrumbs .current { color: var(--text-main); font-weight: 600; }
 
-    .article-wrap {
-      max-width: 900px;
-      margin: 30px auto 0 auto;
-      padding: 0 20px;
+    .container {
+      max-width: 1240px;
       width: 100%;
+      margin: 24px auto 0 auto;
+      padding: 0 24px;
+      flex: 1;
     }
 
-    article h1 {
+    header {
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+      text-align: center;
+    }
+
+    .category-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 242, 254, 0.08);
+      border: 1px solid rgba(0, 242, 254, 0.25);
+      color: var(--accent-cyan);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
       font-size: 32px;
       font-weight: 800;
-      line-height: 1.25;
-      margin-bottom: 14px;
-      background: linear-gradient(135deg, #fff 40%, var(--accent-cyan) 100%);
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-emerald));
       -webkit-background-clip: text;
+      background-clip: text;
       -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+      letter-spacing: -0.5px;
+      line-height: 1.25;
     }
 
-    .article-meta {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 28px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border-color);
+    .meta {
       font-size: 13px;
       color: var(--text-muted);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .meta-tag {
+      background: rgba(255, 255, 255, 0.04);
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border-color);
+    }
+
+    .live-tool-embed-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 48px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .live-tool-embed-header {
+      padding: 14px 20px;
+      background: rgba(10, 14, 23, 0.95);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .live-status-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 8px var(--accent-emerald);
+      display: inline-block;
+    }
+
+    .live-tool-quick-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .live-fullscreen-link {
+      color: var(--accent-cyan);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .live-guide-tool-viewport {
+      padding: 20px;
+      position: relative;
+      max-height: 600px;
+      overflow-y: auto;
+      background: rgba(8, 12, 20, 0.4);
+    }
+
+    .live-guide-tool-viewport .tool-guide-card,
+    .live-guide-tool-viewport .split-view-resizer,
+    .live-guide-tool-viewport .tool-panel-ad {
+      display: none !important;
+    }
+
+    .skip-to-guide-link, .toggle-tool-collapse-btn {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-color);
+      padding: 5px 12px;
+      border-radius: 6px;
+      text-decoration: none;
+      cursor: pointer;
     }
 
     article h2 {
       font-size: 22px;
       font-weight: 700;
-      margin-top: 36px;
+      margin-top: 40px;
       margin-bottom: 16px;
       color: var(--text-main);
       border-left: 3px solid var(--accent-cyan);
       padding-left: 12px;
     }
 
-    article p { margin-bottom: 18px; color: var(--text-muted); font-size: 15.5px; line-height: 1.7; }
-
+    article p { font-size: 15px; color: var(--text-muted); line-height: 1.7; margin-bottom: 16px; }
     article ul, article ol { margin-bottom: 18px; padding-left: 24px; color: var(--text-muted); font-size: 15px; }
     article li { margin-bottom: 8px; }
 
@@ -274,7 +435,7 @@
       border: 1px solid var(--border-color);
       border-radius: 10px;
       padding: 20px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .tab-title {
@@ -297,121 +458,403 @@
       font-weight: 800;
     }
 
-    .cta-container {
-      text-align: center;
-      margin-top: 40px;
-      padding: 32px 24px;
-      background: rgba(0, 0, 0, 0.35);
-      border-radius: 12px;
+    .specs-table-wrap {
+      overflow-x: auto;
+      margin: 20px 0 32px 0;
       border: 1px solid var(--border-color);
+      border-radius: 12px;
+      background: rgba(10, 14, 23, 0.65);
     }
 
-    .cta-btn {
-      display: inline-block;
+    .specs-table { width: 100%; border-collapse: collapse; text-align: left; }
+    .specs-table th {
+      padding: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--accent-cyan);
+      border-bottom: 1px solid var(--border-color);
+      background: rgba(0, 242, 254, 0.04);
+    }
+    .specs-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .info-box {
+      background: rgba(0, 242, 254, 0.06);
+      border: 1px solid rgba(0, 242, 254, 0.25);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 26px 0;
+      font-size: 14.5px;
+      color: var(--text-muted);
+    }
+
+    .bottom-cta-banner {
+      margin-top: 50px;
+      padding: 36px 30px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(0, 242, 254, 0.08), rgba(16, 185, 129, 0.08));
+      border: 1px solid rgba(0, 242, 254, 0.2);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .bottom-cta-btn {
       background: linear-gradient(135deg, var(--accent-cyan), var(--accent-emerald));
       color: #000;
       font-weight: 800;
-      font-size: 16px;
+      font-size: 15px;
+      padding: 12px 28px;
+      border-radius: 10px;
       text-decoration: none;
-      padding: 14px 32px;
-      border-radius: 8px;
-      box-shadow: 0 4px 18px rgba(0, 242, 254, 0.35);
-      transition: all 0.2s ease;
+      box-shadow: 0 8px 24px rgba(0, 242, 254, 0.3);
     }
 
-    .cta-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 24px rgba(0, 242, 254, 0.55);
+    .related-section { margin-top: 56px; }
+    .related-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      font-size: 18px;
+      font-weight: 800;
     }
+    .related-heading a { color: var(--accent-cyan); text-decoration: none; font-size: 14px; }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .related-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 18px;
+      text-decoration: none;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .related-badge { font-size: 11px; color: var(--accent-cyan); font-weight: 700; text-transform: uppercase; margin-bottom: 6px; }
+    .related-title { font-size: 15px; font-weight: 700; }
+    .related-read { font-size: 13px; color: var(--accent-cyan); font-weight: 600; }
+
+    footer.hub-footer {
+      max-width: 1240px;
+      margin: 60px auto 0 auto;
+      padding-top: 30px;
+      border-top: 1px solid var(--border-color);
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      width: 100%;
+    }
+    footer.hub-footer a { color: var(--text-muted); text-decoration: none; margin: 0 10px; }
+    footer.hub-footer a:hover { color: var(--accent-cyan); }
   </style>
 </head>
 <body>
 
-  <header class="top-nav">
+  <nav class="top-nav">
     <div class="top-nav-inner">
       <a href="/" class="nav-brand">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-          <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-          <line x1="8" y1="21" x2="16" y2="21"></line>
-          <line x1="12" y1="17" x2="12" y2="21"></line>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="22" height="22">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 21L14.907 18M21 3L13.882 10.118M3 21L10.118 13.882M10.118 10.118L13.882 13.882M10.118 10.118L3 3M13.882 10.118L21 21" />
         </svg>
         <span>OmniTool Hub</span>
       </a>
-
       <div class="nav-actions">
-        <a href="/guides/" class="nav-link-btn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="15 18 9 12 15 6"></polyline></svg>
-          <span>All Guides</span>
-        </a>
-        <a href="/tool/aspect-ratio-calculator" class="nav-launch-btn">
-          <span>Launch Ratio Studio</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-        </a>
+        <a href="/guides/" class="nav-link-btn">📚 All 97 Guides</a>
+        <a href="/tool/aspect-ratio-calculator" class="nav-launch-btn">🚀 Open Ratio Studio</a>
       </div>
     </div>
-  </header>
+  </nav>
 
   <div class="breadcrumbs-wrap">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="/">Home</a>
+      <a href="/">🏠 Home</a>
       <span>/</span>
-      <a href="/guides/">Guides</a>
+      <a href="/guides/">Guides Hub</a>
       <span>/</span>
-      <span style="color: var(--text-main);">Aspect Ratio &amp; Social Media Studio</span>
+      <span class="current">Aspect Ratio &amp; Social Media Studio Guide</span>
     </nav>
   </div>
 
-  <main class="article-wrap">
-    <article>
+  <main class="container">
+    <header>
+      <div class="category-pill">Design &amp; Media Studio</div>
       <h1>Aspect Ratio &amp; Social Media Studio Guide</h1>
-      
-      <div class="article-meta">
-        <span>⚡ 100% Client-Side Privacy</span>
-        <span>•</span>
-        <span>Interactive Canvas Visualizer</span>
-        <span>•</span>
-        <span>Updated for 2026</span>
+      <div class="meta">
+        <span class="meta-tag">📅 Updated Dec 2026</span>
+        <span class="meta-tag">🔒 100% Offline Client-Side</span>
+        <span class="meta-tag">⚡ Zero Server Uploads</span>
       </div>
+    </header>
 
+    <section class="live-tool-embed-card">
+      <div class="live-tool-embed-header">
+        <div class="live-status-indicator">
+          <span class="pulse-dot"></span>
+          <span><strong>Live In-Browser Tool</strong> — 100% Private, Zero Server Uploads</span>
+        </div>
+        <div class="live-tool-quick-links">
+          <a href="#guide-article" class="skip-to-guide-link">📖 Skip to Guide &darr;</a>
+          <button type="button" class="toggle-tool-collapse-btn" id="toggle-tool-collapse-btn" aria-expanded="true">
+            <span class="toggle-icon">▾</span> <span class="toggle-text">Collapse Tool</span>
+          </button>
+          <a href="/tool/aspect-ratio-calculator" class="live-fullscreen-link">🚀 Open Fullscreen in Main Suite</a>
+        </div>
+      </div>
+      <div id="tool-viewport" class="live-guide-tool-viewport">
+        <div class="guide-tool-loading">
+          <div class="guide-tool-spinner"></div>
+          <span>Loading Aspect Ratio &amp; Social Media Studio...</span>
+        </div>
+      </div>
+    </section>
+
+    <article id="guide-article">
       <p>
-        The <strong>Aspect Ratio &amp; Social Media Studio</strong> is an indispensable tool for designers, video editors, and frontend developers. It calculates missing pixel dimensions, reduces resolutions to simplified mathematical ratios, and generates responsive CSS code with 1-click social media presets.
+        Whether you are exporting responsive web hero banners, preparing 4K YouTube thumbnails, or sizing Reels and Stories for Instagram and TikTok, maintaining exact image proportions prevents awkward cropping and layout shift. The <strong>Aspect Ratio &amp; Social Media Studio</strong> computes simplified ratios using the Greatest Common Divisor (GCD), solves missing pixel dimensions in real time, and generates copy-ready CSS <code>aspect-ratio</code> snippets entirely in your browser.
       </p>
 
-      <h2>Core Functions</h2>
+      <h2>Core Engines &amp; Designer Workflows</h2>
 
       <div class="tab-section">
         <div class="tab-title">
-          <span>1. Dimension Solver</span>
+          <span>1. Bidirectional Dimension Solver</span>
           <span class="tab-badge">Proportions</span>
         </div>
         <p>
-          Enter your base ratio (e.g., 16:9 or 1920×1080) and calculate target dimensions automatically. If you change target width (W2), the tool instantly solves the proportional height (H2), and vice versa.
+          Enter any reference resolution such as <code>1920 × 1080</code> or <code>4096 × 2160</code>. As you update a target width (<code>W2</code>), the calculator instantaneously resolves the exact proportional height (<code>H2</code>) rounded cleanly to integers while preserving your decimal ratio and orientation badge.
         </p>
       </div>
 
       <div class="tab-section">
         <div class="tab-title">
-          <span>2. Social Media Resolution Hub</span>
-          <span class="tab-badge">Presets</span>
+          <span>2. Social Media Resolution Presets</span>
+          <span class="tab-badge">1-Click Presets</span>
         </div>
         <p>
-          Instant 1-click dimension injection for major social media platforms:
+          Eliminate guesswork across modern publishing channels with verified pixel presets:
         </p>
         <ul>
-          <li><strong>YouTube:</strong> 1280×720 Thumbnails, 2560×1440 Banners, 1080×1920 Shorts.</li>
-          <li><strong>Instagram:</strong> 1080×1080 Square, 1080×1350 Portrait Feed, 1080×1920 Reels.</li>
-          <li><strong>TikTok:</strong> 1080×1920 Fullscreen Vertical Video.</li>
-          <li><strong>Twitter/X:</strong> 1200×675 In-Stream Photos, 1500×500 Profile Header.</li>
+          <li><strong>YouTube:</strong> 1280×720 (16:9 Thumbnails), 2560×1440 (Channel Banner), 1080×1920 (9:16 Shorts).</li>
+          <li><strong>Instagram:</strong> 1080×1080 (1:1 Square), 1080×1350 (4:5 Portrait Feed), 1080×1920 (9:16 Stories &amp; Reels).</li>
+          <li><strong>TikTok &amp; Vertical Video:</strong> 1080×1920 (9:16 Fullscreen HD).</li>
+          <li><strong>X (Twitter) &amp; Open Graph:</strong> 1200×630 (Open Graph Link Card), 1200×675 (16:9 In-Stream), 1500×500 (3:1 Profile Header).</li>
         </ul>
       </div>
 
-      <div class="cta-container">
-        <h3 style="font-size: 20px; font-weight: 800; margin-bottom: 8px;">Calculate Ratios &amp; Dimensions Now</h3>
-        <p style="margin-bottom: 20px;">Launch the Aspect Ratio Studio in your browser — zero tracking and instant results.</p>
-        <a href="/tool/aspect-ratio-calculator" class="cta-btn">Open Aspect Ratio Studio</a>
+      <div class="tab-section">
+        <div class="tab-title">
+          <span>3. Responsive CSS &amp; Core Web Vitals Exporter</span>
+          <span class="tab-badge">CSS Code</span>
+        </div>
+        <p>
+          Generate modern <code>aspect-ratio</code> CSS rules with <code>object-fit: cover</code> defaults so responsive media containers reserve exact vertical space before images load, improving Cumulative Layout Shift (CLS) scores in Google Search Console.
+        </p>
       </div>
+
+      <h2>Standard Aspect Ratio Quick-Reference Table</h2>
+      <div class="specs-table-wrap">
+        <table class="specs-table">
+          <thead>
+            <tr>
+              <th>Ratio</th>
+              <th>Common Pixel Dimensions</th>
+              <th>Decimal</th>
+              <th>Primary Use Case</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="font-weight:700;color:var(--text-main);font-family:var(--font-mono);">16:9</td>
+              <td style="font-family:var(--font-mono);color:var(--accent-cyan);">1920×1080, 1280×720, 3840×2160</td>
+              <td style="font-family:var(--font-mono);">1.778</td>
+              <td>Widescreen HD/4K Video, YouTube, Presentations</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700;color:var(--text-main);font-family:var(--font-mono);">9:16</td>
+              <td style="font-family:var(--font-mono);color:var(--accent-cyan);">1080×1920, 720×1280</td>
+              <td style="font-family:var(--font-mono);">0.563</td>
+              <td>TikTok, Instagram Reels, YouTube Shorts, Stories</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700;color:var(--text-main);font-family:var(--font-mono);">4:5</td>
+              <td style="font-family:var(--font-mono);color:var(--accent-cyan);">1080×1350, 864×1080</td>
+              <td style="font-family:var(--font-mono);">0.800</td>
+              <td>Instagram &amp; LinkedIn High-Engagement Portrait Feed</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700;color:var(--text-main);font-family:var(--font-mono);">1:1</td>
+              <td style="font-family:var(--font-mono);color:var(--accent-cyan);">1080×1080, 512×512</td>
+              <td style="font-family:var(--font-mono);">1.000</td>
+              <td>Avatars, App Icons, Square Carousel Posts</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700;color:var(--text-main);font-family:var(--font-mono);">21:9</td>
+              <td style="font-family:var(--font-mono);color:var(--accent-cyan);">2560×1080, 3440×1440</td>
+              <td style="font-family:var(--font-mono);">2.370</td>
+              <td>Ultrawide Monitors &amp; Cinematic Film Crops</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Implementation Reference: GCD &amp; CSS Aspect-Ratio</h2>
+      <pre style="background: rgba(10, 14, 23, 0.95); border: 1px solid var(--border-color); border-radius: 8px; padding: 16px; overflow-x: auto; font-family: var(--font-mono); font-size: 13px; color: #a5f3fc; line-height: 1.5; margin-bottom: 24px;"><code>// Simplify any width/height resolution via Euclid's GCD algorithm
+function simplifyRatio(width, height) {
+  const gcd = (a, b) => (b === 0 ? a : gcd(b, a % b));
+  const divisor = gcd(width, height);
+  return `${width / divisor}:${height / divisor}`;
+}
+
+/* Modern CSS Container Preventing Cumulative Layout Shift */
+.responsive-media-card {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}</code></pre>
+
+      <div class="info-box">
+        <strong>💡 Pro-Tip for Core Web Vitals &amp; SEO:</strong>
+        Always combine explicit HTML <code>width</code> and <code>height</code> attributes with CSS <code>aspect-ratio</code> on responsive media containers. Search engines reward zero-CLS pages with stronger page experience signals.
+      </div>
+
+      <h2>Step-by-Step Usage Guide</h2>
+      <ol>
+        <li>Enter your original width and height in pixels in the interactive calculator above, or pick a social preset.</li>
+        <li>Type a target width or target height to solve the missing dimension automatically.</li>
+        <li>Inspect the live visual bounding stage to compare landscape, square, or vertical framing.</li>
+        <li>Copy the generated CSS <code>aspect-ratio</code> rule with one click and paste it into your project.</li>
+      </ol>
+
+      <h2>Frequently Asked Questions (FAQ)</h2>
+      <div class="faq-accordion">
+        <div class="faq-item" style="margin-bottom: 16px; border: 1px solid var(--border-color); border-radius: 10px; padding: 18px 20px; background: rgba(255, 255, 255, 0.02);">
+          <h3 style="font-size: 16px; font-weight: 700; color: var(--accent-cyan); margin-bottom: 8px;">How is an aspect ratio calculated mathematically?</h3>
+          <p style="font-size: 14px; color: var(--text-muted); margin: 0;">Divide both pixel dimensions by their Greatest Common Divisor (GCD). For 1920×1080, the GCD is 120, yielding 16:9.</p>
+        </div>
+        <div class="faq-item" style="margin-bottom: 16px; border: 1px solid var(--border-color); border-radius: 10px; padding: 18px 20px; background: rgba(255, 255, 255, 0.02);">
+          <h3 style="font-size: 16px; font-weight: 700; color: var(--accent-cyan); margin-bottom: 8px;">What is the best aspect ratio for Instagram and TikTok?</h3>
+          <p style="font-size: 14px; color: var(--text-muted); margin: 0;">Use 4:5 (1080×1350 px) for Instagram feed photos and 9:16 (1080×1920 px) for Reels, Stories, and TikTok.</p>
+        </div>
+        <div class="faq-item" style="margin-bottom: 16px; border: 1px solid var(--border-color); border-radius: 10px; padding: 18px 20px; background: rgba(255, 255, 255, 0.02);">
+          <h3 style="font-size: 16px; font-weight: 700; color: var(--accent-cyan); margin-bottom: 8px;">How does CSS aspect-ratio prevent Cumulative Layout Shift (CLS)?</h3>
+          <p style="font-size: 14px; color: var(--text-muted); margin: 0;">Declaring <code>aspect-ratio</code> tells the browser the exact box dimensions before image or video frames finish downloading.</p>
+        </div>
+      </div>
+
+      <div class="bottom-cta-banner">
+        <h3 style="font-size: 22px; font-weight: 800; color: var(--text-main);">Calculate Ratios &amp; Social Dimensions Fullscreen</h3>
+        <p style="font-size: 14.5px; color: var(--text-muted); max-width: 600px; margin: 0;">
+          Open Aspect Ratio &amp; Social Media Studio in the main OmniTool Hub workspace — 100% client-side, offline-ready, and completely free.
+        </p>
+        <a href="/tool/aspect-ratio-calculator" class="bottom-cta-btn">⚡ Launch Aspect Ratio Studio Now</a>
+      </div>
+
+      <section class="related-section">
+        <div class="related-heading">
+          <span>Explore Related Guides</span>
+          <a href="/guides/">View All 97 Guides &rarr;</a>
+        </div>
+        <div class="related-grid">
+          <a href="/guides/image-converter" class="related-card">
+            <div>
+              <div class="related-badge">🖼️ Images</div>
+              <div class="related-title">Image Optimizer &amp; Converter</div>
+            </div>
+            <div class="related-read">Read Guide &rarr;</div>
+          </a>
+          <a href="/guides/css-studio" class="related-card">
+            <div>
+              <div class="related-badge">🎨 CSS Studio</div>
+              <div class="related-title">CSS Gradient, Shadow &amp; Glass Studio</div>
+            </div>
+            <div class="related-read">Read Guide &rarr;</div>
+          </a>
+          <a href="/guides/screenshot-capture" class="related-card">
+            <div>
+              <div class="related-badge">📸 Captures</div>
+              <div class="related-title">Browser Screenshot &amp; Mockup Studio</div>
+            </div>
+            <div class="related-read">Read Guide &rarr;</div>
+          </a>
+          <a href="/guides/favicon-generator" class="related-card">
+            <div>
+              <div class="related-badge">🧩 Icons</div>
+              <div class="related-title">Favicon &amp; PWA App Icon Suite</div>
+            </div>
+            <div class="related-read">Read Guide &rarr;</div>
+          </a>
+        </div>
+      </section>
     </article>
   </main>
 
+  <footer class="hub-footer">
+    <p>&copy; 2026 OmniTool Hub. All operations run 100% locally in your browser.</p>
+    <p style="margin-top: 8px;">
+      <a href="/">Home</a> &bull;
+      <a href="/guides/">Guides Hub</a> &bull;
+      <a href="/privacy">Privacy Policy</a> &bull;
+      <a href="/terms">Terms of Service</a> &bull;
+      <a href="/about">About</a> &bull;
+      <a href="https://github.com/Ravik0892/Tools" target="_blank" rel="noopener">GitHub</a>
+    </p>
+  </footer>
+
+  <script type="module">
+    const guideApp = {
+      showToast(msg, type) { console.log('[' + type + '] ' + msg); },
+      playSynthSound() {},
+      getConfigValue(k, d) { return localStorage.getItem(k) || d; },
+      navigateToTool(id) { window.location.href = (window.location.protocol === 'file:' ? '../index.html#tool/' : '/tool/') + id; }
+    };
+    try {
+      const module = await import('../tools/aspect-ratio-calculator.js');
+      const toolInstance = module.default;
+      const viewport = document.getElementById('tool-viewport');
+      if (toolInstance && typeof toolInstance.renderUI === 'function' && viewport) {
+        viewport.innerHTML = toolInstance.renderUI();
+        if (typeof toolInstance.init === 'function') {
+          await toolInstance.init(guideApp);
+        }
+      }
+    } catch (err) {
+      console.warn('[OmniTool Guide] Live tool initialization notice:', err);
+    }
+    const toggleBtn = document.getElementById('toggle-tool-collapse-btn');
+    const viewport = document.getElementById('tool-viewport');
+    if (toggleBtn && viewport) {
+      toggleBtn.addEventListener('click', () => {
+        const isCollapsed = viewport.style.display === 'none';
+        viewport.style.display = isCollapsed ? 'block' : 'none';
+        toggleBtn.setAttribute('aria-expanded', isCollapsed ? 'true' : 'false');
+        const label = toggleBtn.querySelector('.toggle-text');
+        if (label) label.textContent = isCollapsed ? 'Collapse Tool' : 'Expand Tool';
+      });
+    }
+  </script>
+  <script>
+    if (window.location.protocol.startsWith('http') && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+      const cfScript = document.createElement('script');
+      cfScript.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+      cfScript.setAttribute('data-cf-beacon', '{"token": "04e4415908c74ea3b38523f900e7a225"}');
+      cfScript.defer = true;
+      document.body.appendChild(cfScript);
+    }
+  </script>
 </body>
 </html>

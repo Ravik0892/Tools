@@ -60,13 +60,13 @@ assert(esCompress.includes('href="/guides/pt/compress-pdf"'), "es/compress-pdf.h
 assert(esCompress.includes('href="/guides/de/compress-pdf"'), "es/compress-pdf.html links cleanly to /guides/de/compress-pdf");
 assert(esCompress.includes('href="/guides/fr/compress-pdf"'), "es/compress-pdf.html links cleanly to /guides/fr/compress-pdf");
 assert(esCompress.includes('href="/guides/compress-pdf"'), "es/compress-pdf.html links cleanly to /guides/compress-pdf");
-assert(esCompress.includes('href="/?lang=es#tool/compress-pdf"'), "es/compress-pdf.html passes ?lang=es to launch tool in main suite");
+assert(esCompress.includes('href="/tool/compress-pdf?lang=es"'), "es/compress-pdf.html passes ?lang=es to launch clean tool URL in main suite");
 
 assert(ptCompress.includes('href="/guides/es/compress-pdf"'), "pt/compress-pdf.html links cleanly to /guides/es/compress-pdf");
 assert(ptCompress.includes('href="/guides/de/compress-pdf"'), "pt/compress-pdf.html links cleanly to /guides/de/compress-pdf");
 assert(ptCompress.includes('href="/guides/fr/compress-pdf"'), "pt/compress-pdf.html links cleanly to /guides/fr/compress-pdf");
 assert(ptCompress.includes('href="/guides/compress-pdf"'), "pt/compress-pdf.html links cleanly to /guides/compress-pdf");
-assert(ptCompress.includes('href="/?lang=pt#tool/compress-pdf"'), "pt/compress-pdf.html passes ?lang=pt to launch tool in main suite");
+assert(ptCompress.includes('href="/tool/compress-pdf?lang=pt"'), "pt/compress-pdf.html passes ?lang=pt to launch clean tool URL in main suite");
 
 // 2. Vercel & Cloudflare Rewrites
 console.log("\n2. Inspecting Vercel & Cloudflare Rewrites Configuration (vercel.json, _redirects, _headers)...");

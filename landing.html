@@ -81,6 +81,10 @@
         "@type": "SoftwareApplication",
         "name": "OmniTool Hub",
         "url": "https://omnitool.worldsneed.com/",
+        "mainEntityOfPage": "https://omnitool.worldsneed.com/landing",
+        "isAccessibleForFree": true,
+        "softwareVersion": "2.2",
+        "screenshot": "https://omnitool.worldsneed.com/social_media_assets/opengraph_landscape_1200x630.png",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "All (Web Browser, PWA, Windows, macOS, Linux, Android, iOS)",
         "offers": {
@@ -92,7 +96,13 @@
         "author": {
           "@type": "Organization",
           "name": "WorldsNeed",
-          "url": "https://worldsneed.com"
+          "url": "https://worldsneed.com",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://omnitool.worldsneed.com/social_media_assets/omnitool_icon_512x512.png",
+            "width": 512,
+            "height": 512
+          }
         }
       },
       {
@@ -2066,7 +2076,7 @@
               <span>Input Data (Edit or Type)</span>
               <span id="sandbox-input-meta">utf-8</span>
             </div>
-            <textarea id="sandbox-input-box" class="sandbox-input" placeholder="Type text, json or code here...">{ "name": "OmniTool Hub", "privacy": "100% In-Browser", "suites_count": 47, "tools_count": "70+", "offline": true }</textarea>
+            <textarea id="sandbox-input-box" class="sandbox-input" placeholder="Type text, json or code here...">{ "name": "OmniTool Hub", "privacy": "100% In-Browser", "suites_count": 49, "tools_count": "85+", "offline": true }</textarea>
           </div>
 
           <div class="sandbox-pane">
@@ -2198,7 +2208,7 @@
           <p class="feature-desc">
             Stack multiple data operations in series. The output of one stage feeds directly into the next (e.g. <em>Raw Log &rarr; Base64 Decode &rarr; JSON Prettify &rarr; Regex Extract &rarr; Uppercase</em>).
           </p>
-          <a href="/#tool/pipeline-builder" class="feature-link">
+          <a href="/tool/pipeline-builder" class="feature-link">
             <span>Launch Pipeline Studio &rarr;</span>
           </a>
         </div>
@@ -2210,7 +2220,7 @@
           <p class="feature-desc">
             Generate customized art QR codes with radial/linear color gradients, bespoke eye styles, and centered branding logos. Includes a high-speed webcam &amp; barcode scanner.
           </p>
-          <a href="/#tool/qr-studio" class="feature-link">
+          <a href="/tool/qr-studio" class="feature-link">
             <span>Launch QR Studio &rarr;</span>
           </a>
         </div>
@@ -2222,7 +2232,7 @@
           <p class="feature-desc">
             Generate SHA-256/512 hashes, encrypt/decrypt text with symmetric AES-256 GCM, and create asymmetric RSA 4096-bit public/private keypairs utilizing Web Crypto API.
           </p>
-          <a href="/#tool/crypto-suite" class="feature-link">
+          <a href="/tool/crypto-suite" class="feature-link">
             <span>Launch Crypto Suite &rarr;</span>
           </a>
         </div>
@@ -2234,7 +2244,7 @@
           <p class="feature-desc">
             Merge multiple documents, split pages, redact PII, add watermarks, and e-sign contracts locally with zero risk of sensitive legal documents being stored on cloud servers.
           </p>
-          <a href="/#tool/pdf-utilities" class="feature-link">
+          <a href="/tool/pdf-utilities" class="feature-link">
             <span>Launch PDF Studio &rarr;</span>
           </a>
         </div>
@@ -2246,7 +2256,7 @@
           <p class="feature-desc">
             Design relational database schemas with names, emails, addresses, dates, and realistic UUIDs. Export up to 50,000 rows to CSV or JSON in seconds client-side.
           </p>
-          <a href="/#tool/mock-data-generator" class="feature-link">
+          <a href="/tool/mock-data-generator" class="feature-link">
             <span>Launch Mock Data Studio &rarr;</span>
           </a>
         </div>
@@ -2258,7 +2268,7 @@
           <p class="feature-desc">
             Visual crawl directive generator with built-in protection against automated AI scrapers (GPTBot, CCBot, ClaudeBot, Bytespider) with real-time syntax checking.
           </p>
-          <a href="/#tool/robots-generator" class="feature-link">
+          <a href="/tool/robots-generator" class="feature-link">
             <span>Launch Robots Studio &rarr;</span>
           </a>
         </div>
@@ -2456,7 +2466,7 @@
 
       <div class="tools-directory-grid" id="tools-grid">
         <!-- 1. Pipeline Builder (dev) -->
-        <a href="/#tool/pipeline-builder" class="tool-dir-card" data-cat="dev" data-name="smart chain pipeline builder data text stream sequence transform">
+        <a href="/tool/pipeline-builder" class="tool-dir-card" data-cat="dev" data-name="smart chain pipeline builder data text stream sequence transform">
           <div class="tool-top-row">
             <span class="tool-dir-icon">⚡</span>
             <span class="tool-badge-pro">PRO FEATURE</span>
@@ -2466,7 +2476,7 @@
         </a>
 
         <!-- 2. Data Formatter Suite (dev) -->
-        <a href="/#tool/json-formatter" class="tool-dir-card" data-cat="dev" data-name="json formatter validator beautifier minify sql yaml csv">
+        <a href="/tool/json-formatter" class="tool-dir-card" data-cat="dev" data-name="json formatter validator beautifier minify sql yaml csv">
           <div class="tool-top-row">
             <span class="tool-dir-icon">📜</span>
             <span class="tool-badge-free">100% FREE</span>
@@ -2476,7 +2486,7 @@
         </a>
 
         <!-- 3. JWT Decoder (crypto) -->
-        <a href="/#tool/jwt-decoder" class="tool-dir-card" data-cat="crypto" data-name="jwt decoder debugger claims header signature exp token">
+        <a href="/tool/jwt-decoder" class="tool-dir-card" data-cat="crypto" data-name="jwt decoder debugger claims header signature exp token">
           <div class="tool-top-row">
             <span class="tool-dir-icon">🔍</span>
             <span class="tool-badge-free">100% FREE</span>
@@ -2486,7 +2496,7 @@
         </a>
 
         <!-- 4. Cryptography Suite (crypto) -->
-        <a href="/#tool/crypto-suite" class="tool-dir-card" data-cat="crypto" data-name="cryptography suite hash sha256 md5 aes rsa keygen encrypt decrypt">
+        <a href="/tool/crypto-suite" class="tool-dir-card" data-cat="crypto" data-name="cryptography suite hash sha256 md5 aes rsa keygen encrypt decrypt">
           <div class="tool-top-row">
             <span class="tool-dir-icon">🔐</span>
             <span class="tool-badge-pro">PRO SUITE</span>
@@ -2496,7 +2506,7 @@
         </a>
 
         <!-- 5. Dynamic QR Studio (dev) -->
-        <a href="/#tool/qr-studio" class="tool-dir-card" data-cat="dev" data-name="qr code generator scanner barcode camera webcam gradient logo">
+        <a href="/tool/qr-studio" class="tool-dir-card" data-cat="dev" data-name="qr code generator scanner barcode camera webcam gradient logo">
           <div class="tool-top-row">
             <span class="tool-dir-icon">🎨</span>
             <span class="tool-badge-pro">PRO STUDIO</span>
@@ -2506,7 +2516,7 @@
         </a>
 
         <!-- 6. Mock Data Generator (dev) -->
-        <a href="/#tool/mock-data-generator" class="tool-dir-card" data-cat="dev" data-name="mock data generator schema csv json bulk faker database">
+        <a href="/tool/mock-data-generator" class="tool-dir-card" data-cat="dev" data-name="mock data generator schema csv json bulk faker database">
           <div class="tool-top-row">
             <span class="tool-dir-icon">🎲</span>
             <span class="tool-badge-pro">PRO FEATURE</span>
@@ -2516,7 +2526,7 @@
         </a>
 
         <!-- 7. Code Playground (dev) -->
-        <a href="/#tool/code-playground" class="tool-dir-card" data-cat="dev" data-name="html css js code playground live sandbox debugger console">
+        <a href="/tool/code-playground" class="tool-dir-card" data-cat="dev" data-name="html css js code playground live sandbox debugger console">
           <div class="tool-top-row">
             <span class="tool-dir-icon">💻</span>
             <span class="tool-badge-free">100% FREE</span>
@@ -2526,7 +2536,7 @@
         </a>
 
         <!-- 8. cURL Converter (dev) -->
-        <a href="/#tool/curl-converter" class="tool-dir-card" data-cat="dev" data-name="curl converter fetch axios python requests go http code">
+        <a href="/tool/curl-converter" class="tool-dir-card" data-cat="dev" data-name="curl converter fetch axios python requests go http code">
           <div class="tool-top-row">
             <span class="tool-dir-icon">🌐</span>
             <span class="tool-badge-free">100% FREE</span>
@@ -2536,7 +2546,7 @@
         </a>
 
         <!-- 9. Cron Builder (dev) -->
-        <a href="/#tool/cron-builder" class="tool-dir-card" data-cat="dev" data-name="cron builder visual schedule expression crontab next run times">
+        <a href="/tool/cron-builder" class="tool-dir-card" data-cat="dev" data-name="cron builder visual schedule expression crontab next run times">
           <div class="tool-top-row">
             <span class="tool-dir-icon">⏰</span>
             <span class="tool-badge-free">100% FREE</span>
@@ -2546,7 +2556,7 @@
         </a>
 
         <!-- 10. JSON to Types (dev) -->
-        <a href="/#tool/json-to-types" class="tool-dir-card" data-cat="dev" data-name="json to types typescript python pydantic go struct rust serde interfaces">
+        <a href="/tool/json-to-types" class="tool-dir-card" data-cat="dev" data-name="json to types typescript python pydantic go struct rust serde interfaces">
           <div class="tool-top-row">
             <span class="tool-dir-icon">🧩</span>
             <span class="tool-badge-free">100% FREE</span>
@@ -2556,7 +2566,7 @@
         </a>
 
         <!-- 11. Robots.txt Visual Builder (dev) -->
-        <a href="/#tool/robots-generator" class="tool-dir-card" data-cat="dev" data-name="robots generator visual crawl rules seo ai bot shield sitemap">
+        <a href="/tool/robots-generator" class="tool-dir-card" data-cat="dev" data-name="robots generator visual crawl rules seo ai bot shield sitemap">
           <div class="tool-top-row">
             <span class="tool-dir-icon">🤖</span>
             <span class="tool-badge-free">100% FREE</span>
@@ -2566,7 +2576,7 @@
         </a>
 
         <!-- 12. Temp Mail (dev) -->
-        <a href="/#tool/temp-mail" class="tool-dir-card" data-cat="dev" data-name="temp mail disposable email inbox auto refresh privacy testing">
+        <a href="/tool/temp-mail" class="tool-dir-card" data-cat="dev" data-name="temp mail disposable email inbox auto refresh privacy testing">
           <div class="tool-top-row">
             <span class="tool-dir-icon">📬</span>
             <span class="tool-badge-free">100% FREE</span>
@@ -2576,7 +2586,7 @@
         </a>
 
         <!-- 13. SEO SERP Previewer (dev) -->
-        <a href="/#tool/seo-previewer" class="tool-dir-card" data-cat="dev" data-name="seo serp previewer meta tags google facebook twitter discord mockup">
+        <a href="/tool/seo-previewer" class="tool-dir-card" data-cat="dev" data-name="seo serp previewer meta tags google facebook twitter discord mockup">
           <div class="tool-top-row">
             <span class="tool-dir-icon">🎯</span>
             <span class="tool-badge-free">100% FREE</span>
@@ -2586,7 +2596,7 @@
         </a>
 
         <!-- 14. PII Anonymizer (dev/crypto) -->
-        <a href="/#tool/pii-anonymizer" class="tool-dir-card" data-cat="crypto" data-name="pii anonymizer redact privacy mask credit card email phone gdpr">
+        <a href="/tool/pii-anonymizer" class="tool-dir-card" data-cat="crypto" data-name="pii anonymizer redact privacy mask credit card email phone gdpr">
           <div class="tool-top-row">
             <span class="tool-dir-icon">🛡️</span>
             <span class="tool-badge-pro">PRO SUITE</span>
@@ -2596,7 +2606,7 @@
         </a>
 
         <!-- 15. PDF Utilities (text) -->
-        <a href="/#tool/pdf-utilities" class="tool-dir-card" data-cat="text" data-name="pdf utilities merge split extract organize compress rotate reorder">
+        <a href="/tool/pdf-utilities" class="tool-dir-card" data-cat="text" data-name="pdf utilities merge split extract organize compress rotate reorder">
           <div class="tool-top-row">
             <span class="tool-dir-icon">✂️</span>
             <span class="tool-badge-pro">PRO STUDIO</span>
@@ -2606,7 +2616,7 @@
         </a>
 
         <!-- 16. PDF Converter Hub (text) -->
-        <a href="/#tool/pdf-converter-hub" class="tool-dir-card" data-cat="text" data-name="pdf converter hub word docx excel xlsx pptx images scan html markdown to pdf">
+        <a href="/tool/pdf-converter-hub" class="tool-dir-card" data-cat="text" data-name="pdf converter hub word docx excel xlsx pptx images scan html markdown to pdf">
           <div class="tool-top-row">
             <span class="tool-dir-icon">📄</span>
             <span class="tool-badge-pro">PRO HUB</span>
@@ -2616,7 +2626,7 @@
         </a>
 
         <!-- 17. PDF Editor Suite (text) -->
-        <a href="/#tool/pdf-editor-suite" class="tool-dir-card" data-cat="text" data-name="pdf editor sign annotate draw forms acroforms watermark redact text">
+        <a href="/tool/pdf-editor-suite" class="tool-dir-card" data-cat="text" data-name="pdf editor sign annotate draw forms acroforms watermark redact text">
           <div class="tool-top-row">
             <span class="tool-dir-icon">✍️</span>
             <span class="tool-badge-pro">PRO SUITE</span>
@@ -2626,7 +2636,7 @@
         </a>
 
         <!-- 18. PDF Security Suite (text) -->
-        <a href="/#tool/pdf-security-suite" class="tool-dir-card" data-cat="text" data-name="pdf security protect password unlock repair xref stream pdfa archival">
+        <a href="/tool/pdf-security-suite" class="tool-dir-card" data-cat="text" data-name="pdf security protect password unlock repair xref stream pdfa archival">
           <div class="tool-top-row">
             <span class="tool-dir-icon">🔒</span>
             <span class="tool-badge-pro">PRO SUITE</span>
@@ -2636,7 +2646,7 @@
         </a>
 
         <!-- 19. PDF Searcher & OCR (text) -->
-        <a href="/#tool/pdf-searcher" class="tool-dir-card" data-cat="text" data-name="pdf searcher ocr client side text search tesseract multi document">
+        <a href="/tool/pdf-searcher" class="tool-dir-card" data-cat="text" data-name="pdf searcher ocr client side text search tesseract multi document">
           <div class="tool-top-row">
             <span class="tool-dir-icon">🔎</span>
             <span class="tool-badge-pro">PRO SUITE</span>
@@ -2646,7 +2656,7 @@
         </a>
 
         <!-- 20. AI PDF Summarizer (text) -->
-        <a href="/#tool/pdf-ai" class="tool-dir-card" data-cat="text" data-name="pdf ai summarizer translator bullet brief action items document chat">
+        <a href="/tool/pdf-ai" class="tool-dir-card" data-cat="text" data-name="pdf ai summarizer translator bullet brief action items document chat">
           <div class="tool-top-row">
             <span class="tool-dir-icon">🤖</span>
             <span class="tool-badge-pro">PRO FEATURE</span>
@@ -2656,7 +2666,7 @@
         </a>
 
         <!-- 21. Compare PDF (text) -->
-        <a href="/#tool/compare-pdf" class="tool-dir-card" data-cat="text" data-name="compare pdf visual diff pixel diff heatmap wipe slider side by side">
+        <a href="/tool/compare-pdf" class="tool-dir-card" data-cat="text" data-name="compare pdf visual diff pixel diff heatmap wipe slider side by side">
           <div class="tool-top-row">
             <span class="tool-dir-icon">📑</span>
             <span class="tool-badge-pro">PRO FEATURE</span>
@@ -2666,7 +2676,7 @@
         </a>
 
         <!-- 22. URL Parser (text) -->
-        <a href="/#tool/url-parser" class="tool-dir-card" data-cat="text" data-name="url parser query params utm builder json payload parameters">
+        <a href="/tool/url-parser" class="tool-dir-card" data-cat="text" data-name="url parser query params utm builder json payload parameters">
           <div class="tool-top-row">
             <span class="tool-dir-icon">🔗</span>
             <span class="tool-badge-free">100% FREE</span>
@@ -2676,7 +2686,7 @@
         </a>
 
         <!-- 23. Markdown Preview (text) -->
-        <a href="/#tool/markdown-preview" class="tool-dir-card" data-cat="text" data-name="markdown preview editor gfm live preview html export syntax">
+        <a href="/tool/markdown-preview" class="tool-dir-card" data-cat="text" data-name="markdown preview editor gfm live preview html export syntax">
           <div class="tool-top-row">
             <span class="tool-dir-icon">📝</span>
             <span class="tool-badge-free">100% FREE</span>
@@ -2686,7 +2696,7 @@
         </a>
 
         <!-- 24. Text Diff Checker (text) -->
-        <a href="/#tool/text-diff" class="tool-dir-card" data-cat="text" data-name="text diff checker comparison compare changes inline side by side">
+        <a href="/tool/text-diff" class="tool-dir-card" data-cat="text" data-name="text diff checker comparison compare changes inline side by side">
           <div class="tool-top-row">
             <span class="tool-dir-icon">🔍</span>
             <span class="tool-badge-free">100% FREE</span>
@@ -2696,7 +2706,7 @@
         </a>
 
         <!-- 25. Regex Tester (text) -->
-        <a href="/#tool/regex-tester" class="tool-dir-card" data-cat="text" data-name="regex tester regular expression visual extractor replacer cheat sheet">
+        <a href="/tool/regex-tester" class="tool-dir-card" data-cat="text" data-name="regex tester regular expression visual extractor replacer cheat sheet">
           <div class="tool-top-row">
             <span class="tool-dir-icon">💡</span>
             <span class="tool-badge-free">100% FREE</span>
@@ -2706,7 +2716,7 @@
         </a>
 
         <!-- 26. Text Analyzer (text) -->
-        <a href="/#tool/text-analyzer" class="tool-dir-card" data-cat="text" data-name="text analyzer word counter character count readability flesch kincaid syllables">
+        <a href="/tool/text-analyzer" class="tool-dir-card" data-cat="text" data-name="text analyzer word counter character count readability flesch kincaid syllables">
           <div class="tool-top-row">
             <span class="tool-dir-icon">📊</span>
             <span class="tool-badge-free">100% FREE</span>
@@ -2716,7 +2726,7 @@
         </a>
 
         <!-- 27. Text Encoder Suite (text) -->
-        <a href="/#tool/text-encoder-suite" class="tool-dir-card" data-cat="text" data-name="text encoder suite case converter base64 url hex upper lower camel snake">
+        <a href="/tool/text-encoder-suite" class="tool-dir-card" data-cat="text" data-name="text encoder suite case converter base64 url hex upper lower camel snake">
           <div class="tool-top-row">
             <span class="tool-dir-icon">🔠</span>
             <span class="tool-badge-free">100% FREE</span>
@@ -2726,7 +2736,7 @@
         </a>
 
         <!-- 28. Lorem Generator (text) -->
-        <a href="/#tool/lorem-generator" class="tool-dir-card" data-cat="text" data-name="lorem ipsum generator placeholder text classic cyberpunk pirate corporate">
+        <a href="/tool/lorem-generator" class="tool-dir-card" data-cat="text" data-name="lorem ipsum generator placeholder text classic cyberpunk pirate corporate">
           <div class="tool-top-row">
             <span class="tool-dir-icon">🔤</span>
             <span class="tool-badge-free">100% FREE</span>
@@ -2736,7 +2746,7 @@
         </a>
 
         <!-- 29. Color Lab (design) -->
-        <a href="/#tool/color-lab" class="tool-dir-card" data-cat="design" data-name="color lab palette contrast checker shades tints eyedropper wcag hex rgb hsl">
+        <a href="/tool/color-lab" class="tool-dir-card" data-cat="design" data-name="color lab palette contrast checker shades tints eyedropper wcag hex rgb hsl">
           <div class="tool-top-row">
             <span class="tool-dir-icon">🎨</span>
             <span class="tool-badge-free">100% FREE</span>
@@ -2746,7 +2756,7 @@
         </a>
 
         <!-- 30. CSS Studio (design) -->
-        <a href="/#tool/css-studio" class="tool-dir-card" data-cat="design" data-name="css studio gradients box shadow glassmorphism clip path fx visual generator">
+        <a href="/tool/css-studio" class="tool-dir-card" data-cat="design" data-name="css studio gradients box shadow glassmorphism clip path fx visual generator">
           <div class="tool-top-row">
             <span class="tool-dir-icon">🪄</span>
             <span class="tool-badge-free">100% FREE</span>
@@ -2756,7 +2766,7 @@
         </a>
 
         <!-- 31. Screenshot Capture (design) -->
-        <a href="/#tool/screenshot-capture" class="tool-dir-card" data-cat="design" data-name="screenshot capture screen window snip annotate arrows blur crop markup">
+        <a href="/tool/screenshot-capture" class="tool-dir-card" data-cat="design" data-name="screenshot capture screen window snip annotate arrows blur crop markup">
           <div class="tool-top-row">
             <span class="tool-dir-icon">📸</span>
             <span class="tool-badge-pro">PRO STUDIO</span>
@@ -2766,7 +2776,7 @@
         </a>
 
         <!-- 32. Screen Recorder (design) -->
-        <a href="/#tool/screen-recorder" class="tool-dir-card" data-cat="design" data-name="screen recorder video audio mic webcam capture tab window webm mp4">
+        <a href="/tool/screen-recorder" class="tool-dir-card" data-cat="design" data-name="screen recorder video audio mic webcam capture tab window webm mp4">
           <div class="tool-top-row">
             <span class="tool-dir-icon">📹</span>
             <span class="tool-badge-pro">PRO STUDIO</span>
@@ -2776,7 +2786,7 @@
         </a>
 
         <!-- 33. Voice Recorder (design) -->
-        <a href="/#tool/voice-recorder" class="tool-dir-card" data-cat="design" data-name="voice memo recorder audio waveform microphone mp3 wav sound">
+        <a href="/tool/voice-recorder" class="tool-dir-card" data-cat="design" data-name="voice memo recorder audio waveform microphone mp3 wav sound">
           <div class="tool-top-row">
             <span class="tool-dir-icon">🎙️</span>
             <span class="tool-badge-free">100% FREE</span>
@@ -2786,7 +2796,7 @@
         </a>
 
         <!-- 34. Video Speed (design) -->
-        <a href="/#tool/video-speed" class="tool-dir-card" data-cat="design" data-name="video speed controller playback slow motion fast forward loop frame step">
+        <a href="/tool/video-speed" class="tool-dir-card" data-cat="design" data-name="video speed controller playback slow motion fast forward loop frame step">
           <div class="tool-top-row">
             <span class="tool-dir-icon">⏩</span>
             <span class="tool-badge-free">100% FREE</span>
@@ -2796,7 +2806,7 @@
         </a>
 
         <!-- 35. Audio Suite (design) -->
-        <a href="/#tool/audio-suite" class="tool-dir-card" data-cat="design" data-name="audio suite transcoder converter mp3 wav ogg mp4 audio extract demuxer">
+        <a href="/tool/audio-suite" class="tool-dir-card" data-cat="design" data-name="audio suite transcoder converter mp3 wav ogg mp4 audio extract demuxer">
           <div class="tool-top-row">
             <span class="tool-dir-icon">🎧</span>
             <span class="tool-badge-pro">PRO SUITE</span>
@@ -2806,7 +2816,7 @@
         </a>
 
         <!-- 36. Video to GIF (design) -->
-        <a href="/#tool/video-to-gif" class="tool-dir-card" data-cat="design" data-name="video to gif animated converter lightweight custom fps loop clip">
+        <a href="/tool/video-to-gif" class="tool-dir-card" data-cat="design" data-name="video to gif animated converter lightweight custom fps loop clip">
           <div class="tool-top-row">
             <span class="tool-dir-icon">🎞️</span>
             <span class="tool-badge-free">100% FREE</span>
@@ -2816,7 +2826,7 @@
         </a>
 
         <!-- 37. Favicon Generator (design) -->
-        <a href="/#tool/favicon-generator" class="tool-dir-card" data-cat="design" data-name="favicon generator app icon suite ico apple touch android pwa preview">
+        <a href="/tool/favicon-generator" class="tool-dir-card" data-cat="design" data-name="favicon generator app icon suite ico apple touch android pwa preview">
           <div class="tool-top-row">
             <span class="tool-dir-icon">⭐</span>
             <span class="tool-badge-free">100% FREE</span>
@@ -2826,7 +2836,7 @@
         </a>
 
         <!-- 38. Graphics Studio (design) -->
-        <a href="/#tool/graphics-studio" class="tool-dir-card" data-cat="design" data-name="graphics studio photo banner designer filters watermark crop resize">
+        <a href="/tool/graphics-studio" class="tool-dir-card" data-cat="design" data-name="graphics studio photo banner designer filters watermark crop resize">
           <div class="tool-top-row">
             <span class="tool-dir-icon">🖼️</span>
             <span class="tool-badge-free">100% FREE</span>
@@ -2836,7 +2846,7 @@
         </a>
 
         <!-- 39. Image Converter (design) -->
-        <a href="/#tool/image-converter" class="tool-dir-card" data-cat="design" data-name="image converter optimizer batch png jpeg webp compress resize quality">
+        <a href="/tool/image-converter" class="tool-dir-card" data-cat="design" data-name="image converter optimizer batch png jpeg webp compress resize quality">
           <div class="tool-top-row">
             <span class="tool-dir-icon">🔄</span>
             <span class="tool-badge-free">100% FREE</span>
@@ -2846,7 +2856,7 @@
         </a>
 
         <!-- 40. SVG Animator (design) -->
-        <a href="/#tool/svg-animator" class="tool-dir-card" data-cat="design" data-name="svg animator interactive css keyframes animation self draw path playback">
+        <a href="/tool/svg-animator" class="tool-dir-card" data-cat="design" data-name="svg animator interactive css keyframes animation self draw path playback">
           <div class="tool-top-row">
             <span class="tool-dir-icon">💫</span>
             <span class="tool-badge-free">100% FREE</span>
@@ -2856,7 +2866,7 @@
         </a>
 
         <!-- 41. Calculator (math) -->
-        <a href="/#tool/calculator" class="tool-dir-card" data-cat="math" data-name="calculator scientific math numbers trigonometric graph history keyboard">
+        <a href="/tool/calculator" class="tool-dir-card" data-cat="math" data-name="calculator scientific math numbers trigonometric graph history keyboard">
           <div class="tool-top-row">
             <span class="tool-dir-icon">🧮</span>
             <span class="tool-badge-free">100% FREE</span>
@@ -2866,7 +2876,7 @@
         </a>
 
         <!-- 42. Unit Converter (math) -->
-        <a href="/#tool/unit-converter" class="tool-dir-card" data-cat="math" data-name="unit converter measurement length weight mass temperature data storage time">
+        <a href="/tool/unit-converter" class="tool-dir-card" data-cat="math" data-name="unit converter measurement length weight mass temperature data storage time">
           <div class="tool-top-row">
             <span class="tool-dir-icon">⚖️</span>
             <span class="tool-badge-free">100% FREE</span>
@@ -2876,7 +2886,7 @@
         </a>
 
         <!-- 43. Datetime Suite (math) -->
-        <a href="/#tool/datetime-suite" class="tool-dir-card" data-cat="math" data-name="datetime suite date time epoch timestamp calculator age world clock">
+        <a href="/tool/datetime-suite" class="tool-dir-card" data-cat="math" data-name="datetime suite date time epoch timestamp calculator age world clock">
           <div class="tool-top-row">
             <span class="tool-dir-icon">⏱️</span>
             <span class="tool-badge-free">100% FREE</span>
@@ -2886,7 +2896,7 @@
         </a>
 
         <!-- 44. IP Subnet Calculator (math) -->
-        <a href="/#tool/ip-subnet-calculator" class="tool-dir-card" data-cat="math" data-name="ip subnet calculator cidr mask mac address oui network broadcast">
+        <a href="/tool/ip-subnet-calculator" class="tool-dir-card" data-cat="math" data-name="ip subnet calculator cidr mask mac address oui network broadcast">
           <div class="tool-top-row">
             <span class="tool-dir-icon">🌐</span>
             <span class="tool-badge-free">100% FREE</span>
@@ -2896,7 +2906,7 @@
         </a>
 
         <!-- 45. Security Suite (crypto) -->
-        <a href="/#tool/security-suite" class="tool-dir-card" data-cat="crypto" data-name="security suite password generator uuid v4 v7 entropy diceware passphrase bulk">
+        <a href="/tool/security-suite" class="tool-dir-card" data-cat="crypto" data-name="security suite password generator uuid v4 v7 entropy diceware passphrase bulk">
           <div class="tool-top-row">
             <span class="tool-dir-icon">🔑</span>
             <span class="tool-badge-free">100% FREE</span>
@@ -2906,7 +2916,7 @@
         </a>
 
         <!-- 46. Fancy Font & Bio Text Generator (text) -->
-        <a href="/#tool/fancy-font-generator" class="tool-dir-card" data-cat="text" data-name="fancy font unicode bio stylish cursive gothic calligraphy bold text generator">
+        <a href="/tool/fancy-font-generator" class="tool-dir-card" data-cat="text" data-name="fancy font unicode bio stylish cursive gothic calligraphy bold text generator">
           <div class="tool-top-row">
             <span class="tool-dir-icon">✨</span>
             <span class="tool-badge-free">100% FREE</span>
@@ -2916,7 +2926,7 @@
         </a>
 
         <!-- 47. Finance, Loan & Compound Calculator (math) -->
-        <a href="/#tool/finance-calculator" class="tool-dir-card" data-cat="math" data-name="finance calculator sip compound interest loan emi amortization roi mortgage">
+        <a href="/tool/finance-calculator" class="tool-dir-card" data-cat="math" data-name="finance calculator sip compound interest loan emi amortization roi mortgage">
           <div class="tool-top-row">
             <span class="tool-dir-icon">💹</span>
             <span class="tool-badge-free">100% FREE</span>
@@ -2926,7 +2936,7 @@
         </a>
 
         <!-- 48. Aspect Ratio & Social Media Studio (design) -->
-        <a href="/#tool/aspect-ratio-calculator" class="tool-dir-card" data-cat="design" data-name="aspect ratio calculator social media youtube instagram tiktok 16:9 9:16 resolution">
+        <a href="/tool/aspect-ratio-calculator" class="tool-dir-card" data-cat="design" data-name="aspect ratio calculator social media youtube instagram tiktok 16:9 9:16 resolution">
           <div class="tool-top-row">
             <span class="tool-dir-icon">📐</span>
             <span class="tool-badge-free">100% FREE</span>
@@ -2936,7 +2946,7 @@
         </a>
 
         <!-- 49. Linux Chmod Permissions Calculator (dev) -->
-        <a href="/#tool/chmod-calculator" class="tool-dir-card" data-cat="dev" data-name="chmod linux permissions calculator octal 0755 0644 rwx symbolic unix">
+        <a href="/tool/chmod-calculator" class="tool-dir-card" data-cat="dev" data-name="chmod linux permissions calculator octal 0755 0644 rwx symbolic unix">
           <div class="tool-top-row">
             <span class="tool-dir-icon">🐧</span>
             <span class="tool-badge-free">100% FREE</span>
@@ -3082,7 +3092,7 @@
             </li>
           </ul>
 
-          <a href="/#plans" class="btn btn-secondary btn-lg" style="width: 100%; border-color: var(--accent-purple); color: var(--accent-purple);">
+          <a href="/plans" class="btn btn-secondary btn-lg" style="width: 100%; border-color: var(--accent-purple); color: var(--accent-purple);">
             <span>Subscribe Monthly ($4.99/mo)</span>
           </a>
         </div>
@@ -3124,7 +3134,7 @@
             </li>
           </ul>
 
-          <a href="/#plans" class="btn btn-primary btn-lg" style="width: 100%;">
+          <a href="/plans" class="btn btn-primary btn-lg" style="width: 100%;">
             <span>Get Lifetime Pass ($24.99)</span>
           </a>
         </div>
@@ -3158,7 +3168,7 @@
             <svg class="faq-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </button>
           <div class="faq-content">
-            OmniTool Hub includes an active Service Worker (<code style="font-family: var(--font-mono); color: var(--accent-cyan);">sw.js</code>) adhering to modern Progressive Web App (PWA) standards. Upon first loading the website, the HTML, styles, and execution logic are cached in browser storage. You can disconnect your Wi-Fi, open the app, and run all 47 powerhouse suites (70+ client-side tools) without an active internet connection.
+            OmniTool Hub includes an active Service Worker (<code style="font-family: var(--font-mono); color: var(--accent-cyan);">sw.js</code>) adhering to modern Progressive Web App (PWA) standards. Upon first loading the website, the HTML, styles, and execution logic are cached in browser storage. You can disconnect your Wi-Fi, open the app, and run all 49 powerhouse suites (85+ client-side tools) without an active internet connection.
           </div>
         </div>
 
@@ -3227,19 +3237,19 @@
         <div>
           <h4 class="footer-col-title">Master Suites</h4>
           <ul class="footer-links">
-            <li><a href="/#tool/pipeline-builder">Pipeline Builder</a></li>
-            <li><a href="/#tool/json-formatter">Data Formatter</a></li>
-            <li><a href="/#tool/jwt-decoder">JWT Decoder</a></li>
-            <li><a href="/#tool/crypto-suite">Cryptography Suite</a></li>
-            <li><a href="/#tool/qr-studio">Dynamic QR Studio</a></li>
-            <li><a href="/#tool/pdf-utilities">PDF Page Studio</a></li>
+            <li><a href="/tool/pipeline-builder">Pipeline Builder</a></li>
+            <li><a href="/tool/json-formatter">Data Formatter</a></li>
+            <li><a href="/tool/jwt-decoder">JWT Decoder</a></li>
+            <li><a href="/tool/crypto-suite">Cryptography Suite</a></li>
+            <li><a href="/tool/qr-studio">Dynamic QR Studio</a></li>
+            <li><a href="/tool/pdf-utilities">PDF Page Studio</a></li>
           </ul>
         </div>
 
         <div>
           <h4 class="footer-col-title">Documentation</h4>
           <ul class="footer-links">
-            <li><a href="/guides/">All 95 Guides</a></li>
+            <li><a href="/guides/">All 97 Guides</a></li>
             <li><a href="/guides/pipeline-builder">Pipeline Manual</a></li>
             <li><a href="/guides/json-formatter">JSON Guide</a></li>
             <li><a href="/guides/jwt-decoder">JWT Security Guide</a></li>
@@ -3253,12 +3263,12 @@
             <li><a href="https://worldsneed.com" target="_blank" rel="noopener">WorldsNeed Parent Portal</a></li>
             <li><a href="https://words.worldsneed.com" target="_blank" rel="noopener">WordsNeed Dictionary</a></li>
             <li><a href="https://github.com/Ravik0892/Tools" target="_blank" rel="noopener">GitHub Repository</a></li>
-            <li><a href="/#privacy">Privacy Policy</a></li>
-            <li><a href="/#terms">Terms of Service</a></li>
-            <li><a href="/#about">About Us</a></li>
-            <li><a href="/#contact">Contact Support</a></li>
-            <li><a href="/#refund">Refund Policy</a></li>
-            <li><a href="/#cookies">Cookie Policy</a></li>
+            <li><a href="/privacy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/contact">Contact Support</a></li>
+            <li><a href="/refund">Refund Policy</a></li>
+            <li><a href="/cookies">Cookie Policy</a></li>
           </ul>
         </div>
 

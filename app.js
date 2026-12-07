@@ -636,471 +636,7 @@ const app = {
     }
   ],
 
-  // Registry of all documentation & help guides
-  guidesList: [
-  {
-    "id": "aes-crypto",
-    "title": "AES-256-GCM Symmetric Encryption Studio Guide",
-    "url": "guides/aes-crypto.html"
-  },
-  {
-    "id": "audio-suite",
-    "title": "Audio Studio, Transcoder & Waveform Trimmer Guide",
-    "url": "guides/audio-suite.html"
-  },
-  {
-    "id": "base64",
-    "title": "Base64 Encoder & Decoder Studio Guide (Text & Files)",
-    "url": "guides/base64.html"
-  },
-  {
-    "id": "screen-recorder",
-    "title": "Browser Screen & Tab Recorder Guide",
-    "url": "guides/screen-recorder.html"
-  },
-  {
-    "id": "screenshot-capture",
-    "title": "Browser Screenshot & Window Mockup Studio Guide",
-    "url": "guides/screenshot-capture.html"
-  },
-  {
-    "id": "scan-to-pdf",
-    "title": "Camera Scan to PDF Document Creator Guide",
-    "url": "guides/scan-to-pdf.html"
-  },
-  {
-    "id": "pdf-ai",
-    "title": "Client-Side AI PDF Summarizer & Translator Guide",
-    "url": "guides/pdf-ai.html"
-  },
-  {
-    "id": "pii-anonymizer",
-    "title": "Client-Side PII Masker & Anonymizer Guide",
-    "url": "guides/pii-anonymizer.html"
-  },
-  {
-    "id": "color-lab",
-    "title": "Color Lab & Contrast Suite Guide",
-    "url": "guides/color-lab.html"
-  },
-  {
-    "id": "color-shades",
-    "title": "Color Shades & Tints Generator Guide (Tailwind 50-950)",
-    "url": "guides/color-shades.html"
-  },
-  {
-    "id": "repair-pdf",
-    "title": "Corrupted PDF Repair & Stream Recovery Guide",
-    "url": "guides/repair-pdf.html"
-  },
-  {
-    "id": "hash-generator",
-    "title": "Cryptographic Hash Generator Guide (MD5, SHA-256, SHA-512)",
-    "url": "guides/hash-generator.html"
-  },
-  {
-    "id": "crypto-suite",
-    "title": "Cryptography Suite Guide",
-    "url": "guides/crypto-suite.html"
-  },
-  {
-    "id": "box-shadow",
-    "title": "CSS Box Shadow Generator Guide & Layer Builder",
-    "url": "guides/box-shadow.html"
-  },
-  {
-    "id": "clip-path-generator",
-    "title": "CSS Clip-Path Generator & Polygon Shape Maker Guide",
-    "url": "guides/clip-path-generator.html"
-  },
-  {
-    "id": "gradient-generator",
-    "title": "CSS Gradient Generator Guide (Linear, Radial & Conic)",
-    "url": "guides/gradient-generator.html"
-  },
-  {
-    "id": "css-studio",
-    "title": "CSS Studio Suite Guide",
-    "url": "guides/css-studio.html"
-  },
-  {
-    "id": "curl-converter",
-    "title": "cURL to Multi-Language Code Converter Guide",
-    "url": "guides/curl-converter.html"
-  },
-  {
-    "id": "datetime-suite",
-    "title": "Date & Time Suite Guide",
-    "url": "guides/datetime-suite.html"
-  },
-  {
-    "id": "date-calculator",
-    "title": "Date Duration & Business Days Calculator Guide",
-    "url": "guides/date-calculator.html"
-  },
-  {
-    "id": "temp-mail",
-    "title": "Disposable Temp Mail Client Guide",
-    "url": "guides/temp-mail.html"
-  },
-  {
-    "id": "qr-studio",
-    "title": "Dynamic QR & Barcode Studio Guide",
-    "url": "guides/qr-studio.html"
-  },
-  {
-    "id": "qr-generator",
-    "title": "Dynamic QR Code Studio Guide",
-    "url": "guides/qr-generator.html"
-  },
-  {
-    "id": "sign-pdf",
-    "title": "E-Sign PDF & Digital Signature Studio Guide",
-    "url": "guides/sign-pdf.html"
-  },
-  {
-    "id": "excel-pdf",
-    "title": "Excel to PDF & PDF to Excel Spreadsheet Converter Guide",
-    "url": "guides/excel-pdf.html"
-  },
-  {
-    "id": "glassmorphism-generator",
-    "title": "Glassmorphism CSS Generator Guide & Frosted Glass UI",
-    "url": "guides/glassmorphism-generator.html"
-  },
-  {
-    "id": "graphics-studio",
-    "title": "Graphics Designer & Screenshot Studio Guide",
-    "url": "guides/graphics-studio.html"
-  },
-  {
-    "id": "color-palette",
-    "title": "Harmonic Color Palette Generator & WCAG Contrast Guide",
-    "url": "guides/color-palette.html"
-  },
-  {
-    "id": "html-to-pdf",
-    "title": "HTML & Webpage to PDF Studio Converter Guide",
-    "url": "guides/html-to-pdf.html"
-  },
-  {
-    "id": "code-playground",
-    "title": "HTML/CSS/JS Live Playground Guide",
-    "url": "guides/code-playground.html"
-  },
-  {
-    "id": "color-extractor",
-    "title": "Image Color Palette Extractor & Eyedropper Guide",
-    "url": "guides/color-extractor.html"
-  },
-  {
-    "id": "image-converter",
-    "title": "Image Optimizer & Converter Guide",
-    "url": "guides/image-converter.html"
-  },
-  {
-    "id": "images-to-pdf",
-    "title": "Images to PDF & Photo to PDF Compiler Guide (JPG, PNG, WebP)",
-    "url": "guides/images-to-pdf.html"
-  },
-  {
-    "id": "audio-converter",
-    "title": "In-Browser Universal Audio Converter Guide (MP3, WAV, OGG, AAC)",
-    "url": "guides/audio-converter.html"
-  },
-  {
-    "id": "ip-subnet-calculator",
-    "title": "IP Subnet & MAC Address Calculator Guide",
-    "url": "guides/ip-subnet-calculator.html"
-  },
-  {
-    "id": "subnet-calculator",
-    "title": "IPv4 Subnet CIDR Calculator & Network Planner Guide",
-    "url": "guides/subnet-calculator.html"
-  },
-  {
-    "id": "json-to-types",
-    "title": "JSON to TypeScript, Python & Go Interface Converter Guide",
-    "url": "guides/json-to-types.html"
-  },
-  {
-    "id": "json-formatter",
-    "title": "JSON, SQL & CSV Data Formatter Suite Guide",
-    "url": "guides/json-formatter.html"
-  },
-  {
-    "id": "json-yaml-csv",
-    "title": "JSON, YAML & CSV Data Converter Studio Guide",
-    "url": "guides/json-yaml-csv.html"
-  },
-  {
-    "id": "jwt-decoder",
-    "title": "JWT Decoder & Token Parser Guide",
-    "url": "guides/jwt-decoder.html"
-  },
-  {
-    "id": "qr-scanner",
-    "title": "Live Camera & Image QR Code Scanner Guide",
-    "url": "guides/qr-scanner.html"
-  },
-  {
-    "id": "markdown-preview",
-    "title": "Live Markdown Editor & Previewer Guide",
-    "url": "guides/markdown-preview.html"
-  },
-  {
-    "id": "mac-lookup",
-    "title": "MAC Address OUI Vendor Lookup Guide",
-    "url": "guides/mac-lookup.html"
-  },
-  {
-    "id": "merge-pdf",
-    "title": "Merge PDF & Combine Documents Studio Guide",
-    "url": "guides/merge-pdf.html"
-  },
-  {
-    "id": "seo-previewer",
-    "title": "Meta Tag & SEO Previewer Guide",
-    "url": "guides/seo-previewer.html"
-  },
-  {
-    "id": "mp4-to-mp3",
-    "title": "MP4 to MP3 Audio Track Extractor Guide",
-    "url": "guides/mp4-to-mp3.html"
-  },
-  {
-    "id": "pdf-searcher",
-    "title": "Multi-PDF Searcher & OCR Guide",
-    "url": "guides/pdf-searcher.html"
-  },
-  {
-    "id": "favicon-generator",
-    "title": "Multi-Resolution Favicon & PWA App Icon Suite Guide",
-    "url": "guides/favicon-generator.html"
-  },
-  {
-    "id": "pdf-forms",
-    "title": "PDF AcroForm Form Filler & Flattening Guide",
-    "url": "guides/pdf-forms.html"
-  },
-  {
-    "id": "pdf-security",
-    "title": "PDF AES-256 Encryption & Password Unlock Guide",
-    "url": "guides/pdf-security.html"
-  },
-  {
-    "id": "compress-pdf",
-    "title": "PDF Compression & File Size Reducer Guide",
-    "url": "guides/compress-pdf.html"
-  },
-  {
-    "id": "pdf-editor-suite",
-    "title": "PDF Editor, Sign & Vector Markup Studio Guide",
-    "url": "guides/pdf-editor-suite.html"
-  },
-  {
-    "id": "pdf-annotate",
-    "title": "PDF Markup & Vector Annotation Studio Guide",
-    "url": "guides/pdf-annotate.html"
-  },
-  {
-    "id": "pdf-organizer",
-    "title": "PDF Page Organizer, Rotate & Reorder Studio Guide",
-    "url": "guides/pdf-organizer.html"
-  },
-  {
-    "id": "redact-pdf",
-    "title": "PDF Redaction & PII Privacy Sanitizer Guide",
-    "url": "guides/redact-pdf.html"
-  },
-  {
-    "id": "pdf-security-suite",
-    "title": "PDF Security, Repair & ISO Archival Suite Guide",
-    "url": "guides/pdf-security-suite.html"
-  },
-  {
-    "id": "pdf-to-markdown",
-    "title": "PDF to Markdown & Plain Text Extractor Guide",
-    "url": "guides/pdf-to-markdown.html"
-  },
-  {
-    "id": "pdf-utilities",
-    "title": "PDF Toolbox (Split, Merge, Convert & Compress) Guide",
-    "url": "guides/pdf-utilities.html"
-  },
-  {
-    "id": "pdf-watermark",
-    "title": "PDF Watermark & Page Numbering Studio Guide",
-    "url": "guides/pdf-watermark.html"
-  },
-  {
-    "id": "pdf-to-pdfa",
-    "title": "PDF/A Archival Converter Guide (ISO 19005 Compliance)",
-    "url": "guides/pdf-to-pdfa.html"
-  },
-  {
-    "id": "pptx-pdf",
-    "title": "PowerPoint to PDF & PDF to PPTX Presentation Converter Guide",
-    "url": "guides/pptx-pdf.html"
-  },
-  {
-    "id": "mock-data-generator",
-    "title": "Private CSV/JSON Mock Data Generator Guide",
-    "url": "guides/mock-data-generator.html"
-  },
-  {
-    "id": "regex-extractor",
-    "title": "Regex Match Extractor & Dynamic Replacer Guide",
-    "url": "guides/regex-extractor.html"
-  },
-  {
-    "id": "uuid-generator",
-    "title": "RFC 4122 UUID v4 Bulk GUID Generator Guide",
-    "url": "guides/uuid-generator.html"
-  },
-  {
-    "id": "robots-generator",
-    "title": "Robots.txt Visual Builder & AI Bot Shield Guide",
-    "url": "guides/robots-generator.html"
-  },
-  {
-    "id": "rsa-generator",
-    "title": "RSA Key Pair Generator & PKCS#8 Studio Guide (2048/4096-bit)",
-    "url": "guides/rsa-generator.html"
-  },
-  {
-    "id": "calculator",
-    "title": "Scientific Calculator Guide",
-    "url": "guides/calculator.html"
-  },
-  {
-    "id": "security-suite",
-    "title": "Security & Passwords Suite Guide",
-    "url": "guides/security-suite.html"
-  },
-  {
-    "id": "pipeline-builder",
-    "title": "Smart Chain Pipeline Builder Guide",
-    "url": "guides/pipeline-builder.html"
-  },
-  {
-    "id": "lorem-generator",
-    "title": "Smart Lorem Ipsum & Typographic Dummy Text Generator",
-    "url": "guides/lorem-generator.html"
-  },
-  {
-    "id": "split-pdf",
-    "title": "Split PDF & Extract Pages Online Guide",
-    "url": "guides/split-pdf.html"
-  },
-  {
-    "id": "sql-beautifier",
-    "title": "SQL Query Formatter & Beautifier Studio Guide",
-    "url": "guides/sql-beautifier.html"
-  },
-  {
-    "id": "payment-guide",
-    "title": "Step-by-Step Payment & License Activation Guide",
-    "url": "guides/payment-guide.html"
-  },
-  {
-    "id": "password-generator",
-    "title": "Strong Password Generator & Entropy Checker Guide",
-    "url": "guides/password-generator.html"
-  },
-  {
-    "id": "svg-animator",
-    "title": "SVG Animation Studio Guide",
-    "url": "guides/svg-animator.html"
-  },
-  {
-    "id": "text-converter",
-    "title": "Text Case Converter & Capitalization Studio Guide",
-    "url": "guides/text-converter.html"
-  },
-  {
-    "id": "text-encoder-suite",
-    "title": "Text Cases & Encoder Suite Guide",
-    "url": "guides/text-encoder-suite.html"
-  },
-  {
-    "id": "text-diff",
-    "title": "Text Diff Comparison Tool Guide",
-    "url": "guides/text-diff.html"
-  },
-  {
-    "id": "text-analyzer",
-    "title": "Text Readability & Analyzer Guide",
-    "url": "guides/text-analyzer.html"
-  },
-  {
-    "id": "unit-converter",
-    "title": "Unit Converter Guide",
-    "url": "guides/unit-converter.html"
-  },
-  {
-    "id": "formatter-suite",
-    "title": "Universal Code & Data Formatter Suite Guide",
-    "url": "guides/formatter-suite.html"
-  },
-  {
-    "id": "pdf-converter-hub",
-    "title": "Universal Document & PDF Converter Hub Guide",
-    "url": "guides/pdf-converter-hub.html"
-  },
-  {
-    "id": "epoch-converter",
-    "title": "Unix Epoch Timestamp Converter & Timezone Guide",
-    "url": "guides/epoch-converter.html"
-  },
-  {
-    "id": "url-encoder",
-    "title": "URL Percent-Encoder & Decoder Guide (RFC 3986)",
-    "url": "guides/url-encoder.html"
-  },
-  {
-    "id": "url-parser",
-    "title": "URL Query Parser & Builder Guide",
-    "url": "guides/url-parser.html"
-  },
-  {
-    "id": "video-speed",
-    "title": "Video Playback Speed & Pitch Controller Guide",
-    "url": "guides/video-speed.html"
-  },
-  {
-    "id": "video-to-gif",
-    "title": "Video to Animated GIF Converter Guide",
-    "url": "guides/video-to-gif.html"
-  },
-  {
-    "id": "compare-pdf",
-    "title": "Visual & Textual PDF Document Diff Tool Guide",
-    "url": "guides/compare-pdf.html"
-  },
-  {
-    "id": "cron-builder",
-    "title": "Visual Cron Expression Builder & Explainer Guide",
-    "url": "guides/cron-builder.html"
-  },
-  {
-    "id": "regex-tester",
-    "title": "Visual Regex & Extractor Suite Guide",
-    "url": "guides/regex-tester.html"
-  },
-  {
-    "id": "voice-recorder",
-    "title": "Voice Recorder & Audio Waveform Studio Guide",
-    "url": "guides/voice-recorder.html"
-  },
-  {
-    "id": "word-pdf",
-    "title": "Word to PDF & PDF to Word Converter Guide (DOCX)",
-    "url": "guides/word-pdf.html"
-  }
-],
-
-  // Centralized Tool Keywords mapping for enhanced search functionality
+  // (Consolidated 97-guide registry defined below under guidesList)truetrue  // Centralized Tool Keywords mapping for enhanced search functionality
   toolKeywords: {
     "pipeline-builder": ["smart chain", "pipeline", "stack", "sequence", "chain", "text transform", "uppercase", "lowercase", "base64", "json", "url", "combiner", "flow"],
     "formatter-suite": ["json", "yaml", "csv", "sql", "beautifier", "formatter", "converter", "validator", "minify", "minify json", "format json", "xml"],
@@ -2290,61 +1826,103 @@ const app = {
 
   // Guides Registry for Instant Documentation Search
   guidesList: [
-    { id: "pipeline-builder", fileName: "pipeline-builder.html", title: "Smart Chain Pipeline Builder", description: "Learn how to build, reorder, execute, and preview chain data processing pipelines client-side using Smart Chain Pipeline Builder." },
-    { id: "text-encoder-suite", fileName: "text-encoder-suite.html", title: "Text Cases & Encoder Suite", description: "Learn how to convert case representations (UPPER, lower, camel, snake, kebab) and run Base64 or URL encoding/decoding operations." },
-    { id: "jwt-decoder", fileName: "jwt-decoder.html", title: "JWT Decoder & Token Parser", description: "Learn how to decode JSON Web Tokens (JWT) to inspect header parameters, claim payloads, and verify signatures." },
-    { id: "crypto-suite", fileName: "crypto-suite.html", title: "Cryptography Suite", description: "Learn how to generate hashes, run symmetric AES-256 ciphers, and construct RSA keypairs client-side." },
-    { id: "markdown-preview", fileName: "markdown-preview.html", title: "Live Markdown Editor & Previewer", description: "Learn how to write markdown schemas, edit content with live syntax highlights, and preview formatted HTML." },
-    { id: "text-diff", fileName: "text-diff.html", title: "Text Diff Comparison Tool", description: "Learn how to compare two texts side-by-side or line-by-line and highlight visual differences." },
-    { id: "pdf-searcher", fileName: "pdf-searcher.html", title: "Multi-PDF Searcher & OCR", description: "Learn how to search multiple PDF documents and perform client-side Optical Character Recognition (OCR)." },
-    { id: "pdf-utilities", fileName: "pdf-utilities.html", title: "PDF Toolbox (Split, Merge, Convert & Compress)", description: "Learn how to split into PDF, PNG, JPG, or WebP, merge multiple PDFs, rotate/reorganize pages, and compress documents 100% client-side." },
-    { id: "regex-tester", fileName: "regex-tester.html", title: "Visual Regex & Extractor Suite", description: "Learn how to test regular expressions, capture matching groups, and extract structured variables." },
-    { id: "css-studio", fileName: "css-studio.html", title: "CSS Studio Suite", description: "Learn how to build gradients, shadow layers, and frosted glassmorphism elements visually." },
-    { id: "color-lab", fileName: "color-lab.html", title: "Color Lab & Contrast Suite", description: "Learn how to create WCAG-compliant color palettes and evaluate contrast readability ratios." },
-    { id: "security-suite", fileName: "security-suite.html", title: "Security & Passwords Suite", description: "Learn how to generate randomized passwords, analyze entropy, and compile bulk UUID keys." },
-    { id: "datetime-suite", fileName: "datetime-suite.html", title: "Date & Time Suite", description: "Learn how to convert Unix epochs, calculate durations, and calculate offset dates." },
-    { id: "unit-converter", fileName: "unit-converter.html", title: "Unit Converter", description: "Learn how to convert storage metrics, lengths, weights, and temperatures across global standards." },
-    { id: "graphics-studio", fileName: "graphics-studio.html", title: "Graphics Designer & Screenshot Studio", description: "Learn how to capture snapshots, build banners, overlay text, and apply premium vintage filters." },
-    { id: "calculator", fileName: "calculator.html", title: "Scientific Calculator", description: "Learn how to execute calculations, save histories, and compile trigonometric operations." },
-    { id: "qr-generator", fileName: "qr-generator.html", title: "Dynamic QR Code Studio", description: "Learn how to design custom vector QR codes with gradients, dots, and centered logos." },
-    { id: "seo-previewer", fileName: "seo-previewer.html", title: "Meta Tag & SEO Previewer", description: "Learn how to design meta tags and preview mockups of search engines and social cards." },
-    { id: "image-converter", fileName: "image-converter.html", title: "Image Optimizer & Converter", description: "Learn how to compress file sizes, resize dimensions, and convert formats client-side." },
-    { id: "svg-animator", fileName: "svg-animator.html", title: "SVG Animation Studio", description: "Learn how to animate SVG vectors, visualize paths, and export animated SVG files." },
-    { id: "url-parser", fileName: "url-parser.html", title: "URL Query Parser & Builder", description: "Learn how to parse web addresses, isolate domain routes, edit parameters in a grid, and generate clean links with UTM structures." },
-    { id: "text-analyzer", fileName: "text-analyzer.html", title: "Text Readability & Analyzer", description: "Learn how to evaluate reading times, keyword densities, and calculate Flesch readability scores." },
-    { id: "mock-data-generator", fileName: "mock-data-generator.html", title: "Private CSV/JSON Mock Data Generator", description: "Learn how to design schemas, configure column formats, and generate mock datasets client-side." },
-    { id: "code-playground", fileName: "code-playground.html", title: "HTML/CSS/JS Live Playground", description: "Learn how to write and test front-end HTML, CSS, and JS code in real-time, load external CDN libraries, and debug using simulated logs." },
-    { id: "pii-anonymizer", fileName: "pii-anonymizer.html", title: "Client-Side PII Masker & Anonymizer", description: "Learn how to detect, redact, hash, and mask sensitive Personal Identifiable Information (PII) from server logs locally." },
-    { id: "json-formatter", fileName: "json-formatter.html", title: "JSON, SQL & CSV Data Formatter Suite", description: "Learn how to format, validate, and convert JSON, SQL, and CSV datasets entirely client-side using OmniTool Hub's privacy-focused utility suites." },
-    { id: "ip-subnet-calculator", fileName: "ip-subnet-calculator.html", title: "IP Subnet & MAC Address Calculator", description: "Learn how to calculate IPv4 CIDR subnets, discover usable host ranges, inspect wildcard masks, and look up MAC OUI vendors client-side." },
-    { id: "payment-guide", fileName: "payment-guide.html", title: "OmniTool Hub Payment & PRO Activation Guide", description: "Learn how to activate lifetime PRO access, configure Razorpay, PayPal, or Stripe, and verify zero-fee licensing." },
-    { id: "pdf-converter-hub", fileName: "pdf-converter-hub.html", title: "Universal Document & PDF Converter Hub Guide", description: "Convert Word DOCX, Excel XLSX, PowerPoint PPTX, Images, HTML, and Markdown to high-fidelity PDF client-side with zero data transmission." },
-    { id: "pdf-editor-suite", fileName: "pdf-editor-suite.html", title: "PDF Editor, Sign & Vector Markup Studio Guide", description: "Draw cursive e-signatures, fill interactive AcroForms, annotate with vector shapes, stamp watermarks, and permanently redact sensitive PII client-side." },
-    { id: "pdf-security-suite", fileName: "pdf-security-suite.html", title: "PDF Security, Repair & ISO Archival Suite Guide", description: "Apply military-grade AES-256 encryption, set granular permissions, repair corrupted xref tables, and convert documents to ISO 19005 PDF/A format." },
-    { id: "pdf-ai", fileName: "pdf-ai.html", title: "Client-Side AI PDF Summarizer & Translator Guide", description: "Extract executive briefs, generate key takeaways, identify action items, and translate dense PDF documents into 15+ languages client-side." },
-    { id: "compare-pdf", fileName: "compare-pdf.html", title: "Visual & Textual PDF Document Diff Tool Guide", description: "Compare two PDF versions side-by-side with interactive pixel diff heatmaps, swipe-wipe inspection sliders, and inline text additions/deletions." },
-    { id: "lorem-generator", fileName: "lorem-generator.html", title: "Smart Lorem Ipsum & Typographic Dummy Text Generator", description: "Generate classic Latin Cicero text, Cyberpunk lore, and B2B corporate placeholder copy formatted as HTML, Markdown, or JSON arrays." },
-    { id: "formatter-suite", fileName: "formatter-suite.html", title: "Universal Code & Data Formatter Suite Guide", description: "Format, validate, beautify, and cross-convert JSON, SQL queries, CSV spreadsheets, and YAML documents client-side with syntax tree validation." },
-    { id: "qr-studio", fileName: "qr-studio.html", title: "Dynamic QR & Barcode Studio Guide", description: "Generate artistic gradient QR codes, create Code-128 and UPC barcodes, and scan codes live using your device camera or uploaded image files." },
-    { id: "curl-converter", fileName: "curl-converter.html", title: "cURL to Multi-Language Code Converter Guide", description: "Convert raw cURL shell commands into idiomatic JavaScript Fetch, Python Requests, Node.js Axios, Go net/http, and Rust reqwest code client-side." },
-    { id: "cron-builder", fileName: "cron-builder.html", title: "Visual Cron Expression Builder & Explainer Guide", description: "Design 5-field cron schedules visually, decode complex cron syntax into plain English, and view exact upcoming execution dates." },
-    { id: "json-to-types", fileName: "json-to-types.html", title: "JSON to TypeScript, Python & Go Interface Converter Guide", description: "Automatically infer JSON types and compile schemas into TypeScript interfaces, Python Pydantic models, Go structs, and Rust Serde types." },
-    { id: "robots-generator", fileName: "robots-generator.html", title: "Robots.txt Visual Builder & AI Bot Shield Guide", description: "Design valid robots.txt files, block aggressive AI scrapers (GPTBot, ClaudeBot, CCBot), configure crawl delays, and validate crawler paths." },
-    { id: "temp-mail", fileName: "temp-mail.html", title: "Disposable Temp Mail Client Guide", description: "Generate instant disposable email inboxes, bypass spam, receive OTP confirmation codes, and inspect sanitized HTML messages client-side." },
-    { id: "screenshot-capture", fileName: "screenshot-capture.html", title: "Browser Screenshot & Window Mockup Studio Guide", description: "Capture application screens or browser tabs, apply macOS and Windows 11 window frames, add vector annotations, and redact private data." },
-    { id: "screen-recorder", fileName: "screen-recorder.html", title: "Browser Screen & Tab Recorder Guide", description: "Record entire desktop screens, specific windows, or browser tabs with microphone audio mixing, webcam PiP overlays, and WebM/MP4 export." },
-    { id: "voice-recorder", fileName: "voice-recorder.html", title: "Voice Recorder & Audio Waveform Studio Guide", description: "Record studio-grade voice audio, analyze live FFT spectrum waveforms, and export uncompressed 16-bit PCM WAV audio files client-side." },
-    { id: "audio-suite", fileName: "audio-suite.html", title: "Audio Studio, Transcoder & Waveform Trimmer Guide", description: "Transcode audio between MP3, WAV, and OGG formats, visually trim audio waveforms, and extract audio soundtracks from video files client-side." },
-    { id: "video-speed", fileName: "video-speed.html", title: "Video Playback Speed & Pitch Controller Guide", description: "Control video playback rates from 0.1x to 4.0x with pitch correction, single-frame stepping, and seamless A-B repeating loops." },
-    { id: "video-to-gif", fileName: "video-to-gif.html", title: "Video to Animated GIF Converter Guide", description: "Convert MP4, WebM, and MOV video clips into animated GIFs with NeuQuant 256-color palette quantization and LZW compression client-side." },
-    { id: "favicon-generator", fileName: "favicon-generator.html", title: "Multi-Resolution Favicon & PWA App Icon Suite Guide", description: "Generate multi-size .ICO bundles (16x16, 32x32, 48x48), Apple Touch icons, Android PWA manifest icons, and ready-to-paste HTML code." },
-    { id: "box-shadow", fileName: "box-shadow.html", title: "CSS Box Shadow Generator Guide", description: "Design multi-layer CSS box shadows with live interactive blur, spread, inset, and color adjustments." },
-    { id: "glassmorphism-generator", fileName: "glassmorphism-generator.html", title: "Glassmorphism CSS Generator Guide", description: "Generate frosted glass effects with custom blur, border sheen, and transparency for modern web cards." },
-    { id: "gradient-generator", fileName: "gradient-generator.html", title: "CSS Gradient Generator Guide", description: "Build linear, radial, and conic CSS gradients with multi-stop color controls and one-click CSS copy." },
-    { id: "finance-calculator", fileName: "finance-calculator.html", title: "Financial Growth & Loan Calculator Suite Guide", description: "Learn how to calculate SIP mutual fund returns, compound interest, and loan EMI mortgage amortization schedules with interactive visual charts." },
-    { id: "fancy-font-generator", fileName: "fancy-font-generator.html", title: "Fancy Font & Bio Text Generator Guide", description: "Learn how to generate 60+ aesthetic Unicode fonts, Gothic Fraktur, cursive calligraphy, and social media bio styles with 100% client-side speed." },
-    { id: "aspect-ratio-calculator", fileName: "aspect-ratio-calculator.html", title: "Aspect Ratio & Social Media Studio Guide", description: "Calculate aspect ratios, solve missing image and video dimensions, and design responsive CSS aspect-ratio layouts for all social media platforms." },
-    { id: "chmod-calculator", fileName: "chmod-calculator.html", title: "Linux Chmod Permissions Calculator Guide", description: "Master Linux file permissions, calculate octal 755/644 values, decode symbolic notation, and generate recursive terminal commands securely." }
+    { id: "aes-crypto", fileName: "aes-crypto.html", title: "AES-256-GCM Symmetric Encryption Studio Guide", description: "Encrypt and decrypt text messages and files using military-grade AES-GCM 256-bit authenticated encryption with PBKDF2 key derivation in your browser.", url: "guides/aes-crypto.html" },
+    { id: "aspect-ratio-calculator", fileName: "aspect-ratio-calculator.html", title: "Aspect Ratio & Social Media Studio Guide | 16:9, 4:3, Instagram & YouTube", description: "Calculate aspect ratios, solve missing dimensions, and generate CSS aspect-ratio code with 1-click social media presets for YouTube, Instagram, and TikTok client-side.", url: "guides/aspect-ratio-calculator.html" },
+    { id: "audio-converter", fileName: "audio-converter.html", title: "In-Browser Universal Audio Converter Guide (MP3, WAV, OGG, AAC)", description: "Convert audio files between MP3, WAV, OGG, AAC, and FLAC formats with custom sample rate and bitrate settings client-side.", url: "guides/audio-converter.html" },
+    { id: "audio-suite", fileName: "audio-suite.html", title: "Audio Studio, Transcoder & Waveform Trimmer Guide", description: "Transcode audio between MP3, WAV, and OGG formats, visually trim audio waveforms, and extract audio soundtracks from video files client-side.", url: "guides/audio-suite.html" },
+    { id: "base64", fileName: "base64.html", title: "Base64 Encoder & Decoder Studio Guide (Text & Files)", description: "Encode and decode UTF-8 text strings, binary files, images, and Data URIs to and from Base64 client-side with zero data leaks.", url: "guides/base64.html" },
+    { id: "box-shadow", fileName: "box-shadow.html", title: "CSS Box Shadow Generator Guide & Layer Builder", description: "Master CSS box shadows visually. Learn multi-layer elevation, inset shadows, blur spread, ambient lighting, and generate clean cross-browser CSS code.", url: "guides/box-shadow.html" },
+    { id: "calculator", fileName: "calculator.html", title: "Scientific Calculator Guide", description: "Learn how to execute calculations, save histories, and compile trigonometric operations.", url: "guides/calculator.html" },
+    { id: "chmod-calculator", fileName: "chmod-calculator.html", title: "Linux Chmod Permissions Calculator Guide | Octal 755, 644 & 777", description: "Calculate Linux file permissions with an interactive 3x3 matrix. Convert between octal (0755, 0644), symbolic (-rwxr-xr-x), and terminal bash chmod commands client-side.", url: "guides/chmod-calculator.html" },
+    { id: "clip-path-generator", fileName: "clip-path-generator.html", title: "CSS Clip-Path Generator & Polygon Shape Maker Guide", description: "Create custom CSS clip-path shapes, triangles, hexagons, stars, speech bubbles, and irregular polygons with an interactive drag-and-drop coordinate canvas.", url: "guides/clip-path-generator.html" },
+    { id: "code-playground", fileName: "code-playground.html", title: "HTML/CSS/JS Live Playground Guide", description: "Learn how to write and test front-end HTML, CSS, and JS code in real-time, load external CDN libraries, and debug using simulated logs.", url: "guides/code-playground.html" },
+    { id: "color-extractor", fileName: "color-extractor.html", title: "Image Color Palette Extractor & Eyedropper Guide", description: "Extract dominant color palettes, background tones, and accent hues from any uploaded photo, screenshot, or logo using client-side k-means clustering.", url: "guides/color-extractor.html" },
+    { id: "color-lab", fileName: "color-lab.html", title: "Color Lab & Contrast Suite Guide", description: "Learn how to create WCAG-compliant color palettes and evaluate contrast readability ratios.", url: "guides/color-lab.html" },
+    { id: "color-palette", fileName: "color-palette.html", title: "Harmonic Color Palette Generator & WCAG Contrast Guide", description: "Generate aesthetically pleasing harmonic color schemes (complementary, analogous, triadic, tetradic) and verify WCAG 2.1 accessibility contrast ratios.", url: "guides/color-palette.html" },
+    { id: "color-shades", fileName: "color-shades.html", title: "Color Shades & Tints Generator Guide (Tailwind 50-950)", description: "Generate complete 10-step monochromatic shade and tint scales from any base HEX color for Tailwind CSS, design tokens, and UI state styling.", url: "guides/color-shades.html" },
+    { id: "compare-pdf", fileName: "compare-pdf.html", title: "Visual & Textual PDF Document Diff Tool Guide", description: "Compare two PDF versions side-by-side with interactive pixel diff heatmaps, swipe-wipe inspection sliders, and inline text additions/deletions.", url: "guides/compare-pdf.html" },
+    { id: "compress-pdf", fileName: "compress-pdf.html", title: "PDF Compression & File Size Reducer Guide", description: "Shrink oversized PDF documents for email attachments, online applications, and faster web loading using intelligent client-side image downsampling.", url: "guides/compress-pdf.html" },
+    { id: "cron-builder", fileName: "cron-builder.html", title: "Visual Cron Expression Builder & Explainer Guide", description: "Design 5-field cron schedules visually, decode complex cron syntax into plain English, and view exact upcoming execution dates.", url: "guides/cron-builder.html" },
+    { id: "crop-pdf", fileName: "crop-pdf.html", title: "Crop PDF Margins & Trim Whitespace Guide", description: "Visually trim white margins, remove headers/footers, and set millimeter or point CropBox boundaries on PDF pages 100% client-side.", url: "guides/crop-pdf.html" },
+    { id: "crypto-suite", fileName: "crypto-suite.html", title: "Cryptography Suite Guide", description: "Learn how to generate hashes, run symmetric AES-256 ciphers, and construct RSA keypairs client-side.", url: "guides/crypto-suite.html" },
+    { id: "css-studio", fileName: "css-studio.html", title: "CSS Studio Suite Guide", description: "Learn how to build gradients, shadow layers, and frosted glassmorphism elements visually.", url: "guides/css-studio.html" },
+    { id: "curl-converter", fileName: "curl-converter.html", title: "cURL to Multi-Language Code Converter Guide", description: "Convert raw cURL shell commands into idiomatic JavaScript Fetch, Python Requests, Node.js Axios, Go net/http, and Rust reqwest code client-side.", url: "guides/curl-converter.html" },
+    { id: "date-calculator", fileName: "date-calculator.html", title: "Date Duration & Business Days Calculator Guide", description: "Calculate exact elapsed days, weeks, months, and working business days between two dates, or add/subtract time intervals client-side.", url: "guides/date-calculator.html" },
+    { id: "datetime-suite", fileName: "datetime-suite.html", title: "Date & Time Suite Guide", description: "Learn how to convert Unix epochs, calculate durations, and calculate offset dates.", url: "guides/datetime-suite.html" },
+    { id: "epoch-converter", fileName: "epoch-converter.html", title: "Unix Epoch Timestamp Converter & Timezone Guide", description: "Convert Unix epoch timestamps (seconds and milliseconds) to human-readable dates across UTC and local timezones with a live real-time ticking clock.", url: "guides/epoch-converter.html" },
+    { id: "excel-pdf", fileName: "excel-pdf.html", title: "Excel to PDF & PDF to Excel Spreadsheet Converter Guide", description: "Convert Excel spreadsheets (.xlsx, .csv) into clean paginated PDF reports or extract PDF data tables into structured Excel workbooks client-side.", url: "guides/excel-pdf.html" },
+    { id: "fancy-font-generator", fileName: "fancy-font-generator.html", title: "Fancy Font & Aesthetic Text Studio Guide | Instagram, Discord & TikTok", description: "Convert text into 60+ stylish Unicode fonts, Gothic Fraktur, cursive calligraphy, small caps, and glitch text for Instagram bios, TikTok captions, and Discord names with 100% client-side privacy.", url: "guides/fancy-font-generator.html" },
+    { id: "favicon-generator", fileName: "favicon-generator.html", title: "Multi-Resolution Favicon & PWA App Icon Suite Guide", description: "Generate multi-size .ICO bundles (16x16, 32x32, 48x48), Apple Touch icons, Android PWA manifest icons, and ready-to-paste HTML code.", url: "guides/favicon-generator.html" },
+    { id: "finance-calculator", fileName: "finance-calculator.html", title: "Financial Growth & Loan Calculator Guide | SIP, EMI & Compound Interest", description: "Master wealth compounding with OmniTool Hub", url: "guides/finance-calculator.html" },
+    { id: "formatter-suite", fileName: "formatter-suite.html", title: "Universal Code & Data Formatter Suite Guide", description: "Format, validate, beautify, and cross-convert JSON, SQL queries, CSV spreadsheets, and YAML documents client-side with syntax tree validation.", url: "guides/formatter-suite.html" },
+    { id: "glassmorphism-generator", fileName: "glassmorphism-generator.html", title: "Glassmorphism CSS Generator Guide & Frosted Glass UI", description: "Learn how to build modern frosted glass cards in CSS using backdrop-filter blur, surface opacities, subtle borders, and reflection overlays.", url: "guides/glassmorphism-generator.html" },
+    { id: "gradient-generator", fileName: "gradient-generator.html", title: "CSS Gradient Generator Guide (Linear, Radial & Conic)", description: "Learn how to construct linear, radial, and conic CSS gradients with multi-color stops, angle controls, repeating patterns, and color harmony palettes.", url: "guides/gradient-generator.html" },
+    { id: "graphics-studio", fileName: "graphics-studio.html", title: "Graphics Designer & Screenshot Studio Guide", description: "Learn how to capture snapshots, build banners, overlay text, and apply premium vintage filters.", url: "guides/graphics-studio.html" },
+    { id: "hash-generator", fileName: "hash-generator.html", title: "Cryptographic Hash Generator Guide (MD5, SHA-256, SHA-512)", description: "Calculate cryptographic hash checksums across MD5, SHA-1, SHA-256, SHA-384, SHA-512, and HMAC keys using the hardware-accelerated Web Crypto API.", url: "guides/hash-generator.html" },
+    { id: "html-to-pdf", fileName: "html-to-pdf.html", title: "HTML & Webpage to PDF Studio Converter Guide", description: "Render raw HTML, CSS styles, web components, or live URLs into paginated, print-perfect vector PDF documents client-side.", url: "guides/html-to-pdf.html" },
+    { id: "image-converter", fileName: "image-converter.html", title: "Image Optimizer & Converter Guide", description: "Learn how to compress file sizes, resize dimensions, and convert formats client-side.", url: "guides/image-converter.html" },
+    { id: "images-to-pdf", fileName: "images-to-pdf.html", title: "Images to PDF & Photo to PDF Compiler Guide (JPG, PNG, WebP)", description: "Combine multiple JPG, PNG, WebP, GIF, and SVG images into a single clean PDF document with custom margins, orientations, and page sizes.", url: "guides/images-to-pdf.html" },
+    { id: "ip-subnet-calculator", fileName: "ip-subnet-calculator.html", title: "IP Subnet & MAC Address Calculator Guide", description: "Learn how to calculate IPv4 CIDR subnets, discover usable host ranges, inspect wildcard masks, and look up MAC OUI vendors client-side.", url: "guides/ip-subnet-calculator.html" },
+    { id: "json-formatter", fileName: "json-formatter.html", title: "JSON, SQL & CSV Data Formatter Suite Guide", description: "Learn how to format, validate, and convert JSON, SQL, and CSV datasets entirely client-side using OmniTool Hub", url: "guides/json-formatter.html" },
+    { id: "json-to-types", fileName: "json-to-types.html", title: "JSON to TypeScript, Python & Go Interface Converter Guide", description: "Automatically infer JSON types and compile schemas into TypeScript interfaces, Python Pydantic models, Go structs, and Rust Serde types.", url: "guides/json-to-types.html" },
+    { id: "json-yaml-csv", fileName: "json-yaml-csv.html", title: "JSON, YAML & CSV Data Converter Studio Guide", description: "Convert structured data seamlessly between JSON, YAML, and CSV formats client-side with automatic delimiter detection and syntax validation.", url: "guides/json-yaml-csv.html" },
+    { id: "jwt-decoder", fileName: "jwt-decoder.html", title: "JWT Decoder & Token Parser Guide", description: "Learn how to decode JSON Web Tokens (JWT) to inspect header parameters, claim payloads, and verify signatures.", url: "guides/jwt-decoder.html" },
+    { id: "lorem-generator", fileName: "lorem-generator.html", title: "Smart Lorem Ipsum & Typographic Dummy Text Generator", description: "Generate classic Latin Cicero text, Cyberpunk lore, and B2B corporate placeholder copy formatted as HTML, Markdown, or JSON arrays.", url: "guides/lorem-generator.html" },
+    { id: "mac-lookup", fileName: "mac-lookup.html", title: "MAC Address OUI Vendor Lookup Guide", description: "Lookup hardware manufacturers, NIC vendors, and device details from any MAC address prefix using the official IEEE Organizationally Unique Identifier (OUI) database.", url: "guides/mac-lookup.html" },
+    { id: "markdown-preview", fileName: "markdown-preview.html", title: "Live Markdown Editor & Previewer Guide", description: "Learn how to write markdown schemas, edit content with live syntax highlights, and preview formatted HTML.", url: "guides/markdown-preview.html" },
+    { id: "merge-pdf", fileName: "merge-pdf.html", title: "Merge PDF & Combine Documents Studio Guide", description: "Combine multiple PDF documents into a single organized file with drag-and-drop page reordering 100% in your browser.", url: "guides/merge-pdf.html" },
+    { id: "mock-data-generator", fileName: "mock-data-generator.html", title: "Private CSV/JSON Mock Data Generator Guide", description: "Learn how to design schemas, configure column formats, and generate mock datasets client-side.", url: "guides/mock-data-generator.html" },
+    { id: "mp4-to-mp3", fileName: "mp4-to-mp3.html", title: "MP4 to MP3 Audio Track Extractor Guide", description: "Extract audio tracks, podcast voice streams, and soundtrack music from MP4, WebM, MOV, and AVI videos into standalone MP3 and WAV files.", url: "guides/mp4-to-mp3.html" },
+    { id: "password-generator", fileName: "password-generator.html", title: "Strong Password Generator & Entropy Checker Guide", description: "Generate unbreakable, cryptographically secure passwords and passphrases with custom character sets, phonetic pronounceability, and real-time Shannon entropy scores.", url: "guides/password-generator.html" },
+    { id: "payment-guide", fileName: "payment-guide.html", title: "Step-by-Step Payment & License Activation Guide", description: "Step-by-step payment and license activation guide for OmniTool Hub PRO. Learn how to pay via UPI (GPay, PhonePe, Paytm), Debit/Credit Cards, PayPal, Bank IMPS, or Crypto, and unlock PRO instantly with your 12-digit UTR or key.", url: "guides/payment-guide.html" },
+    { id: "pdf-ai", fileName: "pdf-ai.html", title: "Client-Side AI PDF Summarizer & Translator Guide", description: "Extract executive briefs, generate key takeaways, identify action items, and translate dense PDF documents into 15+ languages client-side.", url: "guides/pdf-ai.html" },
+    { id: "pdf-annotate", fileName: "pdf-annotate.html", title: "PDF Markup & Vector Annotation Studio Guide", description: "Draw freehand sketches, add text notes, highlight lines, stamp arrows, and draw geometric shapes directly on PDF pages in your browser.", url: "guides/pdf-annotate.html" },
+    { id: "pdf-converter-hub", fileName: "pdf-converter-hub.html", title: "Universal Document & PDF Converter Hub Guide", description: "Convert Word DOCX, Excel XLSX, PowerPoint PPTX, Images, HTML, and Markdown to high-fidelity PDF client-side with zero data transmission.", url: "guides/pdf-converter-hub.html" },
+    { id: "pdf-editor-suite", fileName: "pdf-editor-suite.html", title: "PDF Editor, Sign & Vector Markup Studio Guide", description: "Draw cursive e-signatures, fill interactive AcroForms, annotate with vector shapes, stamp watermarks, and permanently redact sensitive PII client-side.", url: "guides/pdf-editor-suite.html" },
+    { id: "pdf-forms", fileName: "pdf-forms.html", title: "PDF AcroForm Form Filler & Flattening Guide", description: "Inspect, fill, and flatten interactive PDF form fields (text boxes, checkboxes, radio buttons, and dropdowns) 100% client-side with zero data tracking.", url: "guides/pdf-forms.html" },
+    { id: "pdf-organizer", fileName: "pdf-organizer.html", title: "PDF Page Organizer, Rotate & Reorder Studio Guide", description: "Rotate upside-down pages, reorder pages with drag and drop, and delete unwanted pages visually client-side.", url: "guides/pdf-organizer.html" },
+    { id: "pdf-searcher", fileName: "pdf-searcher.html", title: "Multi-PDF Searcher & OCR Guide", description: "Learn how to search multiple PDF documents and perform client-side Optical Character Recognition (OCR).", url: "guides/pdf-searcher.html" },
+    { id: "pdf-security-suite", fileName: "pdf-security-suite.html", title: "PDF Security, Repair & ISO Archival Suite Guide", description: "Apply military-grade AES-256 encryption, set granular permissions, repair corrupted xref tables, and convert documents to ISO 19005 PDF/A format.", url: "guides/pdf-security-suite.html" },
+    { id: "pdf-security", fileName: "pdf-security.html", title: "PDF AES-256 Encryption & Password Unlock Guide", description: "Encrypt PDF documents with enterprise AES-256 encryption, configure permission restrictions, or remove known passwords client-side.", url: "guides/pdf-security.html" },
+    { id: "pdf-to-markdown", fileName: "pdf-to-markdown.html", title: "PDF to Markdown & Plain Text Extractor Guide", description: "Extract text, headings, tables, code blocks, and structured lists from PDF documents into clean, portable Markdown syntax.", url: "guides/pdf-to-markdown.html" },
+    { id: "pdf-to-pdfa", fileName: "pdf-to-pdfa.html", title: "PDF/A Archival Converter Guide (ISO 19005 Compliance)", description: "Convert standard PDF documents into ISO 19005 compliant PDF/A-1b and PDF/A-2b formats for long-term legal, government, and archival preservation.", url: "guides/pdf-to-pdfa.html" },
+    { id: "pdf-utilities", fileName: "pdf-utilities.html", title: "PDF Toolbox (Split, Merge, Convert & Compress) Guide", description: "Learn how to split into PDF, PNG, JPG, or WebP, merge multiple PDFs, rotate/reorganize pages, and compress documents 100% client-side.", url: "guides/pdf-utilities.html" },
+    { id: "pdf-watermark", fileName: "pdf-watermark.html", title: "PDF Watermark & Page Numbering Studio Guide", description: "Stamp custom text or graphic watermarks, confidentiality notices, and dynamic page numbers (Page X of Y) onto PDF pages client-side.", url: "guides/pdf-watermark.html" },
+    { id: "pii-anonymizer", fileName: "pii-anonymizer.html", title: "Client-Side PII Masker & Anonymizer Guide", description: "Learn how to detect, redact, hash, and mask sensitive Personal Identifiable Information (PII) from server logs locally.", url: "guides/pii-anonymizer.html" },
+    { id: "pipeline-builder", fileName: "pipeline-builder.html", title: "Smart Chain Pipeline Builder Guide", description: "Learn how to build, reorder, execute, and preview chain data processing pipelines client-side using Smart Chain Pipeline Builder.", url: "guides/pipeline-builder.html" },
+    { id: "pptx-pdf", fileName: "pptx-pdf.html", title: "PowerPoint to PDF & PDF to PPTX Presentation Converter Guide", description: "Convert PowerPoint (.pptx) slide decks to high-resolution vector PDF handouts or rebuild PDF slides into editable presentation files in your browser.", url: "guides/pptx-pdf.html" },
+    { id: "qr-generator", fileName: "qr-generator.html", title: "Dynamic QR Code Studio Guide", description: "Learn how to design custom vector QR codes with gradients, dots, and centered logos.", url: "guides/qr-generator.html" },
+    { id: "qr-scanner", fileName: "qr-scanner.html", title: "Live Camera & Image QR Code Scanner Guide", description: "Scan and decode QR codes and 1D/2D barcodes using your webcam, smartphone camera, or uploaded image files 100% in your browser.", url: "guides/qr-scanner.html" },
+    { id: "qr-studio", fileName: "qr-studio.html", title: "Dynamic QR & Barcode Studio Guide", description: "Generate artistic gradient QR codes, create Code-128 and UPC barcodes, and scan codes live using your device camera or uploaded image files.", url: "guides/qr-studio.html" },
+    { id: "redact-pdf", fileName: "redact-pdf.html", title: "PDF Redaction & PII Privacy Sanitizer Guide", description: "Permanently censor sensitive text, Social Security Numbers, banking details, and faces from PDF documents with irreversible client-side pixel burn.", url: "guides/redact-pdf.html" },
+    { id: "regex-extractor", fileName: "regex-extractor.html", title: "Regex Match Extractor & Dynamic Replacer Guide", description: "Extract capture groups, email addresses, phone numbers, URLs, and custom regex pattern matches into clean exportable lists client-side.", url: "guides/regex-extractor.html" },
+    { id: "regex-tester", fileName: "regex-tester.html", title: "Visual Regex & Extractor Suite Guide", description: "Learn how to test regular expressions, capture matching groups, and extract structured variables.", url: "guides/regex-tester.html" },
+    { id: "repair-pdf", fileName: "repair-pdf.html", title: "Corrupted PDF Repair & Stream Recovery Guide", description: "Diagnose and repair corrupt, truncated, unreadable, or damaged PDF files by reconstructing cross-reference (xref) tables and stream dictionaries in browser memory.", url: "guides/repair-pdf.html" },
+    { id: "robots-generator", fileName: "robots-generator.html", title: "Robots.txt Visual Builder & AI Bot Shield Guide", description: "Design valid robots.txt files, block aggressive AI scrapers (GPTBot, ClaudeBot, CCBot), configure crawl delays, and validate crawler paths.", url: "guides/robots-generator.html" },
+    { id: "rsa-generator", fileName: "rsa-generator.html", title: "RSA Key Pair Generator & PKCS#8 Studio Guide (2048/4096-bit)", description: "Generate cryptographically secure 2048-bit and 4096-bit RSA public and private key pairs formatted in standard PEM (PKCS#1 / PKCS#8) client-side.", url: "guides/rsa-generator.html" },
+    { id: "scan-to-pdf", fileName: "scan-to-pdf.html", title: "Camera Scan to PDF Document Creator Guide", description: "Use your smartphone or webcam camera to scan paper documents, auto-enhance contrast, perspective crop, and compile into standardized PDF files.", url: "guides/scan-to-pdf.html" },
+    { id: "screen-recorder", fileName: "screen-recorder.html", title: "Browser Screen & Tab Recorder Guide", description: "Record entire desktop screens, specific windows, or browser tabs with microphone audio mixing, webcam PiP overlays, and WebM/MP4 export.", url: "guides/screen-recorder.html" },
+    { id: "screenshot-capture", fileName: "screenshot-capture.html", title: "Browser Screenshot & Window Mockup Studio Guide", description: "Capture application screens or browser tabs, apply macOS and Windows 11 window frames, add vector annotations, and redact private data.", url: "guides/screenshot-capture.html" },
+    { id: "security-suite", fileName: "security-suite.html", title: "Security & Passwords Suite Guide", description: "Learn how to generate randomized passwords, analyze entropy, and compile bulk UUID keys.", url: "guides/security-suite.html" },
+    { id: "seo-previewer", fileName: "seo-previewer.html", title: "Meta Tag & SEO Previewer Guide", description: "Learn how to design meta tags and preview mockups of search engines and social cards.", url: "guides/seo-previewer.html" },
+    { id: "sign-pdf", fileName: "sign-pdf.html", title: "E-Sign PDF & Digital Signature Studio Guide", description: "Draw, type, or upload legal signatures and initials directly onto PDF documents client-side with zero cloud uploads or third-party tracking.", url: "guides/sign-pdf.html" },
+    { id: "split-pdf", fileName: "split-pdf.html", title: "Split PDF & Extract Pages Online Guide", description: "Split large PDF documents into individual pages, extract specific page ranges, or burst multi-page files client-side with zero file uploads.", url: "guides/split-pdf.html" },
+    { id: "sql-beautifier", fileName: "sql-beautifier.html", title: "SQL Query Formatter & Beautifier Studio Guide", description: "Format, beautify, and standardize unformatted SQL queries across PostgreSQL, MySQL, SQLite, T-SQL, and Oracle dialects in your browser.", url: "guides/sql-beautifier.html" },
+    { id: "subnet-calculator", fileName: "subnet-calculator.html", title: "IPv4 Subnet CIDR Calculator & Network Planner Guide", description: "Calculate IPv4 subnet masks, CIDR prefix notation (/24, /16), usable host IP ranges, network IDs, and broadcast addresses for network engineers.", url: "guides/subnet-calculator.html" },
+    { id: "svg-animator", fileName: "svg-animator.html", title: "SVG Animation Studio Guide", description: "Learn how to animate SVG vectors, visualize paths, and export animated SVG files.", url: "guides/svg-animator.html" },
+    { id: "temp-mail", fileName: "temp-mail.html", title: "Disposable Temp Mail Client Guide", description: "Generate instant disposable email inboxes, bypass spam, receive OTP confirmation codes, and inspect sanitized HTML messages client-side.", url: "guides/temp-mail.html" },
+    { id: "text-analyzer", fileName: "text-analyzer.html", title: "Text Readability & Analyzer Guide", description: "Learn how to evaluate reading times, keyword densities, and calculate Flesch readability scores.", url: "guides/text-analyzer.html" },
+    { id: "text-converter", fileName: "text-converter.html", title: "Text Case Converter & Capitalization Studio Guide", description: "Transform text into camelCase, PascalCase, snake_case, kebab-case, UPPERCASE, lowercase, Title Case, and Sentence case in real time.", url: "guides/text-converter.html" },
+    { id: "text-diff", fileName: "text-diff.html", title: "Text Diff Comparison Tool Guide", description: "Learn how to compare two texts side-by-side or line-by-line and highlight visual differences.", url: "guides/text-diff.html" },
+    { id: "text-encoder-suite", fileName: "text-encoder-suite.html", title: "Text Cases & Encoder Suite Guide", description: "Learn how to convert case representations (UPPER, lower, camel, snake, kebab) and run Base64 or URL encoding/decoding operations.", url: "guides/text-encoder-suite.html" },
+    { id: "unit-converter", fileName: "unit-converter.html", title: "Unit Converter Guide", description: "Learn how to convert storage metrics, lengths, weights, and temperatures across global standards.", url: "guides/unit-converter.html" },
+    { id: "url-encoder", fileName: "url-encoder.html", title: "URL Percent-Encoder & Decoder Guide (RFC 3986)", description: "Encode and decode URL query strings, path segments, and special characters according to RFC 3986 with support for encodeURI and encodeURIComponent modes.", url: "guides/url-encoder.html" },
+    { id: "url-parser", fileName: "url-parser.html", title: "URL Query Parser & Builder Guide", description: "Learn how to parse web addresses, isolate domain routes, edit parameters in a grid, and generate clean links with UTM structures.", url: "guides/url-parser.html" },
+    { id: "uuid-generator", fileName: "uuid-generator.html", title: "RFC 4122 UUID v4 Bulk GUID Generator Guide", description: "Generate cryptographically unique RFC 4122 Version 4 UUIDs (GUIDs) in bulk with custom casing, hyphens, braces, and instant export formats.", url: "guides/uuid-generator.html" },
+    { id: "video-speed", fileName: "video-speed.html", title: "Video Playback Speed & Pitch Controller Guide", description: "Control video playback rates from 0.1x to 4.0x with pitch correction, single-frame stepping, and seamless A-B repeating loops.", url: "guides/video-speed.html" },
+    { id: "video-to-gif", fileName: "video-to-gif.html", title: "Video to Animated GIF Converter Guide", description: "Convert MP4, WebM, and MOV video clips into animated GIFs with NeuQuant 256-color palette quantization and LZW compression client-side.", url: "guides/video-to-gif.html" },
+    { id: "voice-recorder", fileName: "voice-recorder.html", title: "Voice Recorder & Audio Waveform Studio Guide", description: "Record studio-grade voice audio, analyze live FFT spectrum waveforms, and export uncompressed 16-bit PCM WAV audio files client-side.", url: "guides/voice-recorder.html" },
+    { id: "word-pdf", fileName: "word-pdf.html", title: "Word to PDF & PDF to Word Converter Guide (DOCX)", description: "Convert Microsoft Word (.docx) documents to PDF, or extract PDF layout and typography into native Word files 100% client-side with zero data transmission.", url: "guides/word-pdf.html" }
   ],
 
   // Utility classification helper: sorts items into Suites, Features, Standalone Tools, Pro, and Free
@@ -2735,14 +2313,17 @@ const app = {
 
   updateHeroForUiMode() {
     const isBeginner = this.uiMode === "beginner";
+    const lang = this.currentLanguage || "en";
+    const isLocalized = lang !== "en" && Boolean(this.i18n?.[lang]);
+    const langDict = isLocalized ? this.i18n[lang] : null;
     
     // Badge
     const badgeText = document.getElementById("hero-badge-text");
     const badgeIcon = document.getElementById("hero-badge-icon");
     if (badgeText) {
-      badgeText.textContent = isBeginner
+      badgeText.textContent = langDict?.zeroServer || (isBeginner
         ? "100% Free & Private • Zero Server Uploads • Works Offline"
-        : "100% Client-Side Sandbox • Zero Server Uploads";
+        : "100% Client-Side Sandbox • Zero Server Uploads");
     }
     if (badgeIcon) {
       badgeIcon.textContent = isBeginner ? "✨" : "✦";
@@ -2751,27 +2332,27 @@ const app = {
     // Title
     const heroTitle = document.getElementById("dashboard-hero-title");
     if (heroTitle) {
-      heroTitle.innerHTML = isBeginner
+      heroTitle.innerHTML = langDict?.heroTitle || (isBeginner
         ? 'Simple &amp; Free <span>Everyday Utilities</span>'
-        : 'All-in-One <span>OmniTool Hub</span>';
+        : 'All-in-One <span>OmniTool Hub</span>');
     }
 
     // Subtitle
     const heroDesc = document.getElementById("dashboard-hero-desc");
     if (heroDesc) {
-      heroDesc.innerHTML = isBeginner
+      heroDesc.innerHTML = langDict?.heroDesc || (isBeginner
         ? 'Fast, private tools for PDFs, QR codes, voice recording, colors &amp; math. No signup, no tracking, completely free.'
-        : 'Instant, offline-first client-side web utility tools with maximum privacy. Press <strong>Ctrl + K</strong> to search.';
+        : 'Instant, offline-first client-side web utility tools with maximum privacy. Press <strong>Ctrl + K</strong> to search.');
     }
 
     // Metrics strip labels
     const heroToolsLabel = document.getElementById("hero-tools-label");
     if (heroToolsLabel) {
-      heroToolsLabel.textContent = isBeginner ? "Essential Utilities" : "Offline Tools";
+      heroToolsLabel.textContent = langDict?.offlineTools || (isBeginner ? "Essential Utilities" : "Offline Tools");
     }
     const stat2Lbl = document.getElementById("hero-metric-stat2-lbl");
     if (stat2Lbl) {
-      stat2Lbl.textContent = isBeginner ? "Uploads Required" : "Server Delay";
+      stat2Lbl.textContent = langDict?.serverDelay || (isBeginner ? "Uploads Required" : "Server Delay");
     }
     const stat2Val = document.getElementById("hero-metric-stat2-val");
     if (stat2Val) {
@@ -2779,11 +2360,11 @@ const app = {
     }
     const stat3Lbl = document.getElementById("hero-metric-stat3-lbl");
     if (stat3Lbl) {
-      stat3Lbl.textContent = isBeginner ? "Private & Local" : "Client Privacy";
+      stat3Lbl.textContent = langDict?.clientPrivacy || (isBeginner ? "Private & Local" : "Client Privacy");
     }
     const surpriseText = document.getElementById("hero-surprise-text");
     if (surpriseText) {
-      surpriseText.textContent = isBeginner ? "Pick Random" : "Surprise Me";
+      surpriseText.textContent = langDict?.surpriseMe || (isBeginner ? "Pick Random" : "Surprise Me");
     }
 
     // Mode Switch Callout Banner
@@ -2794,7 +2375,7 @@ const app = {
           <div class="hero-mode-banner">
             <span>💻 Need code formatters, JWT, or developer utilities?</span>
             <button type="button" class="hero-mode-banner-btn" onclick="app.setUiMode('developer')">
-              <span>Switch to Developer Mode (47+ suites &bull; 70+ tools) &rarr;</span>
+              <span>Switch to Developer Mode (49+ suites &bull; 85+ tools) &rarr;</span>
             </button>
           </div>
         `;
@@ -3693,7 +3274,7 @@ const app = {
       suiteId: "pdf-utilities",
       subtab: "split",
       name: "Split & Crop PDF Extractor",
-      title: "Split PDF & Extract Pages to PDF, ZIP or Images | OmniTool Hub",
+      title: "Crop PDF Margins & Trim Whitespace Online | OmniTool Hub",
       desc: "Extract specific page ranges, split PDF documents into individual files or ZIP archives, and convert pages into high-resolution PNG or JPG images.",
       keywords: "split pdf, extract pages from pdf, crop pdf, pdf to images zip, separate pdf pages",
       category: "text",
@@ -3771,7 +3352,7 @@ const app = {
     const headingText = subtool
       ? (tTrans?.name || subtool.name)
       : ((this.uiMode === "beginner" && this.beginnerToolsConfig?.[suiteId]) ? this.beginnerToolsConfig[suiteId].name : (tTrans?.name || parentMeta?.name));
-    const headingEl = activeViewport?.querySelector?.(".tool-title-info h2");
+    const headingEl = activeViewport?.querySelector?.(".tool-title-info h1, .tool-title-info h2");
     if (headingEl && headingText) {
       headingEl.innerText = headingText;
     }
@@ -3831,22 +3412,52 @@ const app = {
     });
   },
 
+  syncJsonLd(schemaData) {
+    if (typeof document === "undefined") return;
+    const allScripts = Array.from(document.querySelectorAll?.('script[type="application/ld+json"]') || []);
+    let primary = allScripts[0] || document.querySelector?.('script[type="application/ld+json"]');
+    const currentPath = (typeof window !== "undefined" && window.location?.pathname) ? (window.location.pathname.replace(/\/+$/, "") || "/") : "/";
+    const isRootInit = currentPath === "/" || currentPath === "/index.html" || currentPath === "/200.html" || currentPath === "/dashboard";
+    if (primary && isRootInit && this._initialRootJsonLd === undefined && primary.id !== "dynamic-tool-jsonld" && primary.textContent) {
+      this._initialRootJsonLd = primary.textContent;
+    }
+    for (let i = 1; i < allScripts.length; i++) {
+      allScripts[i]?.remove?.();
+    }
+    if (!primary && document.head && typeof document.createElement === "function") {
+      primary = document.createElement("script");
+      primary.id = "dynamic-tool-jsonld";
+      primary.type = "application/ld+json";
+      document.head.appendChild(primary);
+    }
+    if (primary) {
+      primary.textContent = typeof schemaData === "string" ? schemaData : JSON.stringify(schemaData);
+    }
+  },
+
+  restoreRootJsonLd() {
+    if (this._initialRootJsonLd !== undefined) {
+      this.syncJsonLd(this._initialRootJsonLd);
+      return;
+    }
+    this.syncJsonLd({
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": "https://omnitool.worldsneed.com/#website",
+      "url": "https://omnitool.worldsneed.com/",
+      "name": "OmniTool Hub",
+      "description": "49 public suites & 85+ free client-side developer and utility tools running 100% in-browser."
+    });
+  },
+
   setRobotsMeta(content) {
     if (typeof document === "undefined" || typeof document.querySelector !== "function") return;
     const robotsMeta = document.querySelector('meta[name="robots"]');
     if (robotsMeta) robotsMeta.setAttribute("content", content);
   },
 
-  updateToolSEO(toolId, subtoolId = null) {
-    const subMeta = subtoolId && this.subtoolsRegistry ? this.subtoolsRegistry[subtoolId] : null;
-    const parentMeta = this.tools.find(t => t.id === toolId);
-    const meta = subMeta || parentMeta;
-    if (!meta) return;
-
-    this.setRobotsMeta("index, follow");
-    this.syncRootHreflangs(false);
-
-    const effectiveId = subMeta ? subtoolId : toolId;
+  getCanonicalToolSlug(toolId, subtoolId = null) {
+    const effectiveId = subtoolId || toolId;
     const canonicalAliasMap = {
       "clip-path": "clip-path-generator",
       "clippath": "clip-path-generator",
@@ -3873,7 +3484,20 @@ const app = {
       "css-minifier": "css-studio",
       "html-encoder": "text-encoder-suite"
     };
-    const canonicalId = canonicalAliasMap[effectiveId] || effectiveId;
+    return canonicalAliasMap[effectiveId] || effectiveId;
+  },
+
+  updateToolSEO(toolId, subtoolId = null) {
+    const subMeta = subtoolId && this.subtoolsRegistry ? this.subtoolsRegistry[subtoolId] : null;
+    const parentMeta = this.tools.find(t => t.id === toolId);
+    const meta = subMeta || parentMeta;
+    if (!meta) return;
+
+    this.setRobotsMeta("index, follow");
+    this.syncRootHreflangs(false);
+
+    const effectiveId = subMeta ? subtoolId : toolId;
+    const canonicalId = this.getCanonicalToolSlug(toolId, subMeta ? subtoolId : null);
     const currentLang = this.currentLanguage || "en";
     const tTrans = this.toolTranslations?.[currentLang]?.[effectiveId] || this.toolTranslations?.[currentLang]?.[toolId];
     const localizedName = tTrans?.name || meta.name;
@@ -3902,14 +3526,7 @@ const app = {
     const twDesc = document.querySelector('meta[name="twitter:description"]');
     if (twDesc && meta.desc) twDesc.setAttribute("content", meta.desc);
 
-    // Dynamic JSON-LD Structured Data for Google Rich Snippets
-    let scriptTag = document.getElementById("dynamic-tool-jsonld");
-    if (!scriptTag) {
-      scriptTag = document.createElement("script");
-      scriptTag.id = "dynamic-tool-jsonld";
-      scriptTag.type = "application/ld+json";
-      document.head.appendChild(scriptTag);
-    }
+    // Dynamic JSON-LD Structured Data for Google Rich Snippets (single canonical script node)
     const categoryMapping = {
       design: "DesignApplication",
       dev: "DeveloperApplication",
@@ -3922,7 +3539,9 @@ const app = {
       "name": meta.name,
       "operatingSystem": "All (Web Browser, PWA)",
       "applicationCategory": categoryMapping[meta.category] || "DeveloperApplication",
-      "url": `https://omnitool.worldsneed.com/tool/${effectiveId}`,
+      "isAccessibleForFree": true,
+      "screenshot": "https://omnitool.worldsneed.com/social_media_assets/opengraph_landscape_1200x630.png",
+      "url": `https://omnitool.worldsneed.com/tool/${canonicalId}`,
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -3930,7 +3549,7 @@ const app = {
       },
       "description": meta.desc
     };
-    scriptTag.textContent = JSON.stringify(schemaData);
+    this.syncJsonLd(schemaData);
 
     // Send Google Analytics (GA4) Virtual Pageview for distinct tool tracking
     if (typeof window.gtag === 'function') {
@@ -3944,6 +3563,56 @@ const app = {
           item_id: effectiveId
         });
       } catch (_) {}
+    }
+  },
+
+  async shareCurrentTool(toolId, subtoolId = null, btnEl = null) {
+    const slug = this.getCanonicalToolSlug(toolId, subtoolId);
+    const shareUrl = `https://omnitool.worldsneed.com/tool/${slug}`;
+    const meta = (subtoolId && this.subtoolsRegistry?.[subtoolId]) || this.tools.find(t => t.id === toolId);
+    const shareTitle = `${meta?.name || "OmniTool Hub"} — Zero-Upload Browser Tool`;
+
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function" && window.location.protocol !== "file:") {
+      try {
+        await navigator.share({
+          title: shareTitle,
+          text: `Use ${meta?.name || "this tool"} 100% offline in your browser with zero server uploads:`,
+          url: shareUrl
+        });
+        return;
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+    }
+
+    this.copyText(shareUrl, `Copied share link: /tool/${slug}`);
+    this.playSynthSound("click");
+    if (btnEl) {
+      btnEl.classList.add("is-copied");
+      const lbl = btnEl.querySelector(".tool-share-label");
+      const prev = lbl ? lbl.textContent : "";
+      if (lbl) lbl.textContent = "Copied!";
+      clearTimeout(btnEl._copyResetTimer);
+      btnEl._copyResetTimer = setTimeout(() => {
+        btnEl.classList.remove("is-copied");
+        if (lbl && prev) lbl.textContent = prev;
+      }, 1800);
+    }
+  },
+
+  copySiteUrl(btnEl = null) {
+    const siteUrl = "https://omnitool.worldsneed.com/";
+    this.copyText(siteUrl, "Copied https://omnitool.worldsneed.com/ — thanks for sharing!");
+    this.playSynthSound("click");
+    if (btnEl) {
+      const prev = btnEl.innerHTML;
+      btnEl.classList.add("is-copied");
+      btnEl.textContent = "✓ Copied URL!";
+      clearTimeout(btnEl._copyResetTimer);
+      btnEl._copyResetTimer = setTimeout(() => {
+        btnEl.classList.remove("is-copied");
+        btnEl.innerHTML = prev;
+      }, 1800);
     }
   },
 
@@ -4708,43 +4377,52 @@ const app = {
   },
 
   initPwaInstallBanner() {
-    let deferredPrompt = null;
+    this._deferredPwaPrompt = null;
     const banner = document.getElementById("pwa-install-banner");
     const installBtn = document.getElementById("pwa-install-btn");
     const dismissBtn = document.getElementById("pwa-dismiss-btn");
 
-    if (!banner || !installBtn) return;
-
     const dismissedUntil = localStorage.getItem("omnitool_pwa_dismissed_until");
-    if (dismissedUntil && Date.now() < parseInt(dismissedUntil, 10)) {
-      return;
-    }
+    const isSuppressed = Boolean(dismissedUntil && Date.now() < parseInt(dismissedUntil, 10));
 
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
-      deferredPrompt = e;
-      banner.style.display = "flex";
+      this._deferredPwaPrompt = e;
+      if (banner && !isSuppressed) {
+        banner.style.display = "flex";
+      }
     });
 
-    installBtn.addEventListener("click", async () => {
-      if (!deferredPrompt) {
-        this.showToast("To install on iOS / Safari, tap Share and then 'Add to Home Screen'.", "info", 5000);
-        return;
-      }
-      deferredPrompt.prompt();
-      const { outcome } = await deferredPrompt.userChoice;
-      if (outcome === "accepted") {
-        this.showToast("🎉 OmniTool Hub installed successfully!", "success");
-        banner.style.display = "none";
-        localStorage.setItem("omnitool_pwa_installed", "true");
-      }
-      deferredPrompt = null;
-    });
+    if (installBtn) {
+      installBtn.addEventListener("click", () => this.triggerPwaInstall());
+    }
 
     dismissBtn?.addEventListener("click", () => {
-      banner.style.display = "none";
+      if (banner) banner.style.display = "none";
       localStorage.setItem("omnitool_pwa_dismissed_until", (Date.now() + 14 * 24 * 60 * 60 * 1000).toString());
     });
+  },
+
+  async triggerPwaInstall() {
+    if (typeof window !== "undefined" && window.matchMedia?.("(display-mode: standalone)").matches) {
+      this.showToast("OmniTool Hub is already installed on your device!", "success");
+      return;
+    }
+    if (!this._deferredPwaPrompt) {
+      this.showToast("Use your browser menu ('Install app' or Share → 'Add to Home Screen') for offline access.", "info", 5000);
+      return;
+    }
+    try {
+      this._deferredPwaPrompt.prompt();
+      const { outcome } = await this._deferredPwaPrompt.userChoice;
+      if (outcome === "accepted") {
+        this.showToast("🎉 OmniTool Hub installed for offline use!", "success");
+        const banner = document.getElementById("pwa-install-banner");
+        if (banner) banner.style.display = "none";
+        localStorage.setItem("omnitool_pwa_installed", "true");
+      }
+    } catch (_) {}
+    this._deferredPwaPrompt = null;
   },
 
   initSplash() {
@@ -5084,9 +4762,9 @@ const app = {
           return;
         }
       }
-      // Unknown /tool/ path fell through to 200.html: mark noindex to prevent soft-404 indexing
-      const robotsMeta = document.querySelector('meta[name="robots"]');
-      if (robotsMeta) robotsMeta.setAttribute("content", "noindex, follow");
+      // Unknown /tool/ path fell through to 200.html: render 404 state and mark noindex to prevent soft-404 indexing
+      this.renderNotFoundView?.("tool", cleanToolId);
+      return;
     }
 
     // If loaded via file:// on a guide route, redirect locally; over HTTP/HTTPS never redirect-loop to .html
@@ -5100,10 +4778,8 @@ const app = {
           return;
         }
       }
-      const robotsMeta = document.querySelector('meta[name="robots"]');
-      if (robotsMeta) robotsMeta.setAttribute("content", "noindex, follow");
-      const canonical = document.querySelector('link[rel="canonical"]');
-      if (canonical) canonical.setAttribute("href", "https://omnitool.worldsneed.com/guides/");
+      this.renderNotFoundView?.("guide", pathname);
+      return;
     }
 
     // 3. If navigating to a non-tool hash route while pathname still has /tool/, cleanly reset pathname to root
@@ -5221,7 +4897,20 @@ const app = {
       return;
     }
 
-    // Default startup landing view check
+    // Default startup landing view check (or 404 for unrecognized HTTP paths)
+    const normalizedPath = pathname.replace(/\/+$/, "") || "/";
+    if (
+      this.isCleanWebOrigin() &&
+      normalizedPath !== "/" &&
+      normalizedPath !== "/index.html" &&
+      normalizedPath !== "/200.html" &&
+      normalizedPath !== "/dashboard" &&
+      !hash
+    ) {
+      this.renderNotFoundView?.("page", pathname);
+      return;
+    }
+
     const defaultView = this.getConfigValue("omnitool_default_view", "dashboard");
     if (defaultView === "favorites") {
       this.activeCategory = "fav";
@@ -5239,6 +4928,51 @@ const app = {
     this.syncSidebarUI();
     this.backToDashboard(false);
     this.renderDashboard();
+
+    // Support Google Sitelinks Searchbox (?q=...) on homepage
+    const qParam = (urlParams.get("q") || "").trim();
+    if (qParam && typeof document !== "undefined") {
+      const searchEl = document.getElementById("tool-search");
+      if (searchEl) searchEl.value = qParam;
+      this.filterDashboard?.(qParam);
+    }
+  },
+
+  renderNotFoundView(kind = "page", requestedPath = "") {
+    if (typeof document === "undefined") return;
+    this.activeTool = null;
+    this.setRobotsMeta("noindex, follow");
+    this.syncRootHreflangs(false);
+    document.querySelector('link[rel="canonical"]')?.remove?.();
+    const label = kind === "tool" ? "Tool Not Found" : (kind === "guide" ? "Guide Not Found" : "Page Not Found");
+    document.title = `${label} | OmniTool Hub`;
+    const dashboard = document.getElementById("dashboard-view");
+    if (dashboard) dashboard.style.display = "none";
+    const plansView = document.getElementById("plans-view");
+    if (plansView) plansView.style.display = "none";
+    const viewport = document.getElementById("active-tool-viewport");
+    if (viewport) {
+      viewport.style.display = "block";
+      viewport.innerHTML = `
+        <div class="tool-bar">
+          <div class="tool-bar-left">
+            <button class="back-btn" onclick="app.backToDashboard()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg> <span>Dashboard</span></button>
+            <div class="tool-title-info"><h1>${label}</h1></div>
+          </div>
+        </div>
+        <div style="max-width: 680px; margin: 40px auto; padding: 32px; border-radius: 16px; background: var(--bg-card); border: 1px solid var(--border-color); text-align: center;">
+          <div style="font-size: 40px; margin-bottom: 12px;">🔍</div>
+          <h2 style="margin: 0 0 10px 0; font-size: 22px; color: var(--text-main);">${label}</h2>
+          <p style="margin: 0 0 22px 0; font-size: 14.5px; color: var(--text-muted); line-height: 1.6;">
+            We could not find <code>${this.escapeHtml(requestedPath || "")}</code>. Explore all 49 privacy-first utility suites or browse our 97 step-by-step guides below.
+          </p>
+          <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+            <a href="/" class="tool-btn primary" style="text-decoration: none;" onclick="event.preventDefault(); app.backToDashboard();">Browse All Tools</a>
+            <a href="/guides/" class="tool-btn secondary" style="text-decoration: none;">Browse 97 Guides &rarr;</a>
+          </div>
+        </div>
+      `;
+    }
   },
 
   buildSidebarToolMenu() {
@@ -6464,7 +6198,7 @@ const app = {
           <h3>Upcoming Hybrid Architecture Roadmap</h3>
           <p>To serve both independent developers and high-volume engineering teams, we are actively expanding our architecture into a balanced hybrid model:</p>
           <ul>
-            <li><strong>The Free Local-First Pillar:</strong> Our complete 47-suite (70+ tool) platform remains free forever with 100% client-side execution, zero server uploads, and complete offline PWA capability.</li>
+            <li><strong>The Free Local-First Pillar:</strong> Our complete 49-suite (85+ tool) platform remains free forever with 100% client-side execution, zero server uploads, and complete offline PWA capability.</li>
             <li><strong>The Optional Cloud Server Pillar (Upcoming Paid Plan):</strong> For developers seeking multi-device workspace continuity, we are introducing optional encrypted Cloud Server synchronization. This allows power users to save pipelines, custom code templates, and sync configurations securely without compromising our core privacy standards.</li>
           </ul>
 
@@ -6652,6 +6386,19 @@ const app = {
     if (ogDesc && pg.metaDesc) ogDesc.setAttribute("content", pg.metaDesc);
     const ogUrl = document.querySelector('meta[property="og:url"]');
     if (ogUrl) ogUrl.setAttribute("content", legalCanonical);
+    this.syncJsonLd({
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": `${pg.title} | OmniTool Hub`,
+      "url": legalCanonical,
+      "inLanguage": "en",
+      "description": pg.metaDesc || "",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "OmniTool Hub",
+        "url": "https://omnitool.worldsneed.com/"
+      }
+    });
 
     const titleEl = document.getElementById("header-view-title");
     if (titleEl) {
@@ -6788,6 +6535,57 @@ const app = {
         }
       } catch (e) { }
     }
+  },
+
+  trySmartSample(kind) {
+    const samples = {
+      json: {
+        toolId: "formatter-suite",
+        navId: "json-formatter",
+        tab: "json",
+        inputSelector: "#formatter-input",
+        btnSelector: "#json-format-btn",
+        value: '{\n  "app": "OmniTool Hub",\n  "mode": "100% client-side offline",\n  "suites": 49,\n  "tools": "85+",\n  "zeroUploads": true\n}',
+        toast: "Loaded sample JSON payload offline!"
+      },
+      jwt: {
+        toolId: "jwt-decoder",
+        navId: "jwt-decoder",
+        inputSelector: "#jwt-input",
+        value: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJvbW5pdG9vbF9kZXYiLCJhcHAiOiJPbW5pVG9vbCBIdWIiLCJwcml2YWN5IjoiemVyby11cGxvYWQiLCJpYXQiOjE3NzAwMDAwMDB9.omnitool_local_demo_signature",
+        toast: "Loaded sample JWT directly in browser memory!"
+      },
+      hex: {
+        toolId: "color-lab",
+        navId: "color-palette",
+        tab: "palette",
+        inputSelector: "#contrast-bg-hex",
+        value: "#00F2FE",
+        toast: "Loaded #00F2FE in Color & Contrast Lab!"
+      },
+      epoch: {
+        toolId: "datetime-suite",
+        navId: "epoch-converter",
+        tab: "epoch",
+        inputSelector: "#epoch-input",
+        btnSelector: "#epoch-convert-btn",
+        value: Math.floor(Date.now() / 1000).toString(),
+        toast: "Converted current Unix Epoch timestamp!"
+      }
+    };
+
+    const cfg = samples[kind];
+    if (!cfg) return;
+    this.playSynthSound("click");
+    this.pendingPaste = {
+      toolId: cfg.toolId,
+      tab: cfg.tab || null,
+      inputSelector: cfg.inputSelector,
+      btnSelector: cfg.btnSelector || null,
+      value: cfg.value
+    };
+    this.navigateToTool(cfg.navId);
+    this.showToast(cfg.toast, "info");
   },
 
   // Command Palette UI toggle
@@ -8512,7 +8310,7 @@ const app = {
           <div class="tool-bar-left">
             <button class="back-btn" onclick="app.backToDashboard()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg> Back</button>
             <div class="tool-title-info">
-              <h2>Settings & Ad Control Panel</h2>
+              <h1>Settings & Ad Control Panel</h1>
             </div>
           </div>
           <div class="tool-bar-right">
@@ -8741,10 +8539,14 @@ const app = {
           <div class="tool-bar-left">
             <button class="back-btn" onclick="app.backToDashboard()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg> <span>${backText}</span></button>
             <div class="tool-title-info">
-              <h2>${displayName}</h2>
+              <h1>${displayName}</h1>
             </div>
           </div>
           <div class="tool-bar-right">
+            <button type="button" class="tool-share-btn" data-tool="${toolId}" title="Share Direct Link to This Tool" aria-label="Share Direct Link to This Tool">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+              <span class="tool-share-label">Share</span>
+            </button>
             <button class="card-fav-btn ${isFav ? 'is-fav' : ''}" data-tool="${toolId}" title="Pin to Favorites">
               <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
             </button>
@@ -8807,6 +8609,15 @@ const app = {
       // Bind back button
       viewport.querySelector(".back-btn")?.addEventListener("click", () => this.backToDashboard());
 
+      // Bind share button
+      const shareBtn = viewport.querySelector(".tool-share-btn");
+      if (shareBtn) {
+        shareBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          this.shareCurrentTool(toolId, this.activeSubtool, shareBtn);
+        });
+      }
+
       // Bind favorite button
       const favBtn = viewport.querySelector(".card-fav-btn");
       if (favBtn) {
@@ -8838,7 +8649,7 @@ const app = {
           if (tabBtn) {
             this.playSynthSound("click");
           }
-          const interactiveBtn = e.target.closest("button:not(.back-btn):not(.card-fav-btn):not(.guide-scroll-arrow)");
+          const interactiveBtn = e.target.closest("button:not(.back-btn):not(.card-fav-btn):not(.tool-share-btn):not(.guide-scroll-arrow)");
           if (interactiveBtn) {
             this.recordLocalAction?.();
             const label = (interactiveBtn.textContent || interactiveBtn.getAttribute("aria-label") || "action").trim().slice(0, 48);
@@ -9972,7 +9783,7 @@ const app = {
         <div class="tool-bar-left">
           <button class="back-btn" onclick="app.backToDashboard()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg> Back to Dashboard</button>
           <div class="tool-title-info">
-            <h2>${toolName}</h2>
+            <h1>${toolName}</h1>
           </div>
         </div>
       </div>
@@ -10135,6 +9946,19 @@ const app = {
       if (ogTitle) ogTitle.setAttribute("content", catSeo.title);
       if (ogDesc) ogDesc.setAttribute("content", catSeo.desc);
       if (ogUrl) ogUrl.setAttribute("content", catCanonical);
+      this.syncJsonLd({
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": catSeo.title,
+        "url": catCanonical,
+        "inLanguage": "en",
+        "description": catSeo.desc,
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "OmniTool Hub",
+          "url": "https://omnitool.worldsneed.com/"
+        }
+      });
     } else if (this.activeCategory === "fav") {
       const favTitle = "Your Favorite Tools | OmniTool Hub";
       const favCanonical = "https://omnitool.worldsneed.com/favorites";
@@ -10151,11 +9975,12 @@ const app = {
       this.setRobotsMeta("index, follow");
       this.syncRootHreflangs(true);
       document.title = this.i18n[btdLang]?.pageTitle || "OmniTool Hub | The Ultimate All-in-One Utility Suite";
-      if (metaDesc) metaDesc.setAttribute("content", this.i18n[btdLang]?.metaDesc || "A premium, free, privacy-first developer and utility tools web application. 70+ free online tools consolidated across 47 master suites, running 100% client-side with zero data transmission.");
+      if (metaDesc) metaDesc.setAttribute("content", this.i18n[btdLang]?.metaDesc || "A premium, free, privacy-first developer and utility tools web application. 85+ free online tools consolidated across 49 master suites, running 100% client-side with zero data transmission.");
       if (canonical) canonical.setAttribute("href", homeUrl);
       if (ogTitle) ogTitle.setAttribute("content", this.i18n[btdLang]?.pageTitle || "OmniTool Hub | All-in-One Utility Suite");
-      if (ogDesc) ogDesc.setAttribute("content", this.i18n[btdLang]?.metaDesc || "47+ suites (70+ tools) running 100% offline-first, client-side, no tracking.");
+      if (ogDesc) ogDesc.setAttribute("content", this.i18n[btdLang]?.metaDesc || "49 powerhouse suites (85+ tools) running 100% offline-first, client-side, no tracking.");
       if (ogUrl) ogUrl.setAttribute("content", homeUrl);
+      this.restoreRootJsonLd();
     }
 
     if (!this.isInitialLoad) {
@@ -10226,7 +10051,7 @@ const app = {
     }, onClick ? 5500 : 2800);
   },
 
-  copyText(text) {
+  copyText(text, successMsg = "Copied to clipboard!") {
     if (!text || text.trim() === "") {
       this.showToast("Nothing to copy!", "error");
       return;
@@ -10241,7 +10066,7 @@ const app = {
       textarea.select();
       try {
         document.execCommand("copy");
-        this.showToast("Copied to clipboard!", "success");
+        this.showToast(successMsg, "success");
         this.triggerHaptics('success');
       } catch (err) {
         this.showToast("Failed to copy", "error");
@@ -10252,7 +10077,7 @@ const app = {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(
         () => {
-          this.showToast("Copied to clipboard!", "success");
+          this.showToast(successMsg, "success");
           this.triggerHaptics('success');
         },
         fallbackCopy
@@ -10650,7 +10475,7 @@ const app = {
       "clockFormat": "Clock Display Format",
       "enableSound": "Enable Sound FX & Audio Feedback",
       "saveChanges": "Save Changes",
-      "pwaDesc": "Instant offline access • 47+ suites (70+ tools) • Zero server uploads",
+      "pwaDesc": "Instant offline access • 49 suites (85+ tools) • Zero server uploads",
       "pwaInstallBtn": "⚡ Install Free App",
       "starterPlan": "Starter",
       "freePlan": "Free Plan",
@@ -10682,7 +10507,7 @@ const app = {
       "refund": "Refund Policy",
       "cookies": "Cookie Policy",
       "pageTitle": "OmniTool Hub | The Ultimate All-in-One Utility Suite",
-      "metaDesc": "A premium, free, privacy-first developer and utility tools web application. 47+ suites (70+ tools) running 100% client-side.",
+      "metaDesc": "A premium, free, privacy-first developer and utility tools web application. 49 public powerhouse suites (85+ modular tools) running 100% client-side — no data ever leaves your device.",
       "copy": "Copy",
       "clear": "Clear",
       "download": "Download",
@@ -10772,7 +10597,7 @@ const app = {
       "clockFormat": "Formato del Reloj",
       "enableSound": "Activar Efectos de Sonido y Audio",
       "saveChanges": "Guardar Cambios",
-      "pwaDesc": "Acceso offline instantáneo • 47+ suites (70+ herramientas) • Cero envíos al servidor",
+      "pwaDesc": "Acceso offline instantáneo • 49 suites (85+ herramientas) • Cero envíos al servidor",
       "pwaInstallBtn": "⚡ Instalar App Gratis",
       "starterPlan": "Inicial",
       "freePlan": "Plan Gratuito",
@@ -10894,7 +10719,7 @@ const app = {
       "clockFormat": "Formato do Relógio",
       "enableSound": "Ativar Efeitos Sonoros e Áudio",
       "saveChanges": "Salvar Alterações",
-      "pwaDesc": "Acesso offline instantâneo • 47+ suítes (70+ ferramentas) • Zero envios para o servidor",
+      "pwaDesc": "Acesso offline instantâneo • 49 suítes (85+ ferramentas) • Zero envios para o servidor",
       "pwaInstallBtn": "⚡ Instalar App Grátis",
       "starterPlan": "Iniciante",
       "freePlan": "Plano Gratuito",
@@ -11016,7 +10841,7 @@ const app = {
       "clockFormat": "Uhrzeit-Anzeigeformat",
       "enableSound": "Soundeffekte & Audio-Feedback aktivieren",
       "saveChanges": "Änderungen speichern",
-      "pwaDesc": "Sofortiger Offline-Zugriff • 47+ Suiten (70+ Tools) • Keine Server-Uploads",
+      "pwaDesc": "Sofortiger Offline-Zugriff • 49 Suiten (85+ Tools) • Keine Server-Uploads",
       "pwaInstallBtn": "⚡ Kostenlose App installieren",
       "starterPlan": "Starter",
       "freePlan": "Kostenloser Tarif",
@@ -11138,7 +10963,7 @@ const app = {
       "clockFormat": "Format d'affichage de l'horloge",
       "enableSound": "Activer les effets sonores et audio",
       "saveChanges": "Enregistrer les modifications",
-      "pwaDesc": "Accès hors-ligne instantané • 47+ suites (70+ outils) • Zéro transmission serveur",
+      "pwaDesc": "Accès hors-ligne instantané • 49 suites (85+ outils) • Zéro transmission serveur",
       "pwaInstallBtn": "⚡ Installer l'App Gratuite",
       "starterPlan": "Découverte",
       "freePlan": "Formule Gratuite",
@@ -12997,7 +12822,9 @@ const app = {
       }
     }
     const currentLang = savedLang && this.i18n[savedLang] ? savedLang : "en";
-    this.applyLanguage(currentLang, false);
+    const isRootInitPath = typeof window !== "undefined" && (!window.location?.pathname || window.location.pathname === "/" || window.location.pathname === "/index.html");
+    const shouldSyncInitUrl = Boolean(queryLang || pathLang || isRootInitPath);
+    this.applyLanguage(currentLang, false, shouldSyncInitUrl);
 
     // Header Prominent Language Dropdown Handler
     const langBtn = document.getElementById("header-lang-btn");
@@ -13105,13 +12932,13 @@ const app = {
     });
   },
 
-  applyLanguage(lang, showToast = false) {
+  applyLanguage(lang, showToast = false, syncUrl = true) {
     if (!this.i18n[lang]) lang = "en";
     this.currentLanguage = lang;
     localStorage.setItem("omnitool_language", lang);
 
     // Sync URL query param without reload for clean sharing & SEO
-    if (typeof window !== "undefined" && window.history && window.history.replaceState) {
+    if (syncUrl && typeof window !== "undefined" && window.history && window.history.replaceState) {
       try {
         const url = new URL(window.location.href);
         if (lang === "en") {
@@ -13127,24 +12954,24 @@ const app = {
     if (typeof document !== "undefined") {
       document.documentElement.lang = lang;
 
-      // Update dynamic document title and meta description
+      // Update dynamic document title and meta description only on root home (never clobber /plans, /category/*, legal, or /tool/*)
+      const currentCleanPath = (typeof window !== "undefined" && window.location?.pathname) ? (window.location.pathname.replace(/\/+$/, "") || "/") : "/";
+      const isRootHomeRoute = (currentCleanPath === "/" || currentCleanPath === "/index.html" || currentCleanPath === "/200.html" || currentCleanPath === "/dashboard");
       const pageTitle = this.i18n[lang]?.pageTitle || this.i18n.en.pageTitle;
-      if (pageTitle && !this.activeTool) {
-        document.title = pageTitle;
-      }
-      const metaDesc = document.querySelector('meta[name="description"]');
-      if (metaDesc && this.i18n[lang]?.metaDesc) {
-        metaDesc.setAttribute("content", this.i18n[lang].metaDesc);
-      }
-      const ogTitle = document.querySelector('meta[property="og:title"]');
-      if (ogTitle && pageTitle && !this.activeTool) {
-        ogTitle.setAttribute("content", pageTitle);
-      }
-      const ogDesc = document.querySelector('meta[property="og:description"]');
-      if (ogDesc && this.i18n[lang]?.metaDesc) {
-        ogDesc.setAttribute("content", this.i18n[lang].metaDesc);
-      }
-      if (!this.activeTool && this.activeCategory === "all") {
+      if (isRootHomeRoute && !this.activeTool && this.activeCategory === "all") {
+        if (pageTitle) document.title = pageTitle;
+        const metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc && this.i18n[lang]?.metaDesc) {
+          metaDesc.setAttribute("content", this.i18n[lang].metaDesc);
+        }
+        const ogTitle = document.querySelector('meta[property="og:title"]');
+        if (ogTitle && pageTitle) {
+          ogTitle.setAttribute("content", pageTitle);
+        }
+        const ogDesc = document.querySelector('meta[property="og:description"]');
+        if (ogDesc && this.i18n[lang]?.metaDesc) {
+          ogDesc.setAttribute("content", this.i18n[lang].metaDesc);
+        }
         const homeLangUrl = (lang && lang !== "en")
           ? `https://omnitool.worldsneed.com/?lang=${encodeURIComponent(lang)}`
           : "https://omnitool.worldsneed.com/";
@@ -13175,11 +13002,8 @@ const app = {
         }
       });
 
-      // Update hero title specifically if present
-      const heroTitle = document.getElementById("dashboard-hero-title");
-      if (heroTitle && this.i18n[lang]?.heroTitle) {
-        heroTitle.innerHTML = this.i18n[lang].heroTitle;
-      }
+      // Update hero title, description, and badges with localized strings
+      this.updateHeroForUiMode();
 
       // Update search input placeholders
       const searchInput = document.getElementById("tool-search");
@@ -13254,7 +13078,7 @@ const app = {
         if (titleEl && toolMetadata) {
           titleEl.innerText = `${categoryTitle || toolMetadata.subLabel} / ${tTrans?.name || subMeta?.name || toolMetadata.name}`;
         }
-        const toolTitleHeading = document.querySelector("#active-tool-viewport .tool-title-info h2");
+        const toolTitleHeading = document.querySelector("#active-tool-viewport .tool-title-info h1, #active-tool-viewport .tool-title-info h2");
         if (toolTitleHeading && toolMetadata) {
           toolTitleHeading.innerText = subMeta
             ? (tTrans?.name || subMeta.name)
@@ -13478,6 +13302,19 @@ const app = {
         document.querySelector('meta[property="og:title"]')?.setAttribute("content", pTitle);
         document.querySelector('meta[property="og:description"]')?.setAttribute("content", pDesc);
         document.querySelector('meta[property="og:url"]')?.setAttribute("content", pCanonical);
+        this.syncJsonLd({
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "name": pTitle,
+          "url": pCanonical,
+          "inLanguage": "en",
+          "description": pDesc,
+          "isPartOf": {
+            "@type": "WebSite",
+            "name": "OmniTool Hub",
+            "url": "https://omnitool.worldsneed.com/"
+          }
+        });
         if (!this.isInitialLoad) {
           this.trackEvent?.("page_view", {
             page_path: isPayGuide ? "/payment-guide" : "/plans",
@@ -13776,6 +13613,10 @@ const app = {
     const cleanPrefix = raw.replace(/^(UTR|REF|TXID|KEY|CODE|JOURNAL)[:\s\-_]*/i, "").trim();
     const cleanDigits = cleanPrefix.replace(/[\s\-_]/g, "");
 
+    if (cleanPrefix.toUpperCase() === "PHLAUNCH") {
+      return { status: "typing", text: "💡 PHLAUNCH is a 20% OFF checkout discount code — click Checkout Promo above, then paste your paid key/UTR here." };
+    }
+
     // Check VIP Custom keys first
     const customKeysStr = this.getConfigValue("omnitool_custom_license_keys", "");
     if (customKeysStr) {
@@ -13816,6 +13657,12 @@ const app = {
 
     const cleanPrefix = rawCode.replace(/^(UTR|REF|TXID|KEY|CODE|JOURNAL)[:\s\-_]*/i, "").trim();
     const cleanDigits = cleanPrefix.replace(/[\s\-_]/g, "");
+
+    if (cleanPrefix.toUpperCase() === "PHLAUNCH") {
+      this.playSynthSound("click");
+      this.showToast("💡 PHLAUNCH gives 20% OFF inside Checkout! Apply it in the Checkout Promo bar above before paying via UPI QR, PayPal, or Gumroad.", "info", 5500);
+      return false;
+    }
 
     // 1. Check VIP Custom Keys from Admin Settings Card 8
     const customKeysStr = this.getConfigValue("omnitool_custom_license_keys", "");
@@ -14191,9 +14038,8 @@ const app = {
     }
 
     const plan = this.checkoutPlan || "lifetime";
-    const priceUSD = plan === "lifetime" ? 
-      (this.getConfigValue("omnitool_price_lifetime_usd", "$24.99").replace(/[^0-9.]/g, "") || "24.99") : 
-      (this.getConfigValue("omnitool_price_monthly_usd", "$4.99").replace(/[^0-9.]/g, "") || "4.99");
+    const pricing = this.getEffectiveCheckoutPricing(plan);
+    const priceUSD = pricing.rawAmtUsd;
 
     const elTitle = document.getElementById("chk-paypal-plan-title");
     const elDesc = document.getElementById("chk-paypal-plan-desc");
@@ -14650,6 +14496,10 @@ const app = {
     const upiId = this.getEffectiveUpiId("any");
     const upiName = this.getConfigValue("omnitool_upi_name", "OmniTool Hub");
 
+    const pricing = this.getEffectiveCheckoutPricing(plan);
+    const effectiveInr = pricing.priceInr;
+    const baseInr = pricing.basePriceInr;
+
     const paypalBtn = document.getElementById("chk-paypal-btn");
     if (paypalBtn) paypalBtn.href = paypalUrl;
 
@@ -14658,7 +14508,7 @@ const app = {
       razorpayBtn.href = this.getRazorpayUrl(plan) || "#";
       const rzpSpan = razorpayBtn.querySelector("span");
       if (rzpSpan) {
-        rzpSpan.innerText = `Proceed to Razorpay (${priceInr})`;
+        rzpSpan.innerText = `Proceed to Razorpay (${baseInr})`;
       }
       razorpayBtn.onclick = (e) => {
         e.preventDefault();
@@ -14697,7 +14547,7 @@ const app = {
     if (elBankIfsc) elBankIfsc.innerText = bankIfsc;
 
     const elBankAmt = document.getElementById("chk-bank-transfer-amt");
-    if (elBankAmt) elBankAmt.innerText = `${priceInr} INR`;
+    if (elBankAmt) elBankAmt.innerText = `${effectiveInr} INR`;
 
     // Populate Custom Gateway details
     const customTabLabel = this.getConfigValue("omnitool_custom_gw_tab_label", "Custom Payment");
@@ -14977,8 +14827,9 @@ const app = {
 
     // 6. Update CTA button text & state & QR with effective UPI ID
     const plan = this.checkoutPlan || "lifetime";
-    const priceInr = plan === "lifetime" ? this.getConfigValue("omnitool_price_lifetime_inr", "₹799") : this.getConfigValue("omnitool_price_monthly_inr", "₹399");
-    const rawAmt = priceInr.replace(/[^\d]/g, "") || (plan === "lifetime" ? "799" : "399");
+    const pricing = this.getEffectiveCheckoutPricing(plan);
+    const priceInr = pricing.priceInr;
+    const rawAmt = pricing.rawAmtInr;
     const upiName = this.getConfigValue("omnitool_upi_name", "OmniTool Hub");
     const upiUri = `upi://pay?pa=${encodeURIComponent(effectiveUpi)}&pn=${encodeURIComponent(upiName)}&am=${rawAmt}&cu=INR&tn=${encodeURIComponent(plan === 'lifetime' ? 'OmniTool Lifetime Pass' : 'OmniTool Pro Monthly')}`;
 
@@ -15004,8 +14855,8 @@ const app = {
     const effectiveUpi = this.getEffectiveUpiId(this.selectedUpiApp || "any");
     const upiName = this.getConfigValue("omnitool_upi_name", "OmniTool Hub");
     const plan = this.checkoutPlan || "lifetime";
-    const priceInr = plan === "lifetime" ? this.getConfigValue("omnitool_price_lifetime_inr", "₹799") : this.getConfigValue("omnitool_price_monthly_inr", "₹399");
-    const rawAmt = priceInr.replace(/[^\d]/g, "") || (plan === "lifetime" ? "799" : "399");
+    const pricing = this.getEffectiveCheckoutPricing(plan);
+    const rawAmt = pricing.rawAmtInr;
     const upiUri = `upi://pay?pa=${encodeURIComponent(effectiveUpi)}&pn=${encodeURIComponent(upiName)}&am=${rawAmt}&cu=INR&tn=${encodeURIComponent(plan === 'lifetime' ? 'OmniTool Lifetime Pass' : 'OmniTool Pro Monthly')}`;
 
     if (isMobile) {
@@ -15071,21 +14922,92 @@ const app = {
     }
   },
 
+  getEffectiveCheckoutPricing(plan = "lifetime") {
+    const isLifetime = plan !== "monthly";
+    const baseUsd = this.getConfigValue(
+      isLifetime ? "omnitool_price_lifetime_usd" : "omnitool_price_monthly_usd",
+      isLifetime ? "$24.99" : "$4.99"
+    );
+    const baseInr = this.getConfigValue(
+      isLifetime ? "omnitool_price_lifetime_inr" : "omnitool_price_monthly_inr",
+      isLifetime ? "₹799" : "₹399"
+    );
+    const baseUsdNum = parseFloat(String(baseUsd).replace(/[^0-9.]/g, "")) || (isLifetime ? 24.99 : 4.99);
+    const baseInrNum = parseInt(String(baseInr).replace(/[^\d]/g, ""), 10) || (isLifetime ? 799 : 399);
+
+    const promoMap = { PHLAUNCH: 0.20 };
+    const promoCode = this.activeCheckoutPromo && promoMap[this.activeCheckoutPromo] ? this.activeCheckoutPromo : null;
+    const discountRate = promoCode ? promoMap[promoCode] : 0;
+
+    const finalUsdNum = discountRate > 0 ? Math.max(0.50, +(baseUsdNum * (1 - discountRate)).toFixed(2)) : baseUsdNum;
+    const finalInrNum = discountRate > 0 ? Math.max(1, Math.round(baseInrNum * (1 - discountRate))) : baseInrNum;
+
+    return {
+      promoCode,
+      discountRate,
+      basePriceUsd: `$${baseUsdNum.toFixed(2)}`,
+      basePriceInr: `₹${baseInrNum}`,
+      priceUsd: `$${finalUsdNum.toFixed(2)}`,
+      priceInr: `₹${finalInrNum}`,
+      rawAmtUsd: finalUsdNum.toFixed(2),
+      rawAmtInr: String(finalInrNum)
+    };
+  },
+
+  applyCheckoutPromo(codeOverride = null) {
+    const input = document.getElementById("chk-promo-input");
+    const statusEl = document.getElementById("chk-promo-status");
+    const raw = (codeOverride !== null ? codeOverride : (input?.value || "")).trim().toUpperCase();
+    if (input && codeOverride !== null) {
+      input.value = raw;
+    }
+
+    if (!raw) {
+      this.activeCheckoutPromo = null;
+      if (statusEl) statusEl.style.display = "none";
+      this.switchCheckoutPlan(this.checkoutPlan || "lifetime");
+      return;
+    }
+
+    if (raw === "PHLAUNCH") {
+      this.activeCheckoutPromo = "PHLAUNCH";
+      this.playSynthSound("success");
+      const pricing = this.getEffectiveCheckoutPricing(this.checkoutPlan || "lifetime");
+      if (statusEl) {
+        statusEl.style.display = "flex";
+        statusEl.className = "chk-promo-status valid";
+        statusEl.innerHTML = `<span>✓ <strong>PHLAUNCH</strong> applied (20% OFF): <strong>${pricing.priceUsd}</strong> / <strong>${pricing.priceInr}</strong> via UPI QR, PayPal &amp; Gumroad</span><button type="button" class="chk-promo-clear-btn" onclick="app.applyCheckoutPromo('')">Remove</button>`;
+      }
+      this.showToast("🏷️ PHLAUNCH (20% OFF) applied to checkout!", "success");
+      this.switchCheckoutPlan(this.checkoutPlan || "lifetime");
+      return;
+    }
+
+    this.activeCheckoutPromo = null;
+    this.playSynthSound("error");
+    if (statusEl) {
+      statusEl.style.display = "flex";
+      statusEl.className = "chk-promo-status invalid";
+      statusEl.textContent = "Unknown promo code. Try PHLAUNCH for 20% OFF.";
+    }
+    this.switchCheckoutPlan(this.checkoutPlan || "lifetime");
+  },
+
   switchCheckoutPlan(plan = "lifetime") {
     this.checkoutPlan = plan;
 
     const currency = this.getActiveCurrency();
     const isIndiaCurr = currency === "INR";
 
-    const priceLifetimeUsd = this.getConfigValue("omnitool_price_lifetime_usd", "$24.99");
-    const priceLifetimeInr = this.getConfigValue("omnitool_price_lifetime_inr", "₹799");
-    const priceMonthlyUsd = this.getConfigValue("omnitool_price_monthly_usd", "$4.99");
-    const priceMonthlyInr = this.getConfigValue("omnitool_price_monthly_inr", "₹399");
+    const lifePricing = this.getEffectiveCheckoutPricing("lifetime");
+    const moPricing = this.getEffectiveCheckoutPricing("monthly");
+    const activePricing = plan === "lifetime" ? lifePricing : moPricing;
 
-    const priceUsd = plan === "lifetime" ? priceLifetimeUsd : priceMonthlyUsd;
-    const priceInr = plan === "lifetime" ? priceLifetimeInr : priceMonthlyInr;
+    const priceUsd = activePricing.priceUsd;
+    const priceInr = activePricing.priceInr;
     const activePrice = isIndiaCurr ? priceInr : priceUsd;
-    const rawAmt = priceInr.replace(/[^\d]/g, "") || (plan === "lifetime" ? "799" : "399");
+    const rawAmt = activePricing.rawAmtInr;
+    const hasPromo = activePricing.discountRate > 0;
 
     const pillLifetime = document.getElementById("chk-pill-lifetime");
     const pillMonthly = document.getElementById("chk-pill-monthly");
@@ -15099,16 +15021,30 @@ const app = {
       }
     }
 
-    // Dynamically update plan pills with configured prices for the active currency
+    // Dynamically update plan pills with configured (+ discounted) prices for the active currency
     const elPillPriceLifetime = document.getElementById("chk-pill-price-lifetime");
-    if (elPillPriceLifetime) elPillPriceLifetime.innerText = isIndiaCurr ? priceLifetimeInr : priceLifetimeUsd;
+    if (elPillPriceLifetime) {
+      elPillPriceLifetime.innerHTML = hasPromo
+        ? `<s class="chk-price-strike">${isIndiaCurr ? lifePricing.basePriceInr : lifePricing.basePriceUsd}</s> ${isIndiaCurr ? lifePricing.priceInr : lifePricing.priceUsd}`
+        : (isIndiaCurr ? lifePricing.priceInr : lifePricing.priceUsd);
+    }
     const elPillInrLifetime = document.getElementById("chk-pill-inr-lifetime");
-    if (elPillInrLifetime) elPillInrLifetime.innerText = isIndiaCurr ? "INR Regional Price" : "USD Global Price";
+    if (elPillInrLifetime) elPillInrLifetime.innerText = hasPromo ? "PHLAUNCH 20% OFF" : (isIndiaCurr ? "INR Regional Price" : "USD Global Price");
 
     const elPillPriceMonthly = document.getElementById("chk-pill-price-monthly");
-    if (elPillPriceMonthly) elPillPriceMonthly.innerHTML = `${isIndiaCurr ? priceMonthlyInr : priceMonthlyUsd} <span style="font-size: 11px; font-weight: 400; color: var(--text-muted);">/mo</span>`;
+    if (elPillPriceMonthly) {
+      const mPrice = hasPromo
+        ? `<s class="chk-price-strike">${isIndiaCurr ? moPricing.basePriceInr : moPricing.basePriceUsd}</s> ${isIndiaCurr ? moPricing.priceInr : moPricing.priceUsd}`
+        : (isIndiaCurr ? moPricing.priceInr : moPricing.priceUsd);
+      elPillPriceMonthly.innerHTML = `${mPrice} <span style="font-size: 11px; font-weight: 400; color: var(--text-muted);">/mo</span>`;
+    }
     const elPillInrMonthly = document.getElementById("chk-pill-inr-monthly");
-    if (elPillInrMonthly) elPillInrMonthly.innerText = isIndiaCurr ? "INR Regional Price" : "USD Global Price";
+    if (elPillInrMonthly) elPillInrMonthly.innerText = hasPromo ? "PHLAUNCH 20% OFF" : (isIndiaCurr ? "INR Regional Price" : "USD Global Price");
+
+    const statusEl = document.getElementById("chk-promo-status");
+    if (statusEl && hasPromo) {
+      statusEl.innerHTML = `<span>✓ <strong>${activePricing.promoCode}</strong> applied (20% OFF): <strong>${priceUsd}</strong> / <strong>${priceInr}</strong> via UPI QR, PayPal &amp; Gumroad</span><button type="button" class="chk-promo-clear-btn" onclick="app.applyCheckoutPromo('')">Remove</button>`;
+    }
 
     const modalTitle = document.getElementById("checkout-title");
     if (modalTitle) {
@@ -15120,20 +15056,21 @@ const app = {
     if (gumroadBtn) {
       const lifetimeUrl = this.getConfigValue("omnitool_gumroad_lifetime_url", "https://worldsneed.gumroad.com/l/omnitool-lifetime");
       const monthlyUrl = this.getConfigValue("omnitool_gumroad_monthly_url", "https://worldsneed.gumroad.com/l/omnitool-monthly");
-      gumroadBtn.href = plan === "lifetime" ? lifetimeUrl : monthlyUrl;
+      const baseGumroadUrl = plan === "lifetime" ? lifetimeUrl : monthlyUrl;
+      gumroadBtn.href = hasPromo ? `${baseGumroadUrl}${baseGumroadUrl.includes("?") ? "&" : "?"}discount=${encodeURIComponent(activePricing.promoCode)}` : baseGumroadUrl;
       const btnSpan = gumroadBtn.querySelector("span");
       if (btnSpan) {
         btnSpan.innerText = plan === "lifetime" ? `Continue to Gumroad Checkout (${priceUsd})` : `Continue to Gumroad Checkout (${priceUsd}/mo)`;
       }
     }
 
-    // Update Razorpay URL and CTA
+    // Update Razorpay URL and CTA (hosted links reflect configured Razorpay page price)
     const razorpayBtn = document.getElementById("chk-razorpay-btn");
     if (razorpayBtn) {
       razorpayBtn.href = this.getRazorpayUrl(plan) || "#";
       const rzpSpan = razorpayBtn.querySelector("span");
       if (rzpSpan) {
-        rzpSpan.innerText = `Proceed to Razorpay (${priceInr})`;
+        rzpSpan.innerText = `Proceed to Razorpay (${activePricing.basePriceInr})`;
       }
     }
 
@@ -15245,8 +15182,7 @@ const app = {
         this.switchIndiaPayMethod("bank");
       } else {
         const plan = this.checkoutPlan || "lifetime";
-        const priceInr = plan === "lifetime" ? this.getConfigValue("omnitool_price_lifetime_inr", "₹799") : this.getConfigValue("omnitool_price_monthly_inr", "₹399");
-        const rawAmt = priceInr.replace(/[^\d]/g, "") || (plan === "lifetime" ? "799" : "399");
+        const rawAmt = this.getEffectiveCheckoutPricing(plan).rawAmtInr;
         const effectiveUpi = this.getEffectiveUpiId(this.selectedUpiApp || "any");
         const upiName = this.getConfigValue("omnitool_upi_name", "OmniTool Hub");
         const upiUri = `upi://pay?pa=${encodeURIComponent(effectiveUpi)}&pn=${encodeURIComponent(upiName)}&am=${rawAmt}&cu=INR&tn=${encodeURIComponent(plan === 'lifetime' ? 'OmniTool Lifetime Pass' : 'OmniTool Pro Monthly')}`;
@@ -15273,7 +15209,8 @@ const app = {
     const addrInput = document.getElementById("chk-crypto-address");
     const coinLabel = document.getElementById("crypto-coin-label");
     const coinHint = document.getElementById("crypto-coin-hint");
-    const priceUSD = this.checkoutPlan === "lifetime" ? "$24.99" : "$4.99";
+    const pricing = this.getEffectiveCheckoutPricing(this.checkoutPlan || "lifetime");
+    const priceUSD = pricing.priceUsd;
 
     if (coin === "usdt") {
       if (coinLabel) coinLabel.innerText = "USDT (TRC-20) Deposit Address";
