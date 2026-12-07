@@ -1,0 +1,234 @@
+import assert from 'node:assert';
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { onRequest } from '../functions/_middleware.js';
+import { SEO_MANIFEST } from '../functions/_seo-manifest.js';
+import { createSignedToken } from '../api/_security.js';
+
+const root = process.cwd();
+const indexHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const sitemapXml = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+
+console.log('================================================================');
+console.log('🌐 OMNITOOL HUB - EDGE SEO & CHECKOUT SECURITY TEST SUITE');
+console.log('================================================================\n');
+
+let passed = 0;
+function check(cond, label) {
+  assert.ok(cond, label);
+  passed++;
+  console.log(`  ✅ [PASS] ${label}`);
+}
+
+async function runMiddleware(urlStr, method = 'GET', simulatedStatus = 200) {
+  let nextCalled = false;
+  const res = await onRequest({
+    request: new Request(urlStr, { method }),
+    next: async () => {
+      nextCalled = true;
+      return new Response(indexHtml, {
+        status: simulatedStatus,
+        headers: { 'content-type': 'text/html; charset=utf-8' }
+      });
+    }
+  });
+  return { res, nextCalled, body: await res.text() };
+}
+
+// 1. Sitemap integrity & crawl-budget hygiene
+const locs = [...sitemapXml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1].trim());
+const uniqueLocs = new Set(locs);
+check(locs.length === uniqueLocs.size, `sitemap.xml has 0 duplicates (${locs.length} unique URLs)`);
+check(locs.every(l => !l.endsWith('.html')), 'sitemap.xml contains 0 .html URLs');
+check(!locs.some(l => l.includes('/tool/admin-settings')), 'sitemap.xml excludes admin-settings');
+
+for (const loc of locs) {
+  const u = new URL(loc);
+  if (u.pathname.startsWith('/tool/') || u.pathname.startsWith('/category/') || ['/plans', '/privacy', '/about', '/contact', '/terms'].includes(u.pathname)) {
+    const { res, body } = await runMiddleware(loc);
+    check(res.status === 200, `Edge middleware returns 200 for sitemap SPA route ${u.pathname}`);
+    assert.ok(
+      body.includes(`<link rel="canonical" href="${loc}">`),
+      `Expected self-canonical ${loc} inside raw HTML for ${u.pathname}`
+    );
+    assert.ok(!body.includes('hreflang='), `Expected homepage hreflang stripped for ${u.pathname}`);
+    assert.ok(!body.includes('<html $1'), `No malformed regex placeholder in ${u.pathname}`);
+  }
+}
+passed++;
+console.log(`  ✅ [PASS] All SPA URLs in sitemap.xml emit self-referencing canonicals & clean heads`);
+
+// 2. Verify alias canonical resolution & ?lang= behavior
+{
+  const { res, body } = await runMiddleware('https://omnitool.worldsneed.com/tool/clip-path');
+  check(res.status === 200, 'Alias /tool/clip-path resolves 200');
+  check(
+    body.includes('<link rel="canonical" href="https://omnitool.worldsneed.com/tool/clip-path-generator">'),
+    'Alias /tool/clip-path canonicalizes to /tool/clip-path-generator in edge HTML'
+  );
+}
+
+{
+  const { res, body } = await runMiddleware('https://omnitool.worldsneed.com/?lang=es');
+  check(res.status === 200, 'Localized root /?lang=es returns 200');
+  check(body.includes('<html lang="es"'), 'Localized root /?lang=es updates <html lang="es">');
+  check(
+    body.includes('<link rel="canonical" href="https://omnitool.worldsneed.com/?lang=es">'),
+    'Localized root /?lang=es sets matching self-canonical'
+  );
+  check(body.includes('hreflang="es"'), 'Localized root /?lang=es keeps bidirectional hreflang links');
+}
+
+// 3. Verify SSR fallback & 404 Soft-404 prevention
+{
+  const { res, body } = await runMiddleware('https://omnitool.worldsneed.com/tool/pdf-editor-suite');
+  check(body.includes('id="edge-seo-ssr-shell"'), '/tool/pdf-editor-suite includes edge SSR semantic summary HTML');
+  check(!body.includes('<title>OmniTool Hub | The Ultimate All-in-One Utility Suite</title>'), '/tool/pdf-editor-suite overrides generic root <title>');
+  check(body.includes('<div id="dashboard-view" style="display: none;">'), '/tool/pdf-editor-suite hides generic dashboard-view in SSR HTML');
+  check(res.status === 200, '/tool/pdf-editor-suite status is 200');
+}
+
+{
+  const { res, body } = await runMiddleware('https://omnitool.worldsneed.com/tool/nonexistent-xyz');
+  check(res.status === 404, 'Unknown /tool/* returns HTTP 404 (no Soft 404)');
+  check(body.includes('<meta name="robots" content="noindex, follow">'), 'Unknown /tool/* sets noindex, follow');
+  check(!body.includes('<link rel="canonical"'), 'Unknown /tool/* removes homepage canonical');
+}
+
+{
+  const { res } = await runMiddleware('https://omnitool.worldsneed.com/guides/nonexistent-guide');
+  check(res.status === 404, 'Unknown /guides/* returns HTTP 404');
+}
+
+{
+  const { res } = await runMiddleware('https://omnitool.worldsneed.com/guides/compress-pdf');
+  check(res.status === 200 && SEO_MANIFEST.staticGuidePaths.includes('/guides/compress-pdf'), 'Valid static guide passes through');
+}
+
+{
+  const { res } = await runMiddleware('https://omnitool.worldsneed.com/googlea12f414c96bcfb21.html');
+  check(res.status === 200 && SEO_MANIFEST.staticGuidePaths.includes('/googlea12f414c96bcfb21.html'), 'Google verification file passes through');
+}
+
+// 4. Checkout security bypass regressions in app.js
+const appCode = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+const noop = () => {};
+function makeEl(id = '') {
+  return {
+    id,
+    style: {},
+    innerHTML: '',
+    innerText: '',
+    value: '',
+    attributes: {},
+    classList: { add: noop, remove: noop, toggle: noop, contains: () => false },
+    setAttribute(k, v) { this.attributes[k] = v; },
+    getAttribute(k) { return this.attributes[k] || null; },
+    appendChild: noop,
+    remove: noop,
+    addEventListener: noop,
+    getContext: () => ({
+      fillStyle: '#fff',
+      strokeStyle: '#000',
+      fillRect: noop,
+      clearRect: noop,
+      strokeRect: noop,
+      fillText: noop,
+      drawImage: noop
+    }),
+    querySelector: () => makeEl(),
+    querySelectorAll: () => []
+  };
+}
+const elCache = new Map();
+const localStore = new Map();
+const sessionStore = new Map();
+
+const sandbox = {
+  console,
+  URL,
+  URLSearchParams,
+  fetch: async () => ({ ok: false, headers: { get: () => 'application/json' }, json: async () => ({ success: false }) }),
+  setTimeout: () => 0,
+  clearTimeout: noop,
+  setInterval: () => 0,
+  clearInterval: noop,
+  btoa: (s) => Buffer.from(s, 'binary').toString('base64'),
+  atob: (s) => Buffer.from(s, 'base64').toString('binary'),
+  Image: class { set src(_) {} },
+  localStorage: {
+    getItem: (k) => (localStore.has(k) ? localStore.get(k) : null),
+    setItem: (k, v) => localStore.set(k, String(v)),
+    removeItem: (k) => localStore.delete(k)
+  },
+  sessionStorage: {
+    getItem: (k) => (sessionStore.has(k) ? sessionStore.get(k) : null),
+    setItem: (k, v) => sessionStore.set(k, String(v)),
+    removeItem: (k) => sessionStore.delete(k)
+  },
+  navigator: { userAgent: 'Mozilla/5.0' },
+  document: {
+    readyState: 'loading',
+    title: '',
+    documentElement: makeEl('html'),
+    head: makeEl('head'),
+    body: makeEl('body'),
+    getElementById: (id) => {
+      if (!elCache.has(id)) elCache.set(id, makeEl(id));
+      return elCache.get(id);
+    },
+    querySelector: () => makeEl(),
+    querySelectorAll: () => [],
+    createElement: makeEl,
+    addEventListener: noop
+  },
+  window: null
+};
+sandbox.window = {
+  location: { protocol: 'https:', hostname: 'omnitool.worldsneed.com', pathname: '/', hash: '', search: '' },
+  navigator: sandbox.navigator,
+  document: sandbox.document,
+  addEventListener: noop,
+  removeEventListener: noop,
+  history: { pushState: noop, replaceState: noop }
+};
+vm.runInNewContext(appCode, sandbox, { filename: 'app.js' });
+const app = sandbox.window.app;
+app.playSynthSound = noop;
+app.showToast = noop;
+
+// 4a. URL bypass checks must NOT unlock PRO
+for (const [pathname, search, hash] of [
+  ['/', '?plan=lifetime', ''],
+  ['/', '?activated=1', ''],
+  ['/', '?payment_id=fake123', ''],
+  ['/payment-success', '', ''],
+  ['/', '', '#payment-success']
+]) {
+  localStore.clear();
+  sandbox.window.location.pathname = pathname;
+  sandbox.window.location.search = search;
+  sandbox.window.location.hash = hash;
+  app.handleRouting();
+  check(
+    app.validateSecurityTier() === 'free',
+    `URL bypass blocked for ${pathname}${search}${hash}`
+  );
+}
+
+// 4b. Client signature & forged tokens must fail in production
+for (const sig of ['payment_redirect_client_sig', 'paypal_capture_client_sig', 'vip_authorized_client_sig', 'local_dev_client_sig', 'arbitrary_sig']) {
+  const payload = Buffer.from(JSON.stringify({ tier: 'lifetime', keyId: 'FAKE-VIP' })).toString('base64url');
+  localStore.set('omnitool_user_tier', 'lifetime');
+  localStore.set('omnitool_license_token', `${payload}.${sig}`);
+  check(app.validateSecurityTier() === 'free', `Forged token signature "${sig}" rejected in production`);
+}
+
+// 4c. Real server-issued HMAC-SHA256 token MUST validate as lifetime
+const serverToken = createSignedToken({ tier: 'lifetime', source: 'razorpay' });
+localStore.set('omnitool_user_tier', 'lifetime');
+localStore.set('omnitool_license_token', serverToken);
+check(app.validateSecurityTier() === 'lifetime', 'Authentic server HMAC-SHA256 license token unlocks lifetime PRO');
+
+console.log(`\nSUMMARY: ${passed} checks passed (0 failures)!`);

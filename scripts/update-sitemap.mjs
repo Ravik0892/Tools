@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import vm from 'node:vm';
 import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -212,37 +213,64 @@ localizedDirs.forEach(lang => {
   }
 });
 
-// 5. Primary Tools from app.js (strictly scoped to tools: [ ... ])
+// 5. Load runtime app object safely in a headless sandbox (readyState='loading' prevents app.init())
 const appJsPath = path.join(projectRoot, 'app.js');
 const appJs = fs.readFileSync(appJsPath, 'utf8');
-const appTools = [];
-const toolsStart = appJs.indexOf('tools: [');
-if (toolsStart !== -1) {
-  let p = toolsStart + 'tools: ['.length;
-  let depth = 1;
-  while (depth > 0 && p < appJs.length) {
-    if (appJs[p] === '[') depth++;
-    else if (appJs[p] === ']') depth--;
-    p++;
-  }
-  const toolsBlock = appJs.slice(toolsStart, p);
-  for (const m of toolsBlock.matchAll(/\{\s*id:\s*["']([a-z0-9-]+)["'],\s*name:\s*["']/g)) {
-    if (m[1] !== 'admin-settings' && !appTools.includes(m[1])) {
-      appTools.push(m[1]);
-    }
-  }
+
+function extractAppMetadata(source) {
+  const noop = () => {};
+  const mockEl = () => ({
+    style: {},
+    classList: { add: noop, remove: noop, toggle: noop, contains: () => false },
+    setAttribute: noop,
+    getAttribute: () => null,
+    appendChild: noop,
+    remove: noop,
+    addEventListener: noop,
+    querySelector: () => null,
+    querySelectorAll: () => []
+  });
+  const sandbox = {
+    console,
+    URL,
+    URLSearchParams,
+    setTimeout: () => 0,
+    clearTimeout: noop,
+    setInterval: () => 0,
+    clearInterval: noop,
+    btoa: (s) => Buffer.from(s, 'binary').toString('base64'),
+    atob: (s) => Buffer.from(s, 'base64').toString('binary'),
+    localStorage: { getItem: () => null, setItem: noop, removeItem: noop },
+    sessionStorage: { getItem: () => null, setItem: noop, removeItem: noop },
+    navigator: { userAgent: 'Mozilla/5.0' },
+    document: {
+      readyState: 'loading',
+      documentElement: mockEl(),
+      head: mockEl(),
+      body: mockEl(),
+      getElementById: () => null,
+      querySelector: () => null,
+      querySelectorAll: () => [],
+      createElement: mockEl,
+      addEventListener: noop
+    },
+    window: null
+  };
+  sandbox.window = {
+    location: { protocol: 'https:', hostname: 'omnitool.worldsneed.com', pathname: '/', hash: '', search: '' },
+    navigator: sandbox.navigator,
+    document: sandbox.document,
+    addEventListener: noop,
+    removeEventListener: noop,
+    history: { pushState: noop, replaceState: noop }
+  };
+  vm.runInNewContext(source, sandbox, { filename: 'app.js' });
+  return sandbox.window.app;
 }
 
-// 6. Sub-Tool & Feature Aliases from toolRedirects
-const idx = appJs.indexOf('toolRedirects: {');
-let aliasKeys = [];
-if (idx !== -1) {
-  const end = appJs.indexOf('_activeTabSwitchers:', idx);
-  const redirectsStr = end !== -1 ? appJs.slice(idx, end) : appJs.slice(idx, idx + 5000);
-  for (const m of redirectsStr.matchAll(/["']([a-z0-9-]+)["']\s*:\s*\{/g)) {
-    aliasKeys.push(m[1]);
-  }
-}
+const appObj = extractAppMetadata(appJs);
+const appToolsList = (appObj?.tools || []).filter(t => t && t.id && t.id !== 'admin-settings');
+const appTools = appToolsList.map(t => t.id);
 
 const primaryToolEntries = appTools.map((id, index) => ({
   loc: `https://omnitool.worldsneed.com/tool/${id}`,
@@ -252,27 +280,33 @@ const primaryToolEntries = appTools.map((id, index) => ({
   comment: index === 0 ? 'Direct Clean Primary Tool URLs for Maximum Google Search Indexing' : null
 }));
 
-// Exclude non-canonical synonym aliases so sitemap.xml only submits canonical self-referencing URLs
-const nonCanonicalSynonyms = new Set([
-  'browser-capture', 'screenshot', 'screen-capture',
-  'jwt-debugger', 'color-converter', 'diff-checker',
-  'css-minifier', 'html-encoder', 'clip-path', 'clippath',
-  'unlock-pdf', 'protect-pdf', 'rotate-pdf',
-  'cidr-calculator', 'mac-address-lookup', 'path-morph',
-  'font-generator', 'instagram-fonts', 'zalgo-text-generator',
-  'aspect-ratio', 'social-media-resizer', 'ratio-calculator',
-  'chmod', 'permissions-calculator'
-]);
-
-const filteredAliases = [...new Set(aliasKeys.filter(id => !appTools.includes(id) && !nonCanonicalSynonyms.has(id)))];
-
-const aliasEntries = filteredAliases.map((id, index) => ({
-  loc: `https://omnitool.worldsneed.com/tool/${id}`,
-  lastmod: TODAY,
-  changefreq: 'weekly',
-  priority: '0.80',
-  comment: index === 0 ? 'Consolidated Sub-Tool and Feature Deep-Link Aliases' : null
-}));
+// Keep subtool tab aliases out of sitemap.xml (49 primary suites + 122 static guides keep crawl budget focused)
+const canonicalAliasMap = {
+  'clip-path': 'clip-path-generator',
+  'clippath': 'clip-path-generator',
+  'unlock-pdf': 'pdf-security',
+  'protect-pdf': 'pdf-security',
+  'rotate-pdf': 'pdf-organizer',
+  'cidr-calculator': 'subnet-calculator',
+  'mac-address-lookup': 'mac-lookup',
+  'path-morph': 'svg-morph',
+  'font-generator': 'fancy-font-generator',
+  'instagram-fonts': 'fancy-font-generator',
+  'zalgo-text-generator': 'fancy-font-generator',
+  'aspect-ratio': 'aspect-ratio-calculator',
+  'social-media-resizer': 'aspect-ratio-calculator',
+  'ratio-calculator': 'aspect-ratio-calculator',
+  'chmod': 'chmod-calculator',
+  'permissions-calculator': 'chmod-calculator',
+  'browser-capture': 'screenshot-capture',
+  'screenshot': 'screenshot-capture',
+  'screen-capture': 'screenshot-capture',
+  'jwt-debugger': 'jwt-decoder',
+  'color-converter': 'color-lab',
+  'diff-checker': 'text-diff',
+  'css-minifier': 'css-studio',
+  'html-encoder': 'text-encoder-suite'
+};
 
 // Build XML document with standard sitemap and Google Image sitemap namespaces
 let xml = '<?xml version="1.0" encoding="UTF-8"?>\n';
@@ -310,7 +344,6 @@ appendEntries(guidesHub);
 appendEntries(guideEntries);
 appendEntries(localizedGuideEntries);
 appendEntries(primaryToolEntries);
-appendEntries(aliasEntries);
 
 xml += '</urlset>\n';
 
@@ -324,6 +357,188 @@ if (fs.existsSync(path.dirname(androidSitemapPath))) {
   fs.writeFileSync(androidSitemapPath, xml, 'utf8');
 }
 
-const totalCount = mainPages.length + categoryPages.length + guidesHub.length + guideEntries.length + localizedGuideEntries.length + primaryToolEntries.length + aliasEntries.length;
+// 6. Generate Cloudflare Pages edge SEO manifest (functions/_seo-manifest.js)
+const toolsById = Object.fromEntries(appToolsList.map(t => [t.id, t]));
+const manifestTools = {};
+
+for (const tool of appToolsList) {
+  const guideSlug = fs.existsSync(path.join(guidesDir, `${tool.id}.html`)) ? `/guides/${tool.id}` : null;
+  manifestTools[tool.id] = {
+    canonicalId: canonicalAliasMap[tool.id] || tool.id,
+    name: tool.name,
+    title: `${tool.name} | OmniTool Hub`,
+    desc: tool.desc || '',
+    category: tool.category || 'dev',
+    subLabel: tool.subLabel || 'Developer Utilities',
+    keywords: `${tool.id.replace(/-/g, ' ')}, ${tool.name.toLowerCase()}, free online tool, privacy-first utility`,
+    guidePath: guideSlug
+  };
+}
+
+for (const [subId, meta] of Object.entries(appObj?.subtoolsRegistry || {})) {
+  if (!meta || subId === 'admin-settings') continue;
+  const canonicalId = canonicalAliasMap[subId] || subId;
+  const rawGuide = meta.guideUrl ? '/' + String(meta.guideUrl).replace(/^\//, '').replace(/#.*$/, '').replace(/\.html$/, '') : null;
+  const guideFileCheck = rawGuide ? path.join(projectRoot, rawGuide.replace(/^\//, '') + '.html') : null;
+  manifestTools[subId] = {
+    canonicalId,
+    name: meta.name,
+    title: meta.title || `${meta.name} | OmniTool Hub`,
+    desc: meta.desc || '',
+    category: meta.category || toolsById[meta.suiteId]?.category || 'dev',
+    subLabel: meta.subLabel || toolsById[meta.suiteId]?.subLabel || 'Utility Suite',
+    keywords: meta.keywords || `${subId.replace(/-/g, ' ')}, ${meta.name.toLowerCase()}`,
+    guidePath: guideFileCheck && fs.existsSync(guideFileCheck) ? rawGuide : (manifestTools[meta.suiteId]?.guidePath || null)
+  };
+}
+
+for (const [aliasId, redir] of Object.entries(appObj?.toolRedirects || {})) {
+  if (!redir || manifestTools[aliasId] || aliasId === 'admin-settings') continue;
+  const canonicalId = canonicalAliasMap[aliasId] || aliasId;
+  const targetMeta = manifestTools[canonicalId] || manifestTools[redir.suiteId];
+  if (!targetMeta) continue;
+  const readableName = aliasId.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+  manifestTools[aliasId] = {
+    canonicalId,
+    name: canonicalAliasMap[aliasId] ? targetMeta.name : `${readableName} (${targetMeta.name})`,
+    title: canonicalAliasMap[aliasId] ? targetMeta.title : `${readableName} — ${targetMeta.name} | OmniTool Hub`,
+    desc: targetMeta.desc,
+    category: targetMeta.category,
+    subLabel: targetMeta.subLabel,
+    keywords: `${aliasId.replace(/-/g, ' ')}, ${targetMeta.keywords || ''}`,
+    guidePath: fs.existsSync(path.join(guidesDir, `${aliasId}.html`)) ? `/guides/${aliasId}` : targetMeta.guidePath
+  };
+}
+
+const categories = {
+  dev: {
+    title: 'Developer Tools & Code Utilities | OmniTool Hub',
+    desc: 'Free client-side developer utilities: JSON formatter, SQL beautifier, JWT decoder, AES/RSA cryptography, cURL converter, Regex tester, and Cron builder.',
+    heading: 'Developer Tools & Code Utilities'
+  },
+  text: {
+    title: 'Text, Writing & PDF Document Tools | OmniTool Hub',
+    desc: 'Client-side PDF toolbox, Word/Excel/PPTX to PDF converters, e-sign, OCR search, Markdown editor, text diff, and readability analyzer.',
+    heading: 'Text, Writing & PDF Document Tools'
+  },
+  design: {
+    title: 'Design, CSS & Media Studio Tools | OmniTool Hub',
+    desc: 'Browser-native CSS gradient & shadow builders, WCAG color contrast lab, SVG animator, favicon maker, screen recorder, and audio/video utilities.',
+    heading: 'Design, CSS & Media Studio Tools'
+  },
+  math: {
+    title: 'Math, Finance, Subnet & Security Calculators | OmniTool Hub',
+    desc: 'Scientific calculator, SIP & EMI loan amortization planner, IP subnet/CIDR calculator, unit converter, date calculator, and password generator.',
+    heading: 'Math, Finance, Subnet & Security Calculators'
+  }
+};
+
+for (const tool of appToolsList) {
+  if (tool.subcategory && !categories[tool.subcategory]) {
+    const label = tool.subLabel || tool.subcategory;
+    categories[tool.subcategory] = {
+      title: `${label} | OmniTool Hub`,
+      desc: `Explore ${label} running 100% client-side in your browser with zero server uploads.`,
+      heading: label
+    };
+  }
+}
+
+const pages = {
+  plans: {
+    title: 'Membership Pricing Plans & PRO Pass | OmniTool Hub',
+    desc: 'Unlock ad-free offline access to all OmniTool Hub suites and utilities with a one-time Lifetime Developer Pass or Monthly PRO plan.',
+    heading: 'Membership Pricing Plans & PRO Pass'
+  },
+  'payment-guide': {
+    title: 'Payment & License Activation Guide | OmniTool Hub',
+    desc: 'Step-by-step instructions for activating OmniTool Hub PRO using UPI, Razorpay, Gumroad license keys, or PayPal.',
+    heading: 'Payment & License Activation Guide'
+  },
+  privacy: {
+    title: 'Privacy Policy & Data Protection | OmniTool Hub',
+    desc: "OmniTool Hub's official Privacy Policy: zero-knowledge client-side processing, GDPR, CCPA, and analytics disclosures.",
+    heading: 'Privacy Policy & Data Protection'
+  },
+  about: {
+    title: 'About Us | OmniTool Hub',
+    desc: 'Learn how OmniTool Hub delivers 49+ privacy-first browser utilities with WebAssembly and Web Crypto APIs under WorldsNeed.',
+    heading: 'About OmniTool Hub'
+  },
+  contact: {
+    title: 'Contact Us & Support | OmniTool Hub',
+    desc: 'Contact the OmniTool Hub team for license support, bug reports, feature requests, and partnership inquiries.',
+    heading: 'Contact OmniTool Hub Support'
+  },
+  terms: {
+    title: 'Terms of Service & Licensing | OmniTool Hub',
+    desc: 'Terms of Service, acceptable use, and Lifetime/Monthly PRO license terms for OmniTool Hub.',
+    heading: 'Terms of Service & Licensing'
+  },
+  refund: {
+    title: 'Refund & Cancellation Policy | OmniTool Hub',
+    desc: 'Refund eligibility, cancellation procedure, and billing support guidelines for OmniTool Hub PRO plans.',
+    heading: 'Refund & Cancellation Policy'
+  },
+  cookies: {
+    title: 'Cookie & Local Storage Policy | OmniTool Hub',
+    desc: 'How OmniTool Hub uses browser localStorage for preferences, favorites, and optional analytics cookies.',
+    heading: 'Cookie & Local Storage Policy'
+  }
+};
+
+const langHome = {};
+for (const lang of ['en', 'es', 'pt', 'de', 'fr']) {
+  const dict = appObj?.i18n?.[lang] || {};
+  langHome[lang] = {
+    title: dict.pageTitle || 'OmniTool Hub | The Ultimate All-in-One Utility Suite',
+    desc: dict.heroSubtitle || 'A premium, free, privacy-first developer and utility tools web application running 100% client-side.',
+    heading: String(dict.heroTitle || 'All-in-One OmniTool Hub').replace(/<[^>]+>/g, '').trim()
+  };
+}
+
+const rootStaticHtmls = fs.readdirSync(projectRoot)
+  .filter(f => f.endsWith('.html') && f !== 'index.html' && f !== '200.html' && !f.startsWith('test_'))
+  .flatMap(f => f === 'landing.html' ? ['/landing', '/landing.html', '/welcome', '/showcase'] : [`/${f}`]);
+
+const staticGuidePaths = [
+  ...new Set([
+    ...rootStaticHtmls,
+    '/guides/',
+    '/guides/payment-guide',
+    ...guideHtmlFiles.map(f => `/guides/${f.replace('.html', '')}`)
+  ])
+];
+localizedDirs.forEach(lang => {
+  const langDir = path.join(guidesDir, lang);
+  if (fs.existsSync(langDir)) {
+    staticGuidePaths.push(`/guides/${lang}/`);
+    fs.readdirSync(langDir)
+      .filter(f => f.endsWith('.html') && f !== 'index.html')
+      .sort()
+      .forEach(f => staticGuidePaths.push(`/guides/${lang}/${f.replace('.html', '')}`));
+  }
+});
+
+const seoManifest = {
+  origin: 'https://omnitool.worldsneed.com',
+  canonicalAliasMap,
+  tools: manifestTools,
+  categories,
+  pages,
+  langHome,
+  staticGuidePaths
+};
+
+const manifestOutPath = path.join(projectRoot, 'functions', '_seo-manifest.js');
+fs.mkdirSync(path.dirname(manifestOutPath), { recursive: true });
+fs.writeFileSync(
+  manifestOutPath,
+  `// Auto-generated by scripts/update-sitemap.mjs — do not edit manually.\nexport const SEO_MANIFEST = ${JSON.stringify(seoManifest, null, 2)};\n`,
+  'utf8'
+);
+
+const totalCount = mainPages.length + categoryPages.length + guidesHub.length + guideEntries.length + localizedGuideEntries.length + primaryToolEntries.length;
 const totalImages = guideEntries.filter(e => e.image).length;
-console.log(`[Sitemap] Successfully updated sitemap.xml with ${totalCount} URLs (including ${localizedGuideEntries.length} localized guides) and ${totalImages} Google Image poster indices on date ${TODAY}.`);
+console.log(`[Sitemap] Successfully updated sitemap.xml with ${totalCount} canonical URLs (${primaryToolEntries.length} primary tools, ${guideEntries.length + localizedGuideEntries.length} guides) and ${totalImages} Google Image poster indices on date ${TODAY}.`);
+console.log(`[SEO Manifest] Generated functions/_seo-manifest.js with ${Object.keys(manifestTools).length} /tool/* metadata entries and ${Object.keys(categories).length} categories.`);
