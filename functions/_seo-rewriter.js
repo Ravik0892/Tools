@@ -142,17 +142,31 @@ export function resolveRouteSeo(requestUrl, manifest) {
     return { action: 'pass' };
   }
 
+  const searchSuffix = url.search || '';
   const normalizedGuidePath = pathname.replace(/\.html$/, '');
   const staticSet = new Set(manifest.staticGuidePaths || []);
+
+  // Normalize /guides/index(.html), language hub .html|/index(.html), and nested guide *.html|/index(.html) in 1 hop
+  if (pathname === '/guides' || pathname === '/guides/index' || pathname === '/guides/index.html') {
+    return { action: 'redirect', status: 301, location: `${origin}/guides/${searchSuffix}` };
+  }
+  const langHubMatch = pathname.match(/^\/guides\/(es|pt|de|fr)(?:\.html|\/index(?:\.html)?)?$/);
+  if (langHubMatch) {
+    return { action: 'redirect', status: 301, location: `${origin}/guides/${langHubMatch[1]}/${searchSuffix}` };
+  }
+  const nestedGuideIndexMatch = pathname.match(/^\/guides\/((?:(?:es|pt|de|fr)\/)?[^/]+)\/index(?:\.html)?$/);
+  if (nestedGuideIndexMatch && staticSet.has(`/guides/${nestedGuideIndexMatch[1]}`)) {
+    return { action: 'redirect', status: 301, location: `${origin}/guides/${nestedGuideIndexMatch[1]}${searchSuffix}` };
+  }
+  if (pathname.startsWith('/guides/') && pathname.endsWith('.html') && staticSet.has(normalizedGuidePath)) {
+    return { action: 'redirect', status: 301, location: `${origin}${normalizedGuidePath}${searchSuffix}` };
+  }
+
   if (staticSet.has(pathname) || staticSet.has(normalizedGuidePath)) {
     return { action: 'pass' };
   }
 
   // Normalize trailing-slash mismatches on static hubs & guides with 301 instead of returning 404
-  const searchSuffix = url.search || '';
-  if (pathname === '/guides' || /^\/guides\/(es|pt|de|fr)$/.test(pathname)) {
-    return { action: 'redirect', status: 301, location: `${origin}${pathname}/${searchSuffix}` };
-  }
   if (pathname === '/landing/' || pathname === '/welcome/' || pathname === '/showcase/') {
     return { action: 'redirect', status: 301, location: `${origin}/landing${searchSuffix}` };
   }
@@ -249,6 +263,18 @@ export function resolveRouteSeo(requestUrl, manifest) {
       canonical: `${origin}/favorites`,
       title,
       desc
+    };
+  }
+
+  if (cleanPath === '/checkout' || cleanPath.startsWith('/checkout/')) {
+    return {
+      action: 'rewrite',
+      status: 200,
+      noindex: true,
+      removeCanonical: true,
+      removeHreflang: true,
+      title: 'Checkout | OmniTool Hub',
+      desc: 'Complete your OmniTool Hub license activation securely.'
     };
   }
 

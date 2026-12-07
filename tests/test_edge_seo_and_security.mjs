@@ -236,8 +236,13 @@ for (const [reqPath, expectedLoc] of [
   ['/index.html', 'https://omnitool.worldsneed.com/'],
   ['/landing/', 'https://omnitool.worldsneed.com/landing'],
   ['/guides', 'https://omnitool.worldsneed.com/guides/'],
+  ['/guides/index.html', 'https://omnitool.worldsneed.com/guides/'],
   ['/guides/es', 'https://omnitool.worldsneed.com/guides/es/'],
+  ['/guides/es/index.html', 'https://omnitool.worldsneed.com/guides/es/'],
+  ['/guides/es.html', 'https://omnitool.worldsneed.com/guides/es/'],
   ['/guides/compress-pdf/', 'https://omnitool.worldsneed.com/guides/compress-pdf'],
+  ['/guides/compress-pdf.html', 'https://omnitool.worldsneed.com/guides/compress-pdf'],
+  ['/guides/es/compress-pdf/index.html', 'https://omnitool.worldsneed.com/guides/es/compress-pdf'],
   ['/tool/json-formatter/', 'https://omnitool.worldsneed.com/tool/json-formatter'],
   ['/category/dev/', 'https://omnitool.worldsneed.com/category/dev'],
   ['/plans/', 'https://omnitool.worldsneed.com/plans'],
@@ -268,6 +273,23 @@ for (const [reqPath, expectedLoc] of [
   check(SEO_MANIFEST.tools['crop-pdf'].title !== SEO_MANIFEST.tools['split-pdf'].title, 'crop-pdf and split-pdf have distinct <title> tags');
   const staticToolLinks = [...new Set([...indexHtml.matchAll(/href="\/tool\/([^"#?]+)"/g)].map(m => m[1]))];
   check(staticToolLinks.length >= 49, `index.html exposes all ${staticToolLinks.length} primary /tool/* links in pre-JS Wave-1 HTML`);
+
+  const checkoutRes = await runMiddleware('https://omnitool.worldsneed.com/checkout/lifetime/upi');
+  check(checkoutRes.res.status === 200 && checkoutRes.body.includes('<meta name="robots" content="noindex, follow">'), '/checkout/lifetime/upi returns 200 with noindex, follow');
+  check(!checkoutRes.body.includes('<link rel="canonical"'), '/checkout/lifetime/upi strips homepage canonical');
+
+  check(indexHtml.includes("var modeClass = isEmbedded ? 'app-embedded' : 'bot-fast-load'") && indexHtml.includes('body.bot-fast-load #app-splash-screen'), 'index.html separates bot-fast-load from app-embedded so Googlebot WRS sees header/footer/h1');
+  check(appCode.includes('const catSeo = (isTopCategory && catMetaMap[catBase])'), 'app.js does not clobber subcategory Wave-2 titles with parent category meta');
+
+  const guidesIdxHtml = fs.readFileSync(path.join(root, 'guides', 'index.html'), 'utf8');
+  const guidesLdMatch = guidesIdxHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  const guidesLd = JSON.parse(guidesLdMatch[1]);
+  const guidesList = guidesLd['@graph'].find(n => n['@type'] === 'ItemList');
+  check(guidesList.numberOfItems === 97 && guidesList.itemListElement.length === 97, 'guides/index.html ItemList numberOfItems matches itemListElement.length (97)');
+  check(guidesList.itemListElement.every((item, i) => item.position === i + 1), 'guides/index.html ItemList positions are strictly contiguous 1..97');
+
+  const headersTxt = fs.readFileSync(path.join(root, '_headers'), 'utf8');
+  check(!/^\/\([^)]*\|/m.test(headersTxt), '_headers avoids unsupported Cloudflare (a|b) path alternation');
 }
 
 console.log(`\nSUMMARY: ${passed} checks passed (0 failures)!`);

@@ -43,7 +43,9 @@
       -webkit-overflow-scrolling: touch !important;
     }
     body.app-embedded #app-splash-screen,
-    html.app-embedded #app-splash-screen {
+    html.app-embedded #app-splash-screen,
+    body.bot-fast-load #app-splash-screen,
+    html.bot-fast-load #app-splash-screen {
       display: none !important;
     }
   </style>
@@ -55,11 +57,12 @@
                        (navigator.userAgent && navigator.userAgent.includes('OmniToolAndroid'));
       var isBot = Boolean(navigator.webdriver) || (navigator.userAgent && /bot|googlebot|google-inspectiontool|googleother|adsbot-google|mediapartners-google|storebot-google|crawler|spider|robot|crawling|lighthouse|pagespeed|chrome-lighthouse|slurp|ia_archiver/i.test(navigator.userAgent));
       if (isEmbedded || isBot) {
-        document.documentElement.classList.add('app-embedded');
+        var modeClass = isEmbedded ? 'app-embedded' : 'bot-fast-load';
+        document.documentElement.classList.add(modeClass);
         var vpMeta = document.querySelector('meta[name="viewport"]');
         if (vpMeta && isEmbedded) vpMeta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover');
         var hideSplash = function() {
-          if (document.body) document.body.classList.add('app-embedded');
+          if (document.body) document.body.classList.add(modeClass);
           var s = document.getElementById('app-splash-screen');
           if (s) s.style.display = 'none';
         };

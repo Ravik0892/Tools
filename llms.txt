@@ -14,7 +14,7 @@
 
 - [Master Project Knowledge Base](https://omnitool.worldsneed.com/PROJECT_KNOWLEDGE_BASE.md): Comprehensive system architecture, privacy reality, monetization, and AI specification guide.
 - [Home & Tool Hub](https://omnitool.worldsneed.com/): Instant access to all client-side tools and utilities.
-- [Sitemap](https://omnitool.worldsneed.com/sitemap.xml): Machine-readable XML sitemap of all 233 active canonical routes, tool suites, and guides.
+- [Sitemap](https://omnitool.worldsneed.com/sitemap.xml): Machine-readable XML sitemap of all 184 active canonical routes, tool suites, and guides.
 - [Agentic Resource Discovery (ARD)](https://omnitool.worldsneed.com/.well-known/ard.json): Machine-readable ARD manifest for AI agents and WebMCP.
 - [AI Catalog (Legacy)](https://omnitool.worldsneed.com/.well-known/ai-catalog.json): Machine-readable tool catalog for AI agents.
 - [Tool Documentation & Guides](https://omnitool.worldsneed.com/guides/): Comprehensive offline tutorials, usage guides, and data flow specifications.
