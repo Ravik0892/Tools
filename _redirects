@@ -15,8 +15,13 @@
 /refund-policy    /refund        301
 /cookie-policy    /cookies       301
 /guides/index     /guides/       301
+/guides/index.html /guides/      301
 
 # Language guides hub normalizations
+/guides/es/index.html /guides/es/ 301
+/guides/pt/index.html /guides/pt/ 301
+/guides/de/index.html /guides/de/ 301
+/guides/fr/index.html /guides/fr/ 301
 /guides/es.html   /guides/es/    301
 /guides/pt.html   /guides/pt/    301
 /guides/de.html   /guides/de/    301

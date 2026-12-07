@@ -9931,11 +9931,15 @@ const app = {
           desc: "Scientific calculator, SIP & EMI loan amortization planner, IP subnet/CIDR calculator, unit converter, date calculator, and password generator."
         }
       };
+      const isTopCategory = this.activeSubcategory.endsWith("-all") || ["dev", "text", "design", "math"].includes(this.activeSubcategory);
       const catBase = this.activeSubcategory.split("-")[0];
-      const catSlug = this.activeSubcategory.endsWith("-all") ? catBase : this.activeSubcategory;
-      const catSeo = catMetaMap[catBase] || {
-        title: `${this.getSubcategoryLabel(this.activeSubcategory)} | OmniTool Hub`,
-        desc: `Explore ${this.getSubcategoryLabel(this.activeSubcategory)} running 100% client-side in your browser with zero server uploads.`
+      const catSlug = isTopCategory ? catBase : this.activeSubcategory;
+      const matchedToolSubLabel = !isTopCategory ? this.tools.find(t => t.subcategory === this.activeSubcategory && t.id !== "admin-settings")?.subLabel : null;
+      const rawSubLabel = this.getSubcategoryLabel(this.activeSubcategory);
+      const cleanSubLabel = matchedToolSubLabel || (rawSubLabel.includes(" / ") ? rawSubLabel.split(" / ").slice(1).join(" / ") : rawSubLabel);
+      const catSeo = (isTopCategory && catMetaMap[catBase]) || {
+        title: `${cleanSubLabel} | OmniTool Hub`,
+        desc: `Explore ${cleanSubLabel} running 100% client-side in your browser with zero server uploads.`
       };
       const catCanonical = `https://omnitool.worldsneed.com/category/${catSlug}`;
       this.setRobotsMeta("index, follow");
