@@ -323,6 +323,9 @@ export default {
         container.querySelectorAll('.sp-ink-btn').forEach(b => b.style.borderColor = 'transparent');
         btn.style.borderColor = '#00f2fe';
         this.inkColor = btn.dataset.color;
+        if (this.signMode === 'type') {
+          this.generateTypedSignature();
+        }
       });
     });
   },
@@ -426,8 +429,10 @@ export default {
 
     this.stampPreviewImg.src = this.signatureDataUrl;
     this.updateStampMarkerDimensions();
-    if (this.pdfDocBytes) {
+    if (this.pdfDocBytes && this.stampRelativeX !== undefined && this.stampRelativeY !== undefined) {
       this.stampMarker.style.display = 'block';
+    } else {
+      this.stampMarker.style.display = 'none';
     }
     this.checkReadyToSign();
   },

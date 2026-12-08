@@ -5045,7 +5045,7 @@ body.app-embedded .footer-ecosystem-band {
     position: relative;
     overflow: visible;
     z-index: 500;
-    max-width: 1440px;
+    max-width: 1720px;
     width: 100%;
     box-sizing: border-box;
     margin: 12px auto 0 auto;
@@ -6130,10 +6130,40 @@ body.app-embedded .footer-ecosystem-band {
   /* PROGRESSIVE RESPONSIVE HEADER CASCADE (Zero Overflow)    */
   /* ======================================================== */
 
-  /* Tier 1: Wide Desktop Screens (>= 1380px) */
-  @media (min-width: 1380px) {
+  /* Tier 1: Ultra-Wide Desktop Screens (>= 1620px) */
+  @media (min-width: 1620px) {
     .clock-widget {
       display: inline-flex !important;
+    }
+  }
+
+  /* Tier 1b: Wide Desktops & 1440p Screens (1380px - 1619px) */
+  @media (max-width: 1619px) {
+    .clock-widget {
+      display: none !important;
+    }
+    .main-header {
+      padding: 0 16px;
+      gap: 8px;
+    }
+    .header-left {
+      gap: 10px;
+    }
+    .header-right {
+      gap: 8px;
+    }
+    .desktop-nav-menu {
+      gap: 2px;
+      padding: 4px 5px;
+    }
+    .desktop-nav-menu .nav-link,
+    .desktop-nav-menu .nav-dropdown-btn {
+      padding: 5px 7px;
+      font-size: 11.5px;
+      gap: 4px;
+    }
+    .desktop-nav-menu .nav-sparkle-pill {
+      display: none !important;
     }
   }
 
@@ -6192,9 +6222,9 @@ body.app-embedded .footer-ecosystem-band {
     .header-control-capsule .header-search-pill {
       padding: 0;
       border-radius: 50%;
-      width: 32px;
-      height: 32px;
-      min-width: 32px;
+      width: 30px;
+      height: 30px;
+      min-width: 30px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -6202,27 +6232,47 @@ body.app-embedded .footer-ecosystem-band {
     .tour-nav-link {
       display: none !important;
     }
-    .plans-link .nav-sparkle-pill {
+    .plans-link .nav-sparkle-pill,
+    .desktop-nav-menu .nav-sparkle-pill {
       display: none !important;
+    }
+    .desktop-nav-menu {
+      gap: 1px;
+      padding: 3px 4px;
     }
     .desktop-nav-menu .nav-link,
     .desktop-nav-menu .nav-dropdown-btn {
-      padding: 5px 7px;
-      font-size: 11.5px;
-      gap: 4px;
+      padding: 4px 5px;
+      font-size: 11px;
+      gap: 3px;
     }
     .ui-mode-capsule {
       padding: 2px 3px;
     }
     .ui-mode-pill {
-      padding: 4px 7px;
-      font-size: 11.5px;
+      padding: 4px 6px;
+      font-size: 10.5px;
+      gap: 4px;
+    }
+    .header-left {
+      gap: 6px;
+    }
+    .header-right {
+      gap: 4px;
+    }
+    .header-control-capsule {
+      padding: 3px 4px;
+      gap: 3px;
     }
     .main-header {
-      padding: 0 12px;
+      padding: 0 10px;
+      gap: 6px;
+    }
+    .logo.header-logo-clickable {
+      gap: 7px;
     }
     .logo.header-logo-clickable span {
-      font-size: 15px;
+      font-size: 14px;
     }
   }
 
