@@ -71,13 +71,28 @@
         } else {
           hideSplash();
         }
+      } else {
+        var initPath = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
+        if (initPath !== '/' && initPath !== '/index.html' && initPath !== '/200.html' && initPath !== '/dashboard') {
+          var hideDirectSplash = function() {
+            var s = document.getElementById('app-splash-screen');
+            if (s) s.style.display = 'none';
+          };
+          if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', hideDirectSplash);
+          } else {
+            hideDirectSplash();
+          }
+        }
       }
     })();
 
     // Ensure base href is set for clean URL routing when running over HTTP/HTTPS
     // While keeping file:/// protocol untouched for Android assets and local offline file opening
     if (window.location.protocol.startsWith('http')) {
-      document.write('<base href="/">');
+      var baseEl = document.createElement('base');
+      baseEl.href = '/';
+      document.head.appendChild(baseEl);
     }
   </script>
   <title>OmniTool Hub | The Ultimate All-in-One Utility Suite</title>

@@ -21,7 +21,7 @@ function check(cond, label) {
   console.log(`  ✅ [PASS] ${label}`);
 }
 
-async function runMiddleware(urlStr, method = 'GET', simulatedStatus = 200) {
+async function runMiddleware(urlStr, method = 'GET', simulatedStatus = 200, simulatedContentType = 'text/html; charset=utf-8') {
   let nextCalled = false;
   const res = await onRequest({
     request: new Request(urlStr, { method }),
@@ -29,7 +29,7 @@ async function runMiddleware(urlStr, method = 'GET', simulatedStatus = 200) {
       nextCalled = true;
       return new Response(indexHtml, {
         status: simulatedStatus,
-        headers: { 'content-type': 'text/html; charset=utf-8' }
+        headers: { 'content-type': simulatedContentType }
       });
     }
   });
@@ -290,6 +290,28 @@ for (const [reqPath, expectedLoc] of [
 
   const headersTxt = fs.readFileSync(path.join(root, '_headers'), 'utf8');
   check(!/^\/\([^)]*\|/m.test(headersTxt), '_headers avoids unsupported Cloudflare (a|b) path alternation');
+
+  for (const badPath of ['/tools/', '/tools/guides/curl-converter.html', '/tool/guides/sql-beautifier.html', '/undefined', '/scripts/']) {
+    const badRes = await runMiddleware(`https://omnitool.worldsneed.com${badPath}`);
+    check(badRes.res.status === 404, `Broken/non-existent path ${badPath} returns HTTP 404`);
+    check(badRes.res.headers.get('x-robots-tag') === 'noindex, follow', `${badPath} emits X-Robots-Tag: noindex, follow`);
+    check(!badRes.body.includes('<link rel="canonical"'), `${badPath} strips homepage canonical`);
+  }
+
+  const assetsIdxRes = await runMiddleware('https://omnitool.worldsneed.com/social_media_assets/index.html');
+  check(assetsIdxRes.res.status === 200 && assetsIdxRes.res.headers.get('x-robots-tag') === 'noindex, follow', '/social_media_assets/index.html returns 200 with noindex, follow');
+
+  const toolJsRes = await runMiddleware('https://omnitool.worldsneed.com/tools/utils.js', 'GET', 200, 'application/javascript; charset=utf-8');
+  check(toolJsRes.nextCalled && toolJsRes.res.status === 200, 'Real /tools/utils.js module passes through edge middleware');
+
+  const missingJsRes = await runMiddleware('https://omnitool.worldsneed.com/tools/nonexistent.js', 'GET', 200, 'text/html; charset=utf-8');
+  check(missingJsRes.res.status === 404 && missingJsRes.res.headers.get('x-robots-tag') === 'noindex, follow', 'Missing /tools/nonexistent.js fallback returns 404 + noindex');
+
+  check(!/(?:^|\s)(?:url|guideUrl):\s*"guides\//m.test(appCode), 'app.js uses root-relative /guides/ paths (no relative guides/ literals)');
+  check(!indexHtml.includes("document.write('<base"), 'index.html avoids document.write for base href');
+
+  const cssGuideHtml = fs.readFileSync(path.join(root, 'guides', 'css-studio.html'), 'utf8');
+  check(cssGuideHtml.includes('/ga-guard.js') && cssGuideHtml.includes('omnitool_ga_optout'), 'Static guides include ga-guard.js & omnitool_ga_optout check');
 }
 
 console.log(`\nSUMMARY: ${passed} checks passed (0 failures)!`);

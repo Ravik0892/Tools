@@ -191,13 +191,31 @@ function generateCanonicalGuideHtml(tool) {
   <meta name="twitter:description" content="${escapeHtml(tool.description)}">
   <meta name="twitter:image" content="https://omnitool.worldsneed.com/${tool.diagramSrc.replace(/^\.\.\//, '')}">
 
+  <!-- Google Analytics 4 Opt-Out & Developer Exclusion Guard -->
+  <script>
+    try {
+      var h = window.location.hostname || '';
+      if (localStorage.getItem('omnitool_ga_optout') === 'true' ||
+          window.location.protocol === 'file:' || h === 'localhost' || h === '127.0.0.1' ||
+          h.startsWith('192.168.') || h.endsWith('.local') ||
+          (navigator.userAgent && (navigator.userAgent.includes('OmniToolAndroid') || navigator.userAgent.includes('wv'))) ||
+          window.location.search.includes('no_track=1') || window.location.search.includes('optout=1')) {
+        window['ga-disable-G-7FG02T8BFR'] = true;
+        window.__GA_DISABLED__ = true;
+      }
+    } catch (_) {}
+  </script>
+  <script src="/ga-guard.js" defer></script>
   <!-- Google Analytics (GA4) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-7FG02T8BFR"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
+    function gtag(){
+      if (window['ga-disable-G-7FG02T8BFR'] || window.__GA_DISABLED__) return;
+      dataLayer.push(arguments);
+    }
     gtag('js', new Date());
-    if (window.location.protocol.startsWith('http') && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+    if (!window['ga-disable-G-7FG02T8BFR'] && !window.__GA_DISABLED__ && window.location.protocol.startsWith('http') && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
       gtag('config', 'G-7FG02T8BFR', { anonymize_ip: true });
     }
   </script>
