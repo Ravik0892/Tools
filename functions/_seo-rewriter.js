@@ -38,8 +38,11 @@ function escapeJsonLd(data) {
 }
 
 function isStaticOrSystemPath(pathname) {
+  if (pathname.startsWith('/api/')) {
+    return true;
+  }
+  const lastSeg = pathname.split('/').pop() || '';
   if (
-    pathname.startsWith('/api/') ||
     pathname.startsWith('/functions/') ||
     pathname.startsWith('/scripts/') ||
     pathname.startsWith('/tests/') ||
@@ -48,9 +51,12 @@ function isStaticOrSystemPath(pathname) {
     pathname.startsWith('/social_media_assets/') ||
     pathname.startsWith('/.well-known/')
   ) {
-    return true;
+    if (lastSeg.includes('.')) {
+      const ext = lastSeg.slice(lastSeg.lastIndexOf('.')).toLowerCase();
+      return ext !== '.html';
+    }
+    return false;
   }
-  const lastSeg = pathname.split('/').pop() || '';
   if (lastSeg.includes('.')) {
     const ext = lastSeg.slice(lastSeg.lastIndexOf('.')).toLowerCase();
     return ext !== '.html';
@@ -181,7 +187,7 @@ export function resolveRouteSeo(requestUrl, manifest) {
   if (pathname === '/index.html') {
     return { action: 'redirect', status: 301, location: `${origin}/${searchSuffix}` };
   }
-  if (pathname === '/200.html') {
+  if (pathname === '/200.html' || pathname === '/social_media_assets/' || pathname === '/social_media_assets/index.html') {
     return {
       action: 'rewrite',
       status: 200,

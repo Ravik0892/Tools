@@ -1826,103 +1826,103 @@ const app = {
 
   // Guides Registry for Instant Documentation Search
   guidesList: [
-    { id: "aes-crypto", fileName: "aes-crypto.html", title: "AES-256-GCM Symmetric Encryption Studio Guide", description: "Encrypt and decrypt text messages and files using military-grade AES-GCM 256-bit authenticated encryption with PBKDF2 key derivation in your browser.", url: "guides/aes-crypto.html" },
-    { id: "aspect-ratio-calculator", fileName: "aspect-ratio-calculator.html", title: "Aspect Ratio & Social Media Studio Guide | 16:9, 4:3, Instagram & YouTube", description: "Calculate aspect ratios, solve missing dimensions, and generate CSS aspect-ratio code with 1-click social media presets for YouTube, Instagram, and TikTok client-side.", url: "guides/aspect-ratio-calculator.html" },
-    { id: "audio-converter", fileName: "audio-converter.html", title: "In-Browser Universal Audio Converter Guide (MP3, WAV, OGG, AAC)", description: "Convert audio files between MP3, WAV, OGG, AAC, and FLAC formats with custom sample rate and bitrate settings client-side.", url: "guides/audio-converter.html" },
-    { id: "audio-suite", fileName: "audio-suite.html", title: "Audio Studio, Transcoder & Waveform Trimmer Guide", description: "Transcode audio between MP3, WAV, and OGG formats, visually trim audio waveforms, and extract audio soundtracks from video files client-side.", url: "guides/audio-suite.html" },
-    { id: "base64", fileName: "base64.html", title: "Base64 Encoder & Decoder Studio Guide (Text & Files)", description: "Encode and decode UTF-8 text strings, binary files, images, and Data URIs to and from Base64 client-side with zero data leaks.", url: "guides/base64.html" },
-    { id: "box-shadow", fileName: "box-shadow.html", title: "CSS Box Shadow Generator Guide & Layer Builder", description: "Master CSS box shadows visually. Learn multi-layer elevation, inset shadows, blur spread, ambient lighting, and generate clean cross-browser CSS code.", url: "guides/box-shadow.html" },
-    { id: "calculator", fileName: "calculator.html", title: "Scientific Calculator Guide", description: "Learn how to execute calculations, save histories, and compile trigonometric operations.", url: "guides/calculator.html" },
-    { id: "chmod-calculator", fileName: "chmod-calculator.html", title: "Linux Chmod Permissions Calculator Guide | Octal 755, 644 & 777", description: "Calculate Linux file permissions with an interactive 3x3 matrix. Convert between octal (0755, 0644), symbolic (-rwxr-xr-x), and terminal bash chmod commands client-side.", url: "guides/chmod-calculator.html" },
-    { id: "clip-path-generator", fileName: "clip-path-generator.html", title: "CSS Clip-Path Generator & Polygon Shape Maker Guide", description: "Create custom CSS clip-path shapes, triangles, hexagons, stars, speech bubbles, and irregular polygons with an interactive drag-and-drop coordinate canvas.", url: "guides/clip-path-generator.html" },
-    { id: "code-playground", fileName: "code-playground.html", title: "HTML/CSS/JS Live Playground Guide", description: "Learn how to write and test front-end HTML, CSS, and JS code in real-time, load external CDN libraries, and debug using simulated logs.", url: "guides/code-playground.html" },
-    { id: "color-extractor", fileName: "color-extractor.html", title: "Image Color Palette Extractor & Eyedropper Guide", description: "Extract dominant color palettes, background tones, and accent hues from any uploaded photo, screenshot, or logo using client-side k-means clustering.", url: "guides/color-extractor.html" },
-    { id: "color-lab", fileName: "color-lab.html", title: "Color Lab & Contrast Suite Guide", description: "Learn how to create WCAG-compliant color palettes and evaluate contrast readability ratios.", url: "guides/color-lab.html" },
-    { id: "color-palette", fileName: "color-palette.html", title: "Harmonic Color Palette Generator & WCAG Contrast Guide", description: "Generate aesthetically pleasing harmonic color schemes (complementary, analogous, triadic, tetradic) and verify WCAG 2.1 accessibility contrast ratios.", url: "guides/color-palette.html" },
-    { id: "color-shades", fileName: "color-shades.html", title: "Color Shades & Tints Generator Guide (Tailwind 50-950)", description: "Generate complete 10-step monochromatic shade and tint scales from any base HEX color for Tailwind CSS, design tokens, and UI state styling.", url: "guides/color-shades.html" },
-    { id: "compare-pdf", fileName: "compare-pdf.html", title: "Visual & Textual PDF Document Diff Tool Guide", description: "Compare two PDF versions side-by-side with interactive pixel diff heatmaps, swipe-wipe inspection sliders, and inline text additions/deletions.", url: "guides/compare-pdf.html" },
-    { id: "compress-pdf", fileName: "compress-pdf.html", title: "PDF Compression & File Size Reducer Guide", description: "Shrink oversized PDF documents for email attachments, online applications, and faster web loading using intelligent client-side image downsampling.", url: "guides/compress-pdf.html" },
-    { id: "cron-builder", fileName: "cron-builder.html", title: "Visual Cron Expression Builder & Explainer Guide", description: "Design 5-field cron schedules visually, decode complex cron syntax into plain English, and view exact upcoming execution dates.", url: "guides/cron-builder.html" },
-    { id: "crop-pdf", fileName: "crop-pdf.html", title: "Crop PDF Margins & Trim Whitespace Guide", description: "Visually trim white margins, remove headers/footers, and set millimeter or point CropBox boundaries on PDF pages 100% client-side.", url: "guides/crop-pdf.html" },
-    { id: "crypto-suite", fileName: "crypto-suite.html", title: "Cryptography Suite Guide", description: "Learn how to generate hashes, run symmetric AES-256 ciphers, and construct RSA keypairs client-side.", url: "guides/crypto-suite.html" },
-    { id: "css-studio", fileName: "css-studio.html", title: "CSS Studio Suite Guide", description: "Learn how to build gradients, shadow layers, and frosted glassmorphism elements visually.", url: "guides/css-studio.html" },
-    { id: "curl-converter", fileName: "curl-converter.html", title: "cURL to Multi-Language Code Converter Guide", description: "Convert raw cURL shell commands into idiomatic JavaScript Fetch, Python Requests, Node.js Axios, Go net/http, and Rust reqwest code client-side.", url: "guides/curl-converter.html" },
-    { id: "date-calculator", fileName: "date-calculator.html", title: "Date Duration & Business Days Calculator Guide", description: "Calculate exact elapsed days, weeks, months, and working business days between two dates, or add/subtract time intervals client-side.", url: "guides/date-calculator.html" },
-    { id: "datetime-suite", fileName: "datetime-suite.html", title: "Date & Time Suite Guide", description: "Learn how to convert Unix epochs, calculate durations, and calculate offset dates.", url: "guides/datetime-suite.html" },
-    { id: "epoch-converter", fileName: "epoch-converter.html", title: "Unix Epoch Timestamp Converter & Timezone Guide", description: "Convert Unix epoch timestamps (seconds and milliseconds) to human-readable dates across UTC and local timezones with a live real-time ticking clock.", url: "guides/epoch-converter.html" },
-    { id: "excel-pdf", fileName: "excel-pdf.html", title: "Excel to PDF & PDF to Excel Spreadsheet Converter Guide", description: "Convert Excel spreadsheets (.xlsx, .csv) into clean paginated PDF reports or extract PDF data tables into structured Excel workbooks client-side.", url: "guides/excel-pdf.html" },
-    { id: "fancy-font-generator", fileName: "fancy-font-generator.html", title: "Fancy Font & Aesthetic Text Studio Guide | Instagram, Discord & TikTok", description: "Convert text into 60+ stylish Unicode fonts, Gothic Fraktur, cursive calligraphy, small caps, and glitch text for Instagram bios, TikTok captions, and Discord names with 100% client-side privacy.", url: "guides/fancy-font-generator.html" },
-    { id: "favicon-generator", fileName: "favicon-generator.html", title: "Multi-Resolution Favicon & PWA App Icon Suite Guide", description: "Generate multi-size .ICO bundles (16x16, 32x32, 48x48), Apple Touch icons, Android PWA manifest icons, and ready-to-paste HTML code.", url: "guides/favicon-generator.html" },
-    { id: "finance-calculator", fileName: "finance-calculator.html", title: "Financial Growth & Loan Calculator Guide | SIP, EMI & Compound Interest", description: "Master wealth compounding with OmniTool Hub", url: "guides/finance-calculator.html" },
-    { id: "formatter-suite", fileName: "formatter-suite.html", title: "Universal Code & Data Formatter Suite Guide", description: "Format, validate, beautify, and cross-convert JSON, SQL queries, CSV spreadsheets, and YAML documents client-side with syntax tree validation.", url: "guides/formatter-suite.html" },
-    { id: "glassmorphism-generator", fileName: "glassmorphism-generator.html", title: "Glassmorphism CSS Generator Guide & Frosted Glass UI", description: "Learn how to build modern frosted glass cards in CSS using backdrop-filter blur, surface opacities, subtle borders, and reflection overlays.", url: "guides/glassmorphism-generator.html" },
-    { id: "gradient-generator", fileName: "gradient-generator.html", title: "CSS Gradient Generator Guide (Linear, Radial & Conic)", description: "Learn how to construct linear, radial, and conic CSS gradients with multi-color stops, angle controls, repeating patterns, and color harmony palettes.", url: "guides/gradient-generator.html" },
-    { id: "graphics-studio", fileName: "graphics-studio.html", title: "Graphics Designer & Screenshot Studio Guide", description: "Learn how to capture snapshots, build banners, overlay text, and apply premium vintage filters.", url: "guides/graphics-studio.html" },
-    { id: "hash-generator", fileName: "hash-generator.html", title: "Cryptographic Hash Generator Guide (MD5, SHA-256, SHA-512)", description: "Calculate cryptographic hash checksums across MD5, SHA-1, SHA-256, SHA-384, SHA-512, and HMAC keys using the hardware-accelerated Web Crypto API.", url: "guides/hash-generator.html" },
-    { id: "html-to-pdf", fileName: "html-to-pdf.html", title: "HTML & Webpage to PDF Studio Converter Guide", description: "Render raw HTML, CSS styles, web components, or live URLs into paginated, print-perfect vector PDF documents client-side.", url: "guides/html-to-pdf.html" },
-    { id: "image-converter", fileName: "image-converter.html", title: "Image Optimizer & Converter Guide", description: "Learn how to compress file sizes, resize dimensions, and convert formats client-side.", url: "guides/image-converter.html" },
-    { id: "images-to-pdf", fileName: "images-to-pdf.html", title: "Images to PDF & Photo to PDF Compiler Guide (JPG, PNG, WebP)", description: "Combine multiple JPG, PNG, WebP, GIF, and SVG images into a single clean PDF document with custom margins, orientations, and page sizes.", url: "guides/images-to-pdf.html" },
-    { id: "ip-subnet-calculator", fileName: "ip-subnet-calculator.html", title: "IP Subnet & MAC Address Calculator Guide", description: "Learn how to calculate IPv4 CIDR subnets, discover usable host ranges, inspect wildcard masks, and look up MAC OUI vendors client-side.", url: "guides/ip-subnet-calculator.html" },
-    { id: "json-formatter", fileName: "json-formatter.html", title: "JSON, SQL & CSV Data Formatter Suite Guide", description: "Learn how to format, validate, and convert JSON, SQL, and CSV datasets entirely client-side using OmniTool Hub", url: "guides/json-formatter.html" },
-    { id: "json-to-types", fileName: "json-to-types.html", title: "JSON to TypeScript, Python & Go Interface Converter Guide", description: "Automatically infer JSON types and compile schemas into TypeScript interfaces, Python Pydantic models, Go structs, and Rust Serde types.", url: "guides/json-to-types.html" },
-    { id: "json-yaml-csv", fileName: "json-yaml-csv.html", title: "JSON, YAML & CSV Data Converter Studio Guide", description: "Convert structured data seamlessly between JSON, YAML, and CSV formats client-side with automatic delimiter detection and syntax validation.", url: "guides/json-yaml-csv.html" },
-    { id: "jwt-decoder", fileName: "jwt-decoder.html", title: "JWT Decoder & Token Parser Guide", description: "Learn how to decode JSON Web Tokens (JWT) to inspect header parameters, claim payloads, and verify signatures.", url: "guides/jwt-decoder.html" },
-    { id: "lorem-generator", fileName: "lorem-generator.html", title: "Smart Lorem Ipsum & Typographic Dummy Text Generator", description: "Generate classic Latin Cicero text, Cyberpunk lore, and B2B corporate placeholder copy formatted as HTML, Markdown, or JSON arrays.", url: "guides/lorem-generator.html" },
-    { id: "mac-lookup", fileName: "mac-lookup.html", title: "MAC Address OUI Vendor Lookup Guide", description: "Lookup hardware manufacturers, NIC vendors, and device details from any MAC address prefix using the official IEEE Organizationally Unique Identifier (OUI) database.", url: "guides/mac-lookup.html" },
-    { id: "markdown-preview", fileName: "markdown-preview.html", title: "Live Markdown Editor & Previewer Guide", description: "Learn how to write markdown schemas, edit content with live syntax highlights, and preview formatted HTML.", url: "guides/markdown-preview.html" },
-    { id: "merge-pdf", fileName: "merge-pdf.html", title: "Merge PDF & Combine Documents Studio Guide", description: "Combine multiple PDF documents into a single organized file with drag-and-drop page reordering 100% in your browser.", url: "guides/merge-pdf.html" },
-    { id: "mock-data-generator", fileName: "mock-data-generator.html", title: "Private CSV/JSON Mock Data Generator Guide", description: "Learn how to design schemas, configure column formats, and generate mock datasets client-side.", url: "guides/mock-data-generator.html" },
-    { id: "mp4-to-mp3", fileName: "mp4-to-mp3.html", title: "MP4 to MP3 Audio Track Extractor Guide", description: "Extract audio tracks, podcast voice streams, and soundtrack music from MP4, WebM, MOV, and AVI videos into standalone MP3 and WAV files.", url: "guides/mp4-to-mp3.html" },
-    { id: "password-generator", fileName: "password-generator.html", title: "Strong Password Generator & Entropy Checker Guide", description: "Generate unbreakable, cryptographically secure passwords and passphrases with custom character sets, phonetic pronounceability, and real-time Shannon entropy scores.", url: "guides/password-generator.html" },
-    { id: "payment-guide", fileName: "payment-guide.html", title: "Step-by-Step Payment & License Activation Guide", description: "Step-by-step payment and license activation guide for OmniTool Hub PRO. Learn how to pay via UPI (GPay, PhonePe, Paytm), Debit/Credit Cards, PayPal, Bank IMPS, or Crypto, and unlock PRO instantly with your 12-digit UTR or key.", url: "guides/payment-guide.html" },
-    { id: "pdf-ai", fileName: "pdf-ai.html", title: "Client-Side AI PDF Summarizer & Translator Guide", description: "Extract executive briefs, generate key takeaways, identify action items, and translate dense PDF documents into 15+ languages client-side.", url: "guides/pdf-ai.html" },
-    { id: "pdf-annotate", fileName: "pdf-annotate.html", title: "PDF Markup & Vector Annotation Studio Guide", description: "Draw freehand sketches, add text notes, highlight lines, stamp arrows, and draw geometric shapes directly on PDF pages in your browser.", url: "guides/pdf-annotate.html" },
-    { id: "pdf-converter-hub", fileName: "pdf-converter-hub.html", title: "Universal Document & PDF Converter Hub Guide", description: "Convert Word DOCX, Excel XLSX, PowerPoint PPTX, Images, HTML, and Markdown to high-fidelity PDF client-side with zero data transmission.", url: "guides/pdf-converter-hub.html" },
-    { id: "pdf-editor-suite", fileName: "pdf-editor-suite.html", title: "PDF Editor, Sign & Vector Markup Studio Guide", description: "Draw cursive e-signatures, fill interactive AcroForms, annotate with vector shapes, stamp watermarks, and permanently redact sensitive PII client-side.", url: "guides/pdf-editor-suite.html" },
-    { id: "pdf-forms", fileName: "pdf-forms.html", title: "PDF AcroForm Form Filler & Flattening Guide", description: "Inspect, fill, and flatten interactive PDF form fields (text boxes, checkboxes, radio buttons, and dropdowns) 100% client-side with zero data tracking.", url: "guides/pdf-forms.html" },
-    { id: "pdf-organizer", fileName: "pdf-organizer.html", title: "PDF Page Organizer, Rotate & Reorder Studio Guide", description: "Rotate upside-down pages, reorder pages with drag and drop, and delete unwanted pages visually client-side.", url: "guides/pdf-organizer.html" },
-    { id: "pdf-searcher", fileName: "pdf-searcher.html", title: "Multi-PDF Searcher & OCR Guide", description: "Learn how to search multiple PDF documents and perform client-side Optical Character Recognition (OCR).", url: "guides/pdf-searcher.html" },
-    { id: "pdf-security-suite", fileName: "pdf-security-suite.html", title: "PDF Security, Repair & ISO Archival Suite Guide", description: "Apply military-grade AES-256 encryption, set granular permissions, repair corrupted xref tables, and convert documents to ISO 19005 PDF/A format.", url: "guides/pdf-security-suite.html" },
-    { id: "pdf-security", fileName: "pdf-security.html", title: "PDF AES-256 Encryption & Password Unlock Guide", description: "Encrypt PDF documents with enterprise AES-256 encryption, configure permission restrictions, or remove known passwords client-side.", url: "guides/pdf-security.html" },
-    { id: "pdf-to-markdown", fileName: "pdf-to-markdown.html", title: "PDF to Markdown & Plain Text Extractor Guide", description: "Extract text, headings, tables, code blocks, and structured lists from PDF documents into clean, portable Markdown syntax.", url: "guides/pdf-to-markdown.html" },
-    { id: "pdf-to-pdfa", fileName: "pdf-to-pdfa.html", title: "PDF/A Archival Converter Guide (ISO 19005 Compliance)", description: "Convert standard PDF documents into ISO 19005 compliant PDF/A-1b and PDF/A-2b formats for long-term legal, government, and archival preservation.", url: "guides/pdf-to-pdfa.html" },
-    { id: "pdf-utilities", fileName: "pdf-utilities.html", title: "PDF Toolbox (Split, Merge, Convert & Compress) Guide", description: "Learn how to split into PDF, PNG, JPG, or WebP, merge multiple PDFs, rotate/reorganize pages, and compress documents 100% client-side.", url: "guides/pdf-utilities.html" },
-    { id: "pdf-watermark", fileName: "pdf-watermark.html", title: "PDF Watermark & Page Numbering Studio Guide", description: "Stamp custom text or graphic watermarks, confidentiality notices, and dynamic page numbers (Page X of Y) onto PDF pages client-side.", url: "guides/pdf-watermark.html" },
-    { id: "pii-anonymizer", fileName: "pii-anonymizer.html", title: "Client-Side PII Masker & Anonymizer Guide", description: "Learn how to detect, redact, hash, and mask sensitive Personal Identifiable Information (PII) from server logs locally.", url: "guides/pii-anonymizer.html" },
-    { id: "pipeline-builder", fileName: "pipeline-builder.html", title: "Smart Chain Pipeline Builder Guide", description: "Learn how to build, reorder, execute, and preview chain data processing pipelines client-side using Smart Chain Pipeline Builder.", url: "guides/pipeline-builder.html" },
-    { id: "pptx-pdf", fileName: "pptx-pdf.html", title: "PowerPoint to PDF & PDF to PPTX Presentation Converter Guide", description: "Convert PowerPoint (.pptx) slide decks to high-resolution vector PDF handouts or rebuild PDF slides into editable presentation files in your browser.", url: "guides/pptx-pdf.html" },
-    { id: "qr-generator", fileName: "qr-generator.html", title: "Dynamic QR Code Studio Guide", description: "Learn how to design custom vector QR codes with gradients, dots, and centered logos.", url: "guides/qr-generator.html" },
-    { id: "qr-scanner", fileName: "qr-scanner.html", title: "Live Camera & Image QR Code Scanner Guide", description: "Scan and decode QR codes and 1D/2D barcodes using your webcam, smartphone camera, or uploaded image files 100% in your browser.", url: "guides/qr-scanner.html" },
-    { id: "qr-studio", fileName: "qr-studio.html", title: "Dynamic QR & Barcode Studio Guide", description: "Generate artistic gradient QR codes, create Code-128 and UPC barcodes, and scan codes live using your device camera or uploaded image files.", url: "guides/qr-studio.html" },
-    { id: "redact-pdf", fileName: "redact-pdf.html", title: "PDF Redaction & PII Privacy Sanitizer Guide", description: "Permanently censor sensitive text, Social Security Numbers, banking details, and faces from PDF documents with irreversible client-side pixel burn.", url: "guides/redact-pdf.html" },
-    { id: "regex-extractor", fileName: "regex-extractor.html", title: "Regex Match Extractor & Dynamic Replacer Guide", description: "Extract capture groups, email addresses, phone numbers, URLs, and custom regex pattern matches into clean exportable lists client-side.", url: "guides/regex-extractor.html" },
-    { id: "regex-tester", fileName: "regex-tester.html", title: "Visual Regex & Extractor Suite Guide", description: "Learn how to test regular expressions, capture matching groups, and extract structured variables.", url: "guides/regex-tester.html" },
-    { id: "repair-pdf", fileName: "repair-pdf.html", title: "Corrupted PDF Repair & Stream Recovery Guide", description: "Diagnose and repair corrupt, truncated, unreadable, or damaged PDF files by reconstructing cross-reference (xref) tables and stream dictionaries in browser memory.", url: "guides/repair-pdf.html" },
-    { id: "robots-generator", fileName: "robots-generator.html", title: "Robots.txt Visual Builder & AI Bot Shield Guide", description: "Design valid robots.txt files, block aggressive AI scrapers (GPTBot, ClaudeBot, CCBot), configure crawl delays, and validate crawler paths.", url: "guides/robots-generator.html" },
-    { id: "rsa-generator", fileName: "rsa-generator.html", title: "RSA Key Pair Generator & PKCS#8 Studio Guide (2048/4096-bit)", description: "Generate cryptographically secure 2048-bit and 4096-bit RSA public and private key pairs formatted in standard PEM (PKCS#1 / PKCS#8) client-side.", url: "guides/rsa-generator.html" },
-    { id: "scan-to-pdf", fileName: "scan-to-pdf.html", title: "Camera Scan to PDF Document Creator Guide", description: "Use your smartphone or webcam camera to scan paper documents, auto-enhance contrast, perspective crop, and compile into standardized PDF files.", url: "guides/scan-to-pdf.html" },
-    { id: "screen-recorder", fileName: "screen-recorder.html", title: "Browser Screen & Tab Recorder Guide", description: "Record entire desktop screens, specific windows, or browser tabs with microphone audio mixing, webcam PiP overlays, and WebM/MP4 export.", url: "guides/screen-recorder.html" },
-    { id: "screenshot-capture", fileName: "screenshot-capture.html", title: "Browser Screenshot & Window Mockup Studio Guide", description: "Capture application screens or browser tabs, apply macOS and Windows 11 window frames, add vector annotations, and redact private data.", url: "guides/screenshot-capture.html" },
-    { id: "security-suite", fileName: "security-suite.html", title: "Security & Passwords Suite Guide", description: "Learn how to generate randomized passwords, analyze entropy, and compile bulk UUID keys.", url: "guides/security-suite.html" },
-    { id: "seo-previewer", fileName: "seo-previewer.html", title: "Meta Tag & SEO Previewer Guide", description: "Learn how to design meta tags and preview mockups of search engines and social cards.", url: "guides/seo-previewer.html" },
-    { id: "sign-pdf", fileName: "sign-pdf.html", title: "E-Sign PDF & Digital Signature Studio Guide", description: "Draw, type, or upload legal signatures and initials directly onto PDF documents client-side with zero cloud uploads or third-party tracking.", url: "guides/sign-pdf.html" },
-    { id: "split-pdf", fileName: "split-pdf.html", title: "Split PDF & Extract Pages Online Guide", description: "Split large PDF documents into individual pages, extract specific page ranges, or burst multi-page files client-side with zero file uploads.", url: "guides/split-pdf.html" },
-    { id: "sql-beautifier", fileName: "sql-beautifier.html", title: "SQL Query Formatter & Beautifier Studio Guide", description: "Format, beautify, and standardize unformatted SQL queries across PostgreSQL, MySQL, SQLite, T-SQL, and Oracle dialects in your browser.", url: "guides/sql-beautifier.html" },
-    { id: "subnet-calculator", fileName: "subnet-calculator.html", title: "IPv4 Subnet CIDR Calculator & Network Planner Guide", description: "Calculate IPv4 subnet masks, CIDR prefix notation (/24, /16), usable host IP ranges, network IDs, and broadcast addresses for network engineers.", url: "guides/subnet-calculator.html" },
-    { id: "svg-animator", fileName: "svg-animator.html", title: "SVG Animation Studio Guide", description: "Learn how to animate SVG vectors, visualize paths, and export animated SVG files.", url: "guides/svg-animator.html" },
-    { id: "temp-mail", fileName: "temp-mail.html", title: "Disposable Temp Mail Client Guide", description: "Generate instant disposable email inboxes, bypass spam, receive OTP confirmation codes, and inspect sanitized HTML messages client-side.", url: "guides/temp-mail.html" },
-    { id: "text-analyzer", fileName: "text-analyzer.html", title: "Text Readability & Analyzer Guide", description: "Learn how to evaluate reading times, keyword densities, and calculate Flesch readability scores.", url: "guides/text-analyzer.html" },
-    { id: "text-converter", fileName: "text-converter.html", title: "Text Case Converter & Capitalization Studio Guide", description: "Transform text into camelCase, PascalCase, snake_case, kebab-case, UPPERCASE, lowercase, Title Case, and Sentence case in real time.", url: "guides/text-converter.html" },
-    { id: "text-diff", fileName: "text-diff.html", title: "Text Diff Comparison Tool Guide", description: "Learn how to compare two texts side-by-side or line-by-line and highlight visual differences.", url: "guides/text-diff.html" },
-    { id: "text-encoder-suite", fileName: "text-encoder-suite.html", title: "Text Cases & Encoder Suite Guide", description: "Learn how to convert case representations (UPPER, lower, camel, snake, kebab) and run Base64 or URL encoding/decoding operations.", url: "guides/text-encoder-suite.html" },
-    { id: "unit-converter", fileName: "unit-converter.html", title: "Unit Converter Guide", description: "Learn how to convert storage metrics, lengths, weights, and temperatures across global standards.", url: "guides/unit-converter.html" },
-    { id: "url-encoder", fileName: "url-encoder.html", title: "URL Percent-Encoder & Decoder Guide (RFC 3986)", description: "Encode and decode URL query strings, path segments, and special characters according to RFC 3986 with support for encodeURI and encodeURIComponent modes.", url: "guides/url-encoder.html" },
-    { id: "url-parser", fileName: "url-parser.html", title: "URL Query Parser & Builder Guide", description: "Learn how to parse web addresses, isolate domain routes, edit parameters in a grid, and generate clean links with UTM structures.", url: "guides/url-parser.html" },
-    { id: "uuid-generator", fileName: "uuid-generator.html", title: "RFC 4122 UUID v4 Bulk GUID Generator Guide", description: "Generate cryptographically unique RFC 4122 Version 4 UUIDs (GUIDs) in bulk with custom casing, hyphens, braces, and instant export formats.", url: "guides/uuid-generator.html" },
-    { id: "video-speed", fileName: "video-speed.html", title: "Video Playback Speed & Pitch Controller Guide", description: "Control video playback rates from 0.1x to 4.0x with pitch correction, single-frame stepping, and seamless A-B repeating loops.", url: "guides/video-speed.html" },
-    { id: "video-to-gif", fileName: "video-to-gif.html", title: "Video to Animated GIF Converter Guide", description: "Convert MP4, WebM, and MOV video clips into animated GIFs with NeuQuant 256-color palette quantization and LZW compression client-side.", url: "guides/video-to-gif.html" },
-    { id: "voice-recorder", fileName: "voice-recorder.html", title: "Voice Recorder & Audio Waveform Studio Guide", description: "Record studio-grade voice audio, analyze live FFT spectrum waveforms, and export uncompressed 16-bit PCM WAV audio files client-side.", url: "guides/voice-recorder.html" },
-    { id: "word-pdf", fileName: "word-pdf.html", title: "Word to PDF & PDF to Word Converter Guide (DOCX)", description: "Convert Microsoft Word (.docx) documents to PDF, or extract PDF layout and typography into native Word files 100% client-side with zero data transmission.", url: "guides/word-pdf.html" }
+    { id: "aes-crypto", fileName: "aes-crypto.html", title: "AES-256-GCM Symmetric Encryption Studio Guide", description: "Encrypt and decrypt text messages and files using military-grade AES-GCM 256-bit authenticated encryption with PBKDF2 key derivation in your browser.", url: "/guides/aes-crypto.html" },
+    { id: "aspect-ratio-calculator", fileName: "aspect-ratio-calculator.html", title: "Aspect Ratio & Social Media Studio Guide | 16:9, 4:3, Instagram & YouTube", description: "Calculate aspect ratios, solve missing dimensions, and generate CSS aspect-ratio code with 1-click social media presets for YouTube, Instagram, and TikTok client-side.", url: "/guides/aspect-ratio-calculator.html" },
+    { id: "audio-converter", fileName: "audio-converter.html", title: "In-Browser Universal Audio Converter Guide (MP3, WAV, OGG, AAC)", description: "Convert audio files between MP3, WAV, OGG, AAC, and FLAC formats with custom sample rate and bitrate settings client-side.", url: "/guides/audio-converter.html" },
+    { id: "audio-suite", fileName: "audio-suite.html", title: "Audio Studio, Transcoder & Waveform Trimmer Guide", description: "Transcode audio between MP3, WAV, and OGG formats, visually trim audio waveforms, and extract audio soundtracks from video files client-side.", url: "/guides/audio-suite.html" },
+    { id: "base64", fileName: "base64.html", title: "Base64 Encoder & Decoder Studio Guide (Text & Files)", description: "Encode and decode UTF-8 text strings, binary files, images, and Data URIs to and from Base64 client-side with zero data leaks.", url: "/guides/base64.html" },
+    { id: "box-shadow", fileName: "box-shadow.html", title: "CSS Box Shadow Generator Guide & Layer Builder", description: "Master CSS box shadows visually. Learn multi-layer elevation, inset shadows, blur spread, ambient lighting, and generate clean cross-browser CSS code.", url: "/guides/box-shadow.html" },
+    { id: "calculator", fileName: "calculator.html", title: "Scientific Calculator Guide", description: "Learn how to execute calculations, save histories, and compile trigonometric operations.", url: "/guides/calculator.html" },
+    { id: "chmod-calculator", fileName: "chmod-calculator.html", title: "Linux Chmod Permissions Calculator Guide | Octal 755, 644 & 777", description: "Calculate Linux file permissions with an interactive 3x3 matrix. Convert between octal (0755, 0644), symbolic (-rwxr-xr-x), and terminal bash chmod commands client-side.", url: "/guides/chmod-calculator.html" },
+    { id: "clip-path-generator", fileName: "clip-path-generator.html", title: "CSS Clip-Path Generator & Polygon Shape Maker Guide", description: "Create custom CSS clip-path shapes, triangles, hexagons, stars, speech bubbles, and irregular polygons with an interactive drag-and-drop coordinate canvas.", url: "/guides/clip-path-generator.html" },
+    { id: "code-playground", fileName: "code-playground.html", title: "HTML/CSS/JS Live Playground Guide", description: "Learn how to write and test front-end HTML, CSS, and JS code in real-time, load external CDN libraries, and debug using simulated logs.", url: "/guides/code-playground.html" },
+    { id: "color-extractor", fileName: "color-extractor.html", title: "Image Color Palette Extractor & Eyedropper Guide", description: "Extract dominant color palettes, background tones, and accent hues from any uploaded photo, screenshot, or logo using client-side k-means clustering.", url: "/guides/color-extractor.html" },
+    { id: "color-lab", fileName: "color-lab.html", title: "Color Lab & Contrast Suite Guide", description: "Learn how to create WCAG-compliant color palettes and evaluate contrast readability ratios.", url: "/guides/color-lab.html" },
+    { id: "color-palette", fileName: "color-palette.html", title: "Harmonic Color Palette Generator & WCAG Contrast Guide", description: "Generate aesthetically pleasing harmonic color schemes (complementary, analogous, triadic, tetradic) and verify WCAG 2.1 accessibility contrast ratios.", url: "/guides/color-palette.html" },
+    { id: "color-shades", fileName: "color-shades.html", title: "Color Shades & Tints Generator Guide (Tailwind 50-950)", description: "Generate complete 10-step monochromatic shade and tint scales from any base HEX color for Tailwind CSS, design tokens, and UI state styling.", url: "/guides/color-shades.html" },
+    { id: "compare-pdf", fileName: "compare-pdf.html", title: "Visual & Textual PDF Document Diff Tool Guide", description: "Compare two PDF versions side-by-side with interactive pixel diff heatmaps, swipe-wipe inspection sliders, and inline text additions/deletions.", url: "/guides/compare-pdf.html" },
+    { id: "compress-pdf", fileName: "compress-pdf.html", title: "PDF Compression & File Size Reducer Guide", description: "Shrink oversized PDF documents for email attachments, online applications, and faster web loading using intelligent client-side image downsampling.", url: "/guides/compress-pdf.html" },
+    { id: "cron-builder", fileName: "cron-builder.html", title: "Visual Cron Expression Builder & Explainer Guide", description: "Design 5-field cron schedules visually, decode complex cron syntax into plain English, and view exact upcoming execution dates.", url: "/guides/cron-builder.html" },
+    { id: "crop-pdf", fileName: "crop-pdf.html", title: "Crop PDF Margins & Trim Whitespace Guide", description: "Visually trim white margins, remove headers/footers, and set millimeter or point CropBox boundaries on PDF pages 100% client-side.", url: "/guides/crop-pdf.html" },
+    { id: "crypto-suite", fileName: "crypto-suite.html", title: "Cryptography Suite Guide", description: "Learn how to generate hashes, run symmetric AES-256 ciphers, and construct RSA keypairs client-side.", url: "/guides/crypto-suite.html" },
+    { id: "css-studio", fileName: "css-studio.html", title: "CSS Studio Suite Guide", description: "Learn how to build gradients, shadow layers, and frosted glassmorphism elements visually.", url: "/guides/css-studio.html" },
+    { id: "curl-converter", fileName: "curl-converter.html", title: "cURL to Multi-Language Code Converter Guide", description: "Convert raw cURL shell commands into idiomatic JavaScript Fetch, Python Requests, Node.js Axios, Go net/http, and Rust reqwest code client-side.", url: "/guides/curl-converter.html" },
+    { id: "date-calculator", fileName: "date-calculator.html", title: "Date Duration & Business Days Calculator Guide", description: "Calculate exact elapsed days, weeks, months, and working business days between two dates, or add/subtract time intervals client-side.", url: "/guides/date-calculator.html" },
+    { id: "datetime-suite", fileName: "datetime-suite.html", title: "Date & Time Suite Guide", description: "Learn how to convert Unix epochs, calculate durations, and calculate offset dates.", url: "/guides/datetime-suite.html" },
+    { id: "epoch-converter", fileName: "epoch-converter.html", title: "Unix Epoch Timestamp Converter & Timezone Guide", description: "Convert Unix epoch timestamps (seconds and milliseconds) to human-readable dates across UTC and local timezones with a live real-time ticking clock.", url: "/guides/epoch-converter.html" },
+    { id: "excel-pdf", fileName: "excel-pdf.html", title: "Excel to PDF & PDF to Excel Spreadsheet Converter Guide", description: "Convert Excel spreadsheets (.xlsx, .csv) into clean paginated PDF reports or extract PDF data tables into structured Excel workbooks client-side.", url: "/guides/excel-pdf.html" },
+    { id: "fancy-font-generator", fileName: "fancy-font-generator.html", title: "Fancy Font & Aesthetic Text Studio Guide | Instagram, Discord & TikTok", description: "Convert text into 60+ stylish Unicode fonts, Gothic Fraktur, cursive calligraphy, small caps, and glitch text for Instagram bios, TikTok captions, and Discord names with 100% client-side privacy.", url: "/guides/fancy-font-generator.html" },
+    { id: "favicon-generator", fileName: "favicon-generator.html", title: "Multi-Resolution Favicon & PWA App Icon Suite Guide", description: "Generate multi-size .ICO bundles (16x16, 32x32, 48x48), Apple Touch icons, Android PWA manifest icons, and ready-to-paste HTML code.", url: "/guides/favicon-generator.html" },
+    { id: "finance-calculator", fileName: "finance-calculator.html", title: "Financial Growth & Loan Calculator Guide | SIP, EMI & Compound Interest", description: "Master wealth compounding with OmniTool Hub", url: "/guides/finance-calculator.html" },
+    { id: "formatter-suite", fileName: "formatter-suite.html", title: "Universal Code & Data Formatter Suite Guide", description: "Format, validate, beautify, and cross-convert JSON, SQL queries, CSV spreadsheets, and YAML documents client-side with syntax tree validation.", url: "/guides/formatter-suite.html" },
+    { id: "glassmorphism-generator", fileName: "glassmorphism-generator.html", title: "Glassmorphism CSS Generator Guide & Frosted Glass UI", description: "Learn how to build modern frosted glass cards in CSS using backdrop-filter blur, surface opacities, subtle borders, and reflection overlays.", url: "/guides/glassmorphism-generator.html" },
+    { id: "gradient-generator", fileName: "gradient-generator.html", title: "CSS Gradient Generator Guide (Linear, Radial & Conic)", description: "Learn how to construct linear, radial, and conic CSS gradients with multi-color stops, angle controls, repeating patterns, and color harmony palettes.", url: "/guides/gradient-generator.html" },
+    { id: "graphics-studio", fileName: "graphics-studio.html", title: "Graphics Designer & Screenshot Studio Guide", description: "Learn how to capture snapshots, build banners, overlay text, and apply premium vintage filters.", url: "/guides/graphics-studio.html" },
+    { id: "hash-generator", fileName: "hash-generator.html", title: "Cryptographic Hash Generator Guide (MD5, SHA-256, SHA-512)", description: "Calculate cryptographic hash checksums across MD5, SHA-1, SHA-256, SHA-384, SHA-512, and HMAC keys using the hardware-accelerated Web Crypto API.", url: "/guides/hash-generator.html" },
+    { id: "html-to-pdf", fileName: "html-to-pdf.html", title: "HTML & Webpage to PDF Studio Converter Guide", description: "Render raw HTML, CSS styles, web components, or live URLs into paginated, print-perfect vector PDF documents client-side.", url: "/guides/html-to-pdf.html" },
+    { id: "image-converter", fileName: "image-converter.html", title: "Image Optimizer & Converter Guide", description: "Learn how to compress file sizes, resize dimensions, and convert formats client-side.", url: "/guides/image-converter.html" },
+    { id: "images-to-pdf", fileName: "images-to-pdf.html", title: "Images to PDF & Photo to PDF Compiler Guide (JPG, PNG, WebP)", description: "Combine multiple JPG, PNG, WebP, GIF, and SVG images into a single clean PDF document with custom margins, orientations, and page sizes.", url: "/guides/images-to-pdf.html" },
+    { id: "ip-subnet-calculator", fileName: "ip-subnet-calculator.html", title: "IP Subnet & MAC Address Calculator Guide", description: "Learn how to calculate IPv4 CIDR subnets, discover usable host ranges, inspect wildcard masks, and look up MAC OUI vendors client-side.", url: "/guides/ip-subnet-calculator.html" },
+    { id: "json-formatter", fileName: "json-formatter.html", title: "JSON, SQL & CSV Data Formatter Suite Guide", description: "Learn how to format, validate, and convert JSON, SQL, and CSV datasets entirely client-side using OmniTool Hub", url: "/guides/json-formatter.html" },
+    { id: "json-to-types", fileName: "json-to-types.html", title: "JSON to TypeScript, Python & Go Interface Converter Guide", description: "Automatically infer JSON types and compile schemas into TypeScript interfaces, Python Pydantic models, Go structs, and Rust Serde types.", url: "/guides/json-to-types.html" },
+    { id: "json-yaml-csv", fileName: "json-yaml-csv.html", title: "JSON, YAML & CSV Data Converter Studio Guide", description: "Convert structured data seamlessly between JSON, YAML, and CSV formats client-side with automatic delimiter detection and syntax validation.", url: "/guides/json-yaml-csv.html" },
+    { id: "jwt-decoder", fileName: "jwt-decoder.html", title: "JWT Decoder & Token Parser Guide", description: "Learn how to decode JSON Web Tokens (JWT) to inspect header parameters, claim payloads, and verify signatures.", url: "/guides/jwt-decoder.html" },
+    { id: "lorem-generator", fileName: "lorem-generator.html", title: "Smart Lorem Ipsum & Typographic Dummy Text Generator", description: "Generate classic Latin Cicero text, Cyberpunk lore, and B2B corporate placeholder copy formatted as HTML, Markdown, or JSON arrays.", url: "/guides/lorem-generator.html" },
+    { id: "mac-lookup", fileName: "mac-lookup.html", title: "MAC Address OUI Vendor Lookup Guide", description: "Lookup hardware manufacturers, NIC vendors, and device details from any MAC address prefix using the official IEEE Organizationally Unique Identifier (OUI) database.", url: "/guides/mac-lookup.html" },
+    { id: "markdown-preview", fileName: "markdown-preview.html", title: "Live Markdown Editor & Previewer Guide", description: "Learn how to write markdown schemas, edit content with live syntax highlights, and preview formatted HTML.", url: "/guides/markdown-preview.html" },
+    { id: "merge-pdf", fileName: "merge-pdf.html", title: "Merge PDF & Combine Documents Studio Guide", description: "Combine multiple PDF documents into a single organized file with drag-and-drop page reordering 100% in your browser.", url: "/guides/merge-pdf.html" },
+    { id: "mock-data-generator", fileName: "mock-data-generator.html", title: "Private CSV/JSON Mock Data Generator Guide", description: "Learn how to design schemas, configure column formats, and generate mock datasets client-side.", url: "/guides/mock-data-generator.html" },
+    { id: "mp4-to-mp3", fileName: "mp4-to-mp3.html", title: "MP4 to MP3 Audio Track Extractor Guide", description: "Extract audio tracks, podcast voice streams, and soundtrack music from MP4, WebM, MOV, and AVI videos into standalone MP3 and WAV files.", url: "/guides/mp4-to-mp3.html" },
+    { id: "password-generator", fileName: "password-generator.html", title: "Strong Password Generator & Entropy Checker Guide", description: "Generate unbreakable, cryptographically secure passwords and passphrases with custom character sets, phonetic pronounceability, and real-time Shannon entropy scores.", url: "/guides/password-generator.html" },
+    { id: "payment-guide", fileName: "payment-guide.html", title: "Step-by-Step Payment & License Activation Guide", description: "Step-by-step payment and license activation guide for OmniTool Hub PRO. Learn how to pay via UPI (GPay, PhonePe, Paytm), Debit/Credit Cards, PayPal, Bank IMPS, or Crypto, and unlock PRO instantly with your 12-digit UTR or key.", url: "/guides/payment-guide.html" },
+    { id: "pdf-ai", fileName: "pdf-ai.html", title: "Client-Side AI PDF Summarizer & Translator Guide", description: "Extract executive briefs, generate key takeaways, identify action items, and translate dense PDF documents into 15+ languages client-side.", url: "/guides/pdf-ai.html" },
+    { id: "pdf-annotate", fileName: "pdf-annotate.html", title: "PDF Markup & Vector Annotation Studio Guide", description: "Draw freehand sketches, add text notes, highlight lines, stamp arrows, and draw geometric shapes directly on PDF pages in your browser.", url: "/guides/pdf-annotate.html" },
+    { id: "pdf-converter-hub", fileName: "pdf-converter-hub.html", title: "Universal Document & PDF Converter Hub Guide", description: "Convert Word DOCX, Excel XLSX, PowerPoint PPTX, Images, HTML, and Markdown to high-fidelity PDF client-side with zero data transmission.", url: "/guides/pdf-converter-hub.html" },
+    { id: "pdf-editor-suite", fileName: "pdf-editor-suite.html", title: "PDF Editor, Sign & Vector Markup Studio Guide", description: "Draw cursive e-signatures, fill interactive AcroForms, annotate with vector shapes, stamp watermarks, and permanently redact sensitive PII client-side.", url: "/guides/pdf-editor-suite.html" },
+    { id: "pdf-forms", fileName: "pdf-forms.html", title: "PDF AcroForm Form Filler & Flattening Guide", description: "Inspect, fill, and flatten interactive PDF form fields (text boxes, checkboxes, radio buttons, and dropdowns) 100% client-side with zero data tracking.", url: "/guides/pdf-forms.html" },
+    { id: "pdf-organizer", fileName: "pdf-organizer.html", title: "PDF Page Organizer, Rotate & Reorder Studio Guide", description: "Rotate upside-down pages, reorder pages with drag and drop, and delete unwanted pages visually client-side.", url: "/guides/pdf-organizer.html" },
+    { id: "pdf-searcher", fileName: "pdf-searcher.html", title: "Multi-PDF Searcher & OCR Guide", description: "Learn how to search multiple PDF documents and perform client-side Optical Character Recognition (OCR).", url: "/guides/pdf-searcher.html" },
+    { id: "pdf-security-suite", fileName: "pdf-security-suite.html", title: "PDF Security, Repair & ISO Archival Suite Guide", description: "Apply military-grade AES-256 encryption, set granular permissions, repair corrupted xref tables, and convert documents to ISO 19005 PDF/A format.", url: "/guides/pdf-security-suite.html" },
+    { id: "pdf-security", fileName: "pdf-security.html", title: "PDF AES-256 Encryption & Password Unlock Guide", description: "Encrypt PDF documents with enterprise AES-256 encryption, configure permission restrictions, or remove known passwords client-side.", url: "/guides/pdf-security.html" },
+    { id: "pdf-to-markdown", fileName: "pdf-to-markdown.html", title: "PDF to Markdown & Plain Text Extractor Guide", description: "Extract text, headings, tables, code blocks, and structured lists from PDF documents into clean, portable Markdown syntax.", url: "/guides/pdf-to-markdown.html" },
+    { id: "pdf-to-pdfa", fileName: "pdf-to-pdfa.html", title: "PDF/A Archival Converter Guide (ISO 19005 Compliance)", description: "Convert standard PDF documents into ISO 19005 compliant PDF/A-1b and PDF/A-2b formats for long-term legal, government, and archival preservation.", url: "/guides/pdf-to-pdfa.html" },
+    { id: "pdf-utilities", fileName: "pdf-utilities.html", title: "PDF Toolbox (Split, Merge, Convert & Compress) Guide", description: "Learn how to split into PDF, PNG, JPG, or WebP, merge multiple PDFs, rotate/reorganize pages, and compress documents 100% client-side.", url: "/guides/pdf-utilities.html" },
+    { id: "pdf-watermark", fileName: "pdf-watermark.html", title: "PDF Watermark & Page Numbering Studio Guide", description: "Stamp custom text or graphic watermarks, confidentiality notices, and dynamic page numbers (Page X of Y) onto PDF pages client-side.", url: "/guides/pdf-watermark.html" },
+    { id: "pii-anonymizer", fileName: "pii-anonymizer.html", title: "Client-Side PII Masker & Anonymizer Guide", description: "Learn how to detect, redact, hash, and mask sensitive Personal Identifiable Information (PII) from server logs locally.", url: "/guides/pii-anonymizer.html" },
+    { id: "pipeline-builder", fileName: "pipeline-builder.html", title: "Smart Chain Pipeline Builder Guide", description: "Learn how to build, reorder, execute, and preview chain data processing pipelines client-side using Smart Chain Pipeline Builder.", url: "/guides/pipeline-builder.html" },
+    { id: "pptx-pdf", fileName: "pptx-pdf.html", title: "PowerPoint to PDF & PDF to PPTX Presentation Converter Guide", description: "Convert PowerPoint (.pptx) slide decks to high-resolution vector PDF handouts or rebuild PDF slides into editable presentation files in your browser.", url: "/guides/pptx-pdf.html" },
+    { id: "qr-generator", fileName: "qr-generator.html", title: "Dynamic QR Code Studio Guide", description: "Learn how to design custom vector QR codes with gradients, dots, and centered logos.", url: "/guides/qr-generator.html" },
+    { id: "qr-scanner", fileName: "qr-scanner.html", title: "Live Camera & Image QR Code Scanner Guide", description: "Scan and decode QR codes and 1D/2D barcodes using your webcam, smartphone camera, or uploaded image files 100% in your browser.", url: "/guides/qr-scanner.html" },
+    { id: "qr-studio", fileName: "qr-studio.html", title: "Dynamic QR & Barcode Studio Guide", description: "Generate artistic gradient QR codes, create Code-128 and UPC barcodes, and scan codes live using your device camera or uploaded image files.", url: "/guides/qr-studio.html" },
+    { id: "redact-pdf", fileName: "redact-pdf.html", title: "PDF Redaction & PII Privacy Sanitizer Guide", description: "Permanently censor sensitive text, Social Security Numbers, banking details, and faces from PDF documents with irreversible client-side pixel burn.", url: "/guides/redact-pdf.html" },
+    { id: "regex-extractor", fileName: "regex-extractor.html", title: "Regex Match Extractor & Dynamic Replacer Guide", description: "Extract capture groups, email addresses, phone numbers, URLs, and custom regex pattern matches into clean exportable lists client-side.", url: "/guides/regex-extractor.html" },
+    { id: "regex-tester", fileName: "regex-tester.html", title: "Visual Regex & Extractor Suite Guide", description: "Learn how to test regular expressions, capture matching groups, and extract structured variables.", url: "/guides/regex-tester.html" },
+    { id: "repair-pdf", fileName: "repair-pdf.html", title: "Corrupted PDF Repair & Stream Recovery Guide", description: "Diagnose and repair corrupt, truncated, unreadable, or damaged PDF files by reconstructing cross-reference (xref) tables and stream dictionaries in browser memory.", url: "/guides/repair-pdf.html" },
+    { id: "robots-generator", fileName: "robots-generator.html", title: "Robots.txt Visual Builder & AI Bot Shield Guide", description: "Design valid robots.txt files, block aggressive AI scrapers (GPTBot, ClaudeBot, CCBot), configure crawl delays, and validate crawler paths.", url: "/guides/robots-generator.html" },
+    { id: "rsa-generator", fileName: "rsa-generator.html", title: "RSA Key Pair Generator & PKCS#8 Studio Guide (2048/4096-bit)", description: "Generate cryptographically secure 2048-bit and 4096-bit RSA public and private key pairs formatted in standard PEM (PKCS#1 / PKCS#8) client-side.", url: "/guides/rsa-generator.html" },
+    { id: "scan-to-pdf", fileName: "scan-to-pdf.html", title: "Camera Scan to PDF Document Creator Guide", description: "Use your smartphone or webcam camera to scan paper documents, auto-enhance contrast, perspective crop, and compile into standardized PDF files.", url: "/guides/scan-to-pdf.html" },
+    { id: "screen-recorder", fileName: "screen-recorder.html", title: "Browser Screen & Tab Recorder Guide", description: "Record entire desktop screens, specific windows, or browser tabs with microphone audio mixing, webcam PiP overlays, and WebM/MP4 export.", url: "/guides/screen-recorder.html" },
+    { id: "screenshot-capture", fileName: "screenshot-capture.html", title: "Browser Screenshot & Window Mockup Studio Guide", description: "Capture application screens or browser tabs, apply macOS and Windows 11 window frames, add vector annotations, and redact private data.", url: "/guides/screenshot-capture.html" },
+    { id: "security-suite", fileName: "security-suite.html", title: "Security & Passwords Suite Guide", description: "Learn how to generate randomized passwords, analyze entropy, and compile bulk UUID keys.", url: "/guides/security-suite.html" },
+    { id: "seo-previewer", fileName: "seo-previewer.html", title: "Meta Tag & SEO Previewer Guide", description: "Learn how to design meta tags and preview mockups of search engines and social cards.", url: "/guides/seo-previewer.html" },
+    { id: "sign-pdf", fileName: "sign-pdf.html", title: "E-Sign PDF & Digital Signature Studio Guide", description: "Draw, type, or upload legal signatures and initials directly onto PDF documents client-side with zero cloud uploads or third-party tracking.", url: "/guides/sign-pdf.html" },
+    { id: "split-pdf", fileName: "split-pdf.html", title: "Split PDF & Extract Pages Online Guide", description: "Split large PDF documents into individual pages, extract specific page ranges, or burst multi-page files client-side with zero file uploads.", url: "/guides/split-pdf.html" },
+    { id: "sql-beautifier", fileName: "sql-beautifier.html", title: "SQL Query Formatter & Beautifier Studio Guide", description: "Format, beautify, and standardize unformatted SQL queries across PostgreSQL, MySQL, SQLite, T-SQL, and Oracle dialects in your browser.", url: "/guides/sql-beautifier.html" },
+    { id: "subnet-calculator", fileName: "subnet-calculator.html", title: "IPv4 Subnet CIDR Calculator & Network Planner Guide", description: "Calculate IPv4 subnet masks, CIDR prefix notation (/24, /16), usable host IP ranges, network IDs, and broadcast addresses for network engineers.", url: "/guides/subnet-calculator.html" },
+    { id: "svg-animator", fileName: "svg-animator.html", title: "SVG Animation Studio Guide", description: "Learn how to animate SVG vectors, visualize paths, and export animated SVG files.", url: "/guides/svg-animator.html" },
+    { id: "temp-mail", fileName: "temp-mail.html", title: "Disposable Temp Mail Client Guide", description: "Generate instant disposable email inboxes, bypass spam, receive OTP confirmation codes, and inspect sanitized HTML messages client-side.", url: "/guides/temp-mail.html" },
+    { id: "text-analyzer", fileName: "text-analyzer.html", title: "Text Readability & Analyzer Guide", description: "Learn how to evaluate reading times, keyword densities, and calculate Flesch readability scores.", url: "/guides/text-analyzer.html" },
+    { id: "text-converter", fileName: "text-converter.html", title: "Text Case Converter & Capitalization Studio Guide", description: "Transform text into camelCase, PascalCase, snake_case, kebab-case, UPPERCASE, lowercase, Title Case, and Sentence case in real time.", url: "/guides/text-converter.html" },
+    { id: "text-diff", fileName: "text-diff.html", title: "Text Diff Comparison Tool Guide", description: "Learn how to compare two texts side-by-side or line-by-line and highlight visual differences.", url: "/guides/text-diff.html" },
+    { id: "text-encoder-suite", fileName: "text-encoder-suite.html", title: "Text Cases & Encoder Suite Guide", description: "Learn how to convert case representations (UPPER, lower, camel, snake, kebab) and run Base64 or URL encoding/decoding operations.", url: "/guides/text-encoder-suite.html" },
+    { id: "unit-converter", fileName: "unit-converter.html", title: "Unit Converter Guide", description: "Learn how to convert storage metrics, lengths, weights, and temperatures across global standards.", url: "/guides/unit-converter.html" },
+    { id: "url-encoder", fileName: "url-encoder.html", title: "URL Percent-Encoder & Decoder Guide (RFC 3986)", description: "Encode and decode URL query strings, path segments, and special characters according to RFC 3986 with support for encodeURI and encodeURIComponent modes.", url: "/guides/url-encoder.html" },
+    { id: "url-parser", fileName: "url-parser.html", title: "URL Query Parser & Builder Guide", description: "Learn how to parse web addresses, isolate domain routes, edit parameters in a grid, and generate clean links with UTM structures.", url: "/guides/url-parser.html" },
+    { id: "uuid-generator", fileName: "uuid-generator.html", title: "RFC 4122 UUID v4 Bulk GUID Generator Guide", description: "Generate cryptographically unique RFC 4122 Version 4 UUIDs (GUIDs) in bulk with custom casing, hyphens, braces, and instant export formats.", url: "/guides/uuid-generator.html" },
+    { id: "video-speed", fileName: "video-speed.html", title: "Video Playback Speed & Pitch Controller Guide", description: "Control video playback rates from 0.1x to 4.0x with pitch correction, single-frame stepping, and seamless A-B repeating loops.", url: "/guides/video-speed.html" },
+    { id: "video-to-gif", fileName: "video-to-gif.html", title: "Video to Animated GIF Converter Guide", description: "Convert MP4, WebM, and MOV video clips into animated GIFs with NeuQuant 256-color palette quantization and LZW compression client-side.", url: "/guides/video-to-gif.html" },
+    { id: "voice-recorder", fileName: "voice-recorder.html", title: "Voice Recorder & Audio Waveform Studio Guide", description: "Record studio-grade voice audio, analyze live FFT spectrum waveforms, and export uncompressed 16-bit PCM WAV audio files client-side.", url: "/guides/voice-recorder.html" },
+    { id: "word-pdf", fileName: "word-pdf.html", title: "Word to PDF & PDF to Word Converter Guide (DOCX)", description: "Convert Microsoft Word (.docx) documents to PDF, or extract PDF layout and typography into native Word files 100% client-side with zero data transmission.", url: "/guides/word-pdf.html" }
   ],
 
   // Utility classification helper: sorts items into Suites, Features, Standalone Tools, Pro, and Free
@@ -2586,7 +2586,7 @@ const app = {
       keywords: "css box shadow generator, box shadow builder, multi layer shadow css, drop shadow generator, inset shadow css, css box shadow maker",
       category: "design",
       subLabel: "CSS Builders",
-      guideUrl: "guides/box-shadow.html"
+      guideUrl: "/guides/box-shadow.html"
     },
     "gradient-generator": {
       suiteId: "css-studio",
@@ -2597,7 +2597,7 @@ const app = {
       keywords: "css gradient generator, linear gradient css, radial gradient generator, conic gradient, css color stops, gradient maker",
       category: "design",
       subLabel: "CSS Builders",
-      guideUrl: "guides/gradient-generator.html"
+      guideUrl: "/guides/gradient-generator.html"
     },
     "glassmorphism-generator": {
       suiteId: "css-studio",
@@ -2608,7 +2608,7 @@ const app = {
       keywords: "glassmorphism generator, frosted glass css, backdrop-filter generator, glass card css, modern glassmorphism ui",
       category: "design",
       subLabel: "CSS Builders",
-      guideUrl: "guides/glassmorphism-generator.html"
+      guideUrl: "/guides/glassmorphism-generator.html"
     },
     "clip-path-generator": {
       suiteId: "css-studio",
@@ -2619,7 +2619,7 @@ const app = {
       keywords: "css clip path generator, clip path polygon maker, css shape generator, clip-path builder, svg clip path",
       category: "design",
       subLabel: "CSS Builders",
-      guideUrl: "guides/clip-path-generator.html"
+      guideUrl: "/guides/clip-path-generator.html"
     },
     "clip-path": {
       suiteId: "css-studio",
@@ -2630,7 +2630,7 @@ const app = {
       keywords: "css clip path generator, clip path polygon maker, css shape generator, clip-path builder, svg clip path",
       category: "design",
       subLabel: "CSS Builders",
-      guideUrl: "guides/css-studio.html#clippath"
+      guideUrl: "/guides/css-studio.html#clippath"
     },
 
     // Security Suite
@@ -2643,7 +2643,7 @@ const app = {
       keywords: "password generator, strong password generator, random password, password entropy checker, secure password maker",
       category: "dev",
       subLabel: "Security & Keys",
-      guideUrl: "guides/password-generator.html"
+      guideUrl: "/guides/password-generator.html"
     },
     "uuid-generator": {
       suiteId: "security-suite",
@@ -2654,7 +2654,7 @@ const app = {
       keywords: "uuid generator, guid generator, uuid v4, bulk uuid generator, rfc 4122 uuid, unique id maker",
       category: "dev",
       subLabel: "Security & Keys",
-      guideUrl: "guides/uuid-generator.html"
+      guideUrl: "/guides/uuid-generator.html"
     },
 
     // Crypto Suite
@@ -2667,7 +2667,7 @@ const app = {
       keywords: "sha256 generator, sha512 hash, md5 hash online, web crypto hash, file checksum generator",
       category: "dev",
       subLabel: "Cryptography",
-      guideUrl: "guides/hash-generator.html"
+      guideUrl: "/guides/hash-generator.html"
     },
     "aes-crypto": {
       suiteId: "crypto-suite",
@@ -2678,7 +2678,7 @@ const app = {
       keywords: "aes encryption, aes 256 gcm decrypt, encrypt text online, pbkdf2 aes, private client side encryption",
       category: "dev",
       subLabel: "Cryptography",
-      guideUrl: "guides/aes-crypto.html"
+      guideUrl: "/guides/aes-crypto.html"
     },
     "rsa-generator": {
       suiteId: "crypto-suite",
@@ -2689,7 +2689,7 @@ const app = {
       keywords: "rsa key generator, generate rsa key pair, pkcs8 pem rsa, rsa 2048 4096, web crypto rsa",
       category: "dev",
       subLabel: "Cryptography",
-      guideUrl: "guides/rsa-generator.html"
+      guideUrl: "/guides/rsa-generator.html"
     },
 
     // Text Encoder Suite
@@ -2702,7 +2702,7 @@ const app = {
       keywords: "base64 encoder, base64 decode, base64 to text, utf8 base64, data uri encoder",
       category: "text",
       subLabel: "Data Encoders",
-      guideUrl: "guides/base64.html"
+      guideUrl: "/guides/base64.html"
     },
     "url-encoder": {
       suiteId: "text-encoder-suite",
@@ -2713,7 +2713,7 @@ const app = {
       keywords: "url encoder, url decoder, percent encoding, encode uri component, query string encoder",
       category: "text",
       subLabel: "Data Encoders",
-      guideUrl: "guides/url-encoder.html"
+      guideUrl: "/guides/url-encoder.html"
     },
     "text-converter": {
       suiteId: "text-encoder-suite",
@@ -2724,7 +2724,7 @@ const app = {
       keywords: "case converter, camelcase converter, snake case online, uppercase lowercase, title case tool",
       category: "text",
       subLabel: "Data Encoders",
-      guideUrl: "guides/text-converter.html"
+      guideUrl: "/guides/text-converter.html"
     },
 
     // Formatter Suite
@@ -2737,7 +2737,7 @@ const app = {
       keywords: "json formatter, json validator, beautify json, minify json, json syntax checker, online json parser",
       category: "dev",
       subLabel: "Formatters & Parsers",
-      guideUrl: "guides/json-formatter.html"
+      guideUrl: "/guides/json-formatter.html"
     },
     "sql-beautifier": {
       suiteId: "formatter-suite",
@@ -2748,7 +2748,7 @@ const app = {
       keywords: "sql beautifier, sql formatter, format sql query, sql syntax beautifier, clean sql indentation",
       category: "dev",
       subLabel: "Formatters & Parsers",
-      guideUrl: "guides/sql-beautifier.html"
+      guideUrl: "/guides/sql-beautifier.html"
     },
     "json-yaml-csv": {
       suiteId: "formatter-suite",
@@ -2759,7 +2759,7 @@ const app = {
       keywords: "json to csv, json to yaml, csv to json converter, json table exporter, tabular json parser",
       category: "dev",
       subLabel: "Formatters & Parsers",
-      guideUrl: "guides/json-yaml-csv.html"
+      guideUrl: "/guides/json-yaml-csv.html"
     },
 
     // Color Lab
@@ -2772,7 +2772,7 @@ const app = {
       keywords: "color palette generator, contrast checker, wcag accessibility contrast, hex color scheme, color lab",
       category: "design",
       subLabel: "Color Utilities",
-      guideUrl: "guides/color-palette.html"
+      guideUrl: "/guides/color-palette.html"
     },
     "color-shades": {
       suiteId: "color-lab",
@@ -2783,7 +2783,7 @@ const app = {
       keywords: "color shades generator, tints and shades, tailwind color palette, hex tonal scale, color generator",
       category: "design",
       subLabel: "Color Utilities",
-      guideUrl: "guides/color-shades.html"
+      guideUrl: "/guides/color-shades.html"
     },
     "color-extractor": {
       suiteId: "color-lab",
@@ -2794,7 +2794,7 @@ const app = {
       keywords: "extract color from image, image palette generator, color picker from picture, hex extractor, dominant colors",
       category: "design",
       subLabel: "Color Utilities",
-      guideUrl: "guides/color-extractor.html"
+      guideUrl: "/guides/color-extractor.html"
     },
 
     // Datetime Suite
@@ -2807,7 +2807,7 @@ const app = {
       keywords: "epoch converter, unix timestamp, timestamp to date, human readable epoch, unix time calculator",
       category: "math",
       subLabel: "Time & Date",
-      guideUrl: "guides/epoch-converter.html"
+      guideUrl: "/guides/epoch-converter.html"
     },
     "date-calculator": {
       suiteId: "datetime-suite",
@@ -2818,7 +2818,7 @@ const app = {
       keywords: "date calculator, days between dates, duration calculator, business day counter, date difference tool",
       category: "math",
       subLabel: "Time & Date",
-      guideUrl: "guides/date-calculator.html"
+      guideUrl: "/guides/date-calculator.html"
     },
 
     // Finance Calculator Suite
@@ -2831,7 +2831,7 @@ const app = {
       keywords: "sip calculator, systematic investment plan, wealth calculator, mutual fund return calculator, sip return, investment growth",
       category: "math",
       subLabel: "Calculator",
-      guideUrl: "guides/finance-calculator.html"
+      guideUrl: "/guides/finance-calculator.html"
     },
     "compound-interest-calculator": {
       suiteId: "finance-calculator",
@@ -2842,7 +2842,7 @@ const app = {
       keywords: "compound interest calculator, interest calculator, compound interest formula, investment growth calculator, apy calculator",
       category: "math",
       subLabel: "Calculator",
-      guideUrl: "guides/finance-calculator.html"
+      guideUrl: "/guides/finance-calculator.html"
     },
     "emi-calculator": {
       suiteId: "finance-calculator",
@@ -2853,7 +2853,7 @@ const app = {
       keywords: "emi calculator, home loan emi, loan amortization schedule, mortgage calculator, car loan calculator, loan payment calculator",
       category: "math",
       subLabel: "Calculator",
-      guideUrl: "guides/finance-calculator.html"
+      guideUrl: "/guides/finance-calculator.html"
     },
 
     // Fancy Font & Aesthetic Text Studio
@@ -2865,7 +2865,7 @@ const app = {
       keywords: "fancy font generator, aesthetic text generator, instagram fonts, cool text generator, discord font maker, bio font generator",
       category: "text",
       subLabel: "Transformations",
-      guideUrl: "guides/fancy-font-generator.html"
+      guideUrl: "/guides/fancy-font-generator.html"
     },
     "instagram-fonts": {
       suiteId: "fancy-font-generator",
@@ -2875,7 +2875,7 @@ const app = {
       keywords: "instagram fonts, bio fonts, instagram bio generator, cute fonts for instagram, ig font style",
       category: "text",
       subLabel: "Transformations",
-      guideUrl: "guides/fancy-font-generator.html"
+      guideUrl: "/guides/fancy-font-generator.html"
     },
     "zalgo-text-generator": {
       suiteId: "fancy-font-generator",
@@ -2885,7 +2885,7 @@ const app = {
       keywords: "zalgo text, glitch text generator, cursed text maker, corrupted text generator",
       category: "text",
       subLabel: "Transformations",
-      guideUrl: "guides/fancy-font-generator.html"
+      guideUrl: "/guides/fancy-font-generator.html"
     },
 
     // QR & Barcode Studio
@@ -2898,7 +2898,7 @@ const app = {
       keywords: "qr code generator, custom qr code, qr code with logo, vector qr svg, free high res qr code maker",
       category: "design",
       subLabel: "QR Utilities",
-      guideUrl: "guides/qr-generator.html"
+      guideUrl: "/guides/qr-generator.html"
     },
     "qr-scanner": {
       suiteId: "qr-studio",
@@ -2909,7 +2909,7 @@ const app = {
       keywords: "qr code scanner, online qr reader, webcam qr scanner, scan qr from image, barcode reader online",
       category: "design",
       subLabel: "QR Utilities",
-      guideUrl: "guides/qr-scanner.html"
+      guideUrl: "/guides/qr-scanner.html"
     },
 
     // Audio Studio
@@ -2922,7 +2922,7 @@ const app = {
       keywords: "audio converter, mp3 to wav, convert audio online, in-browser audio transcode, client side audio editor",
       category: "design",
       subLabel: "Audio Studio",
-      guideUrl: "guides/audio-converter.html"
+      guideUrl: "/guides/audio-converter.html"
     },
     "mp4-to-mp3": {
       suiteId: "audio-suite",
@@ -2933,7 +2933,7 @@ const app = {
       keywords: "mp4 to mp3, extract audio from video, video to audio converter, client side mp4 audio extractor",
       category: "design",
       subLabel: "Audio Studio",
-      guideUrl: "guides/mp4-to-mp3.html"
+      guideUrl: "/guides/mp4-to-mp3.html"
     },
 
     // Universal Document & PDF Converter Hub
@@ -2946,7 +2946,7 @@ const app = {
       keywords: "word to pdf, docx to pdf, pdf to word, pdf to docx converter, convert docx to pdf free",
       category: "text",
       subLabel: "Document Converters",
-      guideUrl: "guides/word-pdf.html"
+      guideUrl: "/guides/word-pdf.html"
     },
     "excel-pdf": {
       suiteId: "pdf-converter-hub",
@@ -2957,7 +2957,7 @@ const app = {
       keywords: "excel to pdf, pdf to excel, xlsx to pdf, spreadsheet to pdf, pdf table to excel",
       category: "text",
       subLabel: "Document Converters",
-      guideUrl: "guides/excel-pdf.html"
+      guideUrl: "/guides/excel-pdf.html"
     },
     "pptx-pdf": {
       suiteId: "pdf-converter-hub",
@@ -2968,7 +2968,7 @@ const app = {
       keywords: "pptx to pdf, powerpoint to pdf, pdf to pptx, presentation to pdf, pdf to powerpoint",
       category: "text",
       subLabel: "Document Converters",
-      guideUrl: "guides/pptx-pdf.html"
+      guideUrl: "/guides/pptx-pdf.html"
     },
     "images-to-pdf": {
       suiteId: "pdf-converter-hub",
@@ -2979,7 +2979,7 @@ const app = {
       keywords: "images to pdf, jpg to pdf, png to pdf, merge images into pdf, photo to pdf compiler",
       category: "text",
       subLabel: "Document Converters",
-      guideUrl: "guides/images-to-pdf.html"
+      guideUrl: "/guides/images-to-pdf.html"
     },
     "scan-to-pdf": {
       suiteId: "pdf-converter-hub",
@@ -2990,7 +2990,7 @@ const app = {
       keywords: "scan to pdf, webcam document scanner, camera scan pdf, paper to pdf, online document scanner",
       category: "text",
       subLabel: "Document Converters",
-      guideUrl: "guides/scan-to-pdf.html"
+      guideUrl: "/guides/scan-to-pdf.html"
     },
     "html-to-pdf": {
       suiteId: "pdf-converter-hub",
@@ -3001,7 +3001,7 @@ const app = {
       keywords: "html to pdf, css to pdf, webpage to pdf, html code to pdf, html print to pdf",
       category: "text",
       subLabel: "Document Converters",
-      guideUrl: "guides/html-to-pdf.html"
+      guideUrl: "/guides/html-to-pdf.html"
     },
     "pdf-to-markdown": {
       suiteId: "pdf-converter-hub",
@@ -3012,7 +3012,7 @@ const app = {
       keywords: "pdf to markdown, pdf to md, extract markdown from pdf, pdf text to markdown, gfm pdf converter",
       category: "text",
       subLabel: "Document Converters",
-      guideUrl: "guides/pdf-to-markdown.html"
+      guideUrl: "/guides/pdf-to-markdown.html"
     },
 
     // PDF Editor, Sign & Markup Studio
@@ -3025,7 +3025,7 @@ const app = {
       keywords: "sign pdf online, esign pdf, digital signature pdf, sign contract online, cursive signature pdf",
       category: "text",
       subLabel: "PDF Power Tools",
-      guideUrl: "guides/sign-pdf.html"
+      guideUrl: "/guides/sign-pdf.html"
     },
     "pdf-annotate": {
       suiteId: "pdf-editor-suite",
@@ -3036,7 +3036,7 @@ const app = {
       keywords: "annotate pdf, draw on pdf, highlight pdf, markup pdf online, pdf pen tool",
       category: "text",
       subLabel: "PDF Power Tools",
-      guideUrl: "guides/pdf-annotate.html"
+      guideUrl: "/guides/pdf-annotate.html"
     },
     "pdf-forms": {
       suiteId: "pdf-editor-suite",
@@ -3047,7 +3047,7 @@ const app = {
       keywords: "pdf form filler, fill acroforms, fillable pdf editor, pdf form submit, flatten pdf form",
       category: "text",
       subLabel: "PDF Power Tools",
-      guideUrl: "guides/pdf-forms.html"
+      guideUrl: "/guides/pdf-forms.html"
     },
     "pdf-watermark": {
       suiteId: "pdf-editor-suite",
@@ -3058,7 +3058,7 @@ const app = {
       keywords: "pdf watermark, add watermark to pdf, stamp page numbers pdf, diagonal watermark pdf, page numbering",
       category: "text",
       subLabel: "PDF Power Tools",
-      guideUrl: "guides/pdf-watermark.html"
+      guideUrl: "/guides/pdf-watermark.html"
     },
     "redact-pdf": {
       suiteId: "pdf-editor-suite",
@@ -3069,7 +3069,7 @@ const app = {
       keywords: "redact pdf, blackout pdf text, sanitize pdf, remove pii from pdf, confidential pdf redaction",
       category: "text",
       subLabel: "PDF Power Tools",
-      guideUrl: "guides/redact-pdf.html"
+      guideUrl: "/guides/redact-pdf.html"
     },
 
     // PDF Security, Repair & Archival Suite
@@ -3082,7 +3082,7 @@ const app = {
       keywords: "password protect pdf, encrypt pdf online, unlock pdf, remove pdf password, aes pdf encryption",
       category: "text",
       subLabel: "PDF Security & Repair",
-      guideUrl: "guides/pdf-security.html"
+      guideUrl: "/guides/pdf-security.html"
     },
     "repair-pdf": {
       suiteId: "pdf-security-suite",
@@ -3093,7 +3093,7 @@ const app = {
       keywords: "repair pdf, fix corrupt pdf, recover damaged pdf, rebuild xref table, uncorrupt pdf",
       category: "text",
       subLabel: "PDF Security & Repair",
-      guideUrl: "guides/repair-pdf.html"
+      guideUrl: "/guides/repair-pdf.html"
     },
     "pdf-to-pdfa": {
       suiteId: "pdf-security-suite",
@@ -3104,7 +3104,7 @@ const app = {
       keywords: "pdf to pdfa, iso 19005 pdf, archival pdf converter, pdfa 1b 2b converter, legal archiving pdf",
       category: "text",
       subLabel: "PDF Security & Repair",
-      guideUrl: "guides/pdf-to-pdfa.html"
+      guideUrl: "/guides/pdf-to-pdfa.html"
     },
 
     // PDF Page Studio & Organizer
@@ -3117,7 +3117,7 @@ const app = {
       keywords: "organize pdf pages, reorder pdf, rotate pdf pages, delete pages from pdf, visual pdf page board",
       category: "text",
       subLabel: "PDF Page Studio",
-      guideUrl: "guides/pdf-organizer.html"
+      guideUrl: "/guides/pdf-organizer.html"
     },
     "split-pdf": {
       suiteId: "pdf-utilities",
@@ -3128,7 +3128,7 @@ const app = {
       keywords: "split pdf, extract pages from pdf, separate pdf pages, pdf to zip, split pdf online",
       category: "text",
       subLabel: "PDF Page Studio",
-      guideUrl: "guides/split-pdf.html"
+      guideUrl: "/guides/split-pdf.html"
     },
     "merge-pdf": {
       suiteId: "pdf-utilities",
@@ -3139,7 +3139,7 @@ const app = {
       keywords: "merge pdf, combine pdf files, join pdf, merge pdf online, combine multiple pdfs",
       category: "text",
       subLabel: "PDF Page Studio",
-      guideUrl: "guides/merge-pdf.html"
+      guideUrl: "/guides/merge-pdf.html"
     },
     "rotate-pdf": {
       suiteId: "pdf-utilities",
@@ -3150,7 +3150,7 @@ const app = {
       keywords: "rotate pdf, organize pdf pages, reorder pdf, rotate pdf pages, delete pages from pdf",
       category: "text",
       subLabel: "PDF Page Studio",
-      guideUrl: "guides/pdf-utilities.html#rotate"
+      guideUrl: "/guides/pdf-utilities.html#rotate"
     },
     "compress-pdf": {
       suiteId: "pdf-utilities",
@@ -3161,7 +3161,7 @@ const app = {
       keywords: "compress pdf, reduce pdf file size, shrink pdf, compress pdf online, optimize pdf",
       category: "text",
       subLabel: "PDF Page Studio",
-      guideUrl: "guides/compress-pdf.html"
+      guideUrl: "/guides/compress-pdf.html"
     },
 
     // PDF Security Suite Additional Subtools
@@ -3174,7 +3174,7 @@ const app = {
       keywords: "unlock pdf, remove pdf password, decrypt pdf, unlock protected pdf, strip pdf password",
       category: "text",
       subLabel: "PDF Security & Repair",
-      guideUrl: "guides/pdf-security-suite.html#pdf-security"
+      guideUrl: "/guides/pdf-security-suite.html#pdf-security"
     },
     "protect-pdf": {
       suiteId: "pdf-security-suite",
@@ -3185,7 +3185,7 @@ const app = {
       keywords: "password protect pdf, encrypt pdf, secure pdf, aes 256 pdf encryption, pdf permissions",
       category: "text",
       subLabel: "PDF Security & Repair",
-      guideUrl: "guides/pdf-security-suite.html#pdf-security"
+      guideUrl: "/guides/pdf-security-suite.html#pdf-security"
     },
 
     // IP Subnet & MAC Address Suite
@@ -3198,7 +3198,7 @@ const app = {
       keywords: "subnet calculator, cidr calculator, ipv4 subnet, network mask planner, broadcast ip calculator",
       category: "dev",
       subLabel: "Networking",
-      guideUrl: "guides/subnet-calculator.html"
+      guideUrl: "/guides/subnet-calculator.html"
     },
     "cidr-calculator": {
       suiteId: "ip-subnet-calculator",
@@ -3209,7 +3209,7 @@ const app = {
       keywords: "cidr calculator, subnet mask calculator, ipv4 cidr, subnet planner, ip range calculator",
       category: "dev",
       subLabel: "Networking",
-      guideUrl: "guides/ip-subnet-calculator.html#subnet"
+      guideUrl: "/guides/ip-subnet-calculator.html#subnet"
     },
     "mac-lookup": {
       suiteId: "ip-subnet-calculator",
@@ -3220,7 +3220,7 @@ const app = {
       keywords: "mac lookup, oui lookup, mac address vendor, mac address format, ieee oui vendor search",
       category: "dev",
       subLabel: "Networking",
-      guideUrl: "guides/mac-lookup.html"
+      guideUrl: "/guides/mac-lookup.html"
     },
     "mac-address-lookup": {
       suiteId: "ip-subnet-calculator",
@@ -3231,7 +3231,7 @@ const app = {
       keywords: "mac address lookup, mac vendor lookup, ieee mac oui, hardware vendor mac, cisco mac formatter",
       category: "dev",
       subLabel: "Networking",
-      guideUrl: "guides/ip-subnet-calculator.html#mac"
+      guideUrl: "/guides/ip-subnet-calculator.html#mac"
     },
 
     // Visual Regex & Extractor Suite
@@ -3244,7 +3244,7 @@ const app = {
       keywords: "regex extractor, extract emails regex, regex batch replace, extract urls regex, regex text parser",
       category: "text",
       subLabel: "Pattern Analysis",
-      guideUrl: "guides/regex-extractor.html"
+      guideUrl: "/guides/regex-extractor.html"
     },
 
     // SVG Animation Studio
@@ -3257,7 +3257,7 @@ const app = {
       keywords: "svg path morphing, svg morph animation, smil animation, path morph generator, animated svg vector",
       category: "design",
       subLabel: "Vector Studio",
-      guideUrl: "guides/svg-animator.html"
+      guideUrl: "/guides/svg-animator.html"
     },
     "path-morph": {
       suiteId: "svg-animator",
@@ -3268,7 +3268,7 @@ const app = {
       keywords: "path morph, svg morphing, smil vector animation, animate svg path, shape morph css svg",
       category: "design",
       subLabel: "Vector Studio",
-      guideUrl: "guides/svg-animator.html"
+      guideUrl: "/guides/svg-animator.html"
     },
     "crop-pdf": {
       suiteId: "pdf-utilities",
@@ -3279,7 +3279,7 @@ const app = {
       keywords: "split pdf, extract pages from pdf, crop pdf, pdf to images zip, separate pdf pages",
       category: "text",
       subLabel: "PDF Page Studio",
-      guideUrl: "guides/crop-pdf.html"
+      guideUrl: "/guides/crop-pdf.html"
     },
     "aspect-ratio": {
       suiteId: "aspect-ratio-calculator",
@@ -3289,7 +3289,7 @@ const app = {
       keywords: "aspect ratio calculator, 16:9 ratio, 4:3 ratio, image dimension calculator, video aspect ratio, social media dimensions",
       category: "design",
       subLabel: "Graphics & Screen Studio",
-      guideUrl: "guides/aspect-ratio-calculator.html"
+      guideUrl: "/guides/aspect-ratio-calculator.html"
     },
     "chmod": {
       suiteId: "chmod-calculator",
@@ -3299,7 +3299,7 @@ const app = {
       keywords: "chmod calculator, linux permissions calculator, chmod 755, chmod 644, octal permissions, chmod command generator",
       category: "dev",
       subLabel: "Crypto & Security",
-      guideUrl: "guides/chmod-calculator.html"
+      guideUrl: "/guides/chmod-calculator.html"
     }
   },
 
@@ -3628,7 +3628,8 @@ const app = {
         window.location.hostname === "127.0.0.1.nip.io" ||
         window.location.hostname === "host.docker.internal";
       const cacheBust = isLocalhost ? `?t=${Date.now()}` : '';
-      const response = await fetch('ad-config.json' + cacheBust);
+      const configPath = this.isCleanWebOrigin() ? '/ad-config.json' : 'ad-config.json';
+      const response = await fetch(configPath + cacheBust);
       if (response.ok) {
         this.globalConfig = await response.json();
         console.log("[Config] Loaded global configuration baseline:", this.globalConfig);
@@ -3783,6 +3784,7 @@ const app = {
     const sidebarAd = document.querySelector(".sidebar-sponsor-container");
     if (sidebarAd) {
       sidebarAd.innerHTML = this.getAdHtml("sidebar");
+      this.initAdSenseSlots(sidebarAd);
     }
 
     // Module diagnostics check (Disabled in production to prevent startup lag)
@@ -4434,7 +4436,11 @@ const app = {
       Boolean(navigator.webdriver) ||
       (navigator.userAgent && /bot|googlebot|google-inspectiontool|googleother|adsbot-google|mediapartners-google|storebot-google|crawler|spider|robot|crawling|lighthouse|pagespeed|chrome-lighthouse|slurp|ia_archiver/i.test(navigator.userAgent))
     );
-    if (isBot || this.isEmbeddedApp || document.body?.classList?.contains("app-embedded") || document.documentElement?.classList?.contains("app-embedded")) {
+    const currentPath = (typeof window !== "undefined" && window.location?.pathname)
+      ? (window.location.pathname.replace(/\/+$/, "") || "/")
+      : "/";
+    const isDirectDeepRoute = currentPath !== "/" && currentPath !== "/index.html" && currentPath !== "/200.html" && currentPath !== "/dashboard";
+    if (isBot || this.isEmbeddedApp || isDirectDeepRoute || document.body?.classList?.contains("app-embedded") || document.documentElement?.classList?.contains("app-embedded")) {
       splash.style.display = "none";
       return;
     }
@@ -4453,10 +4459,10 @@ const app = {
       alreadyVisited = false;
     }
     if (alreadyVisited) {
-      splash.style.transition = "opacity 0.2s ease, visibility 0.2s";
+      splash.style.transition = "opacity 0.15s ease, visibility 0.15s";
       setTimeout(() => {
         splash.classList.add("fade-out");
-      }, 150);
+      }, 100);
       return;
     }
 
@@ -4468,22 +4474,16 @@ const app = {
 
     if (logBox) {
       logBox.innerHTML = "";
-      logs.forEach((logText, idx) => {
-        setTimeout(() => {
-          const line = document.createElement("div");
-          line.className = "console-line";
-          line.innerText = `> ${logText}`;
-          logBox.appendChild(line);
-          requestAnimationFrame(() => {
-            logBox.scrollTop = logBox.scrollHeight;
-          });
-        }, idx * 250);
-      });
+      const line = document.createElement("div");
+      line.className = "console-line";
+      line.innerText = `> ${logs[logs.length - 1]}`;
+      logBox.appendChild(line);
     }
 
+    splash.style.transition = "opacity 0.2s ease, visibility 0.2s";
     setTimeout(() => {
       splash.classList.add("fade-out");
-    }, 1400);
+    }, 180);
   },
 
   buildMegaMenu() {
@@ -5064,6 +5064,7 @@ const app = {
     const sidebarAd = document.querySelector(".sidebar-sponsor-container");
     if (sidebarAd) {
       sidebarAd.innerHTML = this.getAdHtml("sidebar");
+      this.initAdSenseSlots(sidebarAd);
     }
   },
 
@@ -7257,7 +7258,7 @@ const app = {
           </div>
         `;
       } else {
-        // Render real production AdSense code
+        // Render real production AdSense code (initialized via initAdSenseSlots after DOM insertion)
         return `
           <div class="adsense-production-container" style="text-align: center; margin: 16px 0; overflow: hidden;">
             <ins class="adsbygoogle"
@@ -7266,9 +7267,6 @@ const app = {
                  data-ad-slot="${slotId}"
                  data-ad-format="auto"
                  data-full-width-responsive="true"></ins>
-            <script>
-                 (adsbygoogle = window.adsbygoogle || []).push({});
-            </script>
           </div>
         `;
       }
@@ -7348,17 +7346,32 @@ const app = {
     return "";
   },
 
+  initAdSenseSlots(root = document) {
+    if (typeof window === "undefined" || !root || typeof root.querySelectorAll !== "function") return;
+    const slots = root.querySelectorAll("ins.adsbygoogle");
+    if (!slots || slots.length === 0) return;
+    slots.forEach(slot => {
+      if (slot.getAttribute("data-adsbygoogle-status")) return;
+      const client = slot.getAttribute("data-ad-client") || "";
+      if (!client || client.includes("XXXXXXXXXX")) return;
+      try {
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      } catch (_) {}
+    });
+  },
+
   refreshAllAds() {
     // 1. Sidebar ad
     const sidebarAd = document.querySelector(".sidebar-sponsor-container");
     if (sidebarAd) {
       sidebarAd.innerHTML = this.getAdHtml("sidebar");
+      this.initAdSenseSlots(sidebarAd);
     }
 
     // 2. Dashboard ad
     const dashContainer = document.querySelector("#dashboard-view");
     if (dashContainer) {
-      const existingAd = dashContainer.querySelector(".sponsor-ad-block, .admob-adsense-mock, .custom-ad-container, .amazon-ad-container");
+      const existingAd = dashContainer.querySelector(".sponsor-ad-block, .admob-adsense-mock, .custom-ad-container, .amazon-ad-container, .adsense-production-container");
       const newAdHtml = this.getAdHtml("dashboard");
       if (existingAd) {
         if (newAdHtml) {
@@ -7367,6 +7380,7 @@ const app = {
           const newEl = temp.firstElementChild;
           if (newEl && existingAd.parentElement) {
             existingAd.parentElement.replaceChild(newEl, existingAd);
+            this.initAdSenseSlots(newEl);
           }
         } else {
           existingAd.remove();
@@ -7380,6 +7394,7 @@ const app = {
       if (newToolHtml) {
         container.innerHTML = newToolHtml;
         container.style.display = "";
+        this.initAdSenseSlots(container);
       } else {
         container.innerHTML = "";
         container.style.display = "none";
@@ -7598,6 +7613,7 @@ const app = {
         const adElement = adWrapper.firstElementChild;
         if (adElement && dashboardView && grid) {
           dashboardView.insertBefore(adElement, grid);
+          this.initAdSenseSlots(adElement);
         }
       }
     }
@@ -9685,6 +9701,7 @@ const app = {
         viewport.appendChild(sponsorBar);
       }
     }
+    this.initAdSenseSlots(viewport);
   },
 
 
@@ -12774,22 +12791,24 @@ const app = {
       de: ["compress-pdf", "index", "json-formatter", "password-generator", "pdf-utilities", "qr-studio"],
       fr: ["compress-pdf", "index", "json-formatter", "password-generator", "pdf-utilities", "qr-studio"]
     };
-    const cleanBase = (guideFileName || "")
+    const [rawPath, hashPart] = String(guideFileName || "").split("#");
+    const cleanBase = rawPath
       .replace(/^\/?guides\/(es|pt|de|fr)\//, "")
       .replace(/^\/?guides\//, "")
       .replace(/^\//, "")
       .replace(/\.html$/, "");
+    const hashSuffix = hashPart ? `#${hashPart}` : "";
 
     if (!cleanBase || cleanBase === "index" || cleanBase === "de" || cleanBase === "es" || cleanBase === "pt" || cleanBase === "fr") {
       const targetLang = (cleanBase === "de" || cleanBase === "es" || cleanBase === "pt" || cleanBase === "fr") ? cleanBase : currentLang;
-      return (localizedGuides[targetLang] && localizedGuides[targetLang].includes("index"))
+      return ((localizedGuides[targetLang] && localizedGuides[targetLang].includes("index"))
         ? `/guides/${targetLang}/`
-        : "/guides/";
+        : "/guides/") + hashSuffix;
     }
     if (localizedGuides[currentLang] && localizedGuides[currentLang].includes(cleanBase)) {
-      return `/guides/${currentLang}/${cleanBase}`;
+      return `/guides/${currentLang}/${cleanBase}${hashSuffix}`;
     }
-    return `/guides/${cleanBase}`;
+    return `/guides/${cleanBase}${hashSuffix}`;
   },
 
   getLangQueryString() {
@@ -15373,7 +15392,8 @@ const app = {
     // Load data if not already cached
     if (!this.timelineData) {
       try {
-        const res = await fetch("tools-timeline.json");
+        const timelineUrl = this.isCleanWebOrigin() ? "/tools-timeline.json" : "tools-timeline.json";
+        const res = await fetch(timelineUrl);
         if (res.ok) {
           this.timelineData = await res.json();
         }

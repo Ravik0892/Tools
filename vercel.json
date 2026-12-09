@@ -3,6 +3,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/",
+      "destination": "https://omnitool.worldsneed.com/",
+      "permanent": true
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "https://omnitool.worldsneed.com/$1",
       "permanent": true

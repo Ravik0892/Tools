@@ -66,6 +66,8 @@ export async function onRequest(context) {
   headers.set('content-type', 'text/html; charset=utf-8');
   if (routeSeo.status === 404) {
     headers.set('cache-control', 'no-store');
+  }
+  if (routeSeo.noindex || routeSeo.status === 404) {
     headers.set('x-robots-tag', 'noindex, follow');
   }
 
