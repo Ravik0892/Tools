@@ -14,12 +14,13 @@
 | Platform / Directory | Type | Status | Date | Direct Link / Reference | Notes & Outcome |
 |---|---|---|---|---|---|
 | **Product Hunt** | Product Directory | 🟢 **Claimed / Listed** | Nov 2026 | [omnitool-hub](https://www.producthunt.com/products/omnitool-hub) | Product hub page is active. Review collection link is live. Official "Launch Day" post still available to run. |
-| **AlternativeTo** | Software Directory | 🔴 **Denied (Anti-Collection Policy)** | Nov 2026 | Rejection by moderator `POX` | Rejection reason: Policy bans "collections of tools". Strategy: Re-submit as single dedicated tools (e.g. *OmniTool PDF Studio*). |
+| **AlternativeTo** | Software Directory | 🟡 **Submitted (Single Tool — Waiting Review)** | Dec 9, 2026 | [omnitool-pdf-studio](https://alternativeto.net/software/omnitool-pdf-studio/) | Re-submitted single flagship tool *OmniTool PDF Studio* (`https://omnitool.worldsneed.com/tool/pdf-editor-suite`) with icon, 2 screenshots, tags & 6 alternatives (free queue). *(Earlier collection listing was denied Nov 2026 by moderator `POX`.)* |
 | **GitHub: `awesome-pwa`** | Open Source Directory | 🟢 **Merged & Live (#1 in Utilities)** | Nov 27, 2026 | [PR #619](https://github.com/hemanth/awesome-pwa/pull/619) | Merged by maintainer `hemanth` into `master` (`cfe8a79`). OmniTool Hub is now live at the very top of **Tools and Utilities** with direct website + Source Code backlinks! *(Harmless fork CI email "No jobs were run" can be ignored; safe to delete `patch-1` branch.)* |
 | **findPWA** | PWA Directory | 🟢 **App Successfully Sent** | Nov 23, 2026 | [findpwa.com](https://findpwa.com/) | findPWA verified PWA manifest & service worker ("App successfully sent"). Screenshots formatted to exact 1439x2881px Pixel 2 XL standard. |
 | **SaaSHub** | Software Directory | 🟢 **Officially Approved & Live** | Nov–Dec 2026 | [omnitool-hub](https://www.saashub.com/omnitool-hub) | Officially approved by SaaSHub founder (featured under *Recently Verified*). Live DoFollow hero link (`rel=""`), *Officially Verified Details* badge, "Approved on SaaSHub" website badge unlocked, SaaSHub Submit tool unlocked, and Expert Rating 21 (#10 in Nov 24 Personal Finance round, 331 pts). |
 | **AppScope** | PWA Directory | ⚪ **Paused (Their Server Down)** | Nov 2026 | `appsco.pe/submit` | AppScope's third-party backend is currently down (Heroku 503 Application Error). Revisit once their server recovers. |
-| **Google Search Console** | Search Indexing | 🟢 **Active / Crawling** | Oct-Nov 2026 | `worldsneed.com` & `omnitool.worldsneed.com` | Both Domain & URL-prefix properties configured. 268 Discovered (queued), 122 Crawled, 291 Redirects, 169 Canonicals. |
+| **Google Search Console** | Search Indexing | 🟢 **Validated & Re-crawling** | Dec 9, 2026 | `worldsneed.com` & `omnitool.worldsneed.com` | Both Domain & URL-prefix properties active. Fixed edge 404s/canonicals/H1/splash, disabled Cloudflare Email Obfuscation, verified Vercel `308` redirect, fixed `words.worldsneed.com` canonical (`NEXT_PUBLIC_SITE_URL`), added `worldsneed.com/sitemap.xml`, started GSC `Validate Fix` on all failed buckets + `Request Indexing` on core URLs. |
+| **Bing Webmaster Tools** | Search Indexing | 🟢 **Active & Scanning** | Dec 9, 2026 | `omnitool.worldsneed.com`, `worldsneed.com`, `words.worldsneed.com` | `omnitool.worldsneed.com` (`251` indexed), submitted top 5 URLs + `worldsneed.com/sitemap.xml`, IndexNow enabled via Cloudflare Crawler Hints, queued `OmniTool Dec 2026 Audit` Site Scan. |
 | **Google Analytics (GA4)** | Web Analytics | 🟢 **Active & Tracking** | Oct-Nov 2026 | ID: `G-7FG02T8BFR` | Embedded across `index.html`, `200.html`, `worldsneed.com`, and all 97 guide HTML pages with IP anonymization. |
 | **Cloudflare Pages** | Global Edge CDN & Host | 🟢 **Active Deployed** | Oct-Nov 2026 | `omnitool-hub` project | Deployed on `omnitool.worldsneed.com` from `main` branch with SPA redirect fallbacks and security headers. |
 
@@ -76,7 +77,7 @@ Do not submit the homepage. Instead, submit single standalone tools under their 
    * **Alternative to**: *Adobe Acrobat*, *Smallpdf*, *iLovePDF*, *PDF24*
    * **Short Pitch**: *100% client-side browser PDF editor, e-signature, AcroForm filler, watermark, and redaction studio with zero server uploads.*
    * **Ready Media Assets**: `alternativeto_assets/omnitool_icon_512.png`, `alternativeto_assets/pdf_studio_1_sign.png`, `alternativeto_assets/pdf_studio_2_redact.png`
-   * **Status**: Form prepared (Dec 3, 2026). Ready to complete tags/fields/screenshots and submit via free queue.
+   * **Status**: Submitted Dec 9, 2026 (`2dcafd78-bc47-42ed-9562-4f667cb65b25`) — **Waiting for review** at [`alternativeto.net/software/omnitool-pdf-studio/`](https://alternativeto.net/software/omnitool-pdf-studio/). *(Wait for approval before submitting #2.)*
 
 2. **Submission #2: "OmniTool Markdown Live"**
    * **URL to submit**: `https://omnitool.worldsneed.com/tool/markdown-preview`
