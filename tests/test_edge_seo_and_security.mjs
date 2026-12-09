@@ -312,6 +312,9 @@ for (const [reqPath, expectedLoc] of [
 
   const cssGuideHtml = fs.readFileSync(path.join(root, 'guides', 'css-studio.html'), 'utf8');
   check(cssGuideHtml.includes('/ga-guard.js') && cssGuideHtml.includes('omnitool_ga_optout'), 'Static guides include ga-guard.js & omnitool_ga_optout check');
+
+  const h1Count = (indexHtml.match(/<h1\b/gi) || []).length;
+  check(h1Count === 1, `index.html contains exactly 1 <h1> tag (found ${h1Count})`);
 }
 
 console.log(`\nSUMMARY: ${passed} checks passed (0 failures)!`);

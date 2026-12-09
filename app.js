@@ -9996,7 +9996,7 @@ const app = {
       this.setRobotsMeta("index, follow");
       this.syncRootHreflangs(true);
       document.title = this.i18n[btdLang]?.pageTitle || "OmniTool Hub | The Ultimate All-in-One Utility Suite";
-      if (metaDesc) metaDesc.setAttribute("content", this.i18n[btdLang]?.metaDesc || "A premium, free, privacy-first developer and utility tools web application. 85+ free online tools consolidated across 49 master suites, running 100% client-side with zero data transmission.");
+      if (metaDesc) metaDesc.setAttribute("content", this.i18n[btdLang]?.metaDesc || "Free, privacy-first developer & PDF utility hub. 49 suites (85+ offline tools) running 100% client-side with zero server uploads.");
       if (canonical) canonical.setAttribute("href", homeUrl);
       if (ogTitle) ogTitle.setAttribute("content", this.i18n[btdLang]?.pageTitle || "OmniTool Hub | All-in-One Utility Suite");
       if (ogDesc) ogDesc.setAttribute("content", this.i18n[btdLang]?.metaDesc || "49 powerhouse suites (85+ tools) running 100% offline-first, client-side, no tracking.");
@@ -10528,7 +10528,7 @@ const app = {
       "refund": "Refund Policy",
       "cookies": "Cookie Policy",
       "pageTitle": "OmniTool Hub | The Ultimate All-in-One Utility Suite",
-      "metaDesc": "A premium, free, privacy-first developer and utility tools web application. 49 public powerhouse suites (85+ modular tools) running 100% client-side — no data ever leaves your device.",
+      "metaDesc": "Free, privacy-first developer & PDF utility hub. 49 suites (85+ offline tools) running 100% client-side with zero server uploads.",
       "copy": "Copy",
       "clear": "Clear",
       "download": "Download",

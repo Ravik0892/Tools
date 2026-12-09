@@ -1499,7 +1499,7 @@ export const SEO_MANIFEST = {
   "langHome": {
     "en": {
       "title": "OmniTool Hub | The Ultimate All-in-One Utility Suite",
-      "desc": "A premium, free, privacy-first developer and utility tools web application. 49 public powerhouse suites (85+ modular tools) running 100% client-side — no data ever leaves your device.",
+      "desc": "Free, privacy-first developer & PDF utility hub. 49 suites (85+ offline tools) running 100% client-side with zero server uploads.",
       "heading": "All-in-One OmniTool Hub"
     },
     "es": {

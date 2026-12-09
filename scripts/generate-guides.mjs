@@ -2662,8 +2662,8 @@ const generateGuidesHub = (allTools) => {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OmniTool Hub Guides & Documentation Hub | ${allTools.length}+ Free Developer Utilities</title>
-  <meta name="description" content="Explore free, step-by-step guides and tutorials for over ${allTools.length} privacy-first developer, security, PDF, and design utilities. Learn how to process data safely client-side.">
+  <title>OmniTool Hub Guides | ${allTools.length}+ Offline Developer & PDF Tutorials</title>
+  <meta name="description" content="Step-by-step tutorials for 85+ privacy-first developer, PDF, security, and design tools across ${allTools.length}+ offline guides and 49 suites.">
   <meta name="keywords" content="developer tools guides, online tools tutorials, pdf tools guide, json formatter tutorial, jwt decoder guide, offline web tools, client side utilities">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://omnitool.worldsneed.com/guides/">
