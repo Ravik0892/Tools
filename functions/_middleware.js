@@ -52,7 +52,7 @@ export async function onRequest(context) {
         }
       }
       if (chunks.length) {
-        routeSeo.ssrHtml = routeSeo.ssrHtml.replace(/<\/section>\s*$/i, `${chunks.join('\n')}\n</section>`);
+        routeSeo.ssrHtml = routeSeo.ssrHtml.replace(/<\/(article|section)>\s*$/i, (closing) => `${chunks.join('\n')}\n${closing}`);
       }
     } catch (_) {}
   }
