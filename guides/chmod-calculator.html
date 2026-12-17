@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Linux Chmod Permissions Calculator Guide | Octal 755, 644 &amp; 777 | OmniTool Hub</title>
+  <title>Linux Chmod Permissions Calculator Guide | OmniTool</title>
   <meta name="description" content="Calculate Linux file permissions with an interactive 3x3 matrix. Convert between octal (0755, 0644), symbolic (-rwxr-xr-x), special bits (SUID/SGID/Sticky), and bash chmod commands client-side.">
   <meta name="keywords" content="chmod calculator, linux permissions, chmod 755, chmod 644, chmod 777, file permissions, octal calculator, suid sgid sticky bit, omnitool hub">
   <meta name="robots" content="index, follow">
@@ -27,7 +27,11 @@
   <script>
     try {
       var h = window.location.hostname || '';
-      if (localStorage.getItem('omnitool_ga_optout') === 'true' ||
+      var ua = navigator.userAgent || '';
+      var isBot = Boolean(navigator.webdriver) || /bot|googlebot|google-inspectiontool|googleother|adsbot-google|mediapartners-google|storebot-google|crawler|spider|robot|crawling|lighthouse|pagespeed|chrome-lighthouse|bingbot|duckduckbot|yandex|baiduspider|ahrefs|semrush|petalbot|headlesschrome|slurp|ia_archiver/i.test(ua);
+      if (isBot) window.__IS_BOT_CRAWLER__ = true;
+      if (isBot ||
+          localStorage.getItem('omnitool_ga_optout') === 'true' ||
           window.location.protocol === 'file:' || h === 'localhost' || h === '127.0.0.1' ||
           h.startsWith('192.168.') || h.endsWith('.local') ||
           (navigator.userAgent && (navigator.userAgent.includes('OmniToolAndroid') || navigator.userAgent.includes('wv'))) ||
@@ -841,7 +845,7 @@ find /var/www/html -type f -exec chmod 644 {} +</code></pre>
     }
   </script>
   <script>
-    if (window.location.protocol.startsWith('http') && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+    if (!window.__IS_BOT_CRAWLER__ && !window['ga-disable-G-7FG02T8BFR'] && !window.__GA_DISABLED__ && window.location.protocol.startsWith('http') && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
       const cfScript = document.createElement('script');
       cfScript.src = 'https://static.cloudflareinsights.com/beacon.min.js';
       cfScript.setAttribute('data-cf-beacon', '{"token": "04e4415908c74ea3b38523f900e7a225"}');

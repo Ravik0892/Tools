@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="index, follow">
-  <title>Base64 Encoder & Decoder Studio Guide (Text & Files) | OmniTool Hub</title>
+  <title>Base64 Encoder & Decoder Studio | OmniTool</title>
   <meta name="description" content="Encode and decode UTF-8 text strings, binary files, images, and Data URIs to and from Base64 client-side with zero data leaks.">
   <meta name="keywords" content="base64 encoder, base64 decoder, base64 to image, image to base64, data uri generator, utf-8 base64 online">
   <link rel="canonical" href="https://omnitool.worldsneed.com/guides/base64">
@@ -27,7 +27,11 @@
   <script>
     try {
       var h = window.location.hostname || '';
-      if (localStorage.getItem('omnitool_ga_optout') === 'true' ||
+      var ua = navigator.userAgent || '';
+      var isBot = Boolean(navigator.webdriver) || /bot|googlebot|google-inspectiontool|googleother|adsbot-google|mediapartners-google|storebot-google|crawler|spider|robot|crawling|lighthouse|pagespeed|chrome-lighthouse|bingbot|duckduckbot|yandex|baiduspider|ahrefs|semrush|petalbot|headlesschrome|slurp|ia_archiver/i.test(ua);
+      if (isBot) window.__IS_BOT_CRAWLER__ = true;
+      if (isBot ||
+          localStorage.getItem('omnitool_ga_optout') === 'true' ||
           window.location.protocol === 'file:' || h === 'localhost' || h === '127.0.0.1' ||
           h.startsWith('192.168.') || h.endsWith('.local') ||
           (navigator.userAgent && (navigator.userAgent.includes('OmniToolAndroid') || navigator.userAgent.includes('wv'))) ||

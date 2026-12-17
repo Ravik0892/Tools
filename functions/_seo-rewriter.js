@@ -242,7 +242,8 @@ export function resolveRouteSeo(requestUrl, manifest) {
         title: langMeta.title,
         desc: langMeta.desc,
         jsonLd: buildPageJsonLd(langMeta.title, langMeta.desc, canonical, 'WebSite', origin, lang),
-        heroText: langMeta.heading
+        heroText: langMeta.heading,
+        langHomeMeta: langMeta
       };
     }
     return { action: 'pass' };
@@ -481,7 +482,70 @@ export function rewriteSeoHtml(html, routeSeo) {
     out = out.replace(/<script\s+type=["']application\/ld\+json["']>[\s\S]*?<\/script>/i, () => scriptStr);
   }
 
+  if (routeSeo.langHomeMeta) {
+    const lm = routeSeo.langHomeMeta;
+    if (lm.badgeText) {
+      out = out.replace(/(<span\s+id=["']hero-badge-text["'][^>]*>)[\s\S]*?(<\/span>)/i, (_, a, b) => `${a}${escapeHtml(lm.badgeText)}${b}`);
+    }
+    if (lm.headingHtml) {
+      out = out.replace(/(<h1\s+id=["']dashboard-hero-title["'][^>]*>)[\s\S]*?(<\/h1>)/i, (_, a, b) => `${a}${lm.headingHtml}${b}`);
+    }
+    if (lm.heroDesc) {
+      out = out.replace(/(<p\s+id=["']dashboard-hero-desc["'][^>]*>)[\s\S]*?(<\/p>)/i, (_, a, b) => `${a}${lm.heroDesc}${b}`);
+    }
+    if (lm.offlineTools) {
+      out = out.replace(/(<span[^>]*id=["']hero-tools-label["'][^>]*>)[\s\S]*?(<\/span>)/i, (_, a, b) => `${a}${escapeHtml(lm.offlineTools)}${b}`);
+    }
+    if (lm.serverDelay) {
+      out = out.replace(/(<span[^>]*id=["']hero-metric-stat2-lbl["'][^>]*>)[\s\S]*?(<\/span>)/i, (_, a, b) => `${a}${escapeHtml(lm.serverDelay)}${b}`);
+    }
+    if (lm.clientPrivacy) {
+      out = out.replace(/(<span[^>]*id=["']hero-metric-stat3-lbl["'][^>]*>)[\s\S]*?(<\/span>)/i, (_, a, b) => `${a}${escapeHtml(lm.clientPrivacy)}${b}`);
+    }
+    if (lm.surpriseMe) {
+      out = out.replace(/(<span\s+data-i18n=["']surpriseMe["'][^>]*>)[\s\S]*?(<\/span>)/i, (_, a, b) => `${a}${escapeHtml(lm.surpriseMe)}${b}`);
+    }
+    if (lm.toolCards) {
+      out = out.replace(/<a\s+href="\/tool\/([a-z0-9-]+)"\s+class="tool-card"[\s\S]*?<\/a>/gi, (cardHtml, toolId) => {
+        const tr = lm.toolCards[toolId];
+        let next = cardHtml;
+        if (tr) {
+          if (tr.name) next = next.replace(/(<h3>)[\s\S]*?(<\/h3>)/i, (_, a, b) => `${a}${escapeHtml(tr.name)}${b}`);
+          if (tr.desc) next = next.replace(/(<p>)[\s\S]*?(<\/p>)/i, (_, a, b) => `${a}${escapeHtml(tr.desc)}${b}`);
+        }
+        if (lm.launchTool) {
+          next = next.replace(/(<span\s+class="launch-action">)[\s\S]*?(<\/span>)/i, (_, a, b) => `${a}${escapeHtml(lm.launchTool)}${b}`);
+        }
+        return next;
+      });
+    }
+  }
+
   if (routeSeo.ssrHtml) {
+    const stripDivInnerById = (src, id) => {
+      const openRe = new RegExp(`<div\\b[^>]*\\bid=["']${id}["'][^>]*>`, 'i');
+      const m = openRe.exec(src);
+      if (!m) return src;
+      const innerStart = m.index + m[0].length;
+      const tokenRe = /<div\b[^>]*>|<\/div>/gi;
+      tokenRe.lastIndex = innerStart;
+      let depth = 1;
+      let tok;
+      while ((tok = tokenRe.exec(src)) !== null) {
+        if (tok[0].startsWith('</')) depth--;
+        else depth++;
+        if (depth === 0) {
+          return src.slice(0, innerStart) + src.slice(tok.index);
+        }
+      }
+      return src;
+    };
+    out = stripDivInnerById(out, 'tools-card-grid');
+    out = stripDivInnerById(out, 'home-guides-expandable');
+    out = out.replace(
+      /<h1(\s+id=["']dashboard-hero-title["'][^>]*)>([\s\S]*?)<\/h1>/i,
+      (_, attrs, inner) => `<div${attrs}>${inner}</div>`
+    );
     out = out.replace(/<div\s+id=["']dashboard-view["']\s*>/i, () => `<div id="dashboard-view" style="display: none;">`);
     out = out.replace(
       /<div\s+id=["']active-tool-viewport["']\s+class=["']tool-container["']\s+style=["']display:\s*none;?["']\s*><\/div>/i,

@@ -4302,6 +4302,9 @@ const app = {
     const exp = document.getElementById("home-guides-expandable");
     const btn = document.getElementById("toggle-home-guides-btn");
     if (!exp) return;
+    if (!exp.innerHTML.trim() && Array.isArray(this.guidesList) && this.guidesList.length > 0) {
+      exp.innerHTML = `<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px;">${this.guidesList.map(g => `<a href="${this.getGuideUrl(g.fileName)}" style="color: var(--text-muted); text-decoration: none; font-size: 12.5px; display: block; padding: 3px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">&bull; ${g.title}</a>`).join("")}</div>`;
+    }
     const isHidden = exp.style.display === "none" || !exp.style.display;
     exp.style.display = isHidden ? "block" : "none";
     if (btn) {
@@ -5068,8 +5071,15 @@ const app = {
     }
   },
 
+  isBotCrawler() {
+    if (typeof window !== "undefined" && window.__IS_BOT_CRAWLER__) return true;
+    if (typeof navigator === "undefined") return false;
+    const ua = navigator.userAgent || "";
+    return Boolean(navigator.webdriver) || /bot|googlebot|google-inspectiontool|googleother|adsbot-google|mediapartners-google|storebot-google|crawler|spider|robot|crawling|lighthouse|pagespeed|chrome-lighthouse|bingbot|duckduckbot|yandex|baiduspider|ahrefs|semrush|petalbot|headlesschrome|slurp|ia_archiver/i.test(ua);
+  },
+
   registerServiceWorker() {
-    if (window.location.protocol === "file:" || this.isEmbeddedApp || window.location.hostname === "appassets.androidplatform.net") {
+    if (window.location.protocol === "file:" || this.isEmbeddedApp || window.location.hostname === "appassets.androidplatform.net" || this.isBotCrawler()) {
       return;
     }
     const isLocalhost = window.location.hostname === "localhost" ||
@@ -10801,7 +10811,7 @@ const app = {
       "search": "Suchen",
       "everyday": "Alltag",
       "developer": "Entwickler",
-      "heroTitle": "All-in-One <span>OmniTool Hub</span>",
+      "heroTitle": "Alles-in-Einem <span>OmniTool Hub</span>",
       "heroDesc": "Sofortige, lokale Web-Tools mit maximaler Privatsphäre direkt im Browser. <strong>Strg + K</strong> zum Suchen.",
       "offlineTools": "Offline-Werkzeuge",
       "serverDelay": "Server-Verzögerung",

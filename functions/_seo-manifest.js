@@ -1371,156 +1371,4871 @@ export const SEO_MANIFEST = {
     "dev": {
       "title": "Developer Tools & Code Utilities | OmniTool Hub",
       "desc": "Free client-side developer utilities: JSON formatter, SQL beautifier, JWT decoder, AES/RSA cryptography, cURL converter, Regex tester, and Cron builder.",
-      "heading": "Developer Tools & Code Utilities"
+      "heading": "Developer Tools & Code Utilities",
+      "tools": [
+        {
+          "id": "pipeline-builder",
+          "name": "Smart Chain Pipeline Builder",
+          "desc": "Connect multiple operations in series (e.g. Decode Base64 ➔ Format JSON ➔ Convert to Uppercase) to process text sequentially."
+        },
+        {
+          "id": "formatter-suite",
+          "name": "Data Formatter & Converter Suite",
+          "desc": "Beautify and validate JSON, format messy SQL database queries, and convert data bi-directionally between JSON, YAML, and CSV."
+        },
+        {
+          "id": "jwt-decoder",
+          "name": "JWT Decoder",
+          "desc": "Decode JSON Web Tokens instantly to view their header parameters, claim payload and validity."
+        },
+        {
+          "id": "crypto-suite",
+          "name": "Cryptography Suite",
+          "desc": "Generate MD5, SHA-1, SHA-256, SHA-512 hashes, encrypt/decrypt using AES-256 GCM symmetric cipher, and generate asymmetric RSA private/public keys."
+        },
+        {
+          "id": "pii-anonymizer",
+          "name": "Client-Side PII Masker & Anonymizer",
+          "desc": "Scan and mask sensitive personal identifiable information (PII) like emails, phone numbers, IP addresses, and credit cards from logs or text files client-side."
+        },
+        {
+          "id": "chmod-calculator",
+          "name": "Linux Chmod Permissions Calculator",
+          "desc": "Convert Linux file permissions between interactive 3x3 checkboxes, octal numbers (0755, 0644), symbolic strings, and terminal bash chmod commands."
+        },
+        {
+          "id": "qr-studio",
+          "name": "Dynamic QR & Barcode Studio",
+          "desc": "Generate highly customized art QR codes with linear gradients, custom dot patterns, and logos, or scan QR codes and barcodes live via camera or upload."
+        },
+        {
+          "id": "seo-previewer",
+          "name": "Meta Tag & SEO Previewer",
+          "desc": "Design and preview page meta tags with live Google, Facebook, Twitter, and Discord mockup cards."
+        },
+        {
+          "id": "mock-data-generator",
+          "name": "Private CSV/JSON Mock Data Generator",
+          "desc": "Design custom schemas, configure column types (names, emails, dates, numbers), and bulk-generate up to 50,000 rows of mock data entirely client-side."
+        },
+        {
+          "id": "code-playground",
+          "name": "HTML/CSS/JS Live Playground",
+          "desc": "Write front-end HTML, CSS, and JavaScript in real-time, see live rendering in a sandbox iframe, and catch output logs in a simulated console."
+        },
+        {
+          "id": "curl-converter",
+          "name": "cURL to Code Converter",
+          "desc": "Convert cURL commands directly into modern Fetch (ES6 async/await), Axios, Python Requests, and Go HTTP client code."
+        },
+        {
+          "id": "cron-builder",
+          "name": "Visual Cron Expression Builder & Explainer",
+          "desc": "Build 5-field cron schedules visually, translate complex expressions into plain English sentences, and preview upcoming execution times."
+        },
+        {
+          "id": "json-to-types",
+          "name": "JSON-to-Code Interface Converter",
+          "desc": "Convert JSON payloads into strongly-typed interfaces and models for TypeScript, Python Pydantic, Go structs, and Rust Serde."
+        },
+        {
+          "id": "robots-generator",
+          "name": "Robots.txt Visual Builder",
+          "desc": "Create crawl directive rules, block AI web scrapers (GPTBot, CCBot), declare XML sitemaps, configure crawl delays, and validate syntax."
+        },
+        {
+          "id": "temp-mail",
+          "name": "Disposable Temp Mail Client",
+          "desc": "Generate instant throwaway email addresses to verify accounts and avoid spam with 10s auto-refresh, notifications, and reader."
+        }
+      ]
     },
     "text": {
       "title": "Text, Writing & PDF Document Tools | OmniTool Hub",
       "desc": "Client-side PDF toolbox, Word/Excel/PPTX to PDF converters, e-sign, OCR search, Markdown editor, text diff, and readability analyzer.",
-      "heading": "Text, Writing & PDF Document Tools"
+      "heading": "Text, Writing & PDF Document Tools",
+      "tools": [
+        {
+          "id": "text-encoder-suite",
+          "name": "Text Cases & Encoder Suite",
+          "desc": "Convert text case representations (UPPER, lower, camel, snake, kebab) and run Base64 or URL encoding and decoding operations."
+        },
+        {
+          "id": "fancy-font-generator",
+          "name": "Fancy Font & Bio Text Generator",
+          "desc": "Transform standard text into 60+ aesthetic Unicode fonts, Gothic Fraktur, cursive calligraphy, small caps, bio templates, and glitch text for Instagram, Discord, and TikTok."
+        },
+        {
+          "id": "markdown-preview",
+          "name": "Live Markdown Previewer",
+          "desc": "Write standard markdown syntax and preview output immediately as formatted HTML."
+        },
+        {
+          "id": "text-diff",
+          "name": "Text Diff Comparison",
+          "desc": "Compare two strings side-by-side or line-by-line and visually highlight differences."
+        },
+        {
+          "id": "pdf-searcher",
+          "name": "Multi-PDF Searcher & OCR",
+          "desc": "Import multiple PDF files, search for words, sentences or data, and run client-side OCR on scanned pages."
+        },
+        {
+          "id": "pdf-utilities",
+          "name": "PDF Page Studio & Organizer",
+          "desc": "Split into PDF/Images/Text, merge multiple PDFs, rearrange pages visually, crop margins, and compress documents 100% client-side."
+        },
+        {
+          "id": "regex-tester",
+          "name": "Visual Regex & Extractor Suite",
+          "desc": "Test regular expressions visually, capture match groups, and batch-extract or replace phone numbers, emails, IPs, and URLs."
+        },
+        {
+          "id": "url-parser",
+          "name": "URL Query Parser & Builder",
+          "desc": "Parse web addresses, extract parameters into a key-value grid, edit variables, and build clean query strings."
+        },
+        {
+          "id": "text-analyzer",
+          "name": "Text Readability & Analyzer",
+          "desc": "Calculate Flesch Reading Ease score, evaluate sentence counts, estimate reading time, and check keyword density."
+        },
+        {
+          "id": "lorem-generator",
+          "name": "Smart Lorem Ipsum Generator",
+          "desc": "Generate customizable placeholder copy with classical Latin, Cyberpunk Tech, or Corporate jargon in paragraphs, lists, HTML, Markdown, or JSON."
+        },
+        {
+          "id": "pdf-converter-hub",
+          "name": "Document & PDF Converter Hub",
+          "desc": "Convert bi-directionally between Word (.docx), Excel (.xlsx/.csv), PowerPoint (.pptx), Images, Camera Scans, HTML/CSS, and Markdown."
+        },
+        {
+          "id": "pdf-editor-suite",
+          "name": "PDF Editor, Sign & Markup Studio",
+          "desc": "E-sign documents with cursive signatures, fill AcroForms, draw vector annotations, stamp watermarks, and permanently redact PII."
+        },
+        {
+          "id": "pdf-security-suite",
+          "name": "PDF Security, Repair & Archival Suite",
+          "desc": "Protect PDFs with AES encryption, remove passwords, repair corrupted xref tables & headers, and export ISO 19005 PDF/A archives."
+        },
+        {
+          "id": "pdf-ai",
+          "name": "AI PDF Summarizer & Translator",
+          "desc": "Generate executive summaries, extract actionable commitments, chat with documents in Q&A mode, or translate PDFs into 15+ languages via Gemini & offline NLP."
+        },
+        {
+          "id": "compare-pdf",
+          "name": "Compare PDF Documents",
+          "desc": "Compare two revisions of a PDF side-by-side, highlight layout differences with a pixel difference heatmap, wipe slider, or text clause diff."
+        }
+      ]
     },
     "design": {
       "title": "Design, CSS & Media Studio Tools | OmniTool Hub",
       "desc": "Browser-native CSS gradient & shadow builders, WCAG color contrast lab, SVG animator, favicon maker, screen recorder, and audio/video utilities.",
-      "heading": "Design, CSS & Media Studio Tools"
+      "heading": "Design, CSS & Media Studio Tools",
+      "tools": [
+        {
+          "id": "css-studio",
+          "name": "CSS Studio Suite",
+          "desc": "Visually build linear & radial CSS gradients, complex box shadows with offset layers, and modern frosted glassmorphism cards."
+        },
+        {
+          "id": "color-lab",
+          "name": "Color Lab & Contrast Suite",
+          "desc": "Create WCAG-compliant color palettes, check contrast accessibility ratios, and generate shades, tints, and opacities."
+        },
+        {
+          "id": "graphics-studio",
+          "name": "Graphics Designer & Screenshot Studio",
+          "desc": "Capture webcam snapshots, crop screen captures, design banners, overlay text, apply vintage cyberpunk filters, and download or copy images to clipboard without AI."
+        },
+        {
+          "id": "aspect-ratio-calculator",
+          "name": "Aspect Ratio & Social Media Studio",
+          "desc": "Calculate aspect ratios, solve missing dimensions, and generate CSS aspect-ratio code with 1-click social media presets for YouTube, Instagram, and TikTok."
+        },
+        {
+          "id": "image-converter",
+          "name": "Image Optimizer & Converter",
+          "desc": "Optimize dimensions, adjust quality, and convert image formats (PNG, JPG, WebP) client-side in seconds."
+        },
+        {
+          "id": "svg-animator",
+          "name": "SVG Animation Studio",
+          "desc": "Import SVG vectors, visualize paths, apply keyframe presets (self-drawing, spin, float, neon pulse), and export animated SVGs client-side."
+        },
+        {
+          "id": "favicon-generator",
+          "name": "Favicon & App Icon Suite",
+          "desc": "Generate complete icon packages (multi-res 16/32 .ico, Apple Touch 180px, Android 192/512px) with shape customizer, tab preview, and ZIP export."
+        },
+        {
+          "id": "screenshot-capture",
+          "name": "Browser Screen & Window Screenshot Studio",
+          "desc": "Capture full screen, tabs, or app windows with countdown timer, wrap with macOS/Windows/Cyberpunk browser frames, redact PII passwords, and add step-by-step annotation callouts."
+        },
+        {
+          "id": "screen-recorder",
+          "name": "Browser Screen & Tab Recorder",
+          "desc": "Capture your full screen, window, or browser tab with microphone audio commentary, real-time timer, and instant WebM/MP4 download."
+        },
+        {
+          "id": "voice-recorder",
+          "name": "Voice Recorder & Audio Waveform Studio",
+          "desc": "Record mic memos or inspect audio files with live spectrum & radial visualizers, range trimming, peak normalization, EQ filters, speech-to-text, and lossless WAV export."
+        },
+        {
+          "id": "video-speed",
+          "name": "Video Playback Speed Controller",
+          "desc": "Adjust playback rate from 0.1x to 4.0x, step frame-by-frame, preserve audio pitch, and create continuous A-B section repeat loops."
+        },
+        {
+          "id": "audio-suite",
+          "name": "Audio Studio & Extractor",
+          "desc": "Cross-convert sound files between MP3, WAV, and OGG formats with bitrates up to 320k, or extract audio tracks from video files with visual waveform trimming."
+        },
+        {
+          "id": "video-to-gif",
+          "name": "Video to Animated GIF Converter",
+          "desc": "Convert video clips into animated GIFs client-side with custom resolution, frame rate, duration clipping, and live progress monitor."
+        }
+      ]
     },
     "math": {
       "title": "Math, Finance, Subnet & Security Calculators | OmniTool Hub",
       "desc": "Scientific calculator, SIP & EMI loan amortization planner, IP subnet/CIDR calculator, unit converter, date calculator, and password generator.",
-      "heading": "Math, Finance, Subnet & Security Calculators"
+      "heading": "Math, Finance, Subnet & Security Calculators",
+      "tools": [
+        {
+          "id": "security-suite",
+          "name": "Security & Passwords Suite",
+          "desc": "Generate highly secure random passwords with entropy strength analysis and create bulk RFC 4122 v4 UUID keys client-side."
+        },
+        {
+          "id": "datetime-suite",
+          "name": "Date & Time Suite",
+          "desc": "Convert Unix epoch timestamps to human dates, compute durations between two times, and add/subtract time fields dynamically."
+        },
+        {
+          "id": "unit-converter",
+          "name": "Unit Converter",
+          "desc": "Instantly convert storage sizes, lengths, weights, and temperatures across global units."
+        },
+        {
+          "id": "calculator",
+          "name": "Scientific Calculator",
+          "desc": "Perform advanced arithmetic, trigonometric, logarithmic, and factorial calculations with a live history log, constants library, and keyboard shortcuts."
+        },
+        {
+          "id": "finance-calculator",
+          "name": "Financial Growth & Loan Calculator Suite",
+          "desc": "Calculate SIP mutual fund returns, future compound interest growth, and complete loan EMI / mortgage amortization schedules with interactive SVG charts."
+        },
+        {
+          "id": "ip-subnet-calculator",
+          "name": "IP Subnet & MAC Address Suite",
+          "desc": "Calculate subnet CIDR parameters, inspect host ranges, format MAC addresses, and perform local manufacturer OUI lookups."
+        }
+      ]
     },
     "dev-pipelines": {
       "title": "Data Pipelines | OmniTool Hub",
       "desc": "Explore Data Pipelines running 100% client-side in your browser with zero server uploads.",
-      "heading": "Data Pipelines"
+      "heading": "Data Pipelines",
+      "tools": [
+        {
+          "id": "pipeline-builder",
+          "name": "Smart Chain Pipeline Builder",
+          "desc": "Connect multiple operations in series (e.g. Decode Base64 ➔ Format JSON ➔ Convert to Uppercase) to process text sequentially."
+        }
+      ]
     },
     "dev-formatters": {
       "title": "Formatters & Parsers | OmniTool Hub",
       "desc": "Explore Formatters & Parsers running 100% client-side in your browser with zero server uploads.",
-      "heading": "Formatters & Parsers"
+      "heading": "Formatters & Parsers",
+      "tools": [
+        {
+          "id": "formatter-suite",
+          "name": "Data Formatter & Converter Suite",
+          "desc": "Beautify and validate JSON, format messy SQL database queries, and convert data bi-directionally between JSON, YAML, and CSV."
+        },
+        {
+          "id": "json-to-types",
+          "name": "JSON-to-Code Interface Converter",
+          "desc": "Convert JSON payloads into strongly-typed interfaces and models for TypeScript, Python Pydantic, Go structs, and Rust Serde."
+        }
+      ]
     },
     "text-case": {
       "title": "Transformations | OmniTool Hub",
       "desc": "Explore Transformations running 100% client-side in your browser with zero server uploads.",
-      "heading": "Transformations"
+      "heading": "Transformations",
+      "tools": [
+        {
+          "id": "text-encoder-suite",
+          "name": "Text Cases & Encoder Suite",
+          "desc": "Convert text case representations (UPPER, lower, camel, snake, kebab) and run Base64 or URL encoding and decoding operations."
+        },
+        {
+          "id": "fancy-font-generator",
+          "name": "Fancy Font & Bio Text Generator",
+          "desc": "Transform standard text into 60+ aesthetic Unicode fonts, Gothic Fraktur, cursive calligraphy, small caps, bio templates, and glitch text for Instagram, Discord, and TikTok."
+        },
+        {
+          "id": "url-parser",
+          "name": "URL Query Parser & Builder",
+          "desc": "Parse web addresses, extract parameters into a key-value grid, edit variables, and build clean query strings."
+        }
+      ]
     },
     "dev-crypto": {
       "title": "Crypto & Security | OmniTool Hub",
       "desc": "Explore Crypto & Security running 100% client-side in your browser with zero server uploads.",
-      "heading": "Crypto & Security"
+      "heading": "Crypto & Security",
+      "tools": [
+        {
+          "id": "jwt-decoder",
+          "name": "JWT Decoder",
+          "desc": "Decode JSON Web Tokens instantly to view their header parameters, claim payload and validity."
+        },
+        {
+          "id": "crypto-suite",
+          "name": "Cryptography Suite",
+          "desc": "Generate MD5, SHA-1, SHA-256, SHA-512 hashes, encrypt/decrypt using AES-256 GCM symmetric cipher, and generate asymmetric RSA private/public keys."
+        },
+        {
+          "id": "pii-anonymizer",
+          "name": "Client-Side PII Masker & Anonymizer",
+          "desc": "Scan and mask sensitive personal identifiable information (PII) like emails, phone numbers, IP addresses, and credit cards from logs or text files client-side."
+        },
+        {
+          "id": "chmod-calculator",
+          "name": "Linux Chmod Permissions Calculator",
+          "desc": "Convert Linux file permissions between interactive 3x3 checkboxes, octal numbers (0755, 0644), symbolic strings, and terminal bash chmod commands."
+        }
+      ]
     },
     "text-markdown": {
       "title": "Writers & Parsers | OmniTool Hub",
       "desc": "Explore Writers & Parsers running 100% client-side in your browser with zero server uploads.",
-      "heading": "Writers & Parsers"
+      "heading": "Writers & Parsers",
+      "tools": [
+        {
+          "id": "markdown-preview",
+          "name": "Live Markdown Previewer",
+          "desc": "Write standard markdown syntax and preview output immediately as formatted HTML."
+        },
+        {
+          "id": "text-diff",
+          "name": "Text Diff Comparison",
+          "desc": "Compare two strings side-by-side or line-by-line and visually highlight differences."
+        },
+        {
+          "id": "pdf-searcher",
+          "name": "Multi-PDF Searcher & OCR",
+          "desc": "Import multiple PDF files, search for words, sentences or data, and run client-side OCR on scanned pages."
+        },
+        {
+          "id": "pdf-utilities",
+          "name": "PDF Page Studio & Organizer",
+          "desc": "Split into PDF/Images/Text, merge multiple PDFs, rearrange pages visually, crop margins, and compress documents 100% client-side."
+        },
+        {
+          "id": "lorem-generator",
+          "name": "Smart Lorem Ipsum Generator",
+          "desc": "Generate customizable placeholder copy with classical Latin, Cyberpunk Tech, or Corporate jargon in paragraphs, lists, HTML, Markdown, or JSON."
+        },
+        {
+          "id": "pdf-converter-hub",
+          "name": "Document & PDF Converter Hub",
+          "desc": "Convert bi-directionally between Word (.docx), Excel (.xlsx/.csv), PowerPoint (.pptx), Images, Camera Scans, HTML/CSS, and Markdown."
+        },
+        {
+          "id": "pdf-editor-suite",
+          "name": "PDF Editor, Sign & Markup Studio",
+          "desc": "E-sign documents with cursive signatures, fill AcroForms, draw vector annotations, stamp watermarks, and permanently redact PII."
+        },
+        {
+          "id": "pdf-security-suite",
+          "name": "PDF Security, Repair & Archival Suite",
+          "desc": "Protect PDFs with AES encryption, remove passwords, repair corrupted xref tables & headers, and export ISO 19005 PDF/A archives."
+        },
+        {
+          "id": "pdf-ai",
+          "name": "AI PDF Summarizer & Translator",
+          "desc": "Generate executive summaries, extract actionable commitments, chat with documents in Q&A mode, or translate PDFs into 15+ languages via Gemini & offline NLP."
+        },
+        {
+          "id": "compare-pdf",
+          "name": "Compare PDF Documents",
+          "desc": "Compare two revisions of a PDF side-by-side, highlight layout differences with a pixel difference heatmap, wipe slider, or text clause diff."
+        }
+      ]
     },
     "text-regex": {
       "title": "Pattern Analysis | OmniTool Hub",
       "desc": "Explore Pattern Analysis running 100% client-side in your browser with zero server uploads.",
-      "heading": "Pattern Analysis"
+      "heading": "Pattern Analysis",
+      "tools": [
+        {
+          "id": "regex-tester",
+          "name": "Visual Regex & Extractor Suite",
+          "desc": "Test regular expressions visually, capture match groups, and batch-extract or replace phone numbers, emails, IPs, and URLs."
+        },
+        {
+          "id": "text-analyzer",
+          "name": "Text Readability & Analyzer",
+          "desc": "Calculate Flesch Reading Ease score, evaluate sentence counts, estimate reading time, and check keyword density."
+        }
+      ]
     },
     "design-css": {
       "title": "CSS Builders | OmniTool Hub",
       "desc": "Explore CSS Builders running 100% client-side in your browser with zero server uploads.",
-      "heading": "CSS Builders"
+      "heading": "CSS Builders",
+      "tools": [
+        {
+          "id": "css-studio",
+          "name": "CSS Studio Suite",
+          "desc": "Visually build linear & radial CSS gradients, complex box shadows with offset layers, and modern frosted glassmorphism cards."
+        }
+      ]
     },
     "design-color": {
       "title": "Color Management | OmniTool Hub",
       "desc": "Explore Color Management running 100% client-side in your browser with zero server uploads.",
-      "heading": "Color Management"
+      "heading": "Color Management",
+      "tools": [
+        {
+          "id": "color-lab",
+          "name": "Color Lab & Contrast Suite",
+          "desc": "Create WCAG-compliant color palettes, check contrast accessibility ratios, and generate shades, tints, and opacities."
+        }
+      ]
     },
     "math-security": {
       "title": "Security & Pass | OmniTool Hub",
       "desc": "Explore Security & Pass running 100% client-side in your browser with zero server uploads.",
-      "heading": "Security & Pass"
+      "heading": "Security & Pass",
+      "tools": [
+        {
+          "id": "security-suite",
+          "name": "Security & Passwords Suite",
+          "desc": "Generate highly secure random passwords with entropy strength analysis and create bulk RFC 4122 v4 UUID keys client-side."
+        }
+      ]
     },
     "math-calc": {
       "title": "Calculator | OmniTool Hub",
       "desc": "Explore Calculator running 100% client-side in your browser with zero server uploads.",
-      "heading": "Calculator"
+      "heading": "Calculator",
+      "tools": [
+        {
+          "id": "datetime-suite",
+          "name": "Date & Time Suite",
+          "desc": "Convert Unix epoch timestamps to human dates, compute durations between two times, and add/subtract time fields dynamically."
+        },
+        {
+          "id": "calculator",
+          "name": "Scientific Calculator",
+          "desc": "Perform advanced arithmetic, trigonometric, logarithmic, and factorial calculations with a live history log, constants library, and keyboard shortcuts."
+        },
+        {
+          "id": "finance-calculator",
+          "name": "Financial Growth & Loan Calculator Suite",
+          "desc": "Calculate SIP mutual fund returns, future compound interest growth, and complete loan EMI / mortgage amortization schedules with interactive SVG charts."
+        },
+        {
+          "id": "ip-subnet-calculator",
+          "name": "IP Subnet & MAC Address Suite",
+          "desc": "Calculate subnet CIDR parameters, inspect host ranges, format MAC addresses, and perform local manufacturer OUI lookups."
+        }
+      ]
     },
     "math-conversion": {
       "title": "Conversion | OmniTool Hub",
       "desc": "Explore Conversion running 100% client-side in your browser with zero server uploads.",
-      "heading": "Conversion"
+      "heading": "Conversion",
+      "tools": [
+        {
+          "id": "unit-converter",
+          "name": "Unit Converter",
+          "desc": "Instantly convert storage sizes, lengths, weights, and temperatures across global units."
+        }
+      ]
     },
     "design-graphics": {
       "title": "Graphics & Screen Studio | OmniTool Hub",
       "desc": "Explore Graphics & Screen Studio running 100% client-side in your browser with zero server uploads.",
-      "heading": "Graphics & Screen Studio"
+      "heading": "Graphics & Screen Studio",
+      "tools": [
+        {
+          "id": "graphics-studio",
+          "name": "Graphics Designer & Screenshot Studio",
+          "desc": "Capture webcam snapshots, crop screen captures, design banners, overlay text, apply vintage cyberpunk filters, and download or copy images to clipboard without AI."
+        },
+        {
+          "id": "aspect-ratio-calculator",
+          "name": "Aspect Ratio & Social Media Studio",
+          "desc": "Calculate aspect ratios, solve missing dimensions, and generate CSS aspect-ratio code with 1-click social media presets for YouTube, Instagram, and TikTok."
+        },
+        {
+          "id": "image-converter",
+          "name": "Image Optimizer & Converter",
+          "desc": "Optimize dimensions, adjust quality, and convert image formats (PNG, JPG, WebP) client-side in seconds."
+        },
+        {
+          "id": "svg-animator",
+          "name": "SVG Animation Studio",
+          "desc": "Import SVG vectors, visualize paths, apply keyframe presets (self-drawing, spin, float, neon pulse), and export animated SVGs client-side."
+        },
+        {
+          "id": "favicon-generator",
+          "name": "Favicon & App Icon Suite",
+          "desc": "Generate complete icon packages (multi-res 16/32 .ico, Apple Touch 180px, Android 192/512px) with shape customizer, tab preview, and ZIP export."
+        },
+        {
+          "id": "screenshot-capture",
+          "name": "Browser Screen & Window Screenshot Studio",
+          "desc": "Capture full screen, tabs, or app windows with countdown timer, wrap with macOS/Windows/Cyberpunk browser frames, redact PII passwords, and add step-by-step annotation callouts."
+        },
+        {
+          "id": "screen-recorder",
+          "name": "Browser Screen & Tab Recorder",
+          "desc": "Capture your full screen, window, or browser tab with microphone audio commentary, real-time timer, and instant WebM/MP4 download."
+        },
+        {
+          "id": "voice-recorder",
+          "name": "Voice Recorder & Audio Waveform Studio",
+          "desc": "Record mic memos or inspect audio files with live spectrum & radial visualizers, range trimming, peak normalization, EQ filters, speech-to-text, and lossless WAV export."
+        },
+        {
+          "id": "video-speed",
+          "name": "Video Playback Speed Controller",
+          "desc": "Adjust playback rate from 0.1x to 4.0x, step frame-by-frame, preserve audio pitch, and create continuous A-B section repeat loops."
+        },
+        {
+          "id": "audio-suite",
+          "name": "Audio Studio & Extractor",
+          "desc": "Cross-convert sound files between MP3, WAV, and OGG formats with bitrates up to 320k, or extract audio tracks from video files with visual waveform trimming."
+        },
+        {
+          "id": "video-to-gif",
+          "name": "Video to Animated GIF Converter",
+          "desc": "Convert video clips into animated GIFs client-side with custom resolution, frame rate, duration clipping, and live progress monitor."
+        }
+      ]
     },
     "dev-generators": {
       "title": "Generators | OmniTool Hub",
       "desc": "Explore Generators running 100% client-side in your browser with zero server uploads.",
-      "heading": "Generators"
+      "heading": "Generators",
+      "tools": [
+        {
+          "id": "qr-studio",
+          "name": "Dynamic QR & Barcode Studio",
+          "desc": "Generate highly customized art QR codes with linear gradients, custom dot patterns, and logos, or scan QR codes and barcodes live via camera or upload."
+        },
+        {
+          "id": "seo-previewer",
+          "name": "Meta Tag & SEO Previewer",
+          "desc": "Design and preview page meta tags with live Google, Facebook, Twitter, and Discord mockup cards."
+        },
+        {
+          "id": "mock-data-generator",
+          "name": "Private CSV/JSON Mock Data Generator",
+          "desc": "Design custom schemas, configure column types (names, emails, dates, numbers), and bulk-generate up to 50,000 rows of mock data entirely client-side."
+        },
+        {
+          "id": "code-playground",
+          "name": "HTML/CSS/JS Live Playground",
+          "desc": "Write front-end HTML, CSS, and JavaScript in real-time, see live rendering in a sandbox iframe, and catch output logs in a simulated console."
+        },
+        {
+          "id": "curl-converter",
+          "name": "cURL to Code Converter",
+          "desc": "Convert cURL commands directly into modern Fetch (ES6 async/await), Axios, Python Requests, and Go HTTP client code."
+        },
+        {
+          "id": "cron-builder",
+          "name": "Visual Cron Expression Builder & Explainer",
+          "desc": "Build 5-field cron schedules visually, translate complex expressions into plain English sentences, and preview upcoming execution times."
+        },
+        {
+          "id": "robots-generator",
+          "name": "Robots.txt Visual Builder",
+          "desc": "Create crawl directive rules, block AI web scrapers (GPTBot, CCBot), declare XML sitemaps, configure crawl delays, and validate syntax."
+        },
+        {
+          "id": "temp-mail",
+          "name": "Disposable Temp Mail Client",
+          "desc": "Generate instant throwaway email addresses to verify accounts and avoid spam with 10s auto-refresh, notifications, and reader."
+        }
+      ]
     }
   },
   "pages": {
     "plans": {
       "title": "Membership Pricing Plans & PRO Pass | OmniTool Hub",
       "desc": "Unlock ad-free offline access to all OmniTool Hub suites and utilities with a one-time Lifetime Developer Pass or Monthly PRO plan.",
-      "heading": "Membership Pricing Plans & PRO Pass"
+      "heading": "Membership Pricing Plans & PRO Pass",
+      "highlights": [
+        "Free Core Plan: 49+ browser utilities and 97 tutorials remain free with zero sign-up required.",
+        "PRO Monthly & Lifetime Developer Pass: ad-free desktop & mobile PWA mode, bulk offline pipelines, and priority license support.",
+        "Supports instant checkout via UPI, Razorpay, Gumroad, and PayPal with client-side HMAC token activation."
+      ]
     },
     "payment-guide": {
       "title": "Payment & License Activation Guide | OmniTool Hub",
       "desc": "Step-by-step instructions for activating OmniTool Hub PRO using UPI, Razorpay, Gumroad license keys, or PayPal.",
-      "heading": "Payment & License Activation Guide"
+      "heading": "Payment & License Activation Guide",
+      "highlights": [
+        "Pay safely via GPay, PhonePe, Paytm (12-digit UTR), Gumroad License Key, Razorpay, or PayPal.",
+        "Activate locally in your browser without creating cloud accounts or storing passwords."
+      ]
     },
     "privacy": {
       "title": "Privacy Policy & Data Protection | OmniTool Hub",
       "desc": "OmniTool Hub's official Privacy Policy: zero-knowledge client-side processing, GDPR, CCPA, and analytics disclosures.",
-      "heading": "Privacy Policy & Data Protection"
+      "heading": "Privacy Policy & Data Protection",
+      "highlights": [
+        "100% client-side execution: PDFs, JSON payloads, keys, and images stay strictly in browser memory.",
+        "No server uploads for any offline suite; optional AI PDF summarizer and Temp Mail clearly disclose third-party API transport when explicitly triggered.",
+        "Compliant with GDPR, CCPA, and opt-out telemetry controls via localStorage and ga-guard."
+      ]
     },
     "about": {
       "title": "About Us | OmniTool Hub",
       "desc": "Learn how OmniTool Hub delivers 49+ privacy-first browser utilities with WebAssembly and Web Crypto APIs under WorldsNeed.",
-      "heading": "About OmniTool Hub"
+      "heading": "About OmniTool Hub",
+      "highlights": [
+        "Built by WorldsNeed as a zero-upload alternative to ad-heavy server-side web converters.",
+        "Consolidates 49 developer, PDF, CSS, cryptography, and media suites into one installable PWA."
+      ]
     },
     "contact": {
       "title": "Contact Us & Support | OmniTool Hub",
       "desc": "Contact the OmniTool Hub team for license support, bug reports, feature requests, and partnership inquiries.",
-      "heading": "Contact OmniTool Hub Support"
+      "heading": "Contact OmniTool Hub Support",
+      "highlights": [
+        "Direct support for PRO license recovery, browser compatibility bug reports, and feature requests.",
+        "Open-source feedback and issue tracking integrated with our GitHub workflow."
+      ]
     },
     "terms": {
       "title": "Terms of Service & Licensing | OmniTool Hub",
       "desc": "Terms of Service, acceptable use, and Lifetime/Monthly PRO license terms for OmniTool Hub.",
-      "heading": "Terms of Service & Licensing"
+      "heading": "Terms of Service & Licensing",
+      "highlights": [
+        "Defines free personal/commercial utility usage rights and PRO license device activation terms.",
+        "Client-side software provided with full transparency on local computation and liability."
+      ]
     },
     "refund": {
       "title": "Refund & Cancellation Policy | OmniTool Hub",
       "desc": "Refund eligibility, cancellation procedure, and billing support guidelines for OmniTool Hub PRO plans.",
-      "heading": "Refund & Cancellation Policy"
+      "heading": "Refund & Cancellation Policy",
+      "highlights": [
+        "Clear 7-day technical issue refund resolution and simple monthly subscription cancellation instructions."
+      ]
     },
     "cookies": {
       "title": "Cookie & Local Storage Policy | OmniTool Hub",
       "desc": "How OmniTool Hub uses browser localStorage for preferences, favorites, and optional analytics cookies.",
-      "heading": "Cookie & Local Storage Policy"
+      "heading": "Cookie & Local Storage Policy",
+      "highlights": [
+        "Uses browser localStorage purely for offline favorites, UI theme, language preference, and license state.",
+        "Includes instant opt-out controls for Google Analytics 4 telemetry."
+      ]
     }
   },
   "langHome": {
     "en": {
       "title": "OmniTool Hub | The Ultimate All-in-One Utility Suite",
       "desc": "Free, privacy-first developer & PDF utility hub. 49 suites (85+ offline tools) running 100% client-side with zero server uploads.",
-      "heading": "All-in-One OmniTool Hub"
+      "heading": "All-in-One OmniTool Hub",
+      "headingHtml": "All-in-One <span>OmniTool Hub</span>",
+      "heroDesc": "Instant, offline-first client-side web utility tools with maximum privacy. Press <strong>Ctrl + K</strong> to search.",
+      "badgeText": "100% Client-Side Sandbox • Zero Server Uploads",
+      "offlineTools": "Offline Tools",
+      "serverDelay": "Server Delay",
+      "clientPrivacy": "Client Privacy",
+      "surpriseMe": "Surprise Me",
+      "launchTool": "Launch Tool",
+      "toolCards": {}
     },
     "es": {
       "title": "OmniTool Hub | La Suite Definitiva de Herramientas Todo en Uno",
       "desc": "Herramientas web privadas y gratuitas para desarrolladores y uso diario. Más de 50 utilidades 100% en el navegador.",
-      "heading": "Centro Todo-en-Uno OmniTool"
+      "heading": "Centro Todo-en-Uno OmniTool",
+      "headingHtml": "Centro Todo-en-Uno <span>OmniTool</span>",
+      "heroDesc": "Herramientas web instantáneas y privadas que funcionan 100% en tu navegador. Pulsa <strong>Ctrl + K</strong> para buscar.",
+      "badgeText": "Entorno 100% en Navegador • Cero Envíos al Servidor",
+      "offlineTools": "Herramientas Offline",
+      "serverDelay": "Demora Servidor",
+      "clientPrivacy": "Privacidad Total",
+      "surpriseMe": "Sorpréndeme",
+      "launchTool": "Abrir Herramienta",
+      "toolCards": {
+        "pdf-utilities": {
+          "name": "Utilidades PDF Offline",
+          "desc": "Comprime, une, divide y rota documentos PDF sin subir archivos a ningún servidor."
+        },
+        "pdf-converter-hub": {
+          "name": "Centro Conversor Universal PDF",
+          "desc": "Convierte Word, Excel, PowerPoint, imágenes y páginas web a PDF y viceversa 100% en el navegador."
+        },
+        "qr-studio": {
+          "name": "Estudio de Códigos QR y Barras",
+          "desc": "Genera códigos QR vectoriales personalizados con logo y escanea códigos directamente desde la cámara."
+        },
+        "formatter-suite": {
+          "name": "Suite de Formato y Conversión de Datos",
+          "desc": "Formatea y valida JSON, consultas SQL y convierte datos bi-direccionalmente entre JSON, YAML y CSV."
+        },
+        "pipeline-builder": {
+          "name": "Creador de Flujos Inteligentes",
+          "desc": "Conecta múltiples operaciones en cadena para procesar texto secuencialmente con total privacidad."
+        },
+        "security-suite": {
+          "name": "Suite de Seguridad y Claves",
+          "desc": "Genera contraseñas aleatorias ultra-seguras y crea identificadores UUID/GUID v4 al instante."
+        },
+        "crypto-suite": {
+          "name": "Suite de Criptografía",
+          "desc": "Calcula hashes SHA-256, cifra y descifra con AES-256 GCM y genera pares de claves RSA 4096-bit."
+        },
+        "text-encoder-suite": {
+          "name": "Casos de Texto y Codificación",
+          "desc": "Transforma mayúsculas, minúsculas, camelCase y ejecuta operaciones de codificación Base64 y URL."
+        },
+        "fancy-font-generator": {
+          "name": "Generador de Fuentes y Textos",
+          "desc": "Convierte texto estándar en más de 60 fuentes estéticas Unicode para Instagram, Discord y TikTok."
+        },
+        "audio-suite": {
+          "name": "Estudio de Audio en Navegador",
+          "desc": "Convierte audios entre MP3, WAV, AAC y extrae pistas de audio de vídeos MP4 sin servidor."
+        },
+        "finance-calculator": {
+          "name": "Calculadora Financiera y Préstamos",
+          "desc": "Calcula crecimiento de planes SIP, interés compuesto y cuotas mensuales EMI con tablas de amortización."
+        },
+        "css-studio": {
+          "name": "Estudio Visual CSS",
+          "desc": "Genera sombras multicapa, gradientes lineales/radiales, efectos glassmorphism y clip-paths visualmente."
+        },
+        "color-lab": {
+          "name": "Laboratorio de Color y Contraste",
+          "desc": "Crea paletas armoniosas, calcula contraste accesible APCA y WCAG y convierte códigos de color."
+        },
+        "regex-tester": {
+          "name": "Comprobador Visual Regex",
+          "desc": "Prueba y depura expresiones regulares con explicaciones visuales paso a paso y extracción masiva."
+        },
+        "markdown-preview": {
+          "name": "Visualizador Markdown en Vivo",
+          "desc": "Escribe markdown con vista previa inmediata en HTML con soporte para fórmulas matemáticas y tablas."
+        },
+        "text-diff": {
+          "name": "Comparador de Texto y Código",
+          "desc": "Compara diferencias línea por línea entre dos fragmentos de texto o código con resaltado visual."
+        },
+        "jwt-decoder": {
+          "name": "Decodificador JWT",
+          "desc": "Decodifica tokens JSON Web Token al instante para examinar cabeceras, payload y fechas de expiración."
+        },
+        "pii-anonymizer": {
+          "name": "Anonimizador de Datos Sensibles PII",
+          "desc": "Detecta y censura correos, teléfonos y tarjetas de crédito en archivos de texto y registros."
+        },
+        "svg-animator": {
+          "name": "Estudio de Animación y Morfismo SVG",
+          "desc": "Interpola y crea transiciones animadas entre trazados vectoriales SVG directamente en el navegador."
+        },
+        "ip-subnet-calculator": {
+          "name": "Calculadora de Subredes IP y MAC",
+          "desc": "Calcula rangos de host CIDR IPv4, máscaras de subred y consulta fabricantes OUI de direcciones MAC."
+        },
+        "pdf-security-suite": {
+          "name": "Seguridad y Reparación PDF",
+          "desc": "Desbloquea documentos PDF protegidos con contraseña y cifra archivos con AES-256."
+        },
+        "pdf-searcher": {
+          "name": "Buscador Multi-PDF y OCR",
+          "desc": "Busca palabras o texto en múltiples PDF y ejecuta OCR local en páginas escaneadas sin servidores."
+        },
+        "datetime-suite": {
+          "name": "Suite de Fecha y Hora",
+          "desc": "Convierte marcas de tiempo epoch Unix, calcula duraciones exactas y suma/resta intervalos temporales."
+        },
+        "unit-converter": {
+          "name": "Conversor Universal de Unidades",
+          "desc": "Convierte instantáneamente almacenamiento, longitudes, masas, temperaturas y datos en tiempo real."
+        },
+        "graphics-studio": {
+          "name": "Estudio Gráfico y Capturas",
+          "desc": "Crea banners, añade textos vectoriales, recorta capturas y aplica filtros estéticos 100% offline."
+        },
+        "calculator": {
+          "name": "Calculadora Científica",
+          "desc": "Realiza cálculos aritméticos avanzados, trigonométricos y logarítmicos con historial en vivo y atajos de teclado."
+        },
+        "seo-previewer": {
+          "name": "Previsualizador SEO y Meta Tags",
+          "desc": "Diseña meta etiquetas y genera vistas previas enriquecidas para Google, Twitter, Facebook y Discord."
+        },
+        "image-converter": {
+          "name": "Optimizador y Conversor de Imágenes",
+          "desc": "Comprime peso, ajusta dimensiones y convierte imágenes entre PNG, JPG y WebP en segundos en tu equipo."
+        },
+        "url-parser": {
+          "name": "Analizador y Constructor de URL",
+          "desc": "Inspecciona parámetros de consulta web en tabla clave-valor, edita variables y compila cadenas URL limpias."
+        },
+        "text-analyzer": {
+          "name": "Analizador de Texto y Legibilidad",
+          "desc": "Calcula puntuación Flesch, cuenta palabras, oraciones, tiempo estimado de lectura y densidad léxica."
+        },
+        "mock-data-generator": {
+          "name": "Generador de Datos Ficticios CSV/JSON",
+          "desc": "Diseña esquemas personalizados y genera hasta 50.000 filas de datos de prueba de forma privada en tu navegador."
+        },
+        "admin-settings": {
+          "name": "Panel de Configuración y Parámetros",
+          "desc": "Administra códigos de anuncios locales, prueba pasarelas y purga el almacenamiento caché del sistema."
+        },
+        "code-playground": {
+          "name": "Playground HTML/CSS/JS en Vivo",
+          "desc": "Escribe código front-end en tiempo real con renderizado seguro en iframe sandbox y consola de depuración."
+        },
+        "curl-converter": {
+          "name": "Conversor de cURL a Código",
+          "desc": "Convierte comandos cURL a código Fetch (async/await), Axios, Python Requests y Go HTTP al instante."
+        },
+        "cron-builder": {
+          "name": "Generador Visual de Expresiones Cron",
+          "desc": "Construye programaciones cron visualmente, tradúcelas a lenguaje natural y previsualiza ejecuciones."
+        },
+        "json-to-types": {
+          "name": "Conversor de JSON a Interfaces de Tipos",
+          "desc": "Transforma cargas JSON en interfaces fuertemente tipadas para TypeScript, Pydantic, Go structs y Rust Serde."
+        },
+        "robots-generator": {
+          "name": "Constructor Visual Robots.txt",
+          "desc": "Crea directivas de rastreo web, bloquea scrapers de IA, declara sitemaps XML y valida la sintaxis."
+        },
+        "lorem-generator": {
+          "name": "Generador Inteligente de Texto Lorem",
+          "desc": "Genera texto de relleno personalizado en latín clásico, estilo ciberpunk o corporativo en HTML, Markdown o JSON."
+        },
+        "favicon-generator": {
+          "name": "Suite de Favicon e Iconos de App",
+          "desc": "Genera paquetes completos de iconos multi-resolución (.ico, Apple Touch, Android) con previsualización y ZIP."
+        },
+        "screenshot-capture": {
+          "name": "Captura de Pantalla y Ventanas",
+          "desc": "Captura pestañas, pantallas o ventanas con marcos maquetas, censura contraseñas y añade anotaciones."
+        },
+        "screen-recorder": {
+          "name": "Grabador de Pantalla y Pestañas",
+          "desc": "Graba tu pantalla o ventana del navegador con audio de micrófono y exporta directamente en WebM o MP4."
+        },
+        "voice-recorder": {
+          "name": "Grabadora de Voz y Ondas de Audio",
+          "desc": "Graba notas de voz con espectro visualizador en vivo, recorte de rangos, ecualizador y exportación WAV."
+        },
+        "video-speed": {
+          "name": "Controlador de Velocidad de Video",
+          "desc": "Acelera o desacelera videos de 0.1x a 4.0x preservando el tono de audio y con bucles continuos A-B."
+        },
+        "video-to-gif": {
+          "name": "Conversor de Video a GIF Animado",
+          "desc": "Convierte clips de video a GIFs animados optimizados localmente con control de FPS y resolución."
+        },
+        "temp-mail": {
+          "name": "Cliente de Correo Temporal Desechable",
+          "desc": "Genera bandejas de entrada desechables instantáneas para registrarte sin spam con auto-recarga y visor."
+        },
+        "pdf-editor-suite": {
+          "name": "Editor, Firma y Marcado PDF",
+          "desc": "Firma documentos digitalmente, completa formularios AcroForms, estampa marcas de agua y censura datos sensibles."
+        },
+        "pdf-ai": {
+          "name": "Resumen y Traducción IA de PDF",
+          "desc": "Genera resúmenes ejecutivos, extrae acuerdos de acción, chatea con tus documentos y traduce archivos PDF."
+        },
+        "compare-pdf": {
+          "name": "Comparador de Documentos PDF",
+          "desc": "Compara dos versiones de un PDF lado a lado con mapa de calor de diferencias visuales y cambios de cláusulas."
+        },
+        "qr-generator": {
+          "name": "Estudio de Códigos QR y Barras",
+          "desc": "Genera códigos QR vectoriales con logotipo personalizado y colores, o escanea códigos directamente desde la cámara."
+        },
+        "json-formatter": {
+          "name": "Formateador y Validador JSON",
+          "desc": "Formatea, valida, embellece y comprime estructuras de datos JSON localmente con vista de árbol y texto."
+        },
+        "payment-guide": {
+          "name": "Guía de Pago y Asistente de Licencia",
+          "desc": "Instrucciones paso a paso para UPI QR, tarjetas vía Gumroad, transferencia bancaria y desbloqueo instantáneo con UTR."
+        },
+        "box-shadow": {
+          "name": "Generador de Sombras CSS Box Shadow",
+          "desc": "Diseña sombras CSS multicapa ultra suaves con vista previa en tiempo real y exportación para Tailwind."
+        },
+        "glassmorphism-generator": {
+          "name": "Generador de Glassmorphism CSS",
+          "desc": "Crea elegantes elementos translúcidos de vidrio esmerilado con filtros de fondo y bordes iluminados."
+        },
+        "gradient-generator": {
+          "name": "Generador de Degradados CSS",
+          "desc": "Construye degradados CSS lineales, radiales y cónicos con múltiples paradas de color y preajustes."
+        }
+      }
     },
     "pt": {
       "title": "OmniTool Hub | A Central Definitiva de Utilitários Tudo-em-Um",
       "desc": "Ferramentas web privadas e gratuitas para desenvolvedores e dia a dia. Mais de 50 utilitários 100% no navegador.",
-      "heading": "Central Tudo-em-Um OmniTool"
+      "heading": "Central Tudo-em-Um OmniTool",
+      "headingHtml": "Central Tudo-em-Um <span>OmniTool</span>",
+      "heroDesc": "Ferramentas web instantâneas e privadas que rodam 100% no seu navegador. Pressione <strong>Ctrl + K</strong> para pesquisar.",
+      "badgeText": "Ambiente 100% no Navegador • Zero Envio para o Servidor",
+      "offlineTools": "Ferramentas Offline",
+      "serverDelay": "Delay do Servidor",
+      "clientPrivacy": "Privacidade Total",
+      "surpriseMe": "Surpreenda-me",
+      "launchTool": "Abrir Ferramenta",
+      "toolCards": {
+        "pdf-utilities": {
+          "name": "Utilitários PDF Offline",
+          "desc": "Comprima, junte, divida e gire arquivos PDF sem enviar dados para nenhum servidor."
+        },
+        "pdf-converter-hub": {
+          "name": "Hub Conversor Universal de PDF",
+          "desc": "Converta Word, Excel, PowerPoint, imagens e páginas web em PDF e vice-versa 100% no navegador."
+        },
+        "qr-studio": {
+          "name": "Estúdio de Códigos QR e Barras",
+          "desc": "Gere códigos QR vetoriais personalizados com logo e faça leitura em tempo real pela câmera."
+        },
+        "formatter-suite": {
+          "name": "Suíte de Formatação e Conversão",
+          "desc": "Formate JSON, consultas SQL e converta dados entre JSON, YAML e CSV com rapidez."
+        },
+        "pipeline-builder": {
+          "name": "Criador de Fluxos em Cadeia",
+          "desc": "Conecte várias operações em série para processar textos sequencialmente com total privacidade."
+        },
+        "security-suite": {
+          "name": "Suíte de Segurança e Chaves",
+          "desc": "Gere senhas criptograficamente fortes com entropia e crie identificadores UUID v4 instantaneamente."
+        },
+        "crypto-suite": {
+          "name": "Suíte de Criptografia",
+          "desc": "Calcule hashes SHA-256, encripte com AES-256 GCM e crie pares de chaves assimétricas RSA."
+        },
+        "text-encoder-suite": {
+          "name": "Formatos de Texto e Codificação",
+          "desc": "Alterne maiúsculas, minúsculas, camelCase e codifique/decodifique Base64 e URL."
+        },
+        "fancy-font-generator": {
+          "name": "Gerador de Fontes Estilosas",
+          "desc": "Transforme textos normais em mais de 60 fontes Unicode para Instagram, Discord e TikTok."
+        },
+        "audio-suite": {
+          "name": "Estúdio de Áudio no Navegador",
+          "desc": "Converta áudios entre MP3, WAV e extraia faixas sonoras de vídeos MP4 localmente."
+        },
+        "finance-calculator": {
+          "name": "Calculadora Financeira e Empréstimos",
+          "desc": "Simule planos de investimento SIP, juros compostos e parcelas de financiamento EMI."
+        },
+        "css-studio": {
+          "name": "Estúdio Visual de CSS",
+          "desc": "Crie sombras em camadas, gradientes lineares, cartões glassmorphism e clip-paths interativos."
+        },
+        "color-lab": {
+          "name": "Laboratório de Cores e Contraste",
+          "desc": "Monte paletas harmônicas, avalie contraste acessível WCAG e converta formatos de cores."
+        },
+        "regex-tester": {
+          "name": "Testador Visual de Regex",
+          "desc": "Teste expressões regulares com análise visual passo a passo e extração de dados em lote."
+        },
+        "markdown-preview": {
+          "name": "Visualizador de Markdown ao Vivo",
+          "desc": "Escreva notas em markdown com pré-visualização instantânea e suporte a tabelas e fórmulas."
+        },
+        "text-diff": {
+          "name": "Comparador de Textos e Códigos",
+          "desc": "Encontre diferenças linha por linha entre dois textos com realce semântico de alterações."
+        },
+        "jwt-decoder": {
+          "name": "Decodificador de JWT",
+          "desc": "Inspecione tokens JWT instantaneamente para validar cabeçalhos, payloads e prazos de expiração."
+        },
+        "pii-anonymizer": {
+          "name": "Anonimizador de Dados PII",
+          "desc": "Localize e mascare e-mails, telefones e CPFs/cartões em logs com total privacidade."
+        },
+        "svg-animator": {
+          "name": "Estúdio de Animação SVG",
+          "desc": "Crie transições suaves e morphing entre caminhos vetoriais SVG diretamente no navegador."
+        },
+        "ip-subnet-calculator": {
+          "name": "Calculadora de Sub-redes IP e MAC",
+          "desc": "Calcule prefixos IPv4 CIDR, máscaras de sub-rede e consulte fabricantes OUI de placas de rede."
+        },
+        "pdf-security-suite": {
+          "name": "Segurança e Reparo de PDF",
+          "desc": "Remova senhas e restrições de PDFs protegidos ou aplique criptografia AES-256 localmente."
+        },
+        "pdf-searcher": {
+          "name": "Buscador Multi-PDF e OCR",
+          "desc": "Pesquise termos em vários arquivos PDF e execute OCR client-side em documentos escaneados sem servidor."
+        },
+        "datetime-suite": {
+          "name": "Suíte de Data e Hora",
+          "desc": "Converta timestamps Unix epoch em datas humanas, calcule intervalos de tempo e faça somas/subtrações dinâmicas."
+        },
+        "unit-converter": {
+          "name": "Conversor Universal de Unidades",
+          "desc": "Converta capacidades de armazenamento, distâncias, massas, temperaturas e medidas em tempo real."
+        },
+        "graphics-studio": {
+          "name": "Estúdio Gráfico e Capturas",
+          "desc": "Crie banners profissionais, sobreponha textos vetoriais, recorte telas e aplique filtros com privacidade total."
+        },
+        "calculator": {
+          "name": "Calculadora Científica",
+          "desc": "Execute cálculos avançados de trigonometria, logaritmos e fatoriais com histórico em tempo real e atalhos."
+        },
+        "seo-previewer": {
+          "name": "Pré-visualizador SEO e Meta Tags",
+          "desc": "Projete meta tags e gere cartões de pré-visualização para Google, Facebook, Twitter e Discord."
+        },
+        "image-converter": {
+          "name": "Otimizador e Conversor de Imagens",
+          "desc": "Comprima tamanho, redimensione e converta imagens entre PNG, JPG e WebP no navegador em segundos."
+        },
+        "url-parser": {
+          "name": "Analisador e Construtor de URLs",
+          "desc": "Inspecione parâmetros de consulta web em formato chave-valor, altere variáveis e crie links limpos."
+        },
+        "text-analyzer": {
+          "name": "Analisador de Textos e Legibilidade",
+          "desc": "Calcule facilidade de leitura Flesch, conte palavras, orações, tempo estimado e densidade léxica."
+        },
+        "mock-data-generator": {
+          "name": "Gerador de Dados Fictícios CSV/JSON",
+          "desc": "Crie schemas personalizados e gere até 50.000 linhas de dados fictícios com total privacidade."
+        },
+        "admin-settings": {
+          "name": "Painel de Parâmetros e Configuração",
+          "desc": "Gerencie blocos de anúncios locais, altere parâmetros do sistema e limpe caches offline."
+        },
+        "code-playground": {
+          "name": "Playground HTML/CSS/JS ao Vivo",
+          "desc": "Desenvolva código front-end em tempo real com pré-visualização em sandbox segura e console de logs."
+        },
+        "curl-converter": {
+          "name": "Conversor de cURL para Código",
+          "desc": "Transforme comandos cURL em código Fetch (async/await), Axios, Python Requests e Go HTTP."
+        },
+        "cron-builder": {
+          "name": "Construtor Visual de Expressões Cron",
+          "desc": "Monte cronogramas cron visualmente, traduza expressões para português e veja próximas execuções."
+        },
+        "json-to-types": {
+          "name": "Conversor de JSON para Interfaces",
+          "desc": "Converta estruturas JSON em tipagens para TypeScript, Pydantic, Go structs e Rust Serde."
+        },
+        "robots-generator": {
+          "name": "Criador Visual de Robots.txt",
+          "desc": "Defina regras de rastreamento, bloqueie robôs de IA (GPTBot), declare sitemaps e valide a sintaxe."
+        },
+        "lorem-generator": {
+          "name": "Gerador Inteligente de Lorem Ipsum",
+          "desc": "Crie textos de preenchimento em latim clássico, estilo corporativo ou cyberpunk em HTML, Markdown ou JSON."
+        },
+        "favicon-generator": {
+          "name": "Suíte de Favicon e Ícones de App",
+          "desc": "Produza pacotes completos de ícones (.ico multi-resolução, Apple Touch, Android) com prévia e ZIP."
+        },
+        "screenshot-capture": {
+          "name": "Captura de Tela e Janelas",
+          "desc": "Capture telas, janelas ou abas com molduras de navegadores, mascare senhas e adicione anotações."
+        },
+        "screen-recorder": {
+          "name": "Gravador de Tela e Abas",
+          "desc": "Grave sua tela ou janela do navegador com áudio do microfone e baixe vídeos WebM ou MP4."
+        },
+        "voice-recorder": {
+          "name": "Gravador de Voz e Ondas de Áudio",
+          "desc": "Grave áudios com espectrograma em tempo real, corte trechos, aplique equalização e exporte em WAV."
+        },
+        "video-speed": {
+          "name": "Controlador de Velocidade de Vídeo",
+          "desc": "Ajuste a velocidade de 0.1x a 4.0x preservando o tom da voz e crie loops contínuos de trechos A-B."
+        },
+        "video-to-gif": {
+          "name": "Conversor de Vídeo para GIF Animado",
+          "desc": "Transforme clipes de vídeo em GIFs animados no seu computador com controle de FPS e resolução."
+        },
+        "temp-mail": {
+          "name": "Cliente de E-mail Temporário e Descartável",
+          "desc": "Gere e-mails descartáveis instantâneos para validação sem spam com atualização automática."
+        },
+        "pdf-editor-suite": {
+          "name": "Editor, Assinatura e Marcação de PDF",
+          "desc": "Assine documentos digitalmente, preencha formulários AcroForms, adicione marcas d'água e oculte dados sensíveis."
+        },
+        "pdf-ai": {
+          "name": "Resumo e Tradução de PDF por IA",
+          "desc": "Crie resumos executivos, extraia tarefas, converse com documentos em modo Q&A e traduza PDFs."
+        },
+        "compare-pdf": {
+          "name": "Comparador de Documentos PDF",
+          "desc": "Compare duas versões de um PDF lado a lado com mapa térmico de diferenças e destaque de textos."
+        },
+        "qr-generator": {
+          "name": "Estúdio de Códigos QR e Barras",
+          "desc": "Gere códigos QR vetoriais com logotipo personalizado e cores, ou leia códigos diretamente pela câmera."
+        },
+        "json-formatter": {
+          "name": "Formatador e Validador JSON",
+          "desc": "Formate, valide, embeleze e comprima estruturas de dados JSON offline com visualização em árvore e texto."
+        },
+        "payment-guide": {
+          "name": "Guia de Pagamento e Assistente de Licença",
+          "desc": "Instruções passo a passo para UPI QR, cartões via Gumroad, transferência bancária e ativação instantânea com UTR."
+        },
+        "box-shadow": {
+          "name": "Gerador de Sombras CSS Box Shadow",
+          "desc": "Desenhe sombras CSS multicamadas ultra suaves com prévia em tempo real e exportação para Tailwind."
+        },
+        "glassmorphism-generator": {
+          "name": "Gerador de Glassmorphism CSS",
+          "desc": "Crie elegantes elementos translúcidos de vidro fosco com filtros de fundo e bordas iluminadas."
+        },
+        "gradient-generator": {
+          "name": "Gerador de Gradientes CSS",
+          "desc": "Crie gradientes CSS lineares, radiais e cônicos com múltiplas paradas de cor e predefinições."
+        }
+      }
     },
     "de": {
       "title": "OmniTool Hub | Die ultimative All-in-One Werkzeugsammlung",
       "desc": "Kostenlose, private Web-Tools für Entwickler und Alltag. Über 50 Werkzeuge direkt 100% im Browser.",
-      "heading": "All-in-One OmniTool Hub"
+      "heading": "Alles-in-Einem OmniTool Hub",
+      "headingHtml": "Alles-in-Einem <span>OmniTool Hub</span>",
+      "heroDesc": "Sofortige, lokale Web-Tools mit maximaler Privatsphäre direkt im Browser. <strong>Strg + K</strong> zum Suchen.",
+      "badgeText": "100% Client-seitige Sandbox • Keine Server-Uploads",
+      "offlineTools": "Offline-Werkzeuge",
+      "serverDelay": "Server-Verzögerung",
+      "clientPrivacy": "100% Privatsphäre",
+      "surpriseMe": "Überrasch mich",
+      "launchTool": "Tool öffnen",
+      "toolCards": {
+        "pdf-utilities": {
+          "name": "Offline-PDF-Werkzeuge",
+          "desc": "PDFs komprimieren, zusammenfügen, trennen und drehen – ganz ohne Server-Upload."
+        },
+        "pdf-converter-hub": {
+          "name": "Universeller PDF-Konverter",
+          "desc": "Word, Excel, PowerPoint, Bilder und Webseiten direkt im Browser in PDF und zurück konvertieren."
+        },
+        "qr-studio": {
+          "name": "QR-Code & Barcode Studio",
+          "desc": "Individuelle Vektor-QR-Codes mit Logo erstellen und Barcodes per Kamera scannen."
+        },
+        "formatter-suite": {
+          "name": "Daten-Formatierer & Konverter",
+          "desc": "JSON bereinigen, SQL-Abfragen formatieren und zwischen JSON, YAML und CSV konvertieren."
+        },
+        "pipeline-builder": {
+          "name": "Pipeline-Ketten-Editor",
+          "desc": "Verbinde mehrere Textoperationen in Serie für automatisierte, private Verarbeitung."
+        },
+        "security-suite": {
+          "name": "Sicherheits- & Schlüssel-Suite",
+          "desc": "Sichere Passwörter mit Entropieprüfung und konforme UUID-v4-Schlüssel generieren."
+        },
+        "crypto-suite": {
+          "name": "Kryptografie-Suite",
+          "desc": "SHA-256 Hashes berechnen, Daten mit AES-256 verschlüsseln und RSA-Schlüsselpaare erzeugen."
+        },
+        "text-encoder-suite": {
+          "name": "Text-Konverter & Codecs",
+          "desc": "Groß-/Kleinschreibung konvertieren sowie Base64- und URL-Codierung lokal durchführen."
+        },
+        "fancy-font-generator": {
+          "name": "Schriftarten- & Text-Generator",
+          "desc": "Standardtexte in über 60 Unicode-Schriften für Instagram, TikTok und Discord verwandeln."
+        },
+        "audio-suite": {
+          "name": "Audio-Studio im Browser",
+          "desc": "Audiodateien zwischen MP3, WAV transkodieren und Tonspuren aus MP4-Videos extrahieren."
+        },
+        "finance-calculator": {
+          "name": "Finanz- & Zinsrechner",
+          "desc": "Sparpläne, Zinseszins und Kreditraten mit detaillierten Tilgungsplänen berechnen."
+        },
+        "css-studio": {
+          "name": "CSS-Design-Studio",
+          "desc": "Mehrschichtige Schatten, Verläufe, Frosted-Glass-Effekte und Clip-Paths visuell erstellen."
+        },
+        "color-lab": {
+          "name": "Farblabor & Kontrast-Prüfer",
+          "desc": "Farbpaletten harmonisieren, WCAG-Kontraste prüfen und Farbwerte direkt konvertieren."
+        },
+        "regex-tester": {
+          "name": "Visueller Regex-Tester",
+          "desc": "Reguläre Ausdrücke interaktiv testen, visualisieren und Textmuster stapelweise extrahieren."
+        },
+        "markdown-preview": {
+          "name": "Live-Markdown-Vorschau",
+          "desc": "Markdown schreiben mit direkter HTML-Vorschau, mathematischen Formeln und Tabellen."
+        },
+        "text-diff": {
+          "name": "Text- & Code-Vergleich",
+          "desc": "Unterschiede zwischen zwei Texten oder Codezeilen mit semantischem Diff visualisieren."
+        },
+        "jwt-decoder": {
+          "name": "JWT-Dekodierer",
+          "desc": "JSON Web Tokens sofort entschlüsseln, Header, Gültigkeit und Claims analysieren."
+        },
+        "pii-anonymizer": {
+          "name": "Lokaler PII-Maskierer",
+          "desc": "Sensible Daten wie E-Mails, Telefonnummern und Kreditkarten in Texten lokal schwärzen."
+        },
+        "svg-animator": {
+          "name": "SVG-Animationsstudio",
+          "desc": "SVG-Pfade visuell animieren und Formen fließend morphen im Webbrowser."
+        },
+        "ip-subnet-calculator": {
+          "name": "IP-Subnetz- & MAC-Rechner",
+          "desc": "IPv4-CIDR-Netzwerkmasken berechnen und Hardware-Hersteller anhand von MAC-OUIs ermitteln."
+        },
+        "pdf-security-suite": {
+          "name": "PDF-Sicherheit & Reparatur",
+          "desc": "Passwörter aus geschützten PDFs entfernen und Dokumente mit AES-256 verschlüsseln."
+        },
+        "pdf-searcher": {
+          "name": "Multi-PDF-Suche & OCR",
+          "desc": "Durchsuche mehrere PDFs nach Begriffen und wende lokale Texterkennung (OCR) auf Scans ohne Server an."
+        },
+        "datetime-suite": {
+          "name": "Datums- & Uhrzeit-Suite",
+          "desc": "Unix-Timestamps in lesbare Daten umwandeln, Zeiträume berechnen und Zeitfelder dynamisch addieren."
+        },
+        "unit-converter": {
+          "name": "Universeller Einheiten-Rechner",
+          "desc": "Speichergrößen, Längen, Gewichte, Temperaturen und Datenmengen blitzschnell umrechnen."
+        },
+        "graphics-studio": {
+          "name": "Grafik-Studio & Bildschirm-Editor",
+          "desc": "Banner gestalten, Vektortext platzieren, Screenshots zuschneiden und Filter lokal anwenden."
+        },
+        "calculator": {
+          "name": "Wissenschaftlicher Rechner",
+          "desc": "Präzise Berechnungen mit Trigonometrie, Logarithmen und Fakultäten inklusive Verlaufsansicht und Tastaturkürzeln."
+        },
+        "seo-previewer": {
+          "name": "Meta-Tag- & SEO-Vorschau",
+          "desc": "Meta-Tags entwerfen und Live-Vorschaukarten für Google, Twitter, Facebook und Discord generieren."
+        },
+        "image-converter": {
+          "name": "Bild-Optimierer & Konverter",
+          "desc": "Dateigröße komprimieren, Auflösung anpassen und Formate (PNG, JPG, WebP) sekundenschnell im Browser konvertieren."
+        },
+        "url-parser": {
+          "name": "URL-Parser & Query-Builder",
+          "desc": "Web-Adressen analysieren, Query-Parameter in Schlüssel-Wert-Tabellen bearbeiten und saubere URLs erzeugen."
+        },
+        "text-analyzer": {
+          "name": "Text- & Lesbarkeits-Analyse",
+          "desc": "Flesch-Lesbarkeitsindex berechnen, Wort- und Satzanzahl ermitteln, Lesezeit schätzen und Keyword-Dichte prüfen."
+        },
+        "mock-data-generator": {
+          "name": "Lokaler CSV/JSON Testdaten-Generator",
+          "desc": "Eigene Daten-Schemas entwerfen und bis zu 50.000 Zeilen realistischer Testdaten privat im Browser generieren."
+        },
+        "admin-settings": {
+          "name": "Einstellungs- & Werbe-Systemsteuerung",
+          "desc": "Werbenetzwerk-Codes verwalten, lokale Cache-Speicher leeren und Entwicklungsparameter festlegen."
+        },
+        "code-playground": {
+          "name": "Live-HTML/CSS/JS Spielwiese",
+          "desc": "Frontend-Code interaktiv schreiben, Ergebnisse in sicherer Sandbox-Iframe sehen und Konsolenausgaben analysieren."
+        },
+        "curl-converter": {
+          "name": "cURL-zu-Code Konverter",
+          "desc": "cURL-Befehle direkt in modernen Fetch-Code (ES6 async/await), Axios, Python Requests und Go HTTP umwandeln."
+        },
+        "cron-builder": {
+          "name": "Visueller Cron-Schedule-Editor",
+          "desc": "Cron-Zeitpläne interaktiv erstellen, in verständliche Sätze übersetzen und anstehende Ausführungszeiten einsehen."
+        },
+        "json-to-types": {
+          "name": "JSON-zu-Typen Konverter",
+          "desc": "JSON-Objekte in typsichere Modelle für TypeScript, Python Pydantic, Go Structs und Rust Serde transformieren."
+        },
+        "robots-generator": {
+          "name": "Visueller Robots.txt Generator",
+          "desc": "Crawler-Direktiven definieren, KI-Scraper (GPTBot) sperren, Sitemaps angeben und Syntax überprüfen."
+        },
+        "lorem-generator": {
+          "name": "Intelligenter Blindtext-Generator",
+          "desc": "Passgenauen Blindtext in Latein, Cyberpunk- oder Business-Jargon für HTML, Markdown oder JSON erstellen."
+        },
+        "favicon-generator": {
+          "name": "Favicon- & App-Icon Studio",
+          "desc": "Komplette Icon-Pakete (.ico mit 16/32px, Apple Touch, Android) mit Form-Editor und ZIP-Download erzeugen."
+        },
+        "screenshot-capture": {
+          "name": "Screenshot-Studio für Browser & Tabs",
+          "desc": "Bildschirme oder App-Fenster aufnehmen, mit Betriebssystem-Rahmen versehen, Passwörter schwärzen und Anmerkungen machen."
+        },
+        "screen-recorder": {
+          "name": "Bildschirm- & Tab-Videorekorder",
+          "desc": "Vollbild oder Browser-Tabs mit Mikrofon-Kommentar aufzeichnen und direkt als WebM oder MP4 herunterladen."
+        },
+        "voice-recorder": {
+          "name": "Sprachrekorder & Audio-Wellenform Studio",
+          "desc": "Sprachnotizen aufnehmen, Wellenformen in Echtzeit analysieren, Passagen schneiden und verlustfrei als WAV exportieren."
+        },
+        "video-speed": {
+          "name": "Videogeschwindigkeits-Regler",
+          "desc": "Abspielgeschwindigkeit von 0.1x bis 4.0x stufenlos anpassen, Tonhöhe erhalten und A-B-Wiederholungsschleifen nutzen."
+        },
+        "video-to-gif": {
+          "name": "Video-in-GIF Konverter",
+          "desc": "Videoclips lokal im Browser mit individueller Framerate und Auflösung in animierte GIFs umwandeln."
+        },
+        "temp-mail": {
+          "name": "Temporäre Wegwerf-E-Mail",
+          "desc": "Sofortige Wegwerf-Postfächer zur spamfreien Registrierung mit automatischer Aktualisierung und Textanzeige."
+        },
+        "pdf-editor-suite": {
+          "name": "PDF-Editor, Signatur & Anmerkungen",
+          "desc": "Dokumente handschriftlich signieren, Formulare ausfüllen, Wasserzeichen stempeln und sensible Daten schwärzen."
+        },
+        "pdf-ai": {
+          "name": "KI-PDF Zusammenfassung & Übersetzung",
+          "desc": "Prägnante Zusammenfassungen erstellen, To-Do-Listen extrahieren, interaktiv mit Dokumenten chatten und PDFs übersetzen."
+        },
+        "compare-pdf": {
+          "name": "PDF-Dokumentenvergleich",
+          "desc": "Zwei Versionen einer PDF-Datei visuell nebeneinander vergleichen, Unterschiede hervorheben und Textänderungen prüfen."
+        },
+        "qr-generator": {
+          "name": "QR-Code & Barcode Studio",
+          "desc": "Erstellen Sie Vektor-QR-Codes mit benutzerdefiniertem Logo und Farben, oder scannen Sie Codes direkt über die Kamera."
+        },
+        "json-formatter": {
+          "name": "JSON-Formatierer & Validierer",
+          "desc": "Formatieren, validieren, verschönern und komprimieren Sie JSON-Datenstrukturen offline mit Baum- und Rohtextansicht."
+        },
+        "payment-guide": {
+          "name": "Zahlungsanleitung & Lizenz-Assistent",
+          "desc": "Schritt-für-Schritt-Anleitung für UPI QR, Kreditkarten via Gumroad, Banküberweisung und sofortige Freischaltung per UTR."
+        },
+        "box-shadow": {
+          "name": "CSS Box-Shadow Generator",
+          "desc": "Erstellen Sie weiche mehrschichtige CSS-Schatten mit Echtzeit-Vorschau und Tailwind-Export."
+        },
+        "glassmorphism-generator": {
+          "name": "CSS Glassmorphism Generator",
+          "desc": "Erstellen Sie elegante Milchglas-Elemente mit Hintergrundfiltern und anpassbaren Glanzkanten."
+        },
+        "gradient-generator": {
+          "name": "CSS Farbverlauf-Generator",
+          "desc": "Erstellen Sie lineare, radiale und konische CSS-Verläufe mit Farbstopps und Presets."
+        }
+      }
     },
     "fr": {
       "title": "OmniTool Hub | La Suite Ultime d'Utilitaires Tout-en-Un",
       "desc": "Outils web gratuits et privés pour développeurs et quotidien. Plus de 50 utilitaires 100% dans votre navigateur.",
-      "heading": "Centre Tout-en-Un OmniTool"
+      "heading": "Centre Tout-en-Un OmniTool",
+      "headingHtml": "Centre Tout-en-Un <span>OmniTool</span>",
+      "heroDesc": "Outils web instantanés et privés exécutés à 100% dans votre navigateur. <strong>Ctrl + K</strong> pour rechercher.",
+      "badgeText": "Bac à sable 100% navigateur • Zéro transmission serveur",
+      "offlineTools": "Outils Hors-ligne",
+      "serverDelay": "Délai Serveur",
+      "clientPrivacy": "100% Confidentialité",
+      "surpriseMe": "Surprenez-moi",
+      "launchTool": "Ouvrir l'outil",
+      "toolCards": {
+        "pdf-utilities": {
+          "name": "Utilitaires PDF Hors-ligne",
+          "desc": "Compressez, fusionnez, divisez et faites pivoter vos PDF sans aucun envoi vers un serveur."
+        },
+        "pdf-converter-hub": {
+          "name": "Centre Universel de Conversion PDF",
+          "desc": "Convertissez Word, Excel, PowerPoint, images et pages web en PDF et inversement directement dans le navigateur."
+        },
+        "qr-studio": {
+          "name": "Studio de Codes QR & Barres",
+          "desc": "Générez des QR codes vectoriels avec logo et scannez des codes directement via votre caméra."
+        },
+        "formatter-suite": {
+          "name": "Suite de Formatage & Conversion",
+          "desc": "Embellissez le JSON, formatez les requêtes SQL et convertissez entre JSON, YAML et CSV."
+        },
+        "pipeline-builder": {
+          "name": "Générateur de Pipelines",
+          "desc": "Enchaînez plusieurs traitements textuels en séquence avec une confidentialité absolue."
+        },
+        "security-suite": {
+          "name": "Sécurité & Générateur de Clés",
+          "desc": "Créez des mots de passe ultra-sécurisés et générez des identifiants UUID v4 instantanément."
+        },
+        "crypto-suite": {
+          "name": "Suite de Cryptographie",
+          "desc": "Calculez des empreintes SHA-256, chiffrez en AES-256 et produisez des paires de clés RSA."
+        },
+        "text-encoder-suite": {
+          "name": "Casse de Texte & Encodeurs",
+          "desc": "Convertissez la casse (majuscule, camelCase) et réalisez des encodages Base64 et URL."
+        },
+        "fancy-font-generator": {
+          "name": "Générateur de Polices Stylisées",
+          "desc": "Transformez vos textes en plus de 60 styles Unicode pour Instagram, Discord et TikTok."
+        },
+        "audio-suite": {
+          "name": "Studio Audio dans le Navigateur",
+          "desc": "Convertissez des formats audio MP3/WAV et extrayez le son de vidéos MP4 en local."
+        },
+        "finance-calculator": {
+          "name": "Calculateur Financier & Prêts",
+          "desc": "Calculez vos rendements d'épargne, intérêts composés et mensualités de crédit avec tableaux d'amortissement."
+        },
+        "css-studio": {
+          "name": "Studio Visuel CSS",
+          "desc": "Créez des ombres portées, dégradés linéaires, effets de verre dépoli et clip-paths en direct."
+        },
+        "color-lab": {
+          "name": "Laboratoire de Couleur & Contraste",
+          "desc": "Harmonisez vos palettes, validez les contrastes WCAG et convertissez vos codes couleurs."
+        },
+        "regex-tester": {
+          "name": "Testeur Visuel d'Expressions Regex",
+          "desc": "Validez vos expressions régulières avec explications visuelles et extraction par lots."
+        },
+        "markdown-preview": {
+          "name": "Aperçu Markdown en Direct",
+          "desc": "Rédigez en syntaxe Markdown avec rendu HTML immédiat, formules et tableaux."
+        },
+        "text-diff": {
+          "name": "Comparateur de Texte & Code",
+          "desc": "Visualisez les différences ligne par ligne entre deux versions de code avec coloration syntaxique."
+        },
+        "jwt-decoder": {
+          "name": "Décodeur de Tokens JWT",
+          "desc": "Analysez vos tokens JWT pour inspecter les paramètres d'en-tête, les données et l'expiration."
+        },
+        "pii-anonymizer": {
+          "name": "Anonymiseur Local de Données PII",
+          "desc": "Détectez et masquez les adresses e-mail, téléphones et cartes bancaires en toute confidentialité."
+        },
+        "svg-animator": {
+          "name": "Studio d'Animation SVG",
+          "desc": "Animez et déformez visuellement des chemins SVG avec interpolation vectorielle."
+        },
+        "ip-subnet-calculator": {
+          "name": "Calculateur de Sous-réseau IP & MAC",
+          "desc": "Calculez les masques de réseau IPv4 CIDR et identifiez les constructeurs réseau par OUI."
+        },
+        "pdf-security-suite": {
+          "name": "Sécurité & Réparation PDF",
+          "desc": "Déverrouillez les documents PDF protégés ou chiffrez vos fichiers avec AES-256."
+        },
+        "pdf-searcher": {
+          "name": "Recherche Multi-PDF & OCR",
+          "desc": "Recherchez des termes dans plusieurs PDF et lancez une reconnaissance optique (OCR) sur pages numérisées sans serveur."
+        },
+        "datetime-suite": {
+          "name": "Suite Date & Heure",
+          "desc": "Convertissez les timestamps Unix epoch en dates lisibles, calculez des durées et ajoutez/soustrayez des périodes."
+        },
+        "unit-converter": {
+          "name": "Convertisseur Universel d'Unités",
+          "desc": "Convertissez instantanément unités de stockage, longueurs, masses, températures et volumes en temps réel."
+        },
+        "graphics-studio": {
+          "name": "Studio Graphique & Captures",
+          "desc": "Concevez des bannières, ajoutez des textes vectoriels, recadrez vos captures et appliquez des filtres sans serveur."
+        },
+        "calculator": {
+          "name": "Calculatrice Scientifique",
+          "desc": "Calculs avancés de trigonométrie, logarithmes et factorielles avec historique en direct et raccourcis clavier."
+        },
+        "seo-previewer": {
+          "name": "Prévisualiseur SEO & Balises Meta",
+          "desc": "Concevez vos balises meta et simulez le rendu de partage sur Google, Twitter, Facebook et Discord."
+        },
+        "image-converter": {
+          "name": "Optimiseur & Convertisseur d'Images",
+          "desc": "Compressez le poids, modifiez la résolution et convertissez entre PNG, JPG et WebP directement dans le navigateur."
+        },
+        "url-parser": {
+          "name": "Analyseur & Constructeur d'URL",
+          "desc": "Décomposez les paramètres d'URL en tableau clé-valeur, modifiez les requêtes et assemblez des adresses propres."
+        },
+        "text-analyzer": {
+          "name": "Analyseur de Texte & Lisibilité",
+          "desc": "Calculez le score Flesch, comptez les mots et phrases, estimez le temps de lecture et vérifiez la densité lexicale."
+        },
+        "mock-data-generator": {
+          "name": "Générateur de Données Fictives CSV/JSON",
+          "desc": "Concevez des structures personnalisées et générez jusqu'à 50 000 lignes de données de test en toute confidentialité."
+        },
+        "admin-settings": {
+          "name": "Panneau d'Administration & Réglages",
+          "desc": "Gérez les emplacements d'annonces locales, configurez les paramètres généraux et videz le cache hors-ligne."
+        },
+        "code-playground": {
+          "name": "Playground HTML/CSS/JS en Direct",
+          "desc": "Écrivez du code front-end en temps réel avec aperçu immédiat dans un bac à sable sécurisé et console de logs."
+        },
+        "curl-converter": {
+          "name": "Convertisseur de cURL en Code",
+          "desc": "Traduisez vos requêtes cURL en code Fetch moderne (ES6 async/await), Axios, Python Requests et Go HTTP."
+        },
+        "cron-builder": {
+          "name": "Générateur Visuel d'Expressions Cron",
+          "desc": "Configurez des planifications cron visuellement, traduisez-les en phrases claires et visualisez les prochaines exécutions."
+        },
+        "json-to-types": {
+          "name": "Convertisseur de JSON en Interfaces",
+          "desc": "Générez des modèles fortement typés pour TypeScript, Python Pydantic, Go structs et Rust Serde à partir de JSON."
+        },
+        "robots-generator": {
+          "name": "Générateur Visuel de Robots.txt",
+          "desc": "Définissez les règles de crawl, bloquez les robots d'IA (GPTBot), déclarez vos sitemaps et validez la syntaxe."
+        },
+        "lorem-generator": {
+          "name": "Générateur Intelligent de Faux Texte",
+          "desc": "Créez du faux-texte sur mesure en latin, jargon d'entreprise ou cyberpunk au format HTML, Markdown ou JSON."
+        },
+        "favicon-generator": {
+          "name": "Studio de Favicons & Icônes d'Apps",
+          "desc": "Générez des packs complets d'icônes (.ico multi-tailles, Apple Touch, Android) avec personnalisation et archive ZIP."
+        },
+        "screenshot-capture": {
+          "name": "Studio de Capture d'Écran & Fenêtres",
+          "desc": "Capturez fenêtres ou onglets avec habillages systèmes, masquez vos mots de passe et ajoutez des annotations."
+        },
+        "screen-recorder": {
+          "name": "Enregistreur d'Écran & d'Onglets",
+          "desc": "Enregistrez votre écran ou un onglet avec le son du micro et téléchargez la vidéo au format WebM ou MP4."
+        },
+        "voice-recorder": {
+          "name": "Enregistreur Vocal & Studio Audio",
+          "desc": "Enregistrez des mémos vocaux avec visualiseur de spectre, coupez des sections, égalisez et exportez en WAV sans perte."
+        },
+        "video-speed": {
+          "name": "Contrôleur de Vitesse de Lecture Vidéo",
+          "desc": "Ajustez la cadence de 0.1x à 4.0x en conservant la tonalité audio et activez des boucles de répétition A-B."
+        },
+        "video-to-gif": {
+          "name": "Convertisseur de Vidéo en GIF Animé",
+          "desc": "Transformez vos séquences vidéo en GIF animés optimisés en local avec réglage du débit d'images et de la taille."
+        },
+        "temp-mail": {
+          "name": "Client d'E-mail Temporaire Jetable",
+          "desc": "Obtenez des adresses jetables instantanées pour vos inscriptions sans spam avec rafraîchissement automatique."
+        },
+        "pdf-editor-suite": {
+          "name": "Éditeur, Signature & Annotation PDF",
+          "desc": "Signez vos documents, complétez des formulaires AcroForms, ajoutez des filigranes et caviardez des données sensibles."
+        },
+        "pdf-ai": {
+          "name": "Synthèse & Traduction de PDF par IA",
+          "desc": "Rédigez des synthèses exécutives, extrayez des plans d'action, dialoguez avec vos documents et traduisez vos PDF."
+        },
+        "compare-pdf": {
+          "name": "Comparateur de Fichiers PDF",
+          "desc": "Comparez deux versions d'un PDF côte à côte avec superposition thermique des écarts et détection des clauses modifiées."
+        },
+        "qr-generator": {
+          "name": "Studio de Codes QR & Codes-barres",
+          "desc": "Générez des codes QR vectoriels avec logo personnalisé et couleurs, ou scannez des codes directement depuis la caméra."
+        },
+        "json-formatter": {
+          "name": "Formateur et Validateur JSON",
+          "desc": "Formatez, validez, embellissez et compressez des structures de données JSON hors-ligne avec vue arborescente et brute."
+        },
+        "payment-guide": {
+          "name": "Guide de Paiement & Assistant de Licence",
+          "desc": "Instructions étape par étape pour QR UPI, cartes via Gumroad, virement bancaire et activation instantanée via UTR."
+        },
+        "box-shadow": {
+          "name": "Générateur d'Ombre Portée CSS Box Shadow",
+          "desc": "Créez des ombres portées CSS multicouches ultra fluides avec aperçu en temps réel et export Tailwind."
+        },
+        "glassmorphism-generator": {
+          "name": "Générateur de Glassmorphisme CSS",
+          "desc": "Créez des éléments d'interface modernes en verre dépoli avec filtres d'arrière-plan et bordures lumineuses."
+        },
+        "gradient-generator": {
+          "name": "Générateur de Dégradés CSS",
+          "desc": "Créez des dégradés linéaires, radiaux et coniques avec plusieurs étapes de couleur et préréglages."
+        }
+      }
+    }
+  },
+  "guideDetailsByPath": {
+    "/guides/aes-crypto": {
+      "summary": "Sending confidential passwords, private keys, or sensitive financial data across unencrypted messaging channels exposes you to surveillance. OmniTool Hub enables zero-knowledge, in-browser AES-256-GCM authenticated encryption that generates an uncrackable ciphertext bundle containing an Initialization Vector (IV), PBKDF2 salt, and authentication tag.",
+      "features": [
+        {
+          "title": "Direct Input & Parsing Mode",
+          "desc": "Process raw strings, streams, or files directly in local memory. Real-time validation syntax highlighting prevents execution mistakes before processing."
+        },
+        {
+          "title": "Format Standardization & Export",
+          "desc": "Export processed results to formatted text, binary blobs, downloadable files, or clean one-click clipboard copies with zero metadata leaks."
+        },
+        {
+          "title": "Automated Batch & Air-Gapped Sandbox",
+          "desc": "Execute bulk conversions with hardware acceleration. All operations remain strictly inside browser memory with zero network dependencies."
+        }
+      ],
+      "steps": [
+        "Open the live tool viewport above or launch fullscreen in the main workspace.",
+        "Paste your input data or drag and drop your source file into the active workspace.",
+        "Adjust execution settings, formatting parameters, or encoding options to your specifications.",
+        "Copy the generated output to your clipboard or click download to save the result locally."
+      ],
+      "faqs": [
+        {
+          "q": "Why is AES-GCM superior to older AES-CBC mode?",
+          "a": "AES-GCM is an Authenticated Encryption cipher that prevents bit-flipping and padding oracle attacks. If an attacker modifies even 1 bit of the ciphertext, decryption aborts with an authentication failure."
+        },
+        {
+          "q": "Can anyone intercept or decrypt my data on the internet?",
+          "a": "No. The encryption executes entirely on your device before transmission. Without your secret master passphrase, AES-256 is computationally impossible to break."
+        }
+      ]
+    },
+    "/guides/aspect-ratio-calculator": {
+      "summary": "Whether you are exporting responsive web hero banners, preparing 4K YouTube thumbnails, or sizing Reels and Stories for Instagram and TikTok, maintaining exact image proportions prevents awkward cropping and layout shift. The Aspect Ratio & Social Media Studio computes simplified ratios using the Greatest Common Divisor (GCD), solves missing pixel dimensions",
+      "features": [
+        {
+          "title": "Bidirectional Dimension Solver",
+          "desc": "Enter any reference resolution such as 1920 × 1080 or 4096 × 2160 . As you update a target width ( W2 ), the calculator instantaneously resolves the exact proportional height ( H2 ) rounded cleanly to integers while pres"
+        },
+        {
+          "title": "Social Media Resolution Presets",
+          "desc": "Eliminate guesswork across modern publishing channels with verified pixel presets:"
+        },
+        {
+          "title": "Responsive CSS & Core Web Vitals Exporter",
+          "desc": "Generate modern aspect-ratio CSS rules with object-fit: cover defaults so responsive media containers reserve exact vertical space before images load, improving Cumulative Layout Shift (CLS) scores in Google Search Conso"
+        }
+      ],
+      "steps": [
+        "Enter your original width and height in pixels in the interactive calculator above, or pick a social preset.",
+        "Type a target width or target height to solve the missing dimension automatically.",
+        "Inspect the live visual bounding stage to compare landscape, square, or vertical framing.",
+        "Copy the generated CSS aspect-ratio rule with one click and paste it into your project."
+      ],
+      "faqs": [
+        {
+          "q": "How is an aspect ratio calculated mathematically?",
+          "a": "Divide both pixel dimensions by their Greatest Common Divisor (GCD). For 1920×1080, the GCD is 120, yielding 16:9."
+        },
+        {
+          "q": "What is the best aspect ratio for Instagram and TikTok?",
+          "a": "Use 4:5 (1080×1350 px) for Instagram feed photos and 9:16 (1080×1920 px) for Reels, Stories, and TikTok."
+        }
+      ]
+    },
+    "/guides/audio-converter": {
+      "summary": "Converting voice memos for podcast edits, downsampling WAV samples for web sound effects, or switching formats for hardware compatibility is effortless with OmniTool Hub. Utilizing the Web Audio API and WebAssembly codecs, files convert at blazing speeds directly on your CPU.",
+      "features": [
+        {
+          "title": "Direct Input & Parsing Mode",
+          "desc": "Process raw strings, streams, or files directly in local memory. Real-time validation syntax highlighting prevents execution mistakes before processing."
+        },
+        {
+          "title": "Format Standardization & Export",
+          "desc": "Export processed results to formatted text, binary blobs, downloadable files, or clean one-click clipboard copies with zero metadata leaks."
+        },
+        {
+          "title": "Automated Batch & Air-Gapped Sandbox",
+          "desc": "Execute bulk conversions with hardware acceleration. All operations remain strictly inside browser memory with zero network dependencies."
+        }
+      ],
+      "steps": [
+        "Open the live tool viewport above or launch fullscreen in the main workspace.",
+        "Paste your input data or drag and drop your source file into the active workspace.",
+        "Adjust execution settings, formatting parameters, or encoding options to your specifications.",
+        "Copy the generated output to your clipboard or click download to save the result locally."
+      ],
+      "faqs": [
+        {
+          "q": "Are large audio files uploaded to a remote server?",
+          "a": "No. All decoding and re-encoding occurs inside your browser using WebAssembly. Your confidential recordings never leave your machine."
+        },
+        {
+          "q": "Can I adjust the output audio bitrate?",
+          "a": "Yes. You can customize bitrates from 64 kbps (compact voice notes) up to 320 kbps (studio-grade MP3)."
+        }
+      ]
+    },
+    "/guides/audio-suite": {
+      "summary": "OmniTool Hub's Audio Studio is a comprehensive sound workstation for converting codecs, trimming audio clips, and extracting soundtracks from video files. Operating entirely in browser memory via Web Audio decoders and WebAssembly codecs, it handles high-bitrate music tracks and lengthy podcasts without sending audio bytes over the internet.",
+      "features": [
+        {
+          "title": "Universal Audio Transcoder",
+          "desc": "Convert audio files between MP3 (128k - 320k CBR), lossless WAV, and OGG Vorbis with custom sample rate resampling (44.1kHz vs 48kHz)."
+        },
+        {
+          "title": "Interactive Waveform Trimmer",
+          "desc": "Visualize complete track envelopes with draggable A-B cue markers, millisecond accuracy, and optional fade-in/fade-out volume ramps."
+        },
+        {
+          "title": "Video Soundtrack Demuxer",
+          "desc": "Extract pristine audio soundtracks from MP4, WebM, and MOV video recordings without quality loss or re-encoding artifacts."
+        },
+        {
+          "title": "Audio Channel Downmixer",
+          "desc": "Merge wide stereo channels into focused mono tracks for podcast distribution, or duplicate single-mic voice to dual-channel stereo."
+        }
+      ],
+      "steps": [
+        "Select your desired mode: Audio Transcoder , Waveform Trimmer , or Video Audio Extractor .",
+        "Upload your audio or video file into the workstation canvas.",
+        "Choose output parameters: target codec (MP3, WAV, OGG), bitrate (320 kbps), and sample rate.",
+        "If trimming, drag start and end time markers and apply fade effects.",
+        "Click Process & Convert to compile and download your processed audio file."
+      ],
+      "faqs": [
+        {
+          "q": "Is Audio Studio & Transcoding Suite completely private and free to use without uploading files?",
+          "a": "Yes. Audio Studio & Transcoding Suite executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in Audio Studio & Transcoding Suite?",
+          "a": "The suite consolidates Transcoder, Waveform Slicer, Video to Audio, Channels: Convert audio files between MP3 (128k - 320k CBR), lossless WAV, and OGG Vorbis with custom sample rate resampling (44.1kHz vs 48kHz)."
+        }
+      ]
+    },
+    "/guides/base64": {
+      "summary": "Transmitting binary assets through JSON payloads, embedding small icons into inline CSS, or inspecting authorization headers requires robust Base64 encoding. OmniTool Hub handles full UTF-8 Unicode strings (including emojis and international accents) as well as drag-and-drop file uploads for instant Data URI generation.",
+      "features": [
+        {
+          "title": "Direct Input & Parsing Mode",
+          "desc": "Process raw strings, streams, or files directly in local memory. Real-time validation syntax highlighting prevents execution mistakes before processing."
+        },
+        {
+          "title": "Format Standardization & Export",
+          "desc": "Export processed results to formatted text, binary blobs, downloadable files, or clean one-click clipboard copies with zero metadata leaks."
+        },
+        {
+          "title": "Automated Batch & Air-Gapped Sandbox",
+          "desc": "Execute bulk conversions with hardware acceleration. All operations remain strictly inside browser memory with zero network dependencies."
+        }
+      ],
+      "steps": [
+        "Open the live tool viewport above or launch fullscreen in the main workspace.",
+        "Paste your input data or drag and drop your source file into the active workspace.",
+        "Adjust execution settings, formatting parameters, or encoding options to your specifications.",
+        "Copy the generated output to your clipboard or click download to save the result locally."
+      ],
+      "faqs": [
+        {
+          "q": "Why do other Base64 decoders fail on emojis and foreign languages?",
+          "a": "Standard legacy `btoa()` in JavaScript only supports Latin1 (ASCII 0-255). OmniTool Hub uses a full UTF-8 byte stream encoder to safely handle all Unicode characters without `DOMException` errors."
+        },
+        {
+          "q": "What is a Data URI and how do I use it in CSS?",
+          "a": "A Data URI embeds an image directly into code using the syntax `background-image: url(\"data:image/png;base64,iVBOR...\");`, eliminating extra HTTP server requests."
+        }
+      ]
+    },
+    "/guides/box-shadow": {
+      "summary": "Crafting natural, tactile shadows is fundamental to modern UI design. Instead of harsh single-layer drop shadows, professional design systems (such as Apple macOS, Stripe, and Linear) layer multiple subtle shadows with varied blur radii and opacities to simulate ambient bounce light and directional light sources simultaneously.",
+      "features": [
+        {
+          "title": "Direct Input & Parsing Mode",
+          "desc": "Process raw strings, streams, or files directly in local memory. Real-time validation syntax highlighting prevents execution mistakes before processing."
+        },
+        {
+          "title": "Format Standardization & Export",
+          "desc": "Export processed results to formatted text, binary blobs, downloadable files, or clean one-click clipboard copies with zero metadata leaks."
+        },
+        {
+          "title": "Automated Batch & Air-Gapped Sandbox",
+          "desc": "Execute bulk conversions with hardware acceleration. All operations remain strictly inside browser memory with zero network dependencies."
+        }
+      ],
+      "steps": [
+        "Open the live tool viewport above or launch fullscreen in the main workspace.",
+        "Paste your input data or drag and drop your source file into the active workspace.",
+        "Adjust execution settings, formatting parameters, or encoding options to your specifications.",
+        "Copy the generated output to your clipboard or click download to save the result locally."
+      ],
+      "faqs": [
+        {
+          "q": "How does blur radius differ from spread radius in CSS box-shadow?",
+          "a": "Spread radius physically expands or shrinks the shadow bounding box before any blurring occurs. Blur radius determines the gaussian diffusion feathering applied to that edge. Combining a positive Y offset with a negative spread radius produces a soft, elevated"
+        },
+        {
+          "q": "How do I create multi-layer realistic shadows in CSS?",
+          "a": "Separate individual shadow definitions with commas in the box-shadow property. Layer 1 should be a close, crisp contact shadow with small blur (e.g., 0 1px 2px rgba(0,0,0,0.06)), while Layer 2 should be a broad, diffuse ambient shadow with large blur and verti"
+        }
+      ]
+    },
+    "/guides/calculator": {
+      "summary": "Perform math calculations without loading heavy spreadsheets. OmniTool Hub's Scientific Calculator provides an arithmetic console with trigonometric functions, logarithmic operations, and calculation history log support.",
+      "features": [
+        {
+          "title": "Scientific Console",
+          "desc": "Solve arithmetic, exponents, roots, factorials, sine, cosine, tangent, and logarithmic calculations with keyboard shortcut support."
+        },
+        {
+          "title": "Calculation History Log",
+          "desc": "View, reuse, or clear calculations from your active session history, making it easy to track complex multi-step problems."
+        }
+      ],
+      "steps": [
+        "Enter your math expression using the visual keys or your physical keyboard.",
+        "Utilize scientific modifiers (like `sin`, `cos`, or `log`) for advanced calculations.",
+        "Press Enter or click `=` to compile the result.",
+        "Inspect or copy previous results from the History Log ."
+      ],
+      "faqs": [
+        {
+          "q": "Is Scientific Calculator completely private and free to use without uploading files?",
+          "a": "Yes. Scientific Calculator executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in Scientific Calculator?",
+          "a": "The suite consolidates Console, History: Solve arithmetic, exponents, roots, factorials, sine, cosine, tangent, and logarithmic calculations with keyboard shortcut support."
+        }
+      ]
+    },
+    "/guides/chmod-calculator": {
+      "summary": "Setting correct UNIX file permissions is essential for securing SSH keys, web servers, deployment scripts, and shared Linux workspaces. The Linux Chmod Permissions Calculator translates between a visual 3×3 permission matrix, numeric octal codes (such as 0755 , 0644 , and 0600 ), symbolic notation ( -rwxr-xr-x ), special POSIX bits, and copy-ready bash comma",
+      "features": [
+        {
+          "title": "Special Bits: SUID (4), SGID (2) & Sticky Bit (1)",
+          "desc": "When configuring 4-digit octal modes (such as 1777 for /tmp or 2775 for shared team folders), the leading digit controls SetUID (4) , SetGID (2) , and the Sticky Bit (1) so files inherit group ownership or cannot be dele"
+        }
+      ],
+      "steps": [
+        "Check or uncheck Read, Write, and Execute permissions for Owner, Group, and Public above.",
+        "Or enter an octal value like 0755 or 0644 directly to synchronize checkboxes instantly.",
+        "Specify your filename or directory path and toggle -R (recursive) or sudo options as needed.",
+        "Copy the generated terminal command with one click and paste it into your SSH session."
+      ],
+      "faqs": [
+        {
+          "q": "What does chmod 755 mean?",
+          "a": "The owner gets read, write, and execute (7 = 4+2+1), while group and public get read and execute (5 = 4+1). It is standard for folders and executable scripts."
+        },
+        {
+          "q": "Why is chmod 777 dangerous in production?",
+          "a": "It grants every user and process write and execute permissions, allowing unauthorized modifications or remote script injection."
+        }
+      ]
+    },
+    "/guides/clip-path-generator": {
+      "summary": "Crafting non-rectangular web layouts, hero section diagonal dividers, and geometric image masks is modern web design best practice. OmniTool Hub’s interactive CSS Clip-Path editor lets you drag anchor handles across a live canvas, select popular polygon presets, and export clean cross-browser CSS code.",
+      "features": [
+        {
+          "title": "Direct Input & Parsing Mode",
+          "desc": "Process raw strings, streams, or files directly in local memory. Real-time validation syntax highlighting prevents execution mistakes before processing."
+        },
+        {
+          "title": "Format Standardization & Export",
+          "desc": "Export processed results to formatted text, binary blobs, downloadable files, or clean one-click clipboard copies with zero metadata leaks."
+        },
+        {
+          "title": "Automated Batch & Air-Gapped Sandbox",
+          "desc": "Execute bulk conversions with hardware acceleration. All operations remain strictly inside browser memory with zero network dependencies."
+        }
+      ],
+      "steps": [
+        "Open the live tool viewport above or launch fullscreen in the main workspace.",
+        "Paste your input data or drag and drop your source file into the active workspace.",
+        "Adjust execution settings, formatting parameters, or encoding options to your specifications.",
+        "Copy the generated output to your clipboard or click download to save the result locally."
+      ],
+      "faqs": [
+        {
+          "q": "What is the advantage of clip-path over standard CSS border-radius?",
+          "a": "While border-radius only rounds corners, clip-path allows arbitrary polygonal shapes, angled dividers, speech bubbles, chevron arrows, and complex geometric silhouettes without extra DOM elements."
+        },
+        {
+          "q": "Is clip-path supported by all modern browsers?",
+          "a": "Yes. Modern Chrome, Firefox, Safari, and Edge have full hardware-accelerated support for `clip-path: polygon(...)`."
+        }
+      ]
+    },
+    "/guides/code-playground": {
+      "summary": "Developing front-end UI sketches or testing interactive widgets usually requires creating local project files, setting up servers, or dealing with heavy web tools. OmniTool Hub's HTML/CSS/JS Live Playground provides a lightweight, instant developer environment running entirely in your browser sandbox, complete with responsive testing, CDN integrations, and a",
+      "features": [
+        {
+          "title": "Code Editor Panels",
+          "desc": "Construct HTML markup structure, CSS styles, and JavaScript interactive scripts side-by-side. Supports convenient Tab indentation overrides and Ctrl + Enter hotkey compiling."
+        },
+        {
+          "title": "Live Visual Sandbox & Resizing",
+          "desc": "See your changes render instantly. Toggle between Desktop, Tablet (768px), and Mobile (375px) widths to test responsive layout behavior in real-time."
+        },
+        {
+          "title": "CDN Resources Selector",
+          "desc": "Inject popular CSS and JS frameworks (such as Tailwind CSS, Font Awesome, Bootstrap, jQuery, Lodash, or Chart.js) directly into the compiled iframe header by selecting them from presets or entering custom URLs."
+        },
+        {
+          "title": "Debug Console & Standalone Export",
+          "desc": "Inspect standard outputs, variable dumps, warnings, and errors in the simulated console logs, with filters for easy diagnostic parsing. Export your complete project as a single self-contained HTML file in a single click."
+        }
+      ],
+      "steps": [
+        "Compose your structure in the HTML , layout design in CSS , and functions in the JavaScript editors.",
+        "Check the Auto Run box to enable debounced real-time compilations, or click Run to manually update the frame.",
+        "Optionally expand the External Libraries drawer to choose presets like Tailwind CSS or Font Awesome.",
+        "Filter simulated console outputs by level (Logs, Warns, Errs) to catch variables or syntax warnings.",
+        "Click Download to save your compiled work as a single, portable HTML file."
+      ],
+      "faqs": [
+        {
+          "q": "Is HTML/CSS/JS Live Playground completely private and free to use without uploading files?",
+          "a": "Yes. HTML/CSS/JS Live Playground executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in HTML/CSS/JS Live Playground?",
+          "a": "The suite consolidates Editors, Live View, Libraries, Console & Export: Construct HTML markup structure, CSS styles, and JavaScript interactive scripts side-by-side. Supports convenient Tab indentation overrides and Ctrl + Enter hotkey compiling."
+        }
+      ]
+    },
+    "/guides/color-extractor": {
+      "summary": "Matching UI components to photographic artwork or extracting brand colors from a client’s logo is fast and accurate with OmniTool Hub. Drag and drop any image to run an in-browser k-means quantization algorithm that isolates the dominant 6-to-10 color swatches alongside a pixel-exact eyedropper.",
+      "features": [
+        {
+          "title": "Direct Input & Parsing Mode",
+          "desc": "Process raw strings, streams, or files directly in local memory. Real-time validation syntax highlighting prevents execution mistakes before processing."
+        },
+        {
+          "title": "Format Standardization & Export",
+          "desc": "Export processed results to formatted text, binary blobs, downloadable files, or clean one-click clipboard copies with zero metadata leaks."
+        },
+        {
+          "title": "Automated Batch & Air-Gapped Sandbox",
+          "desc": "Execute bulk conversions with hardware acceleration. All operations remain strictly inside browser memory with zero network dependencies."
+        }
+      ],
+      "steps": [
+        "Open the live tool viewport above or launch fullscreen in the main workspace.",
+        "Paste your input data or drag and drop your source file into the active workspace.",
+        "Adjust execution settings, formatting parameters, or encoding options to your specifications.",
+        "Copy the generated output to your clipboard or click download to save the result locally."
+      ],
+      "faqs": [
+        {
+          "q": "Are my images uploaded to an external server?",
+          "a": "No. The image is drawn directly onto a local HTML5 canvas element inside your browser; zero pixels are ever sent over the internet."
+        },
+        {
+          "q": "Can I pick a specific pixel color with an eyedropper?",
+          "a": "Yes. Hover and click anywhere over the uploaded image preview to inspect the exact HEX and RGB coordinates of any single pixel."
+        }
+      ]
+    },
+    "/guides/color-lab": {
+      "summary": "Designing accessible digital interfaces requires careful selection of colors. OmniTool Hub's Color Lab & Contrast Suite helps you build WCAG-compliant color palettes, check contrast accessibility ratios, and generate tints and shades client-side.",
+      "features": [
+        {
+          "title": "Color Palette Generator",
+          "desc": "Input color codes to generate complementary, triadic, tetradic, and analogous color ranges. Copy palettes in HEX, RGB, or HSL formats."
+        },
+        {
+          "title": "WCAG Contrast Checker",
+          "desc": "Evaluate text and background contrast ratios. Highlights AA and AAA readability scores for small and large text sizes."
+        },
+        {
+          "title": "Shades & Tints Generator",
+          "desc": "Generate granular increments of any color, from dark shades to light tints. Perfect for design system color scales."
+        }
+      ],
+      "steps": [
+        "Enter a base color in HEX, RGB, or HSL format.",
+        "Use Palette Builder to generate color schemes, or Contrast Checker to test text readability.",
+        "Review WCAG compliance indicators.",
+        "Copy color codes or export your complete palette schema."
+      ],
+      "faqs": [
+        {
+          "q": "Is Color Lab & Contrast Suite completely private and free to use without uploading files?",
+          "a": "Yes. Color Lab & Contrast Suite executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in Color Lab & Contrast Suite?",
+          "a": "The suite consolidates Palettes, Contrast, Tints/Shades: Input color codes to generate complementary, triadic, tetradic, and analogous color ranges. Copy palettes in HEX, RGB, or HSL formats."
+        }
+      ]
+    },
+    "/guides/color-palette": {
+      "summary": "Choosing cohesive brand colors and accessible UI theme tokens is fundamental to great digital design. OmniTool Hub generates mathematically balanced color palettes based on classic optical harmony formulas, while calculating real-time WCAG AA and AAA contrast compliance scores for accessible readability.",
+      "features": [
+        {
+          "title": "Direct Input & Parsing Mode",
+          "desc": "Process raw strings, streams, or files directly in local memory. Real-time validation syntax highlighting prevents execution mistakes before processing."
+        },
+        {
+          "title": "Format Standardization & Export",
+          "desc": "Export processed results to formatted text, binary blobs, downloadable files, or clean one-click clipboard copies with zero metadata leaks."
+        },
+        {
+          "title": "Automated Batch & Air-Gapped Sandbox",
+          "desc": "Execute bulk conversions with hardware acceleration. All operations remain strictly inside browser memory with zero network dependencies."
+        }
+      ],
+      "steps": [
+        "Open the live tool viewport above or launch fullscreen in the main workspace.",
+        "Paste your input data or drag and drop your source file into the active workspace.",
+        "Adjust execution settings, formatting parameters, or encoding options to your specifications.",
+        "Copy the generated output to your clipboard or click download to save the result locally."
+      ],
+      "faqs": [
+        {
+          "q": "What is a WCAG AA compliant contrast ratio?",
+          "a": "WCAG 2.1 Level AA requires a contrast ratio of at least 4.5:1 for regular text and at least 3:1 for large text (18pt+ or 14pt bold)."
+        },
+        {
+          "q": "Can I lock individual colors while randomizing others?",
+          "a": "Yes. Click the padlock icon on any color swatch to freeze it while generating complementary matching shades."
+        }
+      ]
+    },
+    "/guides/color-shades": {
+      "summary": "Building a consistent design system requires a comprehensive range of tints (lightened with white) and shades (darkened with black). OmniTool Hub takes any primary brand color and calculates an exact 10-step scale matching the industry-standard Tailwind CSS 50 to 950 numerical hierarchy.",
+      "features": [
+        {
+          "title": "Direct Input & Parsing Mode",
+          "desc": "Process raw strings, streams, or files directly in local memory. Real-time validation syntax highlighting prevents execution mistakes before processing."
+        },
+        {
+          "title": "Format Standardization & Export",
+          "desc": "Export processed results to formatted text, binary blobs, downloadable files, or clean one-click clipboard copies with zero metadata leaks."
+        },
+        {
+          "title": "Automated Batch & Air-Gapped Sandbox",
+          "desc": "Execute bulk conversions with hardware acceleration. All operations remain strictly inside browser memory with zero network dependencies."
+        }
+      ],
+      "steps": [
+        "Open the live tool viewport above or launch fullscreen in the main workspace.",
+        "Paste your input data or drag and drop your source file into the active workspace.",
+        "Adjust execution settings, formatting parameters, or encoding options to your specifications.",
+        "Copy the generated output to your clipboard or click download to save the result locally."
+      ],
+      "faqs": [
+        {
+          "q": "What is the difference between a tint and a shade?",
+          "a": "A tint is created by adding pure white to increase lightness, while a shade is created by adding pure black to deepen darkness."
+        },
+        {
+          "q": "Can I export the generated scale directly into Tailwind CSS?",
+          "a": "Yes. One click exports a ready-to-paste `tailwind.config.js` color object containing all keys from 50 to 950."
+        }
+      ]
+    },
+    "/guides/compare-pdf": {
+      "summary": "When revising contracts, engineering schematics, or legal filings, catching subtle edits across document revisions is critical. OmniTool Hub's PDF Document Compare tool combines side-by-side synchronized canvas scrolling, sub-pixel graphic diff heatmaps, and Myers text stream comparison to ensure no unauthorized clause, altered dimension, or deleted paragrap",
+      "features": [
+        {
+          "title": "Synchronized Side-by-Side",
+          "desc": "Scrolls and zooms both document versions simultaneously. Page pairing controls allow matching offset chapters or inserted pages."
+        },
+        {
+          "title": "Pixel Diff Heatmap",
+          "desc": "Runs pixel-by-pixel RGB comparison across canvas renders. Deleted elements glow red, added elements glow green, and unchanged regions remain muted."
+        },
+        {
+          "title": "Interactive Swipe-Wipe Slider",
+          "desc": "Overlays both documents and provides an interactive divider handle to wipe back and forth, spotting minor layout shifts instantly."
+        },
+        {
+          "title": "Textual Myers Diff",
+          "desc": "Extracts underlying text streams and runs word-by-word diffing, displaying clean green insertions and red strikethrough deletions."
+        }
+      ],
+      "steps": [
+        "Upload Document A (Original / Baseline) and Document B (Modified / Revision).",
+        "Navigate to the page you wish to inspect using the page selector.",
+        "Switch between Side-by-Side , Heatmap Diff , Swipe Slider , and Text Diff views.",
+        "Adjust diff sensitivity threshold to filter out minor printer anti-aliasing artifacts.",
+        "Export a comprehensive visual audit report summarizing all detected discrepancies."
+      ],
+      "faqs": [
+        {
+          "q": "Is PDF Document Comparison & Diff completely private and free to use without uploading files?",
+          "a": "Yes. PDF Document Comparison & Diff executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in PDF Document Comparison & Diff?",
+          "a": "The suite consolidates Dual View, Visual Diff, Overlay Slider, Text Diff: Scrolls and zooms both document versions simultaneously. Page pairing controls allow matching offset chapters or inserted pages."
+        }
+      ]
+    },
+    "/guides/compress-pdf": {
+      "summary": "Government portals, email clients, and job boards often enforce strict 2MB or 5MB file size limits on PDF submissions. OmniTool Hub optimizes PDFs by re-encoding embedded raster images at custom DPI targets, deflating font tables, and pruning redundant structural metadata.",
+      "features": [
+        {
+          "title": "Direct Input & Parsing Mode",
+          "desc": "Process raw strings, streams, or files directly in local memory. Real-time validation syntax highlighting prevents execution mistakes before processing."
+        },
+        {
+          "title": "Format Standardization & Export",
+          "desc": "Export processed results to formatted text, binary blobs, downloadable files, or clean one-click clipboard copies with zero metadata leaks."
+        },
+        {
+          "title": "Automated Batch & Air-Gapped Sandbox",
+          "desc": "Execute bulk conversions with hardware acceleration. All operations remain strictly inside browser memory with zero network dependencies."
+        }
+      ],
+      "steps": [
+        "Open the live tool viewport above or launch fullscreen in the main workspace.",
+        "Paste your input data or drag and drop your source file into the active workspace.",
+        "Adjust execution settings, formatting parameters, or encoding options to your specifications.",
+        "Copy the generated output to your clipboard or click download to save the result locally."
+      ],
+      "faqs": [
+        {
+          "q": "Will compressing a PDF make the text blurry?",
+          "a": "No. Vector fonts and digital text remain razor sharp at any zoom level because they are mathematical vector paths. Only embedded raster images are optimized."
+        },
+        {
+          "q": "How does OmniTool Hub compress PDFs without uploading them?",
+          "a": "The engine uses HTML5 Canvas and WebAssembly to downsample and re-compress embedded raster streams directly inside your browser’s memory."
+        }
+      ]
+    },
+    "/guides/cron-builder": {
+      "summary": "Cron expressions are the standard syntax for scheduling automated cron jobs, server backups, and batch pipelines across Linux, AWS CloudWatch, and Kubernetes. OmniTool Hub's Visual Cron Expression Builder eliminates cron syntax guesswork with an interactive 5-field designer, natural language translations, and deterministic upcoming execution timestamps.",
+      "features": [
+        {
+          "title": "Interactive 5-Field Builder",
+          "desc": "Easily configure Minutes (0-59), Hours (0-23), Day of Month (1-31), Month (1-12), and Day of Week (0-6) with interactive sliders and checkmarks."
+        },
+        {
+          "title": "Plain English Translation",
+          "desc": "Translates cryptic strings like `*/15 9-17 * * 1-5` into human-readable English: 'Every 15 minutes, between 09:00 AM and 05:59 PM, Monday through Friday'."
+        },
+        {
+          "title": "Upcoming Run Time Calculator",
+          "desc": "Calculates the exact calendar dates and wall-clock times for the next 5 upcoming executions in your local time zone."
+        },
+        {
+          "title": "Standard Scheduling Presets",
+          "desc": "1-click shortcuts for common schedules: every hour, daily midnight backup, weekly audit, end of month, or business days only."
+        }
+      ],
+      "steps": [
+        "Select interval parameters using the visual tabs (Minutes, Hours, Days, Months).",
+        "Watch the cron string update dynamically in the primary formula bar.",
+        "Verify the plain-English explanation below the expression.",
+        "Check the Upcoming Runs list to confirm the schedule triggers at intended dates and times.",
+        "Copy the validated cron string or crontab command line directly to your clipboard."
+      ],
+      "faqs": [
+        {
+          "q": "Is Visual Cron Expression Builder completely private and free to use without uploading files?",
+          "a": "Yes. Visual Cron Expression Builder executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in Visual Cron Expression Builder?",
+          "a": "The suite consolidates Visual Builder, Explainer, Next Runs, Presets: Easily configure Minutes (0-59), Hours (0-23), Day of Month (1-31), Month (1-12), and Day of Week (0-6) with interactive sliders and checkmarks."
+        }
+      ]
+    },
+    "/guides/crop-pdf": {
+      "summary": "Academic papers, scanned manuscripts, and wide-margin PDFs often waste valuable reading space on mobile tablets or e-readers. OmniTool Hub lets you adjust exact Top, Bottom, Left, and Right page boundaries visually in millimeters (`mm`) or PDF points (`pt`)—updating the internal PDF `CropBox` and `MediaBox` metadata directly inside your browser.",
+      "features": [],
+      "steps": [
+        "Upload or drag-and-drop your PDF document into the live workbench above.",
+        "Select millimeters (`mm`) or typographic points (`pt`), then enter Top, Bottom, Left, and Right trim values.",
+        "Inspect the red shaded region over the live page preview canvas to confirm no text or figures are clipped.",
+        "Pick your target scope (All, Even, or Odd pages) and click Crop & Download PDF ."
+      ],
+      "faqs": [
+        {
+          "q": "Does cropping PDF margins degrade text quality?",
+          "a": "No. Vector glyphs and embedded images keep their original resolution because only the visible PDF bounding box is adjusted."
+        },
+        {
+          "q": "Can I remove headers or footers across an entire book?",
+          "a": "Yes. Increase the Top or Bottom offset (or use the Cut Header preset) to trim running page headers cleanly."
+        }
+      ]
+    },
+    "/guides/crypto-suite": {
+      "summary": "Cryptographic operations are fundamental to securing digital information. OmniTool Hub's Cryptography Suite exposes high-security standards (hashing, symmetric ciphers, asymmetric key generation) inside a client-side environment powered by the browser's native Web Crypto API.",
+      "features": [
+        {
+          "title": "Hash Generator",
+          "desc": "Compute cryptographic checksums using MD5, SHA-1, SHA-256, or SHA-512 algorithms. Perfect for file verification and data integrity checks."
+        },
+        {
+          "title": "AES Symmetric Encryption",
+          "desc": "Encrypt or decrypt text fields using the industry-standard AES-256 GCM algorithm. Secure your content with custom secret passphrases."
+        },
+        {
+          "title": "RSA Keypair Generator",
+          "desc": "Generate public and private RSA key pairs with custom sizes (1024, 2048, or 4096-bit). Export keys in standard PEM format."
+        }
+      ],
+      "steps": [
+        "Paste your data or file content into the input pane.",
+        "Select your operation tab ( Hashing , AES Encryption , or RSA Key Gen ).",
+        "Configure keys, passphrases, or bit-strengths.",
+        "Click the action button and copy your generated hashes, ciphertext, or PEM keypairs."
+      ],
+      "faqs": [
+        {
+          "q": "Is Cryptography & Key Generator Suite completely private and free to use without uploading files?",
+          "a": "Yes. Cryptography & Key Generator Suite executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in Cryptography & Key Generator Suite?",
+          "a": "The suite consolidates Hashing, AES-256, RSA: Compute cryptographic checksums using MD5, SHA-1, SHA-256, or SHA-512 algorithms. Perfect for file verification and data integrity checks."
+        }
+      ]
+    },
+    "/guides/css-studio": {
+      "summary": "Writing modern CSS layouts visually saves design time. OmniTool Hub's CSS Studio Suite provides an interactive design workspace to build linear & radial gradients, stack complex shadow layers, and create glassmorphism cards with copy-ready code output.",
+      "features": [
+        {
+          "title": "Gradient Builder",
+          "desc": "Build linear and radial gradients with infinite stop points, transparency configurations, and angle adjustments. Preview designs instantly on custom shapes."
+        },
+        {
+          "title": "Box Shadow Layering",
+          "desc": "Stack multiple shadow layers with blur, spread, offset, and color properties to design realistic depth and styling."
+        },
+        {
+          "title": "Glassmorphism Card Designer",
+          "desc": "Adjust background blur intensity, border widths, opacity, and base colors to build frosted glass card layouts."
+        }
+      ],
+      "steps": [
+        "Navigate to your target design tab ( Gradients , Box Shadows , or Glassmorphism ).",
+        "Adjust design properties using sliders, color pickers, and layer controls.",
+        "Review the live output rendered on preview components.",
+        "Click Copy CSS Code to copy the generated styles to your clipboard."
+      ],
+      "faqs": [
+        {
+          "q": "Is CSS Studio Suite completely private and free to use without uploading files?",
+          "a": "Yes. CSS Studio Suite executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in CSS Studio Suite?",
+          "a": "The suite consolidates Gradients, Box Shadows, Glassmorphism: Build linear and radial gradients with infinite stop points, transparency configurations, and angle adjustments. Preview designs instantly on custom shapes."
+        }
+      ]
+    },
+    "/guides/curl-converter": {
+      "summary": "Debugging API integrations often starts by copying a cURL command from Postman, Swagger, or Chrome DevTools. OmniTool Hub's cURL to Code Converter instantly translates messy shell cURL commands into clean, idiomatic code for modern programming languages without making network calls or exposing sensitive Authorization Bearer tokens to third parties.",
+      "features": [
+        {
+          "title": "JavaScript & Browser Fetch",
+          "desc": "Modern ES6+ async/await fetch request syntax with proper headers, body serialization, and error handling."
+        },
+        {
+          "title": "Python (Requests & httpx)",
+          "desc": "Clean Python code using the popular `requests` library with dictionaries for headers, query params, and JSON payloads."
+        },
+        {
+          "title": "Node.js (Axios)",
+          "desc": "Configured Axios request options object with proper timeout configurations and response interceptor patterns."
+        },
+        {
+          "title": "Go (net/http)",
+          "desc": "Idiomatic Go client setup with `http.NewRequestWithContext`, buffer body streams, and defer `resp.Body.Close()`."
+        }
+      ],
+      "steps": [
+        "Paste your cURL command into the input code editor.",
+        "Select your target programming language (JavaScript, Python, Go, Rust, or Node.js).",
+        "Toggle code formatting options (async/await wrappers, environment variable placeholders).",
+        "Inspect the generated snippet in the output code view.",
+        "Click Copy Code to paste directly into your IDE."
+      ],
+      "faqs": [
+        {
+          "q": "Is cURL to Multi-Language Code Converter completely private and free to use without uploading files?",
+          "a": "Yes. cURL to Multi-Language Code Converter executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in cURL to Multi-Language Code Converter?",
+          "a": "The suite consolidates JavaScript, Python, Node.js, Golang, Rust: Modern ES6+ async/await fetch request syntax with proper headers, body serialization, and error handling."
+        }
+      ]
+    },
+    "/guides/date-calculator": {
+      "summary": "Planning project sprint deadlines, estimating statutory notice periods, or calculating legal contract durations requires accurate calendar arithmetic. OmniTool Hub computes the precise interval between any two dates, with custom toggles to exclude weekends and regional public holidays.",
+      "features": [
+        {
+          "title": "Direct Input & Parsing Mode",
+          "desc": "Process raw strings, streams, or files directly in local memory. Real-time validation syntax highlighting prevents execution mistakes before processing."
+        },
+        {
+          "title": "Format Standardization & Export",
+          "desc": "Export processed results to formatted text, binary blobs, downloadable files, or clean one-click clipboard copies with zero metadata leaks."
+        },
+        {
+          "title": "Automated Batch & Air-Gapped Sandbox",
+          "desc": "Execute bulk conversions with hardware acceleration. All operations remain strictly inside browser memory with zero network dependencies."
+        }
+      ],
+      "steps": [
+        "Open the live tool viewport above or launch fullscreen in the main workspace.",
+        "Paste your input data or drag and drop your source file into the active workspace.",
+        "Adjust execution settings, formatting parameters, or encoding options to your specifications.",
+        "Copy the generated output to your clipboard or click download to save the result locally."
+      ],
+      "faqs": [
+        {
+          "q": "How does it count business days?",
+          "a": "It counts Mondays through Fridays inclusive, omitting Saturdays and Sundays. You can also toggle whether to include the start date in the count."
+        },
+        {
+          "q": "Can I add business days to a date (e.g. \"10 business days from today\")?",
+          "a": "Yes. Select \"Add Time\", enter 10 days, and enable the \"Working Days Only\" toggle to skip weekend days."
+        }
+      ]
+    },
+    "/guides/datetime-suite": {
+      "summary": "Parsing epochs and calculating date durations can be tricky. OmniTool Hub's Date & Time Suite helps you convert Unix timestamps to human dates, calculate durations between times, and add/subtract time fields dynamically.",
+      "features": [
+        {
+          "title": "Unix Epoch Converter",
+          "desc": "Convert raw Unix timestamp integers (seconds or milliseconds) into local and GMT/UTC date strings, or translate date strings back to epoch values."
+        },
+        {
+          "title": "Date Calculator",
+          "desc": "Add or subtract days, months, and years from any calendar date, or calculate the exact duration between two dates."
+        }
+      ],
+      "steps": [
+        "Paste your timestamp or select calendar dates.",
+        "Select your utility tab ( Epoch Converter or Date Calculator ).",
+        "Configure parameters (seconds/milliseconds or date offsets).",
+        "Review formatted date outputs or duration summaries."
+      ],
+      "faqs": [
+        {
+          "q": "Is Date & Time Suite completely private and free to use without uploading files?",
+          "a": "Yes. Date & Time Suite executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in Date & Time Suite?",
+          "a": "The suite consolidates Epoch, Calculator: Convert raw Unix timestamp integers (seconds or milliseconds) into local and GMT/UTC date strings, or translate date strings back to epoch values."
+        }
+      ]
+    },
+    "/guides/epoch-converter": {
+      "summary": "Debugging backend API payloads, database created_at columns, and JWT token expirations requires rapid timestamp translation. OmniTool Hub converts Unix seconds and milliseconds into ISO 8601, RFC 2822, and human-readable dates across all international timezones with a live real-time clock.",
+      "features": [
+        {
+          "title": "Direct Input & Parsing Mode",
+          "desc": "Process raw strings, streams, or files directly in local memory. Real-time validation syntax highlighting prevents execution mistakes before processing."
+        },
+        {
+          "title": "Format Standardization & Export",
+          "desc": "Export processed results to formatted text, binary blobs, downloadable files, or clean one-click clipboard copies with zero metadata leaks."
+        },
+        {
+          "title": "Automated Batch & Air-Gapped Sandbox",
+          "desc": "Execute bulk conversions with hardware acceleration. All operations remain strictly inside browser memory with zero network dependencies."
+        }
+      ],
+      "steps": [
+        "Open the live tool viewport above or launch fullscreen in the main workspace.",
+        "Paste your input data or drag and drop your source file into the active workspace.",
+        "Adjust execution settings, formatting parameters, or encoding options to your specifications.",
+        "Copy the generated output to your clipboard or click download to save the result locally."
+      ],
+      "faqs": [
+        {
+          "q": "What is the difference between seconds and milliseconds in Unix timestamps?",
+          "a": "Standard Unix timestamps in Python, C, and PHP use 10-digit seconds (e.g. `1700000000`). JavaScript and Java use 13-digit milliseconds (e.g. `1700000000000`). OmniTool Hub automatically detects which format you provided."
+        },
+        {
+          "q": "What is the Year 2038 Problem (Y2K38)?",
+          "a": "On January 19, 2038, 32-bit signed integers wrap around to negative numbers (`-2147483648`). Modern 64-bit timestamps will not overflow for another 292 billion years."
+        }
+      ]
+    },
+    "/guides/excel-pdf": {
+      "summary": "Financial spreadsheets and analytics tables contain highly sensitive business metrics. OmniTool Hub converts multi-sheet Excel files (.xlsx, .xls) and CSV datasets into landscape or portrait PDF documents with auto-fitted column widths, cell borders, and calculated formula values.",
+      "features": [
+        {
+          "title": "Direct Input & Parsing Mode",
+          "desc": "Process raw strings, streams, or files directly in local memory. Real-time validation syntax highlighting prevents execution mistakes before processing."
+        },
+        {
+          "title": "Format Standardization & Export",
+          "desc": "Export processed results to formatted text, binary blobs, downloadable files, or clean one-click clipboard copies with zero metadata leaks."
+        },
+        {
+          "title": "Automated Batch & Air-Gapped Sandbox",
+          "desc": "Execute bulk conversions with hardware acceleration. All operations remain strictly inside browser memory with zero network dependencies."
+        }
+      ],
+      "steps": [
+        "Open the live tool viewport above or launch fullscreen in the main workspace.",
+        "Paste your input data or drag and drop your source file into the active workspace.",
+        "Adjust execution settings, formatting parameters, or encoding options to your specifications.",
+        "Copy the generated output to your clipboard or click download to save the result locally."
+      ],
+      "faqs": [
+        {
+          "q": "Will wide spreadsheets fit on a standard A4 page?",
+          "a": "Yes. The converter provides automatic column scaling and Landscape mode to ensure all table columns remain clearly readable without clipping."
+        },
+        {
+          "q": "Can formulas like SUM and VLOOKUP be converted?",
+          "a": "The engine evaluates the pre-computed cell values stored in the OpenXML workbook, accurately rendering the final numerical output in your PDF."
+        }
+      ]
+    },
+    "/guides/fancy-font-generator": {
+      "summary": "The Fancy Font & Bio Text Generator transforms ordinary text into eye-catching Unicode typography, cursive calligraphy, Victorian Fraktur, aesthetic symbols, and formatted social media bios. Because all transformations happen client-side using universal Unicode character points, your generated text can be copied with one click and pasted anywhere on the web ",
+      "features": [
+        {
+          "title": "Gothic & Medieval Fraktur",
+          "desc": "Originating from 12th-century European manuscripts, Gothic and Fraktur fonts are famous for dramatic blackletter strokes. Perfect for gaming clan tags, Discord server channels, and edgy aesthetic profiles."
+        },
+        {
+          "title": "Cursive & Elegant Calligraphy",
+          "desc": "Flowing handwritten cursive characters that give Instagram bios, love letters, and inspirational quotes an elegant, luxurious touch that stands out from default platform fonts."
+        },
+        {
+          "title": "Small Capital Letters (Small Caps)",
+          "desc": "Small caps reduce the height of uppercase characters while maintaining uniform readability. A favorite for modern aesthetic accounts, Twitter/X handles, and clean minimal captions."
+        },
+        {
+          "title": "Circled Bubbles & Square Badges",
+          "desc": "Encloses each letter inside a rounded circle or square badge. Ideal for numbered lists, step-by-step instructions, and prominent comment replies that grab attention."
+        }
+      ],
+      "steps": [
+        "Type or paste your text into the Input Text area on the left panel.",
+        "Filter styles by category (All, Popular, Cursive, Gothic, Symbols) or search for a specific look.",
+        "Click any font card to instantly copy the transformed text to your clipboard.",
+        "Click the Star icon on any card to pin your favorite styles to the top for quick access.",
+        "Switch to the Bio Studio tab to insert aesthetic dividers, sparkles, and curated bio templates."
+      ],
+      "faqs": [
+        {
+          "q": "Is Fancy Font & Bio Text Generator completely private and free to use without uploading files?",
+          "a": "Yes. Fancy Font & Bio Text Generator executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in Fancy Font & Bio Text Generator?",
+          "a": "The suite consolidates 𝕲𝖔𝖙𝖍𝖎𝖈, 𝓒𝓾𝓻𝓼𝓲𝓿𝓮, ꜱᴍᴀʟʟ ᴄᴀᴘꜱ, Ⓑⓤⓑⓑⓛⓔ, ᵗⁱⁿʸ ˢᶜʳⁱᵖᵗ, Symbols: Originating from 12th-century European manuscripts, Gothic and Fraktur fonts are famous for dramatic blackletter strokes. Perfect for gaming clan tags, Discord serve"
+        }
+      ]
+    },
+    "/guides/favicon-generator": {
+      "summary": "Modern web applications require favicons across a dozen different screen sizes, operating systems, and bookmark managers. OmniTool Hub's Favicon & App Icon Suite converts any logo image or SVG into an authentic multi-directory `.ico` binary, Apple Touch 180x180 icons, Android PWA manifest assets, and complete ` ` HTML code in one click.",
+      "features": [
+        {
+          "title": "Canonical Multi-Size .ICO Bundle",
+          "desc": "Packages 16x16, 32x32, and 48x48 pixel bitmaps into a single binary `.ico` file recognized by all desktop web browsers."
+        },
+        {
+          "title": "Apple Touch Icon (180x180 px)",
+          "desc": "High-resolution square PNG formatted specifically for iOS Home Screen bookmarking without gloss effects."
+        },
+        {
+          "title": "Android Chrome PWA Manifest Icons",
+          "desc": "Generates 192x192 px and 512x512 px PNG icons with safe zone margins suitable for maskable Android app icons."
+        },
+        {
+          "title": "HTML Code & manifest.json Generator",
+          "desc": "Auto-generates ready-to-paste ` ` tags and a complete `manifest.json` file ready for your web root."
+        }
+      ],
+      "steps": [
+        "Upload your brand logo (PNG, JPG, SVG, or WebP).",
+        "Adjust optional background padding, corner rounding, or transparent canvas fill.",
+        "Preview how the icon renders in simulated browser tabs and mobile home screens.",
+        "Click Download Complete Favicon ZIP Package to get all icon sizes and `favicon.ico`.",
+        "Copy the generated HTML ` ` code block into your website's ` ` section."
+      ],
+      "faqs": [
+        {
+          "q": "Is Favicon & PWA App Icon Suite completely private and free to use without uploading files?",
+          "a": "Yes. Favicon & PWA App Icon Suite executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in Favicon & PWA App Icon Suite?",
+          "a": "The suite consolidates Standard .ICO, Apple iOS, Android PWA, HTML & JSON: Packages 16x16, 32x32, and 48x48 pixel bitmaps into a single binary `.ico` file recognized by all desktop web browsers."
+        }
+      ]
+    },
+    "/guides/finance-calculator": {
+      "summary": "The Financial Growth & Loan Calculator Suite brings institutional-grade wealth planning and loan amortization modeling directly into your browser. Unlike traditional financial websites that harvest your salary, loan amounts, and personal portfolio data on remote databases, every single formula, amortization table, and SVG growth curve executes 100% locally o",
+      "features": [
+        {
+          "title": "Systematic Investment Plan (SIP)",
+          "desc": "Calculates future wealth accumulation from recurring monthly investments into mutual funds or index funds, utilizing rupee/dollar-cost averaging to eliminate emotional market timing."
+        },
+        {
+          "title": "Compound Interest & APY Engine",
+          "desc": "Computes compound growth on lump-sum deposits with optional regular additions. Supports Daily, Monthly, Quarterly, and Annual compounding frequencies to evaluate true APY."
+        },
+        {
+          "title": "Loan EMI & Mortgage Amortization",
+          "desc": "Calculates exact monthly installments under reducing balance loan models. Features prepayment accelerators and generates complete year-by-year and month-by-month repayment schedules."
+        },
+        {
+          "title": "Step-Up Accelerator & Inflation Checker",
+          "desc": "Model annual investment increases (e.g. 10% annual salary raises) and calculate the real inflation-adjusted purchasing power of your final retirement corpus."
+        }
+      ],
+      "steps": [
+        "Select your calculation engine: SIP Planner , Compound Interest , or Loan EMI .",
+        "Enter your financial inputs (principal or monthly deposit, expected annual return rate, and tenure).",
+        "Toggle optional accelerators like Step-Up % or Prepayment amounts to see immediate savings.",
+        "Inspect the live interactive Donut Chart and Growth Curve stage to visualize principal vs return.",
+        "Review the detailed amortization schedule and click Copy Summary or Export to CSV ."
+      ],
+      "faqs": [
+        {
+          "q": "Is Financial Growth & Loan Calculator Suite completely private and free to use without uploading files?",
+          "a": "Yes. Financial Growth & Loan Calculator Suite executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in Financial Growth & Loan Calculator Suite?",
+          "a": "The suite consolidates Wealth Builder, Compound Growth, Debt Elimination, Real Returns: Calculates future wealth accumulation from recurring monthly investments into mutual funds or index funds, utilizing rupee/dollar-cost averaging to eliminate emotional mark"
+        }
+      ]
+    },
+    "/guides/formatter-suite": {
+      "summary": "OmniTool Hub's Data Formatter & Converter Suite combines multi-language code beautification, syntax validation, and bidirectional data serialization into a single responsive workstation. Supporting formatted JSON, multi-dialect SQL queries, YAML specifications, and CSV tables, it helps developers inspect API payloads and clean messy database queries in secon",
+      "features": [
+        {
+          "title": "JSON Beautifier & Minifier",
+          "desc": "RFC 8259 compliant parsing with configurable 2-space, 4-space, or tab indentation, key sorting, and 1-click whitespace minification."
+        },
+        {
+          "title": "SQL Dialect Beautifier",
+          "desc": "Formats complex SQL queries across PostgreSQL, MySQL, and SQLite. Capitalizes keywords, indents JOINs, and aligns subqueries."
+        },
+        {
+          "title": "CSV to JSON & YAML Converter",
+          "desc": "Bidirectional transformer: convert spreadsheet CSV rows into structured JSON objects or human-friendly YAML configuration files."
+        },
+        {
+          "title": "AST Syntax Tree Inspector",
+          "desc": "Interactive tree explorer lets you expand and collapse nested object hierarchies, inspect array lengths, and copy specific key paths."
+        }
+      ],
+      "steps": [
+        "Choose the target sub-tool tab: JSON Formatter , SQL Beautifier , or CSV/YAML Converter .",
+        "Paste your raw data string or upload a source file.",
+        "Select formatting rules (indentation spacing, uppercase SQL keywords, or delimiter type).",
+        "Click Format / Beautify to execute syntax parsing in real time.",
+        "Review formatted code in the syntax-highlighted editor and copy or download the file."
+      ],
+      "faqs": [
+        {
+          "q": "Is Data Formatter & Converter Suite completely private and free to use without uploading files?",
+          "a": "Yes. Data Formatter & Converter Suite executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in Data Formatter & Converter Suite?",
+          "a": "The suite consolidates JSON, SQL, CSV / YAML, Tree View: RFC 8259 compliant parsing with configurable 2-space, 4-space, or tab indentation, key sorting, and 1-click whitespace minification."
+        }
+      ]
+    },
+    "/guides/glassmorphism-generator": {
+      "summary": "Glassmorphism brings the optical realism of physical frosted glass into digital interfaces. Championed in modern design standards like Apple visionOS, Windows Fluent Acrylic, and high-end Web3 dashboards, glassmorphism relies on four key CSS pillars: backdrop blur, semi-transparent background fill, delicate translucent hairline borders, and layered depth.",
+      "features": [
+        {
+          "title": "Direct Input & Parsing Mode",
+          "desc": "Process raw strings, streams, or files directly in local memory. Real-time validation syntax highlighting prevents execution mistakes before processing."
+        },
+        {
+          "title": "Format Standardization & Export",
+          "desc": "Export processed results to formatted text, binary blobs, downloadable files, or clean one-click clipboard copies with zero metadata leaks."
+        },
+        {
+          "title": "Automated Batch & Air-Gapped Sandbox",
+          "desc": "Execute bulk conversions with hardware acceleration. All operations remain strictly inside browser memory with zero network dependencies."
+        }
+      ],
+      "steps": [
+        "Open the live tool viewport above or launch fullscreen in the main workspace.",
+        "Paste your input data or drag and drop your source file into the active workspace.",
+        "Adjust execution settings, formatting parameters, or encoding options to your specifications.",
+        "Copy the generated output to your clipboard or click download to save the result locally."
+      ],
+      "faqs": [
+        {
+          "q": "How does backdrop-filter blur create the frosted glass effect in CSS?",
+          "a": "Unlike the standard filter property which blurs the element itself and all its child text, backdrop-filter applies visual filters only to the pixels positioned behind the element in the stacking context. This leaves child typography, icons, and buttons 100% sh"
+        },
+        {
+          "q": "Why does backdrop-filter not work in older browsers and how do I provide a fallback?",
+          "a": "Very old browsers or stripped-down WebView environments may not support backdrop-filter. Use the @supports (backdrop-filter: blur(10px)) feature query to provide an opaque or semi-opaque fallback background for legacy clients while delivering frosted glass to "
+        }
+      ]
+    },
+    "/guides/gradient-generator": {
+      "summary": "Modern CSS gradient functions empower front-end engineers to render smooth color transitions, iridescent accents, and geometric patterns natively without loading heavy raster image assets. With linear, radial, and conic gradients, developers can sculpt immersive backgrounds, metallic lustres, and progress meters entirely in code.",
+      "features": [
+        {
+          "title": "Direct Input & Parsing Mode",
+          "desc": "Process raw strings, streams, or files directly in local memory. Real-time validation syntax highlighting prevents execution mistakes before processing."
+        },
+        {
+          "title": "Format Standardization & Export",
+          "desc": "Export processed results to formatted text, binary blobs, downloadable files, or clean one-click clipboard copies with zero metadata leaks."
+        },
+        {
+          "title": "Automated Batch & Air-Gapped Sandbox",
+          "desc": "Execute bulk conversions with hardware acceleration. All operations remain strictly inside browser memory with zero network dependencies."
+        }
+      ],
+      "steps": [
+        "Open the live tool viewport above or launch fullscreen in the main workspace.",
+        "Paste your input data or drag and drop your source file into the active workspace.",
+        "Adjust execution settings, formatting parameters, or encoding options to your specifications.",
+        "Copy the generated output to your clipboard or click download to save the result locally."
+      ],
+      "faqs": [
+        {
+          "q": "What is the difference between linear, radial, and conic gradients in CSS?",
+          "a": "Linear gradients transition colors along a straight directional vector defined by an angle or side keyword. Radial gradients emanate outwards in concentric circular or elliptical waves from a central origin. Conic gradients rotate color transitions around a ce"
+        },
+        {
+          "q": "How do color stop percentages work in CSS gradients?",
+          "a": "Color stops define where each transition begins and ends along the gradient axis. For example, in linear-gradient(90deg, red 0%, blue 100%), red begins at the far left and blends continuously into blue at the far right. Placing two color stops at the exact sam"
+        }
+      ]
+    },
+    "/guides/graphics-studio": {
+      "summary": "Designing digital banners or adding overlays to screenshots should not require complex design software. OmniTool Hub's Graphics Designer and Screenshot Studio offers a lightweight design workspace to edit image assets, capture webcam snapshots, and apply vintage filters entirely client-side.",
+      "features": [
+        {
+          "title": "Studio Editor Canvas",
+          "desc": "Upload local images or capture webcam streams. Add custom text overlays, shapes, canvas borders, and crop regions."
+        },
+        {
+          "title": "Vintage Filter Engine",
+          "desc": "Apply vintage sepia, Matrix green, neon cyberpunk, or monochrome filter overlays to your canvas designs."
+        }
+      ],
+      "steps": [
+        "Upload an image or click Webcam Snapshot to capture a stream.",
+        "Use design tools to add text, adjust transparency, and crop dimensions.",
+        "Select and preview vintage filters on your assets.",
+        "Click Download Image or copy it directly to your clipboard."
+      ],
+      "faqs": [
+        {
+          "q": "Is Graphics Designer & Screenshot Studio completely private and free to use without uploading files?",
+          "a": "Yes. Graphics Designer & Screenshot Studio executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in Graphics Designer & Screenshot Studio?",
+          "a": "The suite consolidates Editor, Filters: Upload local images or capture webcam streams. Add custom text overlays, shapes, canvas borders, and crop regions."
+        }
+      ]
+    },
+    "/guides/hash-generator": {
+      "summary": "Verifying software download integrity, validating Git commit checksums, or generating HMAC signatures for webhook authentication requires high-speed cryptography. OmniTool Hub computes cryptographic digests for strings or drag-and-dropped files locally using hardware-accelerated Web Crypto and asm.js pipelines.",
+      "features": [
+        {
+          "title": "Direct Input & Parsing Mode",
+          "desc": "Process raw strings, streams, or files directly in local memory. Real-time validation syntax highlighting prevents execution mistakes before processing."
+        },
+        {
+          "title": "Format Standardization & Export",
+          "desc": "Export processed results to formatted text, binary blobs, downloadable files, or clean one-click clipboard copies with zero metadata leaks."
+        },
+        {
+          "title": "Automated Batch & Air-Gapped Sandbox",
+          "desc": "Execute bulk conversions with hardware acceleration. All operations remain strictly inside browser memory with zero network dependencies."
+        }
+      ],
+      "steps": [
+        "Open the live tool viewport above or launch fullscreen in the main workspace.",
+        "Paste your input data or drag and drop your source file into the active workspace.",
+        "Adjust execution settings, formatting parameters, or encoding options to your specifications.",
+        "Copy the generated output to your clipboard or click download to save the result locally."
+      ],
+      "faqs": [
+        {
+          "q": "Can a hash be reversed or decrypted back into the original text?",
+          "a": "No. Cryptographic hashes are strictly one-way mathematical functions. You cannot \"decrypt\" a SHA-256 hash; you can only verify whether an input matches the known hash."
+        },
+        {
+          "q": "Can I hash large files directly in the browser?",
+          "a": "Yes. Drag and drop any file (firmware, ISO, ZIP) to calculate its SHA-256 checksum locally via chunked memory streaming without uploading it."
+        }
+      ]
+    },
+    "/guides/html-to-pdf": {
+      "summary": "Developers and content creators frequently need to convert dynamic invoice templates, receipts, and blog articles from HTML/CSS into shareable PDF documents. OmniTool Hub provides an isolated iframe sandbox that computes accurate CSS print rules, page-break intervals, and vector typography.",
+      "features": [
+        {
+          "title": "Direct Input & Parsing Mode",
+          "desc": "Process raw strings, streams, or files directly in local memory. Real-time validation syntax highlighting prevents execution mistakes before processing."
+        },
+        {
+          "title": "Format Standardization & Export",
+          "desc": "Export processed results to formatted text, binary blobs, downloadable files, or clean one-click clipboard copies with zero metadata leaks."
+        },
+        {
+          "title": "Automated Batch & Air-Gapped Sandbox",
+          "desc": "Execute bulk conversions with hardware acceleration. All operations remain strictly inside browser memory with zero network dependencies."
+        }
+      ],
+      "steps": [
+        "Open the live tool viewport above or launch fullscreen in the main workspace.",
+        "Paste your input data or drag and drop your source file into the active workspace.",
+        "Adjust execution settings, formatting parameters, or encoding options to your specifications.",
+        "Copy the generated output to your clipboard or click download to save the result locally."
+      ],
+      "faqs": [
+        {
+          "q": "Can I include external CSS frameworks like Tailwind or Bootstrap?",
+          "a": "Yes. You can link CDN stylesheets or embed inline ` ` tags directly inside your HTML code."
+        },
+        {
+          "q": "How do I avoid cutting off text across page breaks?",
+          "a": "Apply the CSS rule `page-break-inside: avoid;` (or `break-inside: avoid-page;`) to your table rows, paragraphs, and card containers."
+        }
+      ]
+    },
+    "/guides/image-converter": {
+      "summary": "Compressing images or changing formats shouldn't require third-party servers. OmniTool Hub's Image Optimizer & Converter lets you resize dimensions, adjust compression quality, and convert image formats locally in your browser.",
+      "features": [
+        {
+          "title": "Format Converter",
+          "desc": "Convert image uploads between PNG, JPG, WebP, and GIF formats. Adjust dimensions and compile batches client-side."
+        },
+        {
+          "title": "Compression Tuner",
+          "desc": "Adjust compression quality sliders to reduce file sizes. View real-time previews and file size comparisons."
+        }
+      ],
+      "steps": [
+        "Select and load your target image file.",
+        "Choose your desired output format and adjust quality sliders.",
+        "Set target dimensions if resizing.",
+        "Click Convert Image and download the optimized output."
+      ],
+      "faqs": [
+        {
+          "q": "Is Image Optimizer & Converter completely private and free to use without uploading files?",
+          "a": "Yes. Image Optimizer & Converter executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in Image Optimizer & Converter?",
+          "a": "The suite consolidates Converter, Optimizer: Convert image uploads between PNG, JPG, WebP, and GIF formats. Adjust dimensions and compile batches client-side."
+        }
+      ]
+    },
+    "/guides/images-to-pdf": {
+      "summary": "Compiling receipts, receipts, design mockups, and smartphone photographs into a unified PDF file is effortless with OmniTool Hub. Drag and drop dozens of images, reorder them visually, configure page margins, and generate a standardized PDF in seconds without quality loss.",
+      "features": [
+        {
+          "title": "Direct Input & Parsing Mode",
+          "desc": "Process raw strings, streams, or files directly in local memory. Real-time validation syntax highlighting prevents execution mistakes before processing."
+        },
+        {
+          "title": "Format Standardization & Export",
+          "desc": "Export processed results to formatted text, binary blobs, downloadable files, or clean one-click clipboard copies with zero metadata leaks."
+        },
+        {
+          "title": "Automated Batch & Air-Gapped Sandbox",
+          "desc": "Execute bulk conversions with hardware acceleration. All operations remain strictly inside browser memory with zero network dependencies."
+        }
+      ],
+      "steps": [
+        "Open the live tool viewport above or launch fullscreen in the main workspace.",
+        "Paste your input data or drag and drop your source file into the active workspace.",
+        "Adjust execution settings, formatting parameters, or encoding options to your specifications.",
+        "Copy the generated output to your clipboard or click download to save the result locally."
+      ],
+      "faqs": [
+        {
+          "q": "Can I mix different image formats (e.g. JPG and PNG) in one PDF?",
+          "a": "Yes. You can combine JPG, PNG, WebP, BMP, and SVG files seamlessly into a single unified PDF."
+        },
+        {
+          "q": "Will my image resolution be compressed or degraded?",
+          "a": "By default, images are embedded at their native resolution without lossy recompression. You can also select compression presets if you need a smaller file size."
+        }
+      ]
+    },
+    "/guides/ip-subnet-calculator": {
+      "summary": "Planning network architectures, partitioning VPC subnets, and diagnosing local hardware requires fast, accurate IP subnetting calculations. OmniTool Hub's IP Subnet & MAC Address Suite runs 100% in your browser without sending internal network topology details or private IP ranges to the cloud.",
+      "features": [
+        {
+          "title": "CIDR Subnet Calculator",
+          "desc": "Calculate network address, broadcast address, netmask, wildcard mask, and usable host address ranges for any IPv4 address with custom /CIDR prefix lengths."
+        },
+        {
+          "title": "Binary Representation & Wildcard",
+          "desc": "Inspect binary representations of subnet divisions and wildcard masks to easily plan routing tables and firewall rules."
+        },
+        {
+          "title": "MAC Address Formatter & OUI Lookup",
+          "desc": "Format MAC addresses across standard notations (colon, hyphen, dot) and look up hardware vendor information using a local offline database."
+        }
+      ],
+      "steps": [
+        "Enter an IPv4 address and CIDR prefix (e.g. 192.168.1.0/24) into the calculator.",
+        "Inspect the live calculation summary showing usable hosts, netmask, and broadcast boundaries.",
+        "Switch to the MAC / OUI tab to format hardware addresses or search device manufacturers.",
+        "Copy calculated network parameters directly to your clipboard."
+      ],
+      "faqs": [
+        {
+          "q": "Is IP Subnet & MAC Address Calculator completely private and free to use without uploading files?",
+          "a": "Yes. IP Subnet & MAC Address Calculator executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in IP Subnet & MAC Address Calculator?",
+          "a": "The suite consolidates CIDR, Binary View, MAC & OUI: Calculate network address, broadcast address, netmask, wildcard mask, and usable host address ranges for any IPv4 address with custom /CIDR prefix lengths."
+        }
+      ]
+    },
+    "/guides/json-formatter": {
+      "summary": "In modern software engineering, data format conversions and payload validation are daily operations. However, pasting sensitive production payloads, proprietary database queries, or client lists into random online websites exposes your data to public servers, search indexers, and third-party trackers. OmniTool Hub's Data Formatter & Converter Suite runs 100%",
+      "features": [
+        {
+          "title": "JSON Formatter & Validator",
+          "desc": "Beautifies, minifies, sorts keys, and checks JSON syntax in real time. Catches errors and displays exact character and line offset locations for instant debugging."
+        },
+        {
+          "title": "SQL Query Beautifier",
+          "desc": "Standardizes complex SQL queries by capitalizing key keywords (SELECT, JOIN, WHERE, GROUP BY) and structuring queries for easy review."
+        },
+        {
+          "title": "CSV / JSON Converter",
+          "desc": "A fast local converter to map structured tabular CSV datasets into developer-friendly JSON arrays of objects and vice versa."
+        }
+      ],
+      "steps": [
+        "Paste your raw data into the Input textarea.",
+        "Switch to your target tab ( JSON , SQL , or CSV ).",
+        "Configure formatting preferences (2-space, 4-space, tabs, or minify).",
+        "Click Format or Convert and copy the cleaned output instantly."
+      ],
+      "faqs": [
+        {
+          "q": "Is JSON, SQL & CSV Data Formatter Suite completely private and free to use without uploading files?",
+          "a": "Yes. JSON, SQL & CSV Data Formatter Suite executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in JSON, SQL & CSV Data Formatter Suite?",
+          "a": "The suite consolidates JSON, SQL, CSV / JSON: Beautifies, minifies, sorts keys, and checks JSON syntax in real time. Catches errors and displays exact character and line offset locations for instant debugging."
+        }
+      ]
+    },
+    "/guides/json-to-types": {
+      "summary": "Manually writing static type interfaces for complex, deeply nested JSON payloads from third-party APIs is tedious and error-prone. OmniTool Hub's JSON-to-Code Interface Converter recursively inspects any sample JSON payload, infers primitive types and optional keys, and synthesizes type-safe interface definitions for TypeScript, Python Pydantic, Go, and Rust",
+      "features": [
+        {
+          "title": "TypeScript Interfaces & Types",
+          "desc": "Generates clean `export interface` blocks with optional property `?` markers, union arrays, and nested sub-interfaces."
+        },
+        {
+          "title": "Python Pydantic Models",
+          "desc": "Creates modern Pydantic v2 `BaseModel` classes with `Optional[T]` typing and field type hints for FastAPI backends."
+        },
+        {
+          "title": "Go Structs with Tags",
+          "desc": "Produces idiomatic PascalCase Go structs annotated with `` `json:\"field_name\"` `` tags for standard `encoding/json` parsing."
+        },
+        {
+          "title": "Rust (Serde) Structs",
+          "desc": "Generates strict Rust structs decorated with `#[derive(Serialize, Deserialize)]` and snake_case serde renames."
+        }
+      ],
+      "steps": [
+        "Paste your sample JSON payload into the input editor.",
+        "Select your target language: TypeScript , Python Pydantic , Go , or Rust .",
+        "Configure naming preferences (root interface name, PascalCase vs camelCase).",
+        "Inspect the generated type definitions in the output panel.",
+        "Click Copy Code to paste directly into your frontend or backend codebase."
+      ],
+      "faqs": [
+        {
+          "q": "Is JSON-to-Code Type Interface Converter completely private and free to use without uploading files?",
+          "a": "Yes. JSON-to-Code Type Interface Converter executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in JSON-to-Code Type Interface Converter?",
+          "a": "The suite consolidates TypeScript, Python Pydantic, Golang, Rust Serde: Generates clean `export interface` blocks with optional property `?` markers, union arrays, and nested sub-interfaces."
+        }
+      ]
+    },
+    "/guides/json-yaml-csv": {
+      "summary": "Modern development pipelines continuously interchange configuration files, database exports, and spreadsheet data across JSON, YAML, and CSV. OmniTool Hub provides instant 3-way bidirectional conversion with smart schema detection, nested object flattening, and syntax highlighting.",
+      "features": [
+        {
+          "title": "Direct Input & Parsing Mode",
+          "desc": "Process raw strings, streams, or files directly in local memory. Real-time validation syntax highlighting prevents execution mistakes before processing."
+        },
+        {
+          "title": "Format Standardization & Export",
+          "desc": "Export processed results to formatted text, binary blobs, downloadable files, or clean one-click clipboard copies with zero metadata leaks."
+        },
+        {
+          "title": "Automated Batch & Air-Gapped Sandbox",
+          "desc": "Execute bulk conversions with hardware acceleration. All operations remain strictly inside browser memory with zero network dependencies."
+        }
+      ],
+      "steps": [
+        "Open the live tool viewport above or launch fullscreen in the main workspace.",
+        "Paste your input data or drag and drop your source file into the active workspace.",
+        "Adjust execution settings, formatting parameters, or encoding options to your specifications.",
+        "Copy the generated output to your clipboard or click download to save the result locally."
+      ],
+      "faqs": [
+        {
+          "q": "How does it handle nested JSON objects when converting to CSV?",
+          "a": "It automatically flattens nested objects into dot-notation columns (e.g. `user.address.city`) so no relational hierarchy is lost."
+        },
+        {
+          "q": "Can I choose custom delimiters for CSV output?",
+          "a": "Yes. You can select Commas (`,`), Semicolons (`;`), Tabs (`\\t`), or Pipes (`|`) for TSV and international CSV compatibility."
+        }
+      ]
+    },
+    "/guides/jwt-decoder": {
+      "summary": "JSON Web Tokens (JWT) are the standard for authorization in modern web applications. However, pasting tokens into unverified online decoders sends your claims, scopes, and user details to external servers. OmniTool Hub's JWT Decoder runs entirely client-side, giving you instant insight into token contents safely.",
+      "features": [
+        {
+          "title": "Payload Claims Parser",
+          "desc": "Parses and formats JWT claims, displaying issued at (iat) and expiration (exp) dates, subject (sub), issuer (iss), and custom user scopes in a clean, interactive tree view."
+        },
+        {
+          "title": "Header Parameters",
+          "desc": "Extracts and formats metadata from the token header, such as the signing algorithm (e.g. HS256, RS256) and token type (JWT)."
+        },
+        {
+          "title": "Signature Verification Status",
+          "desc": "Validates the structure of the token (header, payload, and signature segments) and highlights signature integrity checks."
+        }
+      ],
+      "steps": [
+        "Paste your encoded JWT string (header.payload.signature) into the input field.",
+        "The tool automatically parses the token segments in real-time.",
+        "Explore formatted JSON payloads and metadata tree views in the Claims and Header tabs.",
+        "Check token expiration warnings and verify signature structures."
+      ],
+      "faqs": [
+        {
+          "q": "Is JWT Decoder & Token Parser completely private and free to use without uploading files?",
+          "a": "Yes. JWT Decoder & Token Parser executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in JWT Decoder & Token Parser?",
+          "a": "The suite consolidates Claims, Header, Signature: Parses and formats JWT claims, displaying issued at (iat) and expiration (exp) dates, subject (sub), issuer (iss), and custom user scopes in a clean, interactive tree view."
+        }
+      ]
+    },
+    "/guides/lorem-generator": {
+      "summary": "OmniTool Hub's Smart Lorem Ipsum Generator elevates placeholder text generation beyond generic pseudo-Latin. Designed for UI/UX designers, copywriters, and frontend engineers, it delivers classic Cicero prose, futuristic Cyberpunk lore, enterprise B2B buzzwords, and hipster artisan filler formatted cleanly with proper HTML tags, Markdown headers, or JSON dat",
+      "features": [
+        {
+          "title": "Classic Latin (Cicero)",
+          "desc": "Authentic Latin sentences derived from 'De Finibus Bonorum et Malorum' written by Cicero in 45 BC, ideal for traditional editorial layouts."
+        },
+        {
+          "title": "Cyberpunk & Tech Lore",
+          "desc": "Packed with neural interfaces, cyberdecks, neon-drenched megacities, and hacker slang for cutting-edge Web3 and sci-fi mockups."
+        },
+        {
+          "title": "Enterprise B2B Corporate",
+          "desc": "Full of agile synergies, KPI paradigms, cross-functional roadmaps, and stakeholder alignment for enterprise SaaS product mockups."
+        },
+        {
+          "title": "HTML & Markdown Formatting",
+          "desc": "Wrap outputs automatically in ` `, ` `, ` `, blockquotes, or markdown syntax for instant pasting into source code."
+        }
+      ],
+      "steps": [
+        "Select your desired vocabulary theme (Latin, Cyberpunk, Corporate, or Artisan).",
+        "Specify quantity: choose between paragraphs, sentences, words, or lists.",
+        "Select your output wrapper: Plain Text, HTML Tags, Markdown, or JSON Array.",
+        "Toggle 'Start with Lorem ipsum dolor sit amet...' if standard conformity is required.",
+        "Click Generate Text and use 1-click copy to paste into your design or codebase."
+      ],
+      "faqs": [
+        {
+          "q": "Is Smart Lorem Ipsum & Typography completely private and free to use without uploading files?",
+          "a": "Yes. Smart Lorem Ipsum & Typography executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in Smart Lorem Ipsum & Typography?",
+          "a": "The suite consolidates Standard, Futuristic, Business, Export Formats: Authentic Latin sentences derived from 'De Finibus Bonorum et Malorum' written by Cicero in 45 BC, ideal for traditional editorial layouts."
+        }
+      ]
+    },
+    "/guides/mac-lookup": {
+      "summary": "Identifying rogue devices on your Wi-Fi network or troubleshooting switch port interfaces begins with inspecting the physical MAC address. OmniTool Hub normalizes all common MAC address notation formats (colons, dashes, or Cisco dots) and matches the first 3 octets against the IEEE OUI registry.",
+      "features": [
+        {
+          "title": "Direct Input & Parsing Mode",
+          "desc": "Process raw strings, streams, or files directly in local memory. Real-time validation syntax highlighting prevents execution mistakes before processing."
+        },
+        {
+          "title": "Format Standardization & Export",
+          "desc": "Export processed results to formatted text, binary blobs, downloadable files, or clean one-click clipboard copies with zero metadata leaks."
+        },
+        {
+          "title": "Automated Batch & Air-Gapped Sandbox",
+          "desc": "Execute bulk conversions with hardware acceleration. All operations remain strictly inside browser memory with zero network dependencies."
+        }
+      ],
+      "steps": [
+        "Open the live tool viewport above or launch fullscreen in the main workspace.",
+        "Paste your input data or drag and drop your source file into the active workspace.",
+        "Adjust execution settings, formatting parameters, or encoding options to your specifications.",
+        "Copy the generated output to your clipboard or click download to save the result locally."
+      ],
+      "faqs": [
+        {
+          "q": "What is an OUI (Organizationally Unique Identifier)?",
+          "a": "An OUI is a 24-bit number assigned by the IEEE to hardware manufacturers to ensure globally unique network interface cards."
+        },
+        {
+          "q": "Why do modern smartphones sometimes show unknown vendors?",
+          "a": "Modern iOS and Android devices use MAC address randomization on public Wi-Fi for privacy, generating a private locally administered MAC instead of the factory hardware OUI."
+        }
+      ]
+    },
+    "/guides/markdown-preview": {
+      "summary": "Markdown is the standard format for documentation, readmes, and content writing. OmniTool Hub's Live Markdown Editor and Previewer offers a responsive workspace to write Markdown syntax and view rendered HTML output in real time.",
+      "features": [
+        {
+          "title": "Markdown Editor Console",
+          "desc": "A clean text editor with support for Markdown tags (headers, lists, inline code blocks, tables, bold/italic text, and image embeds)."
+        },
+        {
+          "title": "Live Render View",
+          "desc": "Displays the formatted rich-text representation of your markdown code, rendered in real time as you edit."
+        },
+        {
+          "title": "HTML Source Code Output",
+          "desc": "Compiles the Markdown into standard, clean HTML source code ready to copy-paste into blogs or websites."
+        }
+      ],
+      "steps": [
+        "Begin typing your Markdown syntax inside the Editor pane.",
+        "Check the Live HTML tab to view the formatted rich-text structure.",
+        "Click the Raw HTML tab to inspect and copy the generated markup.",
+        "Use the quick-action buttons to clear, copy, or download your drafts."
+      ],
+      "faqs": [
+        {
+          "q": "Is Live Markdown Editor & Previewer completely private and free to use without uploading files?",
+          "a": "Yes. Live Markdown Editor & Previewer executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in Live Markdown Editor & Previewer?",
+          "a": "The suite consolidates Editor, Live HTML, Raw HTML: A clean text editor with support for Markdown tags (headers, lists, inline code blocks, tables, bold/italic text, and image embeds)."
+        }
+      ]
+    },
+    "/guides/merge-pdf": {
+      "summary": "Assembling job applications, loan packages, or legal filings from multiple separate PDF documents can be tedious. OmniTool Hub enables you to drag and drop multiple files, reorder pages intuitively with live thumbnail previews, and produce a unified, perfectly ordered PDF document in seconds.",
+      "features": [
+        {
+          "title": "Direct Input & Parsing Mode",
+          "desc": "Process raw strings, streams, or files directly in local memory. Real-time validation syntax highlighting prevents execution mistakes before processing."
+        },
+        {
+          "title": "Format Standardization & Export",
+          "desc": "Export processed results to formatted text, binary blobs, downloadable files, or clean one-click clipboard copies with zero metadata leaks."
+        },
+        {
+          "title": "Automated Batch & Air-Gapped Sandbox",
+          "desc": "Execute bulk conversions with hardware acceleration. All operations remain strictly inside browser memory with zero network dependencies."
+        }
+      ],
+      "steps": [
+        "Open the live tool viewport above or launch fullscreen in the main workspace.",
+        "Paste your input data or drag and drop your source file into the active workspace.",
+        "Adjust execution settings, formatting parameters, or encoding options to your specifications.",
+        "Copy the generated output to your clipboard or click download to save the result locally."
+      ],
+      "faqs": [
+        {
+          "q": "Can I combine PDFs with different page sizes (e.g. A4 and US Letter)?",
+          "a": "Yes. Each merged page retains its original dimensions and orientation without forced distortion."
+        },
+        {
+          "q": "Is there a limit to how many PDF files I can merge?",
+          "a": "There are no artificial software limits. You can combine dozens of files directly in local RAM."
+        }
+      ]
+    },
+    "/guides/mock-data-generator": {
+      "summary": "Creating fake datasets for system testing or software prototyping can expose schemas when using online tools. OmniTool Hub's Mock Data Generator lets you design schemas, choose column types, and generate up to 50,000 rows of mock data entirely in browser memory.",
+      "features": [
+        {
+          "title": "Schema Designer Grid",
+          "desc": "Add columns, define header fields, and select data types (names, emails, dates, numbers, phone numbers, UUIDs)."
+        },
+        {
+          "title": "Bulk Generator Options",
+          "desc": "Configure target row counts and choose output formats (JSON array of objects or flat CSV strings)."
+        }
+      ],
+      "steps": [
+        "Define column headers and select target data generator types in the designer grid.",
+        "Set your desired row count (supports generating up to 50,000 rows).",
+        "Choose output formats ( JSON or CSV ).",
+        "Click Generate Data and download the generated file."
+      ],
+      "faqs": [
+        {
+          "q": "Is Private CSV/JSON Mock Data Generator completely private and free to use without uploading files?",
+          "a": "Yes. Private CSV/JSON Mock Data Generator executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in Private CSV/JSON Mock Data Generator?",
+          "a": "The suite consolidates Schema Design, Generation: Add columns, define header fields, and select data types (names, emails, dates, numbers, phone numbers, UUIDs)."
+        }
+      ]
+    },
+    "/guides/mp4-to-mp3": {
+      "summary": "Extracting speech from lecture video recordings, saving conference webinar audio for offline listening, or isolating background music from video clips does not require uploading huge video files. OmniTool Hub demuxes the audio stream right in your browser, saving bandwidth and hours of upload time.",
+      "features": [
+        {
+          "title": "Direct Input & Parsing Mode",
+          "desc": "Process raw strings, streams, or files directly in local memory. Real-time validation syntax highlighting prevents execution mistakes before processing."
+        },
+        {
+          "title": "Format Standardization & Export",
+          "desc": "Export processed results to formatted text, binary blobs, downloadable files, or clean one-click clipboard copies with zero metadata leaks."
+        },
+        {
+          "title": "Automated Batch & Air-Gapped Sandbox",
+          "desc": "Execute bulk conversions with hardware acceleration. All operations remain strictly inside browser memory with zero network dependencies."
+        }
+      ],
+      "steps": [
+        "Open the live tool viewport above or launch fullscreen in the main workspace.",
+        "Paste your input data or drag and drop your source file into the active workspace.",
+        "Adjust execution settings, formatting parameters, or encoding options to your specifications.",
+        "Copy the generated output to your clipboard or click download to save the result locally."
+      ],
+      "faqs": [
+        {
+          "q": "Why is client-side video extraction faster than cloud converters?",
+          "a": "Uploading a 1GB video to a server takes minutes. In OmniTool Hub, the file is read instantly from your local SSD with zero upload delay."
+        },
+        {
+          "q": "Can I choose between MP3 and WAV export?",
+          "a": "Yes. Export as MP3 for compact file size or WAV for uncompressed studio quality."
+        }
+      ]
+    },
+    "/guides/password-generator": {
+      "summary": "Weak, reused passwords remain the number one cause of corporate credential stuffing breaches. OmniTool Hub synthesizes passwords using true cryptographic randomness from your operating system, offering granular toggles for uppercase, lowercase, numbers, symbols, ambiguous character exclusion, and Diceware word passphrases.",
+      "features": [
+        {
+          "title": "Direct Input & Parsing Mode",
+          "desc": "Process raw strings, streams, or files directly in local memory. Real-time validation syntax highlighting prevents execution mistakes before processing."
+        },
+        {
+          "title": "Format Standardization & Export",
+          "desc": "Export processed results to formatted text, binary blobs, downloadable files, or clean one-click clipboard copies with zero metadata leaks."
+        },
+        {
+          "title": "Automated Batch & Air-Gapped Sandbox",
+          "desc": "Execute bulk conversions with hardware acceleration. All operations remain strictly inside browser memory with zero network dependencies."
+        }
+      ],
+      "steps": [
+        "Open the live tool viewport above or launch fullscreen in the main workspace.",
+        "Paste your input data or drag and drop your source file into the active workspace.",
+        "Adjust execution settings, formatting parameters, or encoding options to your specifications.",
+        "Copy the generated output to your clipboard or click download to save the result locally."
+      ],
+      "faqs": [
+        {
+          "q": "What makes a password cryptographically secure?",
+          "a": "It must use a CSPRNG (`crypto.getRandomValues`) rather than predictable `Math.random()`, have at least 14+ characters, and draw from a diverse pool of characters."
+        },
+        {
+          "q": "What is Diceware passphrase generation?",
+          "a": "Diceware combines 4 to 6 random, dictionary-verified words (e.g. `galaxy-velvet-falcon-prism`). They are extraordinarily easy for humans to remember but mathematically impenetrable to brute force."
+        }
+      ]
+    },
+    "/guides/payment-guide": {
+      "summary": "Payment verification on OmniTool Hub runs 100% client-side in your browser memory. There is no waiting for manual email verification or human approval. Once you finish your payment, enter your reference number to unlock PRO instantly:",
+      "features": [],
+      "steps": [
+        "Open OmniTool Hub Checkout and select \"UPI / Bank Transfer\" .",
+        "Scan the dynamic QR code displayed on screen with any UPI app on your mobile phone, OR copy the UPI ID ravik0892@okaxis .",
+        "Verify that the payee name says OmniTool Hub or Ravi Kumar and authorize the transfer with your UPI PIN.",
+        "Once the payment confirms, open the transaction details screen to find your 12-digit UTR / Reference ID ."
+      ],
+      "faqs": []
+    },
+    "/guides/pdf-ai": {
+      "summary": "OmniTool Hub's AI PDF Summarizer & Translator revolutionizes document review by delivering high-density executive briefings, key entity extraction, and multilingual translation directly in your browser. Engineered with client-side NLP and Web Worker text parsing, it processes multi-hundred-page research papers, financial reports, and contracts with total pri",
+      "features": [
+        {
+          "title": "Executive Brief & Takeaways",
+          "desc": "Condenses complex multi-page documents into 3-5 punchy executive bullet points, summarizing thesis, findings, and overall conclusions."
+        },
+        {
+          "title": "Action Items & Deliverables",
+          "desc": "Automatically extracts contractual obligations, project milestones, task assignments, and calendar deadlines buried in document prose."
+        },
+        {
+          "title": "15+ Language Neural Translation",
+          "desc": "Translates PDF text sections into Spanish, French, German, Japanese, Chinese, Hindi, Arabic, and more with side-by-side alignment."
+        },
+        {
+          "title": "Semantic Document Q&A",
+          "desc": "Ask targeted questions about specific clauses, numerical figures, or regulatory citations and receive instant referenced answers."
+        }
+      ],
+      "steps": [
+        "Drop your PDF document into the AI Summarizer drop zone.",
+        "Select your analysis goal: Executive Brief , Full Summary , Action Items , or Translate .",
+        "Choose your target language if running translation.",
+        "Click Analyze Document to process text tokens in real time.",
+        "Review the synthesized breakdown, copy markdown notes, or export a formatted summary report."
+      ],
+      "faqs": [
+        {
+          "q": "Is AI PDF Summarizer & Translator completely private and free to use without uploading files?",
+          "a": "Yes. AI PDF Summarizer & Translator executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in AI PDF Summarizer & Translator?",
+          "a": "The suite consolidates Summary, Actionables, Translation, Query: Condenses complex multi-page documents into 3-5 punchy executive bullet points, summarizing thesis, findings, and overall conclusions."
+        }
+      ]
+    },
+    "/guides/pdf-annotate": {
+      "summary": "Collaborative review of architectural blueprints, academic drafts, and corporate reports demands versatile markup tools. OmniTool Hub provides an interactive vector canvas overlay featuring pencils, text callouts, highlighters, arrows, rectangles, and circles.",
+      "features": [
+        {
+          "title": "Direct Input & Parsing Mode",
+          "desc": "Process raw strings, streams, or files directly in local memory. Real-time validation syntax highlighting prevents execution mistakes before processing."
+        },
+        {
+          "title": "Format Standardization & Export",
+          "desc": "Export processed results to formatted text, binary blobs, downloadable files, or clean one-click clipboard copies with zero metadata leaks."
+        },
+        {
+          "title": "Automated Batch & Air-Gapped Sandbox",
+          "desc": "Execute bulk conversions with hardware acceleration. All operations remain strictly inside browser memory with zero network dependencies."
+        }
+      ],
+      "steps": [
+        "Open the live tool viewport above or launch fullscreen in the main workspace.",
+        "Paste your input data or drag and drop your source file into the active workspace.",
+        "Adjust execution settings, formatting parameters, or encoding options to your specifications.",
+        "Copy the generated output to your clipboard or click download to save the result locally."
+      ],
+      "faqs": [
+        {
+          "q": "Can I undo or erase mistakes during annotation?",
+          "a": "Yes. The editor features multi-step Undo/Redo history as well as an Eraser tool to remove individual annotations."
+        },
+        {
+          "q": "Will my annotations remain visible in standard PDF readers like Adobe Acrobat?",
+          "a": "Yes. The annotations are baked into standard PDF graphics streams, ensuring they display identically in Acrobat, Chrome, Apple Preview, and mobile readers."
+        }
+      ]
+    },
+    "/guides/pdf-converter-hub": {
+      "summary": "OmniTool Hub's Document & PDF Converter Hub is a unified powerhouse for transforming common office documents, spreadsheets, slides, photos, and web content into ISO-compliant PDF files. Operating 100% in-browser via WebAssembly and HTML5 Canvas, your proprietary financial models, confidential legal contracts, and personal documents never touch a third-party ",
+      "features": [
+        {
+          "title": "Word (.docx) to PDF",
+          "desc": "Parses OpenXML Word document hierarchies, tables, inline images, and typography directly into formatted PDF streams without needing Microsoft Office."
+        },
+        {
+          "title": "Excel (.xlsx / .csv) to PDF",
+          "desc": "Transforms workbook sheets, formula cell values, numerical data grids, and CSV matrices into clean paginated PDF landscape or portrait reports."
+        },
+        {
+          "title": "PowerPoint (.pptx) to PDF",
+          "desc": "Renders slide text boxes, vector shapes, layout geometries, and visual presentations into slide-by-slide PDF documentation."
+        },
+        {
+          "title": "Images & Camera Scan to PDF",
+          "desc": "Batch compiles JPG, PNG, and WebP captures into multi-page PDFs with auto-orientation, margin adjustments, and DPI preservation."
+        }
+      ],
+      "steps": [
+        "Select your target conversion engine tab (e.g., Word, Excel, Images, or Markdown).",
+        "Drag and drop your source files into the drop zone or paste raw markup content.",
+        "Adjust page orientation (Portrait vs. Landscape), margin spacing, and paper size (A4 vs. US Letter).",
+        "Click Compile to PDF to execute in-memory rasterization and binary assembly.",
+        "Preview the generated document and click Download PDF to save instantly."
+      ],
+      "faqs": [
+        {
+          "q": "Is Document & PDF Converter Hub completely private and free to use without uploading files?",
+          "a": "Yes. Document & PDF Converter Hub executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in Document & PDF Converter Hub?",
+          "a": "The suite consolidates Word Engine, Spreadsheets, Slide Decks, Image Gallery, Markup Engine: Parses OpenXML Word document hierarchies, tables, inline images, and typography directly into formatted PDF streams without needing Microsoft Office."
+        }
+      ]
+    },
+    "/guides/pdf-editor-suite": {
+      "summary": "OmniTool Hub's PDF Editor Studio provides professional desktop-grade markup, form filling, and digital signing capabilities directly inside your web browser. Built on non-destructive vector canvas layers with permanent destructive redaction, it lets you sign leases, fill tax forms, annotate design proofs, and redact confidential data without expensive Adobe ",
+      "features": [
+        {
+          "title": "E-Sign & Handwriting Studio",
+          "desc": "Generate fluid cursive signatures from typed text, draw by hand with mouse/stylus smoothing, or upload transparent PNG stamp signatures."
+        },
+        {
+          "title": "Vector Markup & Callouts",
+          "desc": "Add rectangular highlight boxes, arrows, freehand ink, strikethroughs, sticky note pins, and custom text callouts with adjustable opacity."
+        },
+        {
+          "title": "Interactive AcroForm Filler",
+          "desc": "Detects standard PDF AcroForm fields automatically. Fill text inputs, toggle checkboxes, select radio options, and permanently flatten forms."
+        },
+        {
+          "title": "Watermark & Page Numbers",
+          "desc": "Stamp customized diagonal confidentiality watermarks (e.g. 'CONFIDENTIAL', 'DRAFT') and dynamic 'Page X of Y' headers and footers."
+        }
+      ],
+      "steps": [
+        "Open your target PDF file in the editor canvas.",
+        "Select an editing mode from the top toolbar (Draw, Sign, Text, Redact, or Form Fill).",
+        "Click or drag on the document page to position annotations, signatures, or redaction blocks.",
+        "Customize properties such as line thickness, font size, stroke color, and opacity in the inspector panel.",
+        "Click Export Edited PDF to bake changes and download your completed file."
+      ],
+      "faqs": [
+        {
+          "q": "Is PDF Editor, Sign & Markup Studio completely private and free to use without uploading files?",
+          "a": "Yes. PDF Editor, Sign & Markup Studio executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in PDF Editor, Sign & Markup Studio?",
+          "a": "The suite consolidates Signatures, Annotation, Forms, Stamping, Redact: Generate fluid cursive signatures from typed text, draw by hand with mouse/stylus smoothing, or upload transparent PNG stamp signatures."
+        }
+      ]
+    },
+    "/guides/pdf-forms": {
+      "summary": "Complete tax documents, medical intake questionnaires, and government application forms securely. OmniTool Hub automatically parses interactive PDF AcroForm fields, presents an intuitive form dashboard, and lets you save filled documents or flatten fields to prevent further editing.",
+      "features": [
+        {
+          "title": "Direct Input & Parsing Mode",
+          "desc": "Process raw strings, streams, or files directly in local memory. Real-time validation syntax highlighting prevents execution mistakes before processing."
+        },
+        {
+          "title": "Format Standardization & Export",
+          "desc": "Export processed results to formatted text, binary blobs, downloadable files, or clean one-click clipboard copies with zero metadata leaks."
+        },
+        {
+          "title": "Automated Batch & Air-Gapped Sandbox",
+          "desc": "Execute bulk conversions with hardware acceleration. All operations remain strictly inside browser memory with zero network dependencies."
+        }
+      ],
+      "steps": [
+        "Open the live tool viewport above or launch fullscreen in the main workspace.",
+        "Paste your input data or drag and drop your source file into the active workspace.",
+        "Adjust execution settings, formatting parameters, or encoding options to your specifications.",
+        "Copy the generated output to your clipboard or click download to save the result locally."
+      ],
+      "faqs": [
+        {
+          "q": "What is PDF Form Flattening?",
+          "a": "Flattening takes interactive form field values and permanently burns them into the PDF page content, converting interactive fields into static text so they cannot be modified."
+        },
+        {
+          "q": "Does this tool work with scanned PDF forms that have no fields?",
+          "a": "If a form is a flat scan without AcroForm fields, use the E-Sign or Annotate tools to type text boxes and place checkmarks anywhere on the page."
+        }
+      ]
+    },
+    "/guides/pdf-organizer": {
+      "summary": "Scanned files often end up upside down or in the wrong order. OmniTool Hub provides an interactive thumbnail grid where you can rotate individual or all pages by 90°, 180°, or 270°, drag pages into proper order, and click to delete blank or unwanted pages instantly.",
+      "features": [
+        {
+          "title": "Direct Input & Parsing Mode",
+          "desc": "Process raw strings, streams, or files directly in local memory. Real-time validation syntax highlighting prevents execution mistakes before processing."
+        },
+        {
+          "title": "Format Standardization & Export",
+          "desc": "Export processed results to formatted text, binary blobs, downloadable files, or clean one-click clipboard copies with zero metadata leaks."
+        },
+        {
+          "title": "Automated Batch & Air-Gapped Sandbox",
+          "desc": "Execute bulk conversions with hardware acceleration. All operations remain strictly inside browser memory with zero network dependencies."
+        }
+      ],
+      "steps": [
+        "Open the live tool viewport above or launch fullscreen in the main workspace.",
+        "Paste your input data or drag and drop your source file into the active workspace.",
+        "Adjust execution settings, formatting parameters, or encoding options to your specifications.",
+        "Copy the generated output to your clipboard or click download to save the result locally."
+      ],
+      "faqs": [
+        {
+          "q": "Does rotating a page degrade the scan resolution?",
+          "a": "No. PDF rotation merely changes the coordinate orientation metadata tag (`/Rotate`). The image pixels and text vectors remain completely untouched and loss-free."
+        },
+        {
+          "q": "Can I rotate all pages at once?",
+          "a": "Yes. The toolbar features \"Rotate All Clockwise\" and \"Rotate All Counter-Clockwise\" buttons for quick batch alignment."
+        }
+      ]
+    },
+    "/guides/pdf-searcher": {
+      "summary": "Auditing multiple PDF documents or extracts for specific keywords can be time-consuming. OmniTool Hub's Multi-PDF Searcher and OCR suite lets you load multiple PDFs into a secure session, search across them instantly, and run OCR on scanned pages client-side.",
+      "features": [
+        {
+          "title": "PDF File Workspace Manager",
+          "desc": "Import multiple PDF files at once. View summaries of page counts, sizes, and metadata. Files remain in local browser storage."
+        },
+        {
+          "title": "Unified Multi-File Searcher",
+          "desc": "Search across all loaded PDFs at once. Highlights matching phrases and allows jumping directly to the corresponding page."
+        },
+        {
+          "title": "Client-Side OCR Engine",
+          "desc": "Extract text from scanned PDF image pages using client-side Tesseract.js directly inside your browser without server uploads."
+        }
+      ],
+      "steps": [
+        "Drag and drop your PDF files into the Workspace upload zone.",
+        "Enter search queries to locate matches across all documents simultaneously.",
+        "For scanned pages, toggle OCR Engine to parse images into editable text.",
+        "Export highlights, copy extracted texts, or download search logs."
+      ],
+      "faqs": [
+        {
+          "q": "Is Multi-PDF Searcher & OCR completely private and free to use without uploading files?",
+          "a": "Yes. Multi-PDF Searcher & OCR executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in Multi-PDF Searcher & OCR?",
+          "a": "The suite consolidates Workspace, Search, OCR: Import multiple PDF files at once. View summaries of page counts, sizes, and metadata. Files remain in local browser storage."
+        }
+      ]
+    },
+    "/guides/pdf-security-suite": {
+      "summary": "OmniTool Hub's PDF Security Suite provides enterprise-class cryptographic protection, automated structural repair, and long-term archival standardization. Whether securing sensitive financial audits with military-grade AES-256 passwords, repairing unreadable PDFs with damaged cross-reference streams, or meeting ISO 19005 legal archival mandates, all cryptogr",
+      "features": [
+        {
+          "title": "AES-256 Password Protection",
+          "desc": "Encrypts documents with Standard Security Handler Revision 6 (AES-256) or Revision 4 (AES-128). Configure separate User and Owner master passwords."
+        },
+        {
+          "title": "Granular Permissions Locking",
+          "desc": "Control document rights: restrict high-resolution printing, disallow content copying, disable page modifications, and prevent form extraction."
+        },
+        {
+          "title": "Corrupt PDF Xref Repair",
+          "desc": "Scans damaged, truncated, or unreadable PDF files byte-by-byte to reconstruct missing cross-reference tables and recover stranded page trees."
+        },
+        {
+          "title": "ISO 19005 PDF/A Archival",
+          "desc": "Converts documents to PDF/A-1b and PDF/A-2b standards, embedding mandatory device color profiles and fonts while purging non-compliant active scripts."
+        }
+      ],
+      "steps": [
+        "Select PDF Security & Passwords , Corrupt PDF Repair , or PDF/A Archival tab.",
+        "Upload your PDF document into the client-side sandbox.",
+        "Configure your encryption passwords and permission checkboxes, or choose PDF/A conformance level.",
+        "Click Process Document to execute cryptographic hashing or xref table reconstruction.",
+        "Download your hardened, recovered, or archival-ready PDF instantly."
+      ],
+      "faqs": [
+        {
+          "q": "Is PDF Security, Repair & Archival Suite completely private and free to use without uploading files?",
+          "a": "Yes. PDF Security, Repair & Archival Suite executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in PDF Security, Repair & Archival Suite?",
+          "a": "The suite consolidates Encryption, Permissions, Data Recovery, ISO Archival: Encrypts documents with Standard Security Handler Revision 6 (AES-256) or Revision 4 (AES-128). Configure separate User and Owner master passwords."
+        }
+      ]
+    },
+    "/guides/pdf-security": {
+      "summary": "Securing sensitive financial disclosures, medical records, and legal settlements requires industrial encryption. OmniTool Hub provides client-side standard AES-256 and 128-bit encryption with dual-password access control (User and Owner passwords) and precise permission restriction flags.",
+      "features": [
+        {
+          "title": "Direct Input & Parsing Mode",
+          "desc": "Process raw strings, streams, or files directly in local memory. Real-time validation syntax highlighting prevents execution mistakes before processing."
+        },
+        {
+          "title": "Format Standardization & Export",
+          "desc": "Export processed results to formatted text, binary blobs, downloadable files, or clean one-click clipboard copies with zero metadata leaks."
+        },
+        {
+          "title": "Automated Batch & Air-Gapped Sandbox",
+          "desc": "Execute bulk conversions with hardware acceleration. All operations remain strictly inside browser memory with zero network dependencies."
+        }
+      ],
+      "steps": [
+        "Open the live tool viewport above or launch fullscreen in the main workspace.",
+        "Paste your input data or drag and drop your source file into the active workspace.",
+        "Adjust execution settings, formatting parameters, or encoding options to your specifications.",
+        "Copy the generated output to your clipboard or click download to save the result locally."
+      ],
+      "faqs": [
+        {
+          "q": "What is the difference between a User password and an Owner password?",
+          "a": "A User password is required to open and read the PDF. An Owner password allows unrestricted access and sets permissions for printing, editing, and copying."
+        },
+        {
+          "q": "Can I remove a password if I know it?",
+          "a": "Yes. Enter the known password to decrypt the PDF in memory, and export an unencrypted copy."
+        }
+      ]
+    },
+    "/guides/pdf-to-markdown": {
+      "summary": "Preparing PDF research papers, corporate documentation, and ebooks for LLM ingest, Obsidian vaults, or static site generators requires clean Markdown. OmniTool Hub analyzes PDF font weights, coordinate geometry, and paragraph spacing to reconstruct proper Markdown headings, tables, and lists.",
+      "features": [
+        {
+          "title": "Direct Input & Parsing Mode",
+          "desc": "Process raw strings, streams, or files directly in local memory. Real-time validation syntax highlighting prevents execution mistakes before processing."
+        },
+        {
+          "title": "Format Standardization & Export",
+          "desc": "Export processed results to formatted text, binary blobs, downloadable files, or clean one-click clipboard copies with zero metadata leaks."
+        },
+        {
+          "title": "Automated Batch & Air-Gapped Sandbox",
+          "desc": "Execute bulk conversions with hardware acceleration. All operations remain strictly inside browser memory with zero network dependencies."
+        }
+      ],
+      "steps": [
+        "Open the live tool viewport above or launch fullscreen in the main workspace.",
+        "Paste your input data or drag and drop your source file into the active workspace.",
+        "Adjust execution settings, formatting parameters, or encoding options to your specifications.",
+        "Copy the generated output to your clipboard or click download to save the result locally."
+      ],
+      "faqs": [
+        {
+          "q": "Why convert PDF to Markdown instead of plain text?",
+          "a": "Plain text loses heading hierarchy, tables, and hyperlinks. Markdown preserves the structural semantic layout, making it ideal for LLM prompts, documentation sites, and note taking."
+        },
+        {
+          "q": "Does this handle multi-column research papers?",
+          "a": "Yes. The layout engine sorts text coordinates column-by-column rather than reading straight across lines, preventing garbled paragraph interleaving."
+        }
+      ]
+    },
+    "/guides/pdf-to-pdfa": {
+      "summary": "Government agencies, courts, and university libraries require PDF/A compliance for long-term document archiving. OmniTool Hub converts standard PDFs into self-contained PDF/A documents by embedding all font glyphs, adding standardized ICC color profiles, and stripping banned non-archival features.",
+      "features": [
+        {
+          "title": "Direct Input & Parsing Mode",
+          "desc": "Process raw strings, streams, or files directly in local memory. Real-time validation syntax highlighting prevents execution mistakes before processing."
+        },
+        {
+          "title": "Format Standardization & Export",
+          "desc": "Export processed results to formatted text, binary blobs, downloadable files, or clean one-click clipboard copies with zero metadata leaks."
+        },
+        {
+          "title": "Automated Batch & Air-Gapped Sandbox",
+          "desc": "Execute bulk conversions with hardware acceleration. All operations remain strictly inside browser memory with zero network dependencies."
+        }
+      ],
+      "steps": [
+        "Open the live tool viewport above or launch fullscreen in the main workspace.",
+        "Paste your input data or drag and drop your source file into the active workspace.",
+        "Adjust execution settings, formatting parameters, or encoding options to your specifications.",
+        "Copy the generated output to your clipboard or click download to save the result locally."
+      ],
+      "faqs": [
+        {
+          "q": "What is the main difference between standard PDF and PDF/A?",
+          "a": "Standard PDFs can rely on external system fonts and JavaScript. PDF/A strictly forbids external dependencies, requiring all fonts, color profiles, and metadata to be permanently self-contained."
+        },
+        {
+          "q": "Why do courts and government registries require PDF/A?",
+          "a": "PDF/A guarantees that the document will display and print with 100% visual fidelity 20, 50, or 100 years into the future regardless of changing operating systems."
+        }
+      ]
+    },
+    "/guides/pdf-utilities": {
+      "summary": "Standard PDF tools require uploading sensitive documents to third-party servers. OmniTool Hub's PDF Toolbox processes every operation entirely inside your browser memory using WebAssembly and client-side canvas rendering—ensuring 100% privacy, zero data retention, and blazing speed.",
+      "features": [
+        {
+          "title": "Multi-Format Splitter & Image Converter",
+          "desc": "Extract specific pages or ranges and export as combined PDFs, separate PDFs in a ZIP archive, high-definition PNG/JPG/WebP images, or clean plain text and structured JSON data."
+        },
+        {
+          "title": "PDF Merger Suite",
+          "desc": "Combine multiple PDF documents into a single consolidated file with interactive drag-and-drop file reordering and live page count validation."
+        },
+        {
+          "title": "Page Rotation & Layout Editor",
+          "desc": "Rotate individual or all pages clockwise or 180 degrees, reorganize document page sequence, or delete unwanted pages before export."
+        },
+        {
+          "title": "Client-Side PDF Compressor",
+          "desc": "Downsample bloated scans and heavy vector images with customizable DPI quality modes (High Performance, Balanced, or Max Fidelity) without external dependencies."
+        }
+      ],
+      "steps": [
+        "Upload your PDF document or drag multiple files into the workspace.",
+        "Switch between Split & Save , Merge PDFs , Rotate & Edit , or Compress tabs.",
+        "Select your output format (PDF, separate PDFs in ZIP, PNG, JPG, WebP, Text, or JSON) and resolution.",
+        "Click the action button to process and download your clean, private files immediately."
+      ],
+      "faqs": [
+        {
+          "q": "Is PDF Toolbox (Split, Merge, Convert & Compress) completely private and free to use without uploading files?",
+          "a": "Yes. PDF Toolbox (Split, Merge, Convert & Compress) executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in PDF Toolbox (Split, Merge, Convert & Compress)?",
+          "a": "The suite consolidates Split & Convert, Merge, Rotate & Edit, Compress: Extract specific pages or ranges and export as combined PDFs, separate PDFs in a ZIP archive, high-definition PNG/JPG/WebP images, or clean plain text and structured JSON data."
+        }
+      ]
+    },
+    "/guides/pdf-watermark": {
+      "summary": "Protecting intellectual property, draft manuscripts, and corporate memos requires conspicuous ownership stamps. OmniTool Hub allows you to apply diagonal, horizontal, or transparent text watermarks (e.g. \"CONFIDENTIAL\", \"DRAFT\", \"COPYRIGHT\") and running page numbers across every page in seconds.",
+      "features": [
+        {
+          "title": "Direct Input & Parsing Mode",
+          "desc": "Process raw strings, streams, or files directly in local memory. Real-time validation syntax highlighting prevents execution mistakes before processing."
+        },
+        {
+          "title": "Format Standardization & Export",
+          "desc": "Export processed results to formatted text, binary blobs, downloadable files, or clean one-click clipboard copies with zero metadata leaks."
+        },
+        {
+          "title": "Automated Batch & Air-Gapped Sandbox",
+          "desc": "Execute bulk conversions with hardware acceleration. All operations remain strictly inside browser memory with zero network dependencies."
+        }
+      ],
+      "steps": [
+        "Open the live tool viewport above or launch fullscreen in the main workspace.",
+        "Paste your input data or drag and drop your source file into the active workspace.",
+        "Adjust execution settings, formatting parameters, or encoding options to your specifications.",
+        "Copy the generated output to your clipboard or click download to save the result locally."
+      ],
+      "faqs": [
+        {
+          "q": "Will the watermark obstruct the readability of the PDF text?",
+          "a": "No. You can dial down the opacity slider (e.g., 15-25%) so the text underneath remains completely legible while the watermark remains visible."
+        },
+        {
+          "q": "Can I apply watermarks to only specific pages?",
+          "a": "Yes. You can select All Pages, Odd Pages, Even Pages, or specify custom comma-separated page ranges."
+        }
+      ]
+    },
+    "/guides/pii-anonymizer": {
+      "summary": "Inspecting database logs, error traces, or transaction logs often risks leaking customer details like emails, IP addresses, and credit card numbers. OmniTool Hub's Client-Side PII Masker & Anonymizer processes all sensitive variables 100% locally inside your browser memory using robust regex identifiers, Luhn validation algorithms, and cryptographic SHA-256 ",
+      "features": [
+        {
+          "title": "Redaction Strategy",
+          "desc": "Replaces detected emails, phone numbers, IP addresses, credit cards, and SSNs with standardized labels (e.g., [REDACTED_EMAIL_1])."
+        },
+        {
+          "title": "Cryptographic Hashing",
+          "desc": "Computes native SHA-256 hashes of private values in-browser. Maintains referential relations in logs without exposing individual identities."
+        },
+        {
+          "title": "Asterisk Masking",
+          "desc": "Replaces inner portions of credentials with asterisks (e.g. jo@ex.com or **********4444) for manual security reviews."
+        },
+        {
+          "title": "Custom sensitive dictionary",
+          "desc": "Allows inputting comma-separated proprietary project codes, custom names, or secret passwords to scrub them globally from pasted text."
+        }
+      ],
+      "steps": [
+        "Paste your text logs, CSV, or database records into the input box.",
+        "Check the target PII checkboxes (Emails, IPs, Phones, Credit Cards, SSNs).",
+        "Optionally enter custom words to censor in the custom words input box.",
+        "Select your preferred masking strategy: Redact , Hash , or Mask .",
+        "Inspect the live output and click Copy Output or Download File to save your clean logs."
+      ],
+      "faqs": [
+        {
+          "q": "Is Client-Side PII Masker & Anonymizer completely private and free to use without uploading files?",
+          "a": "Yes. Client-Side PII Masker & Anonymizer executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in Client-Side PII Masker & Anonymizer?",
+          "a": "The suite consolidates Redact, Hash, Mask, Custom Words: Replaces detected emails, phone numbers, IP addresses, credit cards, and SSNs with standardized labels (e.g., [REDACTED_EMAIL_1])."
+        }
+      ]
+    },
+    "/guides/pipeline-builder": {
+      "summary": "In modern software development, data transformation often requires chaining multiple discrete steps together, such as decoding a string, formatting it, and converting its text case. OmniTool Hub's Smart Chain Pipeline Builder allows you to design, reorder, execute, and preview these steps in series in a completely client-side sandbox environment.",
+      "features": [
+        {
+          "title": "Pipeline Editor",
+          "desc": "Add, remove, and reorder data processing steps (nodes) dynamically. Supported operations include Base64 encoding/decoding, URL formatting, text case transformations, hashing algorithms, and custom JavaScript execution bl"
+        },
+        {
+          "title": "Live Execution & Previews",
+          "desc": "Run your configured chain of operations on custom inputs. View intermediate outputs step-by-step to debug your pipeline logic instantly."
+        },
+        {
+          "title": "Preset Workflows",
+          "desc": "Save your pipeline configurations to local settings for future use, or select pre-built pipelines for common tasks like REST API response parsing."
+        }
+      ],
+      "steps": [
+        "Add nodes in the Pipeline Editor tab to build your sequence of data transformations.",
+        "Select inputs and configure node arguments (like spacing options, secret keys, or custom scripts).",
+        "Click Execute Pipeline in the Live Execution tab to parse inputs.",
+        "View intermediate step results and copy the final output from the Output Pane ."
+      ],
+      "faqs": [
+        {
+          "q": "Is Smart Chain Pipeline Builder completely private and free to use without uploading files?",
+          "a": "Yes. Smart Chain Pipeline Builder executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in Smart Chain Pipeline Builder?",
+          "a": "The suite consolidates Editor, Live View, Presets: Add, remove, and reorder data processing steps (nodes) dynamically. Supported operations include Base64 encoding/decoding, URL formatting, text case transformations, hashing algorithms, and custom JavaScript e"
+        }
+      ]
+    },
+    "/guides/pptx-pdf": {
+      "summary": "Keynotes, pitch decks, and lecture slides must look flawless across every device. OmniTool Hub converts PowerPoint OpenXML slides (.pptx) into crisp 16:9 or 4:3 PDF files with preserved vector text, slide backgrounds, and embedded high-res graphics.",
+      "features": [
+        {
+          "title": "Direct Input & Parsing Mode",
+          "desc": "Process raw strings, streams, or files directly in local memory. Real-time validation syntax highlighting prevents execution mistakes before processing."
+        },
+        {
+          "title": "Format Standardization & Export",
+          "desc": "Export processed results to formatted text, binary blobs, downloadable files, or clean one-click clipboard copies with zero metadata leaks."
+        },
+        {
+          "title": "Automated Batch & Air-Gapped Sandbox",
+          "desc": "Execute bulk conversions with hardware acceleration. All operations remain strictly inside browser memory with zero network dependencies."
+        }
+      ],
+      "steps": [
+        "Open the live tool viewport above or launch fullscreen in the main workspace.",
+        "Paste your input data or drag and drop your source file into the active workspace.",
+        "Adjust execution settings, formatting parameters, or encoding options to your specifications.",
+        "Copy the generated output to your clipboard or click download to save the result locally."
+      ],
+      "faqs": [
+        {
+          "q": "Do animations and slide transitions export to PDF?",
+          "a": "PDF is a static page document format. The converter exports the finalized visual state of each slide, ensuring clean readability."
+        },
+        {
+          "q": "Are custom presentation fonts preserved?",
+          "a": "Standard OpenXML font metrics are mapped to high-fidelity SVG or PDF font streams, preserving typography hierarchies."
+        }
+      ]
+    },
+    "/guides/qr-generator": {
+      "summary": "Standard QR generators offer basic layouts. OmniTool Hub's Dynamic QR Code Studio lets you design vector QR codes with custom dots, gradients, and logo overlays, all processed locally in your browser memory.",
+      "features": [
+        {
+          "title": "QR Art Canvas Designer",
+          "desc": "Customize dot styles, corner shapes, eye borders, and background spacing. Build gradients or solid color themes."
+        },
+        {
+          "title": "Center Logo Overlay",
+          "desc": "Upload a logo image to center inside the QR code matrix. Automatically overlays the asset and adjusts scale values."
+        }
+      ],
+      "steps": [
+        "Paste your text or target URL into the QR Code Value input field.",
+        "Adjust dot shapes, colors, gradients, and corner styles.",
+        "Upload your company logo to center in the matrix.",
+        "Verify code readability and click Download SVG/PNG ."
+      ],
+      "faqs": [
+        {
+          "q": "Is Dynamic QR Code Studio completely private and free to use without uploading files?",
+          "a": "Yes. Dynamic QR Code Studio executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in Dynamic QR Code Studio?",
+          "a": "The suite consolidates Art Design, Branding: Customize dot styles, corner shapes, eye borders, and background spacing. Build gradients or solid color themes."
+        }
+      ]
+    },
+    "/guides/qr-scanner": {
+      "summary": "Verifying QR code destination URLs, scanning Wi-Fi credentials from paper, or reading product barcodes is instant with OmniTool Hub. Access your camera stream for live real-time detection or upload an image/screenshot to parse the embedded payload with zero server tracking.",
+      "features": [
+        {
+          "title": "Direct Input & Parsing Mode",
+          "desc": "Process raw strings, streams, or files directly in local memory. Real-time validation syntax highlighting prevents execution mistakes before processing."
+        },
+        {
+          "title": "Format Standardization & Export",
+          "desc": "Export processed results to formatted text, binary blobs, downloadable files, or clean one-click clipboard copies with zero metadata leaks."
+        },
+        {
+          "title": "Automated Batch & Air-Gapped Sandbox",
+          "desc": "Execute bulk conversions with hardware acceleration. All operations remain strictly inside browser memory with zero network dependencies."
+        }
+      ],
+      "steps": [
+        "Open the live tool viewport above or launch fullscreen in the main workspace.",
+        "Paste your input data or drag and drop your source file into the active workspace.",
+        "Adjust execution settings, formatting parameters, or encoding options to your specifications.",
+        "Copy the generated output to your clipboard or click download to save the result locally."
+      ],
+      "faqs": [
+        {
+          "q": "Can I scan a QR code from a screenshot without a camera?",
+          "a": "Yes! Drag and drop any image or paste a screenshot from your clipboard to decode the QR code instantly."
+        },
+        {
+          "q": "Is camera permission requested safely?",
+          "a": "Yes. The browser requests standard permission for the video feed. Video frames are analyzed locally in canvas memory and never transmitted anywhere."
+        }
+      ]
+    },
+    "/guides/qr-studio": {
+      "summary": "OmniTool Hub's Dynamic QR & Barcode Studio provides an all-in-one suite for creating high-density 2D QR codes, industrial linear barcodes, and decoding existing codes via live camera feeds. Supporting Reed-Solomon error correction, artistic color gradients, logo embedding, and instant camera scanning via the native BarcodeDetector API, it streamlines physica",
+      "features": [
+        {
+          "title": "Dynamic Gradient QR Generator",
+          "desc": "Generate QR codes for URLs, WiFi credentials, vCards, SMS, and crypto addresses with custom gradient styling and center logo stamps."
+        },
+        {
+          "title": "Linear Barcode Studio",
+          "desc": "Create standard commercial and industrial barcodes including Code 128, Code 39, EAN-13, and UPC-A with automated checksum calculation."
+        },
+        {
+          "title": "Live WebRTC Camera Scanner",
+          "desc": "Scans physical QR codes and product barcodes in real time using your smartphone or laptop webcam with zero software install required."
+        },
+        {
+          "title": "Image File Barcode Decoder",
+          "desc": "Drag and drop saved screenshots or scanned photos to instantly decode embedded QR links and barcode numeric values."
+        }
+      ],
+      "steps": [
+        "Select QR Generator , Barcode Generator , or Scanner tab.",
+        "Enter your payload (URL, Wi-Fi password, plain text, or barcode digits).",
+        "Customize colors, gradients, dot styles, corner eye frames, and logo stamps.",
+        "Preview the rendered code and test it with your phone's camera on screen.",
+        "Export as infinite-resolution SVG for print packaging or crisp 300 DPI PNG."
+      ],
+      "faqs": [
+        {
+          "q": "Is Dynamic QR & Barcode Studio completely private and free to use without uploading files?",
+          "a": "Yes. Dynamic QR & Barcode Studio executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in Dynamic QR & Barcode Studio?",
+          "a": "The suite consolidates QR Generator, Barcodes, Live Scan, File Decode: Generate QR codes for URLs, WiFi credentials, vCards, SMS, and crypto addresses with custom gradient styling and center logo stamps."
+        }
+      ]
+    },
+    "/guides/redact-pdf": {
+      "summary": "True redaction is not merely drawing a black rectangle over text—doing so leaves the underlying vector text searchable and extractable. OmniTool Hub performs permanent, destructive client-side redaction by stripping the underlying text tokens and rasterizing the censored coordinates, guaranteeing zero data leakage.",
+      "features": [
+        {
+          "title": "Direct Input & Parsing Mode",
+          "desc": "Process raw strings, streams, or files directly in local memory. Real-time validation syntax highlighting prevents execution mistakes before processing."
+        },
+        {
+          "title": "Format Standardization & Export",
+          "desc": "Export processed results to formatted text, binary blobs, downloadable files, or clean one-click clipboard copies with zero metadata leaks."
+        },
+        {
+          "title": "Automated Batch & Air-Gapped Sandbox",
+          "desc": "Execute bulk conversions with hardware acceleration. All operations remain strictly inside browser memory with zero network dependencies."
+        }
+      ],
+      "steps": [
+        "Open the live tool viewport above or launch fullscreen in the main workspace.",
+        "Paste your input data or drag and drop your source file into the active workspace.",
+        "Adjust execution settings, formatting parameters, or encoding options to your specifications.",
+        "Copy the generated output to your clipboard or click download to save the result locally."
+      ],
+      "faqs": [
+        {
+          "q": "Can redacted text be uncovered by copying and pasting?",
+          "a": "No. OmniTool Hub destroys the underlying text characters from the PDF stream. The redacted region becomes solid pixels with no underlying character data."
+        },
+        {
+          "q": "Does it remove metadata like author name and company?",
+          "a": "Yes. Redaction mode strips embedded PDF metadata properties, revision logs, and hidden bookmarks."
+        }
+      ]
+    },
+    "/guides/regex-extractor": {
+      "summary": "Mining specific data elements (such as emails, API keys, or product codes) from massive server logs or messy scraped HTML requires flexible pattern extraction. OmniTool Hub runs high-speed JavaScript regular expressions against large text blocks, grouping results into deduped, structured lists ready for export.",
+      "features": [
+        {
+          "title": "Direct Input & Parsing Mode",
+          "desc": "Process raw strings, streams, or files directly in local memory. Real-time validation syntax highlighting prevents execution mistakes before processing."
+        },
+        {
+          "title": "Format Standardization & Export",
+          "desc": "Export processed results to formatted text, binary blobs, downloadable files, or clean one-click clipboard copies with zero metadata leaks."
+        },
+        {
+          "title": "Automated Batch & Air-Gapped Sandbox",
+          "desc": "Execute bulk conversions with hardware acceleration. All operations remain strictly inside browser memory with zero network dependencies."
+        }
+      ],
+      "steps": [
+        "Open the live tool viewport above or launch fullscreen in the main workspace.",
+        "Paste your input data or drag and drop your source file into the active workspace.",
+        "Adjust execution settings, formatting parameters, or encoding options to your specifications.",
+        "Copy the generated output to your clipboard or click download to save the result locally."
+      ],
+      "faqs": [
+        {
+          "q": "Can I extract specific capture groups instead of full matches?",
+          "a": "Yes. You can toggle between Full Match, Group 1, Group 2, or custom template replacement (e.g. `$1: $2`)."
+        },
+        {
+          "q": "Can it automatically remove duplicate matches?",
+          "a": "Yes. The \"Deduplicate Matches\" toggle filters out repeated items so you get a clean unique list."
+        }
+      ]
+    },
+    "/guides/regex-tester": {
+      "summary": "Writing and debugging regular expressions (regex) can be complex. OmniTool Hub's Visual Regex & Extractor Suite helps you test patterns visually, capture match groups, and batch-extract variables (like emails, phone numbers, IPs, and URLs) client-side.",
+      "features": [
+        {
+          "title": "Visual Regex Tester",
+          "desc": "Write regex patterns and view matched strings highlighted in real time. Hover over matches to inspect captures."
+        },
+        {
+          "title": "Batch Variable Extractor",
+          "desc": "Scan texts using preset patterns to batch-extract emails, phone numbers, IP addresses, or URLs into structured lists."
+        }
+      ],
+      "steps": [
+        "Enter your test string inside the Input Text window.",
+        "Write your regular expression pattern and toggle flags (global, case-insensitive).",
+        "Review matches highlighted in real time, and inspect captured groups.",
+        "Copy extracted variables or export results."
+      ],
+      "faqs": [
+        {
+          "q": "Is Visual Regex & Extractor Suite completely private and free to use without uploading files?",
+          "a": "Yes. Visual Regex & Extractor Suite executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in Visual Regex & Extractor Suite?",
+          "a": "The suite consolidates Regex Test, Extractor: Write regex patterns and view matched strings highlighted in real time. Hover over matches to inspect captures."
+        }
+      ]
+    },
+    "/guides/repair-pdf": {
+      "summary": "PDF files frequently become unreadable due to interrupted downloads, corrupted email attachments, or damaged storage sectors. OmniTool Hub scans raw binary byte streams, repairs broken cross-reference (xref) offset tables, extracts salvageable page trees, and rebuilds a valid document structure.",
+      "features": [
+        {
+          "title": "Direct Input & Parsing Mode",
+          "desc": "Process raw strings, streams, or files directly in local memory. Real-time validation syntax highlighting prevents execution mistakes before processing."
+        },
+        {
+          "title": "Format Standardization & Export",
+          "desc": "Export processed results to formatted text, binary blobs, downloadable files, or clean one-click clipboard copies with zero metadata leaks."
+        },
+        {
+          "title": "Automated Batch & Air-Gapped Sandbox",
+          "desc": "Execute bulk conversions with hardware acceleration. All operations remain strictly inside browser memory with zero network dependencies."
+        }
+      ],
+      "steps": [
+        "Open the live tool viewport above or launch fullscreen in the main workspace.",
+        "Paste your input data or drag and drop your source file into the active workspace.",
+        "Adjust execution settings, formatting parameters, or encoding options to your specifications.",
+        "Copy the generated output to your clipboard or click download to save the result locally."
+      ],
+      "faqs": [
+        {
+          "q": "Can every corrupted PDF be saved?",
+          "a": "If the critical text or image streams remain intact in the file bytes, the recovery engine can rebuild the document. If the file is 0 bytes or completely overwritten with random data, recovery is mathematically impossible."
+        },
+        {
+          "q": "Why do other PDF viewers fail on damaged files?",
+          "a": "Many standard viewers fail fast when the trailer or xref table is invalid. Our repair engine operates at the raw byte level to reconstruct missing indices."
+        }
+      ]
+    },
+    "/guides/robots-generator": {
+      "summary": "A well-configured `robots.txt` file is essential for directing search engine crawlers, protecting private site directories, and shielding your copyrighted content from automated AI scraping. OmniTool Hub's Robots.txt Builder provides a visual interface to manage user-agent directives, set crawl delays, declare XML sitemaps, and block generative AI scrapers w",
+      "features": [
+        {
+          "title": "Visual Directive Designer",
+          "desc": "Define `User-agent:`, `Disallow:`, and `Allow:` rules without syntax errors. Set root paths, admin subdirectories, and media file filters."
+        },
+        {
+          "title": "Generative AI Bot Shield",
+          "desc": "1-click toggle to block known LLM training web crawlers: OpenAI GPTBot, Anthropic ClaudeBot, Common Crawl CCBot, and PerplexityBot."
+        },
+        {
+          "title": "XML Sitemap Declarations",
+          "desc": "Link multiple absolute XML sitemap locations to ensure Googlebot and Bingbot discover all newly published site URLs."
+        },
+        {
+          "title": "Live Crawler URL Tester",
+          "desc": "Test specific URL paths against your active rules to verify whether search engine crawlers are allowed or blocked."
+        }
+      ],
+      "steps": [
+        "Select your target crawler (e.g., `*` for all bots, or specific bots like Googlebot).",
+        "Add path directives: click Add Disallow to protect directories like `/admin/` or `/tmp/`.",
+        "Enable the AI Scraper Shield preset to automatically block AI training bots.",
+        "Enter your absolute sitemap URL (e.g. `https://yoursite.com/sitemap.xml`).",
+        "Click Download robots.txt and upload the file to your website's root public directory."
+      ],
+      "faqs": [
+        {
+          "q": "Is Robots.txt Visual Builder & AI Shield completely private and free to use without uploading files?",
+          "a": "Yes. Robots.txt Visual Builder & AI Shield executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in Robots.txt Visual Builder & AI Shield?",
+          "a": "The suite consolidates Rule Builder, AI Shield, Sitemap, URL Tester: Define `User-agent:`, `Disallow:`, and `Allow:` rules without syntax errors. Set root paths, admin subdirectories, and media file filters."
+        }
+      ]
+    },
+    "/guides/rsa-generator": {
+      "summary": "Configuring SSH servers, setting up JWT asymmetric signing, or exchanging PGP public keys begins with generating a robust RSA key pair. OmniTool Hub utilizes the browser’s cryptographically secure pseudo-random number generator (CSPRNG) to synthesize 2048-bit and 4096-bit primes in seconds, formatting the keys into standard PEM files.",
+      "features": [
+        {
+          "title": "Direct Input & Parsing Mode",
+          "desc": "Process raw strings, streams, or files directly in local memory. Real-time validation syntax highlighting prevents execution mistakes before processing."
+        },
+        {
+          "title": "Format Standardization & Export",
+          "desc": "Export processed results to formatted text, binary blobs, downloadable files, or clean one-click clipboard copies with zero metadata leaks."
+        },
+        {
+          "title": "Automated Batch & Air-Gapped Sandbox",
+          "desc": "Execute bulk conversions with hardware acceleration. All operations remain strictly inside browser memory with zero network dependencies."
+        }
+      ],
+      "steps": [
+        "Open the live tool viewport above or launch fullscreen in the main workspace.",
+        "Paste your input data or drag and drop your source file into the active workspace.",
+        "Adjust execution settings, formatting parameters, or encoding options to your specifications.",
+        "Copy the generated output to your clipboard or click download to save the result locally."
+      ],
+      "faqs": [
+        {
+          "q": "Is it safe to generate RSA private keys in a web browser?",
+          "a": "Yes, on OmniTool Hub. The Web Crypto API uses OS-level entropy pools (`/dev/urandom` or Windows CryptoAPI). The private key never leaves your device memory."
+        },
+        {
+          "q": "What is the difference between PKCS#1 and PKCS#8 PEM formats?",
+          "a": "PKCS#1 begins with `-----BEGIN RSA PRIVATE KEY-----` and only supports RSA. PKCS#8 begins with `-----BEGIN PRIVATE KEY-----` and is the modern standard supported by all programming languages."
+        }
+      ]
+    },
+    "/guides/scan-to-pdf": {
+      "summary": "Turn any smartphone camera, tablet, or laptop webcam into a secure hardware scanner. OmniTool Hub accesses your local media stream, captures high-resolution frames, applies binarization and contrast filters for crisp readable text, and exports clean multi-page PDF documents.",
+      "features": [
+        {
+          "title": "Direct Input & Parsing Mode",
+          "desc": "Process raw strings, streams, or files directly in local memory. Real-time validation syntax highlighting prevents execution mistakes before processing."
+        },
+        {
+          "title": "Format Standardization & Export",
+          "desc": "Export processed results to formatted text, binary blobs, downloadable files, or clean one-click clipboard copies with zero metadata leaks."
+        },
+        {
+          "title": "Automated Batch & Air-Gapped Sandbox",
+          "desc": "Execute bulk conversions with hardware acceleration. All operations remain strictly inside browser memory with zero network dependencies."
+        }
+      ],
+      "steps": [
+        "Open the live tool viewport above or launch fullscreen in the main workspace.",
+        "Paste your input data or drag and drop your source file into the active workspace.",
+        "Adjust execution settings, formatting parameters, or encoding options to your specifications.",
+        "Copy the generated output to your clipboard or click download to save the result locally."
+      ],
+      "faqs": [
+        {
+          "q": "Do I need to install any mobile apps to scan documents?",
+          "a": "No. The scanner runs directly inside your mobile or desktop web browser using the standard WebRTC MediaDevices API."
+        },
+        {
+          "q": "Does OmniTool Hub save my camera photos on a server?",
+          "a": "Never. Camera frames are captured in local HTML5 canvas memory and processed strictly on your device."
+        }
+      ]
+    },
+    "/guides/screen-recorder": {
+      "summary": "Recording product walkthroughs, software bug demonstrations, or tutorial presentations shouldn't require installing bulky third-party software that watermarks your videos. OmniTool Hub's Browser Screen & Tab Recorder leverages hardware-accelerated MediaRecorder APIs and Web Audio mixing to capture high-definition desktop video and microphone audio directly i",
+      "features": [
+        {
+          "title": "Multi-Source Display Capture",
+          "desc": "Record your entire desktop monitor, a specific application window, or an individual browser tab with full 1080p / 4K fidelity."
+        },
+        {
+          "title": "Dual-Source Audio Mixer",
+          "desc": "Mix system audio (tab sounds, video playback) with your microphone narration into a balanced, crystal-clear stereo audio track."
+        },
+        {
+          "title": "Webcam Picture-in-Picture (PiP)",
+          "desc": "Overlay your front-facing webcam stream in the corner of your screen recording for personalized presentations and video tutorials."
+        },
+        {
+          "title": "WebM & MP4 Container Export",
+          "desc": "Encode videos using high-efficiency VP9/H.264 video and Opus audio codecs, with zero watermarks and instant local playback."
+        }
+      ],
+      "steps": [
+        "Configure your recording inputs: select Screen Source, Microphone, and optional Webcam.",
+        "Click Start Recording and grant permission for the display and microphone streams.",
+        "Perform your presentation or walkthrough while monitoring the recording timer.",
+        "Click Stop Recording to conclude the session and compile the media chunks.",
+        "Review the recording in the integrated playback player and click Download Video ."
+      ],
+      "faqs": [
+        {
+          "q": "Is Browser Screen & Tab Recorder completely private and free to use without uploading files?",
+          "a": "Yes. Browser Screen & Tab Recorder executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in Browser Screen & Tab Recorder?",
+          "a": "The suite consolidates Display Capture, Audio Mixing, Camera Overlay, Video Export: Record your entire desktop monitor, a specific application window, or an individual browser tab with full 1080p / 4K fidelity."
+        }
+      ]
+    },
+    "/guides/screenshot-capture": {
+      "summary": "Creating polished screenshots for documentation, marketing pitch decks, Product Hunt launches, and bug reports usually requires multiple graphic design tools. OmniTool Hub's Screenshot Studio combines direct browser screen capture, photorealistic OS window frames (macOS, Windows 11, Chrome), vector arrows, numbered step badges, and destructive redaction into",
+      "features": [
+        {
+          "title": "Screen & Window Capture API",
+          "desc": "Acquire any desktop monitor, active application window, or browser tab directly via `getDisplayMedia()`, or paste images from clipboard."
+        },
+        {
+          "title": "Photorealistic Window Frames",
+          "desc": "Wrap screenshots in macOS style with colorful traffic lights, Windows 11 Fluent frames, or clean browser headers with custom URLs."
+        },
+        {
+          "title": "Backdrop Gradients & Shadows",
+          "desc": "Set adjustable canvas padding, rounded corners, multi-layer soft ambient box shadows, and vibrant mesh gradient backgrounds."
+        },
+        {
+          "title": "Annotation & Redaction Studio",
+          "desc": "Draw sleek callout arrows, numbered step circles, text labels, and destructive pixelated redaction boxes over sensitive keys."
+        }
+      ],
+      "steps": [
+        "Click Capture Screen / Tab to take a live snip, or paste an existing screenshot using `Ctrl+V`.",
+        "Select your preferred window frame: macOS Monterey , Windows 11 , or Browser Chrome .",
+        "Choose a background gradient and adjust shadow blur and canvas padding.",
+        "Add callouts, arrows, or redaction boxes to highlight features or obscure confidential data.",
+        "Click Export Image to download high-resolution 2x retina PNG images ready for publication."
+      ],
+      "faqs": [
+        {
+          "q": "Is Screen Capture & Window Mockup Studio completely private and free to use without uploading files?",
+          "a": "Yes. Screen Capture & Window Mockup Studio executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in Screen Capture & Window Mockup Studio?",
+          "a": "The suite consolidates Capture, Mockup Frames, Styling, Annotations: Acquire any desktop monitor, active application window, or browser tab directly via `getDisplayMedia()`, or paste images from clipboard."
+        }
+      ]
+    },
+    "/guides/security-suite": {
+      "summary": "Weak credentials and predictable keys expose systems to vulnerabilities. OmniTool Hub's Security & Passwords Suite exposes high-entropy generation tools (random passwords, RFC 4122 v4 UUID keys) inside a client-side environment powered by the Web Crypto API.",
+      "features": [
+        {
+          "title": "Password Generator",
+          "desc": "Build randomized passwords with length control, character set toggles (uppercase, lowercase, numbers, symbols), and live entropy strength analysis."
+        },
+        {
+          "title": "UUID Generator",
+          "desc": "Generate bulk collections of cryptographically secure v4 UUID keys. Ideal for database seeding and unique identifiers."
+        }
+      ],
+      "steps": [
+        "Select your generation tab ( Password Generator or UUID Generator ).",
+        "Configure preferences (lengths, character sets, or quantity of keys).",
+        "Review entropy and security strength ratings.",
+        "Click the action button and copy the generated credentials or keys."
+      ],
+      "faqs": [
+        {
+          "q": "Is Security & Passwords Suite completely private and free to use without uploading files?",
+          "a": "Yes. Security & Passwords Suite executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in Security & Passwords Suite?",
+          "a": "The suite consolidates Passwords, UUID v4: Build randomized passwords with length control, character set toggles (uppercase, lowercase, numbers, symbols), and live entropy strength analysis."
+        }
+      ]
+    },
+    "/guides/seo-previewer": {
+      "summary": "Optimizing search listings and social previews is key to web visibility. OmniTool Hub's Meta Tag & SEO Previewer lets you design meta tags and preview social cards for Google, Facebook, Twitter, and Discord, all in one local session.",
+      "features": [
+        {
+          "title": "Meta Tag Generator",
+          "desc": "Enter site names, descriptions, keywords, canonical URLs, and image links to generate standard HTML meta tags."
+        },
+        {
+          "title": "Social Card Mockups",
+          "desc": "Inspect live previews of how your site will appear as a Google search listing, Facebook post, Twitter tweet, or Discord embed."
+        }
+      ],
+      "steps": [
+        "Enter your page details inside the SEO Metadata form fields.",
+        "Verify card layouts across the Google , Facebook , Twitter , and Discord preview panes.",
+        "Click Generate Tags to compile the HTML meta block.",
+        "Copy the code snippet and paste it into the ` ` of your website project."
+      ],
+      "faqs": [
+        {
+          "q": "Is Meta Tag & SEO Previewer completely private and free to use without uploading files?",
+          "a": "Yes. Meta Tag & SEO Previewer executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in Meta Tag & SEO Previewer?",
+          "a": "The suite consolidates Meta Tags, Previews: Enter site names, descriptions, keywords, canonical URLs, and image links to generate standard HTML meta tags."
+        }
+      ]
+    },
+    "/guides/sign-pdf": {
+      "summary": "Signing confidential non-disclosure agreements, employment offers, and real estate leases requires airtight privacy. OmniTool Hub allows you to create high-resolution signatures using a touchscreen, mouse, typed calligraphic font, or transparent PNG, placing them precisely on any page.",
+      "features": [
+        {
+          "title": "Direct Input & Parsing Mode",
+          "desc": "Process raw strings, streams, or files directly in local memory. Real-time validation syntax highlighting prevents execution mistakes before processing."
+        },
+        {
+          "title": "Format Standardization & Export",
+          "desc": "Export processed results to formatted text, binary blobs, downloadable files, or clean one-click clipboard copies with zero metadata leaks."
+        },
+        {
+          "title": "Automated Batch & Air-Gapped Sandbox",
+          "desc": "Execute bulk conversions with hardware acceleration. All operations remain strictly inside browser memory with zero network dependencies."
+        }
+      ],
+      "steps": [
+        "Open the live tool viewport above or launch fullscreen in the main workspace.",
+        "Paste your input data or drag and drop your source file into the active workspace.",
+        "Adjust execution settings, formatting parameters, or encoding options to your specifications.",
+        "Copy the generated output to your clipboard or click download to save the result locally."
+      ],
+      "faqs": [
+        {
+          "q": "Are electronic signatures created here legally binding?",
+          "a": "Under the US ESIGN Act and EU eIDAS regulations, electronic signatures placed with the consent of the signing parties have the same legal standing as wet ink signatures."
+        },
+        {
+          "q": "Does OmniTool Hub store a copy of my signature?",
+          "a": "No. Signatures are drawn on local HTML5 canvas elements and burned directly into the PDF. Nothing is saved or uploaded to any server."
+        }
+      ]
+    },
+    "/guides/split-pdf": {
+      "summary": "Extracting specific chapters from an ebook, isolating invoice receipts, or dividing a massive document into manageable sections is effortless with OmniTool Hub. Visually select pages on an interactive thumbnail grid or type custom ranges (e.g. \"1-3, 5, 8-10\") to create new PDFs instantly.",
+      "features": [
+        {
+          "title": "Direct Input & Parsing Mode",
+          "desc": "Process raw strings, streams, or files directly in local memory. Real-time validation syntax highlighting prevents execution mistakes before processing."
+        },
+        {
+          "title": "Format Standardization & Export",
+          "desc": "Export processed results to formatted text, binary blobs, downloadable files, or clean one-click clipboard copies with zero metadata leaks."
+        },
+        {
+          "title": "Automated Batch & Air-Gapped Sandbox",
+          "desc": "Execute bulk conversions with hardware acceleration. All operations remain strictly inside browser memory with zero network dependencies."
+        }
+      ],
+      "steps": [
+        "Open the live tool viewport above or launch fullscreen in the main workspace.",
+        "Paste your input data or drag and drop your source file into the active workspace.",
+        "Adjust execution settings, formatting parameters, or encoding options to your specifications.",
+        "Copy the generated output to your clipboard or click download to save the result locally."
+      ],
+      "faqs": [
+        {
+          "q": "Does splitting a PDF reduce text or image quality?",
+          "a": "No. The split engine copies existing vector and raster streams losslessly without re-encoding."
+        },
+        {
+          "q": "Can I extract non-consecutive pages into one document?",
+          "a": "Yes. Enter comma-separated ranges such as \"1, 4-6, 12\" to bundle those pages into a new PDF."
+        }
+      ]
+    },
+    "/guides/sql-beautifier": {
+      "summary": "Debugging messy, minified SQL queries dumped from backend ORMs or query logs can be frustrating. OmniTool Hub transforms sprawling single-line statements into beautifully indented, readable SQL with capitalized keywords, structured subqueries, and aligned JOIN clauses.",
+      "features": [
+        {
+          "title": "Direct Input & Parsing Mode",
+          "desc": "Process raw strings, streams, or files directly in local memory. Real-time validation syntax highlighting prevents execution mistakes before processing."
+        },
+        {
+          "title": "Format Standardization & Export",
+          "desc": "Export processed results to formatted text, binary blobs, downloadable files, or clean one-click clipboard copies with zero metadata leaks."
+        },
+        {
+          "title": "Automated Batch & Air-Gapped Sandbox",
+          "desc": "Execute bulk conversions with hardware acceleration. All operations remain strictly inside browser memory with zero network dependencies."
+        }
+      ],
+      "steps": [
+        "Open the live tool viewport above or launch fullscreen in the main workspace.",
+        "Paste your input data or drag and drop your source file into the active workspace.",
+        "Adjust execution settings, formatting parameters, or encoding options to your specifications.",
+        "Copy the generated output to your clipboard or click download to save the result locally."
+      ],
+      "faqs": [
+        {
+          "q": "Which database SQL dialects are supported?",
+          "a": "The engine supports standard ANSI SQL, PostgreSQL, MySQL, MariaDB, SQLite, Microsoft SQL Server (T-SQL), and Oracle PL/SQL."
+        },
+        {
+          "q": "Can this beautifier format complex queries with multiple CTEs and subqueries?",
+          "a": "Yes. It accurately parses Common Table Expressions (`WITH ... AS`), nested subqueries, and window functions."
+        }
+      ]
+    },
+    "/guides/subnet-calculator": {
+      "summary": "Designing corporate VPC networks, configuring VLANs, or dividing subnets for cloud deployments in AWS and Azure requires exact bitwise math. OmniTool Hub provides instant binary and decimal calculations for any IPv4 address and CIDR prefix, displaying network addresses, usable host ranges, and wildcard masks.",
+      "features": [
+        {
+          "title": "Direct Input & Parsing Mode",
+          "desc": "Process raw strings, streams, or files directly in local memory. Real-time validation syntax highlighting prevents execution mistakes before processing."
+        },
+        {
+          "title": "Format Standardization & Export",
+          "desc": "Export processed results to formatted text, binary blobs, downloadable files, or clean one-click clipboard copies with zero metadata leaks."
+        },
+        {
+          "title": "Automated Batch & Air-Gapped Sandbox",
+          "desc": "Execute bulk conversions with hardware acceleration. All operations remain strictly inside browser memory with zero network dependencies."
+        }
+      ],
+      "steps": [
+        "Open the live tool viewport above or launch fullscreen in the main workspace.",
+        "Paste your input data or drag and drop your source file into the active workspace.",
+        "Adjust execution settings, formatting parameters, or encoding options to your specifications.",
+        "Copy the generated output to your clipboard or click download to save the result locally."
+      ],
+      "faqs": [
+        {
+          "q": "Why are there 2 fewer usable hosts than total IP addresses?",
+          "a": "The first address in any subnet is reserved for the Network ID, and the last address is reserved for the Subnet Broadcast address."
+        },
+        {
+          "q": "What is a Wildcard Mask and where is it used?",
+          "a": "A wildcard mask is the inverse of a subnet mask (e.g. `0.0.0.255` for `/24`). It is used in Cisco IOS Access Control Lists (ACLs) and OSPF routing."
+        }
+      ]
+    },
+    "/guides/svg-animator": {
+      "summary": "Add movement to standard vector graphics. OmniTool Hub's SVG Animation Studio lets you import SVG codes, inspect vector paths, apply keyframe presets, and export animated SVG files locally.",
+      "features": [
+        {
+          "title": "Vector Canvas Layout",
+          "desc": "Import raw SVG code files. Visualize paths, nodes, shapes, and group configurations on a responsive grid canvas."
+        },
+        {
+          "title": "Keyframe Presets",
+          "desc": "Apply preset animations such as self-drawing outlines, spin, float, neon pulse, and fade-in to vector components."
+        }
+      ],
+      "steps": [
+        "Paste your SVG code or upload a vector graphic file.",
+        "Select path components and apply animation keyframe presets.",
+        "Adjust stroke colors, animation durations, and easing styles.",
+        "Verify the output and click Export Animated SVG ."
+      ],
+      "faqs": [
+        {
+          "q": "Is SVG Animation Studio completely private and free to use without uploading files?",
+          "a": "Yes. SVG Animation Studio executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in SVG Animation Studio?",
+          "a": "The suite consolidates Canvas, Keyframes: Import raw SVG code files. Visualize paths, nodes, shapes, and group configurations on a responsive grid canvas."
+        }
+      ]
+    },
+    "/guides/temp-mail": {
+      "summary": "Signing up for web services, downloading whitepapers, or testing onboarding flows often requires an email address, inviting marketing spam and data broker tracking. OmniTool Hub's Disposable Temp Mail client generates ephemeral, zero-persistence email addresses in real time with automated 10-second inbox polling and client-side HTML sanitization.",
+      "features": [
+        {
+          "title": "Instant Ephemeral Mailbox",
+          "desc": "Generate randomized email addresses on high-reputation domains with 1 click. Zero passwords or personal credentials required."
+        },
+        {
+          "title": "Real-Time Auto-Sync Polling",
+          "desc": "Background sync checks for incoming mail every 10 seconds. Alerts you with audio chimes and badge counts on new email delivery."
+        },
+        {
+          "title": "Automated OTP Code Callout",
+          "desc": "Identifies 4-to-8 digit verification codes in incoming emails and displays them in a prominent 1-click copy badge."
+        },
+        {
+          "title": "HTML Sanitizer & Spy Pixel Shield",
+          "desc": "DOMPurify strips malicious scripts, iframes, and 1x1 marketing tracking pixels to protect your IP address and device privacy."
+        }
+      ],
+      "steps": [
+        "Open the Temp Mail tool to automatically generate a fresh, active disposable address.",
+        "Click Copy Address to paste the temporary email into your signup form.",
+        "Wait for the incoming verification message to appear in the inbox list.",
+        "Click the message to read sanitized contents and copy your verification link or OTP code.",
+        "Click Delete / Trash when finished to purge the inbox immediately."
+      ],
+      "faqs": [
+        {
+          "q": "Is Disposable Temp Mail Client completely private and free to use without uploading files?",
+          "a": "Yes. Disposable Temp Mail Client executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in Disposable Temp Mail Client?",
+          "a": "The suite consolidates Instant Inbox, Live Sync, OTP Detection, Privacy Shield: Generate randomized email addresses on high-reputation domains with 1 click. Zero passwords or personal credentials required."
+        }
+      ]
+    },
+    "/guides/text-analyzer": {
+      "summary": "Analyzing text length and readability is essential for copywriting and SEO. OmniTool Hub's Text Readability & Analyzer lets you calculate Flesch Reading Ease scores, estimate reading time, and analyze keyword density client-side.",
+      "features": [
+        {
+          "title": "Readability Audit Console",
+          "desc": "Displays word, line, and character counts, along with Flesch Reading Ease scores and estimated reading times."
+        },
+        {
+          "title": "Keyword Density map",
+          "desc": "Calculates the frequency of recurring words to help optimize keyword usage and prevent keyword stuffing."
+        }
+      ],
+      "steps": [
+        "Paste your article or copy draft into the input pane.",
+        "Review character counts, word counts, and readability scores in real time.",
+        "Inspect word frequency tables to identify overused terms.",
+        "Copy your polished, analyzed text drafts."
+      ],
+      "faqs": [
+        {
+          "q": "Is Text Readability & Analyzer completely private and free to use without uploading files?",
+          "a": "Yes. Text Readability & Analyzer executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in Text Readability & Analyzer?",
+          "a": "The suite consolidates Metrics, Density Map: Displays word, line, and character counts, along with Flesch Reading Ease scores and estimated reading times."
+        }
+      ]
+    },
+    "/guides/text-converter": {
+      "summary": "Switching between programming variable naming conventions, database schemas, and article headline capitalization is tedious when done by hand. OmniTool Hub instantly transforms text strings across 8+ standard casing styles with one-click clipboard copying.",
+      "features": [
+        {
+          "title": "Direct Input & Parsing Mode",
+          "desc": "Process raw strings, streams, or files directly in local memory. Real-time validation syntax highlighting prevents execution mistakes before processing."
+        },
+        {
+          "title": "Format Standardization & Export",
+          "desc": "Export processed results to formatted text, binary blobs, downloadable files, or clean one-click clipboard copies with zero metadata leaks."
+        },
+        {
+          "title": "Automated Batch & Air-Gapped Sandbox",
+          "desc": "Execute bulk conversions with hardware acceleration. All operations remain strictly inside browser memory with zero network dependencies."
+        }
+      ],
+      "steps": [
+        "Open the live tool viewport above or launch fullscreen in the main workspace.",
+        "Paste your input data or drag and drop your source file into the active workspace.",
+        "Adjust execution settings, formatting parameters, or encoding options to your specifications.",
+        "Copy the generated output to your clipboard or click download to save the result locally."
+      ],
+      "faqs": [
+        {
+          "q": "Does this tool preserve special symbols and numbers during conversion?",
+          "a": "Yes. Word boundaries are identified cleanly while preserving numeric characters and alphanumeric identifiers."
+        },
+        {
+          "q": "Can I convert multi-line documents or code files at once?",
+          "a": "Yes. Paste paragraphs or multi-line lists to transform every line simultaneously."
+        }
+      ]
+    },
+    "/guides/text-diff": {
+      "summary": "Identifying changes between two versions of a document, source file, or code snippet can be tedious. OmniTool Hub's Text Diff Comparison tool provides a side-by-side, visual review layout to highlight additions, deletions, and modifications client-side.",
+      "features": [
+        {
+          "title": "Side-by-Side Diff Layout",
+          "desc": "Renders both texts in parallel columns. Highlights added lines in emerald, deleted lines in rose, and modified lines in orange."
+        },
+        {
+          "title": "Line-by-Line Unified Layout",
+          "desc": "Merges both documents into a single vertical stream, displaying inline modifications chronologically."
+        },
+        {
+          "title": "Character Difference Auditor",
+          "desc": "Examines edited lines in detail, highlighting exact character-level additions or deletions within a specific line."
+        }
+      ],
+      "steps": [
+        "Paste the original document version into the Original Text container.",
+        "Paste the updated document version into the Modified Text container.",
+        "Click Compare Texts and select your layout mode ( Split View or Unified ).",
+        "Inspect highlighted lines and copy diff logs or export changes."
+      ],
+      "faqs": [
+        {
+          "q": "Is Text Diff Comparison Tool completely private and free to use without uploading files?",
+          "a": "Yes. Text Diff Comparison Tool executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in Text Diff Comparison Tool?",
+          "a": "The suite consolidates Split View, Unified, Char Diff: Renders both texts in parallel columns. Highlights added lines in emerald, deleted lines in rose, and modified lines in orange."
+        }
+      ]
+    },
+    "/guides/text-encoder-suite": {
+      "summary": "Text formatting and base-encoding operations are everyday developer necessities. Whether you are standardizing API variables, decoding token values, or escaping query parameters, the Text Cases & Encoder Suite runs 100% locally to process your text strings securely.",
+      "features": [
+        {
+          "title": "Text Case Converter",
+          "desc": "Instantly toggle between lowercase, UPPERCASE, Title Case, Sentence case, camelCase, snake_case, and kebab-case. Includes options to strip extra whitespace."
+        },
+        {
+          "title": "Base64 Encoder & Decoder",
+          "desc": "Convert plaintext strings into standard Base64 representation or decode incoming Base64 streams back into cleartext."
+        },
+        {
+          "title": "URL Encoder & Decoder",
+          "desc": "Percent-encode special characters in URLs to build valid query strings, or decode URL-encoded parameters back into human-readable text."
+        }
+      ],
+      "steps": [
+        "Paste your text into the Raw Input textarea.",
+        "Navigate to the tab matching your target operation ( Case Converter , Base64 , or URL ).",
+        "Configure parameters (such as separator flags) and click the primary action button.",
+        "Copy the result instantly from the Output textarea."
+      ],
+      "faqs": [
+        {
+          "q": "Is Text Cases & Encoder Suite completely private and free to use without uploading files?",
+          "a": "Yes. Text Cases & Encoder Suite executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in Text Cases & Encoder Suite?",
+          "a": "The suite consolidates Cases, Base64, URL: Instantly toggle between lowercase, UPPERCASE, Title Case, Sentence case, camelCase, snake_case, and kebab-case. Includes options to strip extra whitespace."
+        }
+      ]
+    },
+    "/guides/unit-converter": {
+      "summary": "Converting measurements across different units requires precise conversions. OmniTool Hub's Unit Converter offers an instant, offline utility to translate weights, lengths, temperatures, data rates, and memory storage sizes.",
+      "features": [
+        {
+          "title": "Data & Storage Conversion",
+          "desc": "Convert values between bytes, kilobytes, megabytes, gigabytes, and terabytes. Supports binary (MiB) and decimal (MB) calculations."
+        },
+        {
+          "title": "Length & Mass Conversions",
+          "desc": "Convert between metric and imperial systems, such as meters, feet, inches, grams, pounds, and ounces."
+        },
+        {
+          "title": "Temperature Conversions",
+          "desc": "Convert temperatures between Celsius, Fahrenheit, and Kelvin."
+        }
+      ],
+      "steps": [
+        "Select your conversion category from the dropdown menu.",
+        "Enter a value inside the Input Value window.",
+        "Choose the source unit and target unit options.",
+        "Copy the converted value instantly."
+      ],
+      "faqs": [
+        {
+          "q": "Is Universal Unit Converter completely private and free to use without uploading files?",
+          "a": "Yes. Universal Unit Converter executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in Universal Unit Converter?",
+          "a": "The suite consolidates Data, Measurements, Temperature: Convert values between bytes, kilobytes, megabytes, gigabytes, and terabytes. Supports binary (MiB) and decimal (MB) calculations."
+        }
+      ]
+    },
+    "/guides/url-encoder": {
+      "summary": "Passing spaces, ampersands, slashes, and international symbols through web query parameters without percent-encoding corrupts HTTP routing. OmniTool Hub provides real-time RFC 3986 percent-encoding and decoding with granular mode controls for complete URLs versus individual query parameter values.",
+      "features": [
+        {
+          "title": "Direct Input & Parsing Mode",
+          "desc": "Process raw strings, streams, or files directly in local memory. Real-time validation syntax highlighting prevents execution mistakes before processing."
+        },
+        {
+          "title": "Format Standardization & Export",
+          "desc": "Export processed results to formatted text, binary blobs, downloadable files, or clean one-click clipboard copies with zero metadata leaks."
+        },
+        {
+          "title": "Automated Batch & Air-Gapped Sandbox",
+          "desc": "Execute bulk conversions with hardware acceleration. All operations remain strictly inside browser memory with zero network dependencies."
+        }
+      ],
+      "steps": [
+        "Open the live tool viewport above or launch fullscreen in the main workspace.",
+        "Paste your input data or drag and drop your source file into the active workspace.",
+        "Adjust execution settings, formatting parameters, or encoding options to your specifications.",
+        "Copy the generated output to your clipboard or click download to save the result locally."
+      ],
+      "faqs": [
+        {
+          "q": "What is the difference between encodeURI and encodeURIComponent?",
+          "a": "`encodeURI()` preserves valid URL protocol and path delimiters (`://`, `/`, `?`, `&`), encoding only spaces and unsafe characters. `encodeURIComponent()` aggressively encodes all reserved characters so the string can be safely passed as a single query value."
+        },
+        {
+          "q": "Does this tool support decode of corrupted or malformed percent sequences?",
+          "a": "Yes. Built-in error handling catches malformed `%` sequences and highlights invalid byte combinations instead of crashing."
+        }
+      ]
+    },
+    "/guides/url-parser": {
+      "summary": "Inspecting complex web links with multiple tracking parameters can be messy. OmniTool Hub's URL Query Parser & Builder lets you split addresses into structured routes, manage query keys in a grid, and build clean URLs client-side.",
+      "features": [
+        {
+          "title": "Link Query Parser & Inspector",
+          "desc": "Splits URLs into host protocols, domains, routes, and query parameters, displaying components in a color-coded interactive grid."
+        },
+        {
+          "title": "UTM Campaign Builder Form",
+          "desc": "Dedicated campaign builder tab allows you to fill standard campaign parameters (utm_source, utm_medium, etc.) and auto-inject them into your URL."
+        },
+        {
+          "title": "Smart Inline Inspectors & Decoders",
+          "desc": "Automatically detects base64 strings or nested JSON query payloads and decodes or pretty-prints them inline."
+        },
+        {
+          "title": "Live QR Code Generator",
+          "desc": "Draws a scan-ready QR code of your rebuilt URL onto a canvas for instant mobile device testing."
+        }
+      ],
+      "steps": [
+        "Paste a web link or URL string into the Target URL input window.",
+        "Review parsed components (protocol, hostname, path, hash) in the color-coded inspector cards.",
+        "Add, edit, or delete parameters to modify the URL, or use the UTM Campaign Form to inject trackers.",
+        "Toggle Bulk Edit mode to paste list items or edit parameters as plain text.",
+        "Reorder rows using up/down controls, clean tracking parameters in one click, and copy the rebuilt URL or scan the QR Code."
+      ],
+      "faqs": [
+        {
+          "q": "Is URL Query Parser & Builder completely private and free to use without uploading files?",
+          "a": "Yes. URL Query Parser & Builder executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in URL Query Parser & Builder?",
+          "a": "The suite consolidates Inspector, Campaigns, Smart Tools, QR Code: Splits URLs into host protocols, domains, routes, and query parameters, displaying components in a color-coded interactive grid."
+        }
+      ]
+    },
+    "/guides/uuid-generator": {
+      "summary": "Generating globally unique identifiers for database primary keys, distributed message queues, and API tracking tokens requires true randomness. OmniTool Hub produces thousands of RFC 4122 v4 UUIDs simultaneously using the native `crypto.randomUUID()` API with zero chance of collision.",
+      "features": [
+        {
+          "title": "Direct Input & Parsing Mode",
+          "desc": "Process raw strings, streams, or files directly in local memory. Real-time validation syntax highlighting prevents execution mistakes before processing."
+        },
+        {
+          "title": "Format Standardization & Export",
+          "desc": "Export processed results to formatted text, binary blobs, downloadable files, or clean one-click clipboard copies with zero metadata leaks."
+        },
+        {
+          "title": "Automated Batch & Air-Gapped Sandbox",
+          "desc": "Execute bulk conversions with hardware acceleration. All operations remain strictly inside browser memory with zero network dependencies."
+        }
+      ],
+      "steps": [
+        "Open the live tool viewport above or launch fullscreen in the main workspace.",
+        "Paste your input data or drag and drop your source file into the active workspace.",
+        "Adjust execution settings, formatting parameters, or encoding options to your specifications.",
+        "Copy the generated output to your clipboard or click download to save the result locally."
+      ],
+      "faqs": [
+        {
+          "q": "What is the probability of a UUID v4 collision?",
+          "a": "With 122 bits of true entropy, you would need to generate 1 billion UUIDs every second for roughly 85 years before having a 50% chance of a single duplicate."
+        },
+        {
+          "q": "Can I generate thousands of UUIDs at once?",
+          "a": "Yes. Enter any quantity (from 1 to 5,000) to generate a clean list ready to copy or download as JSON/CSV/SQL insert values."
+        }
+      ]
+    },
+    "/guides/video-speed": {
+      "summary": "Analyzing athletic techniques, transcribing recorded interviews, or skimming long lecture recordings requires precise playback speed control. OmniTool Hub's Video Playback Speed Controller gives you granular speed adjustments from 0.1x to 4.0x with pitch correction, single-frame stepping, and A-B loop practice modes for any local video file.",
+      "features": [
+        {
+          "title": "Granular Speed Controls (0.1x - 4.0x)",
+          "desc": "Adjust video speed in precise 0.05x increments or use quick 0.5x, 1.0x, 1.5x, 2.0x, and 3.0x presets with keyboard shortcuts."
+        },
+        {
+          "title": "Natural Pitch Preservation",
+          "desc": "Employs browser audio time-stretching so voices remain natural and intelligible at high speeds without comical chipmunk pitch shifting."
+        },
+        {
+          "title": "Single-Frame Stepper",
+          "desc": "Step forward or backward exactly one video frame (1/30th or 1/60th second) to analyze motion, sports, or animation frame-by-frame."
+        },
+        {
+          "title": "A-B Repeat Loop Mode",
+          "desc": "Set point A and point B to loop a specific sequence continuously, perfect for dance practice, music learning, or sports coaching."
+        }
+      ],
+      "steps": [
+        "Drag and drop any local video file (MP4, WebM, MOV) into the player canvas.",
+        "Select your target playback rate using the slider or quick preset buttons.",
+        "Ensure Preserve Pitch is toggled on to keep narration natural.",
+        "To inspect a movement, pause and use the Frame Step buttons to advance frame-by-frame.",
+        "Set Mark A and Mark B to loop a specific segment continuously."
+      ],
+      "faqs": [
+        {
+          "q": "Is Video Speed Controller & Analyzer completely private and free to use without uploading files?",
+          "a": "Yes. Video Speed Controller & Analyzer executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in Video Speed Controller & Analyzer?",
+          "a": "The suite consolidates Velocity, Pitch Lock, Frame Step, A-B Looping: Adjust video speed in precise 0.05x increments or use quick 0.5x, 1.0x, 1.5x, 2.0x, and 3.0x presets with keyboard shortcuts."
+        }
+      ]
+    },
+    "/guides/video-to-gif": {
+      "summary": "Animated GIFs remain the universal format for software demonstrations, GitHub README documentation, social media memes, and email marketing. OmniTool Hub's Video to Animated GIF Converter converts MP4, WebM, and MOV videos into optimized GIFs using NeuQuant color quantization, Floyd-Steinberg dithering, and LZW byte compression directly in your browser.",
+      "features": [
+        {
+          "title": "Precision Time Trimming",
+          "desc": "Select exact start and end timestamps to capture only the relevant snippet, avoiding bloated multi-megabyte GIF files."
+        },
+        {
+          "title": "FPS & Dimension Scaling",
+          "desc": "Downscale heavy 1080p videos to web-optimized 480p or 320p resolutions and select 10, 15, or 24 FPS for smooth motion."
+        },
+        {
+          "title": "NeuQuant 256-Color Quantization",
+          "desc": "Neural network-based color quantization extracts the optimal 256-color palette tailored to your video's specific scene."
+        },
+        {
+          "title": "Floyd-Steinberg Error Diffusion",
+          "desc": "Smooths color transitions and eliminates banding artifacts across gradients, skies, and shadows."
+        }
+      ],
+      "steps": [
+        "Upload your video file (MP4, WebM, MOV) into the conversion studio.",
+        "Use the range sliders to trim the video down to your desired snippet.",
+        "Choose output resolution (e.g. 480px, 320px) and frame rate (10, 15, or 24 FPS).",
+        "Click Generate Animated GIF and watch the in-browser rendering progress bar.",
+        "Preview the animated loop and click Download GIF to save."
+      ],
+      "faqs": [
+        {
+          "q": "Is Video to Animated GIF Converter completely private and free to use without uploading files?",
+          "a": "Yes. Video to Animated GIF Converter executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in Video to Animated GIF Converter?",
+          "a": "The suite consolidates Trimming, Resolution, Color Engine, Dithering: Select exact start and end timestamps to capture only the relevant snippet, avoiding bloated multi-megabyte GIF files."
+        }
+      ]
+    },
+    "/guides/voice-recorder": {
+      "summary": "OmniTool Hub's Voice Recorder & Audio Waveform Studio delivers professional studio-grade voice recording directly within your browser. Powered by the Web Audio API, real-time 60 FPS Fast Fourier Transform (FFT) spectrum visualizers, and a pure client-side 16-bit linear PCM WAV compiler, it captures pristine acoustic fidelity for podcasts, voiceovers, and int",
+      "features": [
+        {
+          "title": "Studio-Grade PCM WAV Compiler",
+          "desc": "Encodes raw microphone samples directly into uncompressed 16-bit PCM WAV files, eliminating lossy compression artifacts."
+        },
+        {
+          "title": "60 FPS Real-Time FFT Spectrum",
+          "desc": "Fast Fourier Transform breaks down audio frequencies in real time, displaying energetic frequency bars and oscilloscope waveforms."
+        },
+        {
+          "title": "Hardware Acoustic Preamp",
+          "desc": "Fine-tune microphone gain levels, monitor real-time peak decibel meters (dBFS), and prevent audio clipping distortion."
+        },
+        {
+          "title": "Scrubbable Audio Waveform Player",
+          "desc": "Review recorded takes immediately on an interactive visual waveform timeline with millisecond-precise seek controls."
+        }
+      ],
+      "steps": [
+        "Click Enable Microphone and allow browser microphone permissions.",
+        "Adjust the input gain slider and observe the live oscilloscope preview.",
+        "Click Record to start audio capture; observe the real-time waveform bars.",
+        "Click Pause or Stop when finished speaking.",
+        "Scrub the timeline to review your take, then click Download Lossless WAV ."
+      ],
+      "faqs": [
+        {
+          "q": "Is Voice Recorder & Waveform Studio completely private and free to use without uploading files?",
+          "a": "Yes. Voice Recorder & Waveform Studio executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+        },
+        {
+          "q": "What core features are included in Voice Recorder & Waveform Studio?",
+          "a": "The suite consolidates Lossless Audio, Visualizer, Gain Control, Playback: Encodes raw microphone samples directly into uncompressed 16-bit PCM WAV files, eliminating lossy compression artifacts."
+        }
+      ]
+    },
+    "/guides/word-pdf": {
+      "summary": "Transforming proprietary business contracts, legal NDAs, and corporate memos requires strict privacy. OmniTool Hub converts Microsoft Word (.docx) files into ISO-standard PDF documents entirely in client-side memory using WebAssembly OpenXML parsers and vector layout engines. Your files never touch a remote server.",
+      "features": [
+        {
+          "title": "Direct Input & Parsing Mode",
+          "desc": "Process raw strings, streams, or files directly in local memory. Real-time validation syntax highlighting prevents execution mistakes before processing."
+        },
+        {
+          "title": "Format Standardization & Export",
+          "desc": "Export processed results to formatted text, binary blobs, downloadable files, or clean one-click clipboard copies with zero metadata leaks."
+        },
+        {
+          "title": "Automated Batch & Air-Gapped Sandbox",
+          "desc": "Execute bulk conversions with hardware acceleration. All operations remain strictly inside browser memory with zero network dependencies."
+        }
+      ],
+      "steps": [
+        "Open the live tool viewport above or launch fullscreen in the main workspace.",
+        "Paste your input data or drag and drop your source file into the active workspace.",
+        "Adjust execution settings, formatting parameters, or encoding options to your specifications.",
+        "Copy the generated output to your clipboard or click download to save the result locally."
+      ],
+      "faqs": [
+        {
+          "q": "Can I convert Word DOCX to PDF without uploading my file to a server?",
+          "a": "Yes. OmniTool Hub processes DOCX files entirely inside your web browser using client-side JavaScript and WebAssembly. No bytes are ever transmitted over the network."
+        },
+        {
+          "q": "Does this converter support older .doc binary files?",
+          "a": "The engine is optimized for modern OpenXML .docx files (Office 2007 to present). For legacy .doc files, resave them as .docx in Word, LibreOffice, or Google Docs before converting."
+        }
+      ]
     }
   },
   "staticGuidePaths": [

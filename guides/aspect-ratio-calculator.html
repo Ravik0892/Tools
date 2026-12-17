@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aspect Ratio &amp; Social Media Studio Guide | 16:9, 4:3, Instagram &amp; YouTube | OmniTool Hub</title>
+  <title>Aspect Ratio &amp; Social Media Studio Guide | OmniTool</title>
   <meta name="description" content="Calculate aspect ratios, solve missing pixel dimensions, and generate responsive CSS aspect-ratio code with 1-click social media presets for YouTube, Instagram, and TikTok client-side.">
   <meta name="keywords" content="aspect ratio calculator, 16:9 calculator, social media dimensions, instagram aspect ratio, youtube thumbnail size, css aspect-ratio, omnitool hub, client-side">
   <meta name="robots" content="index, follow">
@@ -27,7 +27,11 @@
   <script>
     try {
       var h = window.location.hostname || '';
-      if (localStorage.getItem('omnitool_ga_optout') === 'true' ||
+      var ua = navigator.userAgent || '';
+      var isBot = Boolean(navigator.webdriver) || /bot|googlebot|google-inspectiontool|googleother|adsbot-google|mediapartners-google|storebot-google|crawler|spider|robot|crawling|lighthouse|pagespeed|chrome-lighthouse|bingbot|duckduckbot|yandex|baiduspider|ahrefs|semrush|petalbot|headlesschrome|slurp|ia_archiver/i.test(ua);
+      if (isBot) window.__IS_BOT_CRAWLER__ = true;
+      if (isBot ||
+          localStorage.getItem('omnitool_ga_optout') === 'true' ||
           window.location.protocol === 'file:' || h === 'localhost' || h === '127.0.0.1' ||
           h.startsWith('192.168.') || h.endsWith('.local') ||
           (navigator.userAgent && (navigator.userAgent.includes('OmniToolAndroid') || navigator.userAgent.includes('wv'))) ||
@@ -866,7 +870,7 @@ function simplifyRatio(width, height) {
     }
   </script>
   <script>
-    if (window.location.protocol.startsWith('http') && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+    if (!window.__IS_BOT_CRAWLER__ && !window['ga-disable-G-7FG02T8BFR'] && !window.__GA_DISABLED__ && window.location.protocol.startsWith('http') && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
       const cfScript = document.createElement('script');
       cfScript.src = 'https://static.cloudflareinsights.com/beacon.min.js';
       cfScript.setAttribute('data-cf-beacon', '{"token": "04e4415908c74ea3b38523f900e7a225"}');

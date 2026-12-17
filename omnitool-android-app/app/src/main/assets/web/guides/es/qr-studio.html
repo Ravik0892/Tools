@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="index, follow">
-  <title>Generador de Códigos QR Personalizados con Logo y Colores | OmniTool Hub</title>
+  <title>Generador de Códigos QR Personalizados con Logo | OmniTool</title>
   <meta name="description" content="Crea códigos QR personalizados de alta definición con degradados, logotipos centrales, marcos de llamada a la acción y descarga en SVG o PNG sin límites.">
   <meta name="keywords" content="generador de codigos qr, crear qr con logo, qr personalizado, hacer qr gratis, generador qr svg, codigos qr para menus">
   <link rel="canonical" href="https://omnitool.worldsneed.com/guides/es/qr-studio">
@@ -35,10 +35,14 @@
   <script>
     try {
       var h = window.location.hostname || '';
-      if (localStorage.getItem('omnitool_ga_optout') === 'true' ||
+      var ua = navigator.userAgent || '';
+      var isBot = Boolean(navigator.webdriver) || /bot|googlebot|google-inspectiontool|googleother|adsbot-google|mediapartners-google|storebot-google|crawler|spider|robot|crawling|lighthouse|pagespeed|chrome-lighthouse|bingbot|duckduckbot|yandex|baiduspider|ahrefs|semrush|petalbot|headlesschrome|slurp|ia_archiver/i.test(ua);
+      if (isBot) window.__IS_BOT_CRAWLER__ = true;
+      if (isBot ||
+          localStorage.getItem('omnitool_ga_optout') === 'true' ||
           window.location.protocol === 'file:' || h === 'localhost' || h === '127.0.0.1' ||
           h.startsWith('192.168.') || h.endsWith('.local') ||
-          (navigator.userAgent && (navigator.userAgent.includes('OmniToolAndroid') || navigator.userAgent.includes('wv'))) ||
+          (ua && (ua.includes('OmniToolAndroid') || ua.includes('wv'))) ||
           window.location.search.includes('no_track=1') || window.location.search.includes('optout=1')) {
         window['ga-disable-G-7FG02T8BFR'] = true;
         window.__GA_DISABLED__ = true;
@@ -145,7 +149,7 @@
         },
         "image": "https://omnitool.worldsneed.com/social_media_assets/opengraph_landscape_1200x630.png",
         "datePublished": "2026-06-27",
-        "dateModified": "2026-11-10",
+        "dateModified": "2026-12-17",
         "mainEntityOfPage": "https://omnitool.worldsneed.com/guides/es/qr-studio"
       },
       {
@@ -527,6 +531,34 @@
       line-height: 1.6;
       margin: 0;
     }
+    .specs-table-wrap {
+      overflow-x: auto;
+      margin: 24px 0 32px 0;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      background: rgba(10, 14, 23, 0.65);
+    }
+    .specs-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .specs-table th {
+      padding: 13px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      border-bottom: 1px solid var(--border-color);
+      background: rgba(0, 242, 254, 0.04);
+    }
+    .specs-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+    .specs-table tr:last-child td { border-bottom: none; }
   </style>
 </head>
 <body>
@@ -558,7 +590,7 @@
 
   <!-- Breadcrumbs -->
   <div class="breadcrumbs-wrap">
-    <nav class="breadcrumbs" aria-label="Ruta de navegación">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
       <a href="/?lang=es">OmniTool Hub</a>
       <span>&rsaquo;</span>
       <a href="/guides/es/">Guías</a>
@@ -612,6 +644,42 @@
         <li>Selecciona el formato de exportación vectorial (SVG) para imprenta o PNG para medios digitales.</li>
       </ol>
 
+      <h2>Especificaciones Técnicas y Rendimiento</h2>
+      <div class="specs-table-wrap">
+        <table class="specs-table">
+          <thead>
+            <tr>
+              <th>Parámetro</th>
+              <th>Estándar Técnico</th>
+              <th>Beneficio Directo</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <tr>
+              <td style="font-weight: 600; color: var(--text-main);">Motor de Ejecución</td>
+              <td style="color: var(--accent-cyan); font-family: var(--font-mono); font-size: 12.5px;">WebAssembly + JS Nativo en Navegador</td>
+              <td>Cero latencia de red; ejecución instantánea sin descargas previas</td>
+            </tr>
+            <tr>
+              <td style="font-weight: 600; color: var(--text-main);">Privacidad de Archivos</td>
+              <td style="color: var(--accent-cyan); font-family: var(--font-mono); font-size: 12.5px;">100% Memoria Local (RAM)</td>
+              <td>Tus documentos y datos nunca abandonan tu dispositivo ni se suben a servidores</td>
+            </tr>
+            <tr>
+              <td style="font-weight: 600; color: var(--text-main);">Compatibilidad</td>
+              <td style="color: var(--accent-cyan); font-family: var(--font-mono); font-size: 12.5px;">Chrome, Firefox, Safari, Edge y Móvil</td>
+              <td>Funciona sin instalación, sin registros y sin marcas de agua</td>
+            </tr>
+            <tr>
+              <td style="font-weight: 600; color: var(--text-main);">Modo Offline (PWA)</td>
+              <td style="color: var(--accent-cyan); font-family: var(--font-mono); font-size: 12.5px;">Soporte Total Sin Conexión</td>
+              <td>Seguro para entornos corporativos, auditorías y datos confidenciales</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
       <h2>Preguntas Frecuentes (FAQ)</h2>
       <div class="faq-container">
         
@@ -625,6 +693,11 @@
           <p>Recomendamos seleccionar el nivel Alto (30%) para que los lectores puedan reconstruir cualquier porción del código cubierta por la imagen central.</p>
         </div>
       </div>
+
+      <section style="margin-top: 28px; padding: 20px; border-radius: 12px; background: rgba(18, 24, 38, 0.55); border: 1px solid var(--border-color);">
+        <h2 style="margin-top: 0;">Arquitectura 100% Privada en tu Navegador y Casos de Uso</h2>
+        <p style="margin-bottom: 0;">Todas las operaciones de <strong>Estudio Profesional de Códigos QR con Logotipo</strong> se ejecutan localmente mediante estándares web modernos (WebAssembly, Web Crypto API y HTML5 Canvas). A diferencia de servicios en la nube que almacenan archivos temporales, OmniTool Hub garantiza privacidad absoluta conforme al RGPD, ideal para contratos legales, reportes financieros, formularios académicos y flujos diarios de desarrollo.</p>
+      </section>
     </article>
   </div>
 

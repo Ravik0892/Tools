@@ -1182,10 +1182,76 @@ function getRelatedTools(currentTool, allTools) {
   return [...sameCat, ...others].slice(0, 3);
 }
 
+function compactSeoTitle(rawTitle) {
+  const decodeLen = (s) => s.replace(/&amp;/g, '&').length;
+  let t = String(rawTitle || '').trim();
+  if (decodeLen(t) <= 60) return t;
+  t = t.replace(/\s*\|\s*OmniTool Hub$/i, ' | OmniTool');
+  if (decodeLen(t) <= 60) return t;
+  t = t.replace(/\s*\([^)]*\)/g, '').replace(/\s+Guide\s*\|\s*OmniTool$/i, ' | OmniTool');
+  if (decodeLen(t) <= 60) return t;
+  const parts = t.split(/\s*\|\s*/);
+  if (parts.length > 2) {
+    t = `${parts[0].trim()} | OmniTool`;
+    if (decodeLen(t) <= 60) return t;
+  }
+  const base = t.replace(/\s*\|\s*OmniTool$/i, '').trim();
+  const maxBase = 48;
+  const clipped = base.length > maxBase ? base.slice(0, maxBase).replace(/\s+\S*$/, '').trim() : base;
+  return `${clipped} | OmniTool`;
+}
+
+function formatStepHtml(step) {
+  return String(step || '').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+}
+
+function formatStepPlain(step) {
+  return String(step || '').replace(/\*\*([^*]+)\*\*/g, '$1').replace(/"/g, '\\"');
+}
+
+function buildToolGuideEnrichment(tool, meta) {
+  const cleanName = tool.h1.replace(/ Guide$/i, '').trim();
+  const tabs = Array.isArray(tool.tabs) ? tool.tabs : [];
+  const capBadges = tabs.map(t => t.badge).filter(Boolean);
+  const specRows = [
+    { param: 'Execution Architecture', spec: '100% Client-Side Browser Engine', impact: `Runs ${cleanName} natively in volatile RAM with zero network uploads` },
+    { param: 'Supported Modes', spec: capBadges.length ? capBadges.join(' • ') : tool.tag, impact: `${tabs.length || 2} dedicated workflows tailored for ${meta.categoryName}` },
+    { param: 'Data Privacy & Security', spec: 'Air-Gapped Sandbox • No Telemetry Payloads', impact: 'Safe for private code, credentials, PDFs, and proprietary files' },
+    { param: 'Offline & Export', spec: 'PWA Offline Ready • Instant Copy & File Save', impact: 'Zero cold starts or file-size paywalls; scales with local hardware' }
+  ];
+  const workflows = tabs.map((t) => {
+    const cleanTabTitle = t.title.replace(/^\d+\.\s*/, '');
+    return `<li><strong>${cleanTabTitle} (${t.badge}):</strong> Ideal when you need fast client-side validation or transformation — ${t.desc.charAt(0).toLowerCase() + t.desc.slice(1)}</li>`;
+  }).join('\n        ');
+  const firstTabDesc = tabs[0]?.desc || tool.leadParagraph;
+  const faqs = [
+    {
+      q: `Is ${cleanName} completely private and free to use without uploading files?`,
+      a: `Yes. ${cleanName} executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server.`
+    },
+    {
+      q: `What core features are included in ${cleanName}?`,
+      a: `${tabs.length ? `The suite consolidates ${tabs.map(t => t.badge).join(', ')}: ` : ''}${firstTabDesc}`
+    },
+    {
+      q: `Can I run ${cleanName} offline or on sensitive proprietary data?`,
+      a: `Yes. Once cached by your browser or installed as a PWA, ${cleanName} works even in offline or air-gapped environments, making it safe for internal tokens, drafts, and regulated documents.`
+    },
+    {
+      q: `Are there daily limits or signup requirements?`,
+      a: `No signup or throttling is imposed. ${tool.proTip.replace(/\*\*/g, '')}`
+    }
+  ];
+  return { cleanName, specRows, workflows, faqs };
+}
+
 const template = (tool, allTools) => {
   const meta = toolMeta[tool.id] || { category: 'dev', categoryName: 'Developer Tools', icon: '🛠️', color: '#00f2fe' };
   const related = getRelatedTools(tool, allTools);
   const cleanGuideUrl = `https://omnitool.worldsneed.com/guides/${tool.id}`;
+  const cleanToolHref = (tool.ctaHref || `/tool/${tool.id}`).replace(/^\.\.\/index\.html/, '').replace('/#tool/', '/tool/');
+  const seoTitle = compactSeoTitle(tool.title);
+  const enrichment = buildToolGuideEnrichment(tool, meta);
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -1193,14 +1259,14 @@ const template = (tool, allTools) => {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="index, follow">
-  <title>${tool.title}</title>
+  <title>${seoTitle}</title>
   <meta name="description" content="${tool.description}">
   <meta name="keywords" content="${tool.tag}, ${tool.h1}, OmniTool Hub, developer tools, client-side, offline, privacy">
   <link rel="canonical" href="${cleanGuideUrl}">
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="article">
-  <meta property="og:title" content="${tool.title}">
+  <meta property="og:title" content="${seoTitle}">
   <meta property="og:description" content="${tool.description}">
   <meta property="og:url" content="${cleanGuideUrl}">
   <meta property="og:site_name" content="OmniTool Hub">
@@ -1208,7 +1274,7 @@ const template = (tool, allTools) => {
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="${tool.title}">
+  <meta name="twitter:title" content="${seoTitle}">
   <meta name="twitter:description" content="${tool.description}">
   <meta name="twitter:image" content="https://omnitool.worldsneed.com/social_media_assets/opengraph_landscape_1200x630.png">
 
@@ -1216,10 +1282,14 @@ const template = (tool, allTools) => {
   <script>
     try {
       var h = window.location.hostname || '';
-      if (localStorage.getItem('omnitool_ga_optout') === 'true' ||
+      var ua = navigator.userAgent || '';
+      var isBot = Boolean(navigator.webdriver) || /bot|googlebot|google-inspectiontool|googleother|adsbot-google|mediapartners-google|storebot-google|crawler|spider|robot|crawling|lighthouse|pagespeed|chrome-lighthouse|bingbot|duckduckbot|yandex|baiduspider|ahrefs|semrush|petalbot|headlesschrome|slurp|ia_archiver/i.test(ua);
+      if (isBot) window.__IS_BOT_CRAWLER__ = true;
+      if (isBot ||
+          localStorage.getItem('omnitool_ga_optout') === 'true' ||
           window.location.protocol === 'file:' || h === 'localhost' || h === '127.0.0.1' ||
           h.startsWith('192.168.') || h.endsWith('.local') ||
-          (navigator.userAgent && (navigator.userAgent.includes('OmniToolAndroid') || navigator.userAgent.includes('wv'))) ||
+          (ua && (ua.includes('OmniToolAndroid') || ua.includes('wv'))) ||
           window.location.search.includes('no_track=1') || window.location.search.includes('optout=1')) {
         window['ga-disable-G-7FG02T8BFR'] = true;
         window.__GA_DISABLED__ = true;
@@ -1300,8 +1370,16 @@ const template = (tool, allTools) => {
           "height": 630${tool.diagram ? `,\n          "caption": "` + tool.diagram.caption.replace(/"/g, '\\"') + `"` : ''}
         },
         "datePublished": "2026-06-27",
-        "dateModified": "2026-10-13",
+        "dateModified": "2026-12-17",
         "mainEntityOfPage": "${cleanGuideUrl}"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": ${JSON.stringify(enrichment.faqs.map(f => ({
+          "@type": "Question",
+          "name": f.q,
+          "acceptedAnswer": { "@type": "Answer", "text": f.a }
+        })), null, 10).replace(/\n/g, '\n        ')}
       },
       {
         "@type": "HowTo",
@@ -1312,7 +1390,7 @@ const template = (tool, allTools) => {
             "@type": "HowToStep",
             "position": ${idx + 1},
             "name": "Step ${idx + 1}",
-            "text": "${step.replace(/"/g, '\\"').replace(/\*\*/g, '')}"
+            "text": "${formatStepPlain(step)}"
           }`).join(',\n          ')}
         ]
       }
@@ -2181,6 +2259,63 @@ const template = (tool, allTools) => {
       border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.1);
     }
+    .specs-table-wrap {
+      overflow-x: auto;
+      margin: 24px 0 32px 0;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      background: rgba(10, 14, 23, 0.65);
+    }
+    .specs-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .specs-table th {
+      padding: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--accent-cyan);
+      border-bottom: 1px solid var(--border-color);
+      background: rgba(0, 242, 254, 0.04);
+    }
+    .specs-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+    .specs-table tr:last-child td {
+      border-bottom: none;
+    }
+    .faq-accordion {
+      margin: 24px 0 36px 0;
+    }
+    .faq-item {
+      margin-bottom: 16px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 18px 20px;
+      background: rgba(255, 255, 255, 0.02);
+      transition: border-color 0.2s ease;
+    }
+    .faq-item:hover {
+      border-color: rgba(0, 242, 254, 0.3);
+    }
+    .faq-question {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      margin-bottom: 8px;
+    }
+    .faq-answer {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin: 0;
+    }
   </style>
 </head>
 <body>
@@ -2203,7 +2338,7 @@ const template = (tool, allTools) => {
         </div>
         <a href="/guides/" class="nav-link-btn">📚 All ${allTools.length} Guides</a>
         <a href="/" class="nav-link-btn">🏠 Suite Dashboard</a>
-        <a href="${tool.ctaHref.replace(/^\.\.\/index\.html/, '')}" class="nav-launch-btn">🚀 ${tool.ctaLabel}</a>
+        <a href="${cleanToolHref}" class="nav-launch-btn">🚀 ${tool.ctaLabel}</a>
       </div>
     </div>
   </nav>
@@ -2224,7 +2359,7 @@ const template = (tool, allTools) => {
       <div class="category-pill">${meta.icon} ${meta.categoryName}</div>
       <h1>${tool.h1}</h1>
       <div class="meta">
-        <span class="meta-tag">📅 Updated Oct 2026</span>
+        <span class="meta-tag">📅 Updated Dec 2026</span>
         <span class="meta-tag">🔒 100% Offline-Safe</span>
         <span class="meta-tag">🛠️ ${tool.tag}</span>
       </div>
@@ -2242,7 +2377,7 @@ const template = (tool, allTools) => {
           <button type="button" class="toggle-tool-collapse-btn" id="toggle-tool-collapse-btn" title="Toggle Live Tool Viewport" aria-expanded="true">
             <span class="toggle-icon">▾</span> <span class="toggle-text">Collapse Tool</span>
           </button>
-          <a href="${tool.ctaHref}" class="live-fullscreen-link">🚀 Open Fullscreen in Main Suite</a>
+          <a href="${cleanToolHref}" class="live-fullscreen-link">🚀 Open Fullscreen in Main Suite</a>
         </div>
       </div>
       <div id="live-guide-tool-viewport" class="live-guide-tool-viewport">
@@ -2305,17 +2440,55 @@ const template = (tool, allTools) => {
         ${tool.proTip}
       </div>
 
+      <h2>Key Technical Specifications</h2>
+      <div class="specs-table-wrap">
+        <table class="specs-table">
+          <thead>
+            <tr>
+              <th>Parameter / Option</th>
+              <th>Technical Specification</th>
+              <th>Functional Benefit</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${enrichment.specRows.map(s => `
+            <tr>
+              <td style="font-weight: 600; color: var(--text-main); font-family: var(--font-mono); font-size: 13px;">${s.param}</td>
+              <td style="font-family: var(--font-mono); font-size: 12.5px; color: var(--accent-purple);">${s.spec}</td>
+              <td>${s.impact}</td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Practical Workflows &amp; Common Use Cases</h2>
+      <p>
+        Developers, designers, and everyday users rely on ${enrichment.cleanName} when security compliance, speed, or zero-install convenience matters:
+      </p>
+      <ul>
+        ${enrichment.workflows}
+      </ul>
+
       <h2>Step-by-Step Usage Guide</h2>
       <ol>
-        ${tool.steps.map(step => `<li>${step}</li>`).join('')}
+        ${tool.steps.map(step => `<li>${formatStepHtml(step)}</li>`).join('')}
       </ol>
+
+      <h2>Frequently Asked Questions (FAQ)</h2>
+      <div class="faq-accordion">
+        ${enrichment.faqs.map(f => `
+        <div class="faq-item">
+          <h3 class="faq-question">${f.q}</h3>
+          <p class="faq-answer">${f.a}</p>
+        </div>`).join('')}
+      </div>
     </article>
 
     <!-- Call to Action Banner -->
     <div class="cta-container">
       <h3 style="font-size: 20px; font-weight: 800; margin-bottom: 8px;">Try this tool right now in your browser</h3>
       <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 20px;">Zero server uploads. 100% private, instant execution.</p>
-      <a href="${tool.ctaHref.replace(/^\.\.\/index\.html/, '')}" class="cta-btn">🚀 ${tool.ctaLabel}</a>
+      <a href="${cleanToolHref}" class="cta-btn">🚀 ${tool.ctaLabel}</a>
       <br>
       <a href="/guides/" class="all-guides-cta">📚 Browse All ${allTools.length} Tool Guides &rarr;</a>
     </div>
@@ -2641,7 +2814,7 @@ const template = (tool, allTools) => {
 
   <!-- Cloudflare Web Analytics -->
   <script>
-    if (window.location.protocol.startsWith('http') && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+    if (!window.__IS_BOT_CRAWLER__ && !window['ga-disable-G-7FG02T8BFR'] && !window.__GA_DISABLED__ && window.location.protocol.startsWith('http') && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
       const cfScript = document.createElement('script');
       cfScript.src = 'https://static.cloudflareinsights.com/beacon.min.js';
       cfScript.setAttribute('data-cf-beacon', '{"token": "04e4415908c74ea3b38523f900e7a225"}');
@@ -2686,10 +2859,14 @@ const generateGuidesHub = (allTools) => {
   <script>
     try {
       var h = window.location.hostname || '';
-      if (localStorage.getItem('omnitool_ga_optout') === 'true' ||
+      var ua = navigator.userAgent || '';
+      var isBot = Boolean(navigator.webdriver) || /bot|googlebot|google-inspectiontool|googleother|adsbot-google|mediapartners-google|storebot-google|crawler|spider|robot|crawling|lighthouse|pagespeed|chrome-lighthouse|bingbot|duckduckbot|yandex|baiduspider|ahrefs|semrush|petalbot|headlesschrome|slurp|ia_archiver/i.test(ua);
+      if (isBot) window.__IS_BOT_CRAWLER__ = true;
+      if (isBot ||
+          localStorage.getItem('omnitool_ga_optout') === 'true' ||
           window.location.protocol === 'file:' || h === 'localhost' || h === '127.0.0.1' ||
           h.startsWith('192.168.') || h.endsWith('.local') ||
-          (navigator.userAgent && (navigator.userAgent.includes('OmniToolAndroid') || navigator.userAgent.includes('wv'))) ||
+          (ua && (ua.includes('OmniToolAndroid') || ua.includes('wv'))) ||
           window.location.search.includes('no_track=1') || window.location.search.includes('optout=1')) {
         window['ga-disable-G-7FG02T8BFR'] = true;
         window.__GA_DISABLED__ = true;
@@ -3360,6 +3537,8 @@ const generateGuidesHub = (allTools) => {
           <a href="/guides/" class="lang-btn active" title="English">EN</a>
           <a href="/guides/es/" class="lang-btn" title="Español">ES</a>
           <a href="/guides/pt/" class="lang-btn" title="Português">PT</a>
+          <a href="/guides/de/" class="lang-btn" title="Deutsch">DE</a>
+          <a href="/guides/fr/" class="lang-btn" title="Français">FR</a>
         </div>
         <a href="/" class="nav-link-btn">🏠 Suite Dashboard</a>
         <a href="/plans" class="nav-link-btn">💎 Plans</a>
@@ -3583,7 +3762,7 @@ const generateGuidesHub = (allTools) => {
   </script>
   <!-- Cloudflare Web Analytics -->
   <script>
-    if (window.location.protocol.startsWith('http') && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+    if (!window.__IS_BOT_CRAWLER__ && !window['ga-disable-G-7FG02T8BFR'] && !window.__GA_DISABLED__ && window.location.protocol.startsWith('http') && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
       const cfScript = document.createElement('script');
       cfScript.src = 'https://static.cloudflareinsights.com/beacon.min.js';
       cfScript.setAttribute('data-cf-beacon', '{"token": "04e4415908c74ea3b38523f900e7a225"}');

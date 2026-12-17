@@ -469,10 +469,14 @@ function renderLocalizedGuideHtml(guide, langKey) {
   <script>
     try {
       var h = window.location.hostname || '';
-      if (localStorage.getItem('omnitool_ga_optout') === 'true' ||
+      var ua = navigator.userAgent || '';
+      var isBot = Boolean(navigator.webdriver) || /bot|googlebot|google-inspectiontool|googleother|adsbot-google|mediapartners-google|storebot-google|crawler|spider|robot|crawling|lighthouse|pagespeed|chrome-lighthouse|bingbot|duckduckbot|yandex|baiduspider|ahrefs|semrush|petalbot|headlesschrome|slurp|ia_archiver/i.test(ua);
+      if (isBot) window.__IS_BOT_CRAWLER__ = true;
+      if (isBot ||
+          localStorage.getItem('omnitool_ga_optout') === 'true' ||
           window.location.protocol === 'file:' || h === 'localhost' || h === '127.0.0.1' ||
           h.startsWith('192.168.') || h.endsWith('.local') ||
-          (navigator.userAgent && (navigator.userAgent.includes('OmniToolAndroid') || navigator.userAgent.includes('wv'))) ||
+          (ua && (ua.includes('OmniToolAndroid') || ua.includes('wv'))) ||
           window.location.search.includes('no_track=1') || window.location.search.includes('optout=1')) {
         window['ga-disable-G-7FG02T8BFR'] = true;
         window.__GA_DISABLED__ = true;
@@ -906,6 +910,34 @@ function renderLocalizedGuideHtml(guide, langKey) {
       line-height: 1.6;
       margin: 0;
     }
+    .specs-table-wrap {
+      overflow-x: auto;
+      margin: 24px 0 32px 0;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      background: rgba(10, 14, 23, 0.65);
+    }
+    .specs-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .specs-table th {
+      padding: 13px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      border-bottom: 1px solid var(--border-color);
+      background: rgba(0, 242, 254, 0.04);
+    }
+    .specs-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+    .specs-table tr:last-child td { border-bottom: none; }
   </style>
 </head>
 <body>
@@ -987,6 +1019,36 @@ function renderLocalizedGuideHtml(guide, langKey) {
       <ol class="steps-list">
         ${l.steps.map(s => `<li>${s}</li>`).join('\n        ')}
       </ol>
+
+      <h2>${langKey === 'de' ? 'Technische Spezifikationen &amp; Vorteile' : 'Spécifications Techniques &amp; Avantages'}</h2>
+      <div class="specs-table-wrap">
+        <table class="specs-table">
+          <thead>
+            <tr>
+              <th>${langKey === 'de' ? 'Eigenschaft' : 'Paramètre'}</th>
+              <th>${langKey === 'de' ? 'Technischer Standard' : 'Standard Technique'}</th>
+              <th>${langKey === 'de' ? 'Vorteil in der Praxis' : 'Bénéfice Concret'}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="font-weight: 600; color: var(--text-main);">${langKey === 'de' ? 'Laufzeitumgebung' : 'Moteur d’Exécution'}</td>
+              <td style="color: var(--accent-cyan); font-family: var(--font-mono); font-size: 12.5px;">WebAssembly + Client-JS</td>
+              <td>${langKey === 'de' ? 'Sofortige Verarbeitung im RAM ohne Server-Latenz oder Upload-Limits' : 'Traitement instantané en mémoire vive sans latence serveur'}</td>
+            </tr>
+            <tr>
+              <td style="font-weight: 600; color: var(--text-main);">${langKey === 'de' ? 'Datenschutz &amp; DSGVO' : 'Confidentialité &amp; RGPD'}</td>
+              <td style="color: var(--accent-cyan); font-family: var(--font-mono); font-size: 12.5px;">100% Lokal (Zero Upload)</td>
+              <td>${langKey === 'de' ? 'Sensible Dateien, Keys und JSON-Payloads verlassen niemals Ihr Gerät' : 'Vos documents et secrets restent strictement sur votre appareil'}</td>
+            </tr>
+            <tr>
+              <td style="font-weight: 600; color: var(--text-main);">${langKey === 'de' ? 'Offline-Betrieb (PWA)' : 'Mode Hors-Ligne (PWA)'}</td>
+              <td style="color: var(--accent-cyan); font-family: var(--font-mono); font-size: 12.5px;">Service Worker Cache</td>
+              <td>${langKey === 'de' ? 'Zuverlässige Nutzung auch ohne aktive Internetverbindung und ohne Konto' : 'Fonctionne même sans connexion internet ni création de compte'}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <h2>FAQ</h2>
       <div class="faq-container">

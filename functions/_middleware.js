@@ -1,5 +1,5 @@
 import { SEO_MANIFEST } from './_seo-manifest.js';
-import { resolveRouteSeo, rewriteSeoHtml } from './_seo-rewriter.js';
+import { resolveRouteSeo, rewriteSeoHtml, escapeHtml } from './_seo-rewriter.js';
 
 /**
  * Cloudflare Pages Global Middleware.
@@ -14,6 +14,48 @@ export async function onRequest(context) {
   }
 
   const routeSeo = resolveRouteSeo(request.url, SEO_MANIFEST);
+  if (routeSeo && routeSeo.ssrHtml && routeSeo.canonical) {
+    try {
+      const canonicalPath = new URL(routeSeo.canonical).pathname.replace(/\/$/, '') || '/';
+      const chunks = [];
+      if (canonicalPath.startsWith('/tool/')) {
+        const slug = canonicalPath.slice('/tool/'.length);
+        const toolMeta = SEO_MANIFEST.tools?.[slug];
+        const gData = SEO_MANIFEST.guideDetailsByPath?.[toolMeta?.guidePath] || SEO_MANIFEST.guideDetailsByPath?.[`/guides/${slug}`];
+        if (gData?.summary) {
+          chunks.push(`<p style="margin: 12px 0 0; color: #cbd5e1; font-size: 14px; line-height: 1.65;">${escapeHtml(gData.summary)}</p>`);
+        }
+        if (gData?.features?.length) {
+          chunks.push(`<h2 style="margin: 16px 0 8px; font-size: 15px; color: #f8fafc;">Key Capabilities &amp; Features</h2><ul style="margin: 0; padding-left: 18px; color: #cbd5e1; font-size: 13.5px; line-height: 1.6;">${gData.features.map(f => `<li style="margin-bottom: 6px;"><strong>${escapeHtml(f.title)}:</strong> ${escapeHtml(f.desc)}</li>`).join('')}</ul>`);
+        }
+        if (gData?.steps?.length) {
+          chunks.push(`<h2 style="margin: 16px 0 8px; font-size: 15px; color: #f8fafc;">How to Use Offline in Your Browser</h2><ol style="margin: 0; padding-left: 18px; color: #cbd5e1; font-size: 13.5px; line-height: 1.6;">${gData.steps.map(s => `<li style="margin-bottom: 5px;">${escapeHtml(s)}</li>`).join('')}</ol>`);
+        }
+        if (gData?.faqs?.length) {
+          chunks.push(`<h2 style="margin: 16px 0 8px; font-size: 15px; color: #f8fafc;">Frequently Asked Questions</h2><div style="display: grid; gap: 10px;">${gData.faqs.map(q => `<div><h3 style="margin: 0 0 4px; font-size: 13.5px; color: #38bdf8;">${escapeHtml(q.q)}</h3><p style="margin: 0; color: #cbd5e1; font-size: 13px; line-height: 1.55;">${escapeHtml(q.a)}</p></div>`).join('')}</div>`);
+        }
+        const siblingTools = (SEO_MANIFEST.categories?.[toolMeta?.category]?.tools || []).filter(t => t.id !== slug).slice(0, 6);
+        if (siblingTools.length) {
+          chunks.push(`<div style="margin-top: 14px; font-size: 12.5px; color: #94a3b8;"><strong>Related utilities:</strong> ${siblingTools.map(t => `<a href="/tool/${escapeHtml(t.id)}" style="color: #38bdf8; margin-right: 10px;">${escapeHtml(t.name)}</a>`).join('')}</div>`);
+        }
+      } else if (canonicalPath.startsWith('/category/')) {
+        const catSlug = canonicalPath.slice('/category/'.length);
+        const catMeta = SEO_MANIFEST.categories?.[catSlug];
+        if (catMeta?.tools?.length) {
+          chunks.push(`<h2 style="margin: 16px 0 8px; font-size: 15px; color: #f8fafc;">Included Client-Side Utilities (${catMeta.tools.length})</h2><ul style="margin: 0; padding-left: 18px; color: #cbd5e1; font-size: 13.5px; line-height: 1.65;">${catMeta.tools.map(t => `<li style="margin-bottom: 6px;"><a href="/tool/${escapeHtml(t.id)}" style="color: #38bdf8; font-weight: 600;">${escapeHtml(t.name)}</a> — ${escapeHtml(t.desc)}</li>`).join('')}</ul>`);
+        }
+      } else {
+        const pageKey = canonicalPath.slice(1);
+        const pageMeta = SEO_MANIFEST.pages?.[pageKey];
+        if (pageMeta?.highlights?.length) {
+          chunks.push(`<ul style="margin: 14px 0 0; padding-left: 18px; color: #cbd5e1; font-size: 13.5px; line-height: 1.65;">${pageMeta.highlights.map(h => `<li style="margin-bottom: 6px;">${escapeHtml(h)}</li>`).join('')}</ul>`);
+        }
+      }
+      if (chunks.length) {
+        routeSeo.ssrHtml = routeSeo.ssrHtml.replace(/<\/section>\s*$/i, `${chunks.join('\n')}\n</section>`);
+      }
+    } catch (_) {}
+  }
   if (routeSeo.action === 'pass') {
     const passRes = await context.next();
     const passPath = new URL(request.url).pathname || '/';

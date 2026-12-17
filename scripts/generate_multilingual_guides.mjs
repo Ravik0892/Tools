@@ -397,16 +397,51 @@ const localizedGuides = [
 ];
 
 // HTML Template Builder for Localized Guides
+function buildLocalizedSpecsAndPrivacy(guide, langKey) {
+  const specsByLang = {
+    es: {
+      specsTitle: 'Especificaciones Técnicas y Rendimiento',
+      headers: ['Parámetro', 'Estándar Técnico', 'Beneficio Directo'],
+      rows: [
+        ['Motor de Ejecución', 'WebAssembly + JS Nativo en Navegador', 'Cero latencia de red; ejecución instantánea sin descargas previas'],
+        ['Privacidad de Archivos', '100% Memoria Local (RAM)', 'Tus documentos y datos nunca abandonan tu dispositivo ni se suben a servidores'],
+        ['Compatibilidad', 'Chrome, Firefox, Safari, Edge y Móvil', 'Funciona sin instalación, sin registros y sin marcas de agua'],
+        ['Modo Offline (PWA)', 'Soporte Total Sin Conexión', 'Seguro para entornos corporativos, auditorías y datos confidenciales']
+      ],
+      privacyTitle: 'Arquitectura 100% Privada en tu Navegador y Casos de Uso',
+      privacyBody: `Todas las operaciones de <strong>${guide[langKey].h1}</strong> se ejecutan localmente mediante estándares web modernos (WebAssembly, Web Crypto API y HTML5 Canvas). A diferencia de servicios en la nube que almacenan archivos temporales, OmniTool Hub garantiza privacidad absoluta conforme al RGPD, ideal para contratos legales, reportes financieros, formularios académicos y flujos diarios de desarrollo.`
+    },
+    pt: {
+      specsTitle: 'Especificações Técnicas e Desempenho',
+      headers: ['Parâmetro', 'Padrão Técnico', 'Benefício Prático'],
+      rows: [
+        ['Motor de Execução', 'WebAssembly + JS Nativo no Navegador', 'Zero latência de servidor; processamento imediato sem cadastros'],
+        ['Privacidade de Dados', '100% Memória Local (RAM)', 'Seus documentos e códigos nunca são enviados para servidores externos'],
+        ['Compatibilidade', 'Chrome, Firefox, Safari, Edge e Mobile', 'Funciona sem instalação e sem marcas d’água em qualquer sistema'],
+        ['Modo Offline (PWA)', 'Operação Completa Sem Internet', 'Ideal para documentos confidenciais, empresas e uso contínuo offline']
+      ],
+      privacyTitle: 'Arquitetura 100% Privada no Navegador e Aplicações Práticas',
+      privacyBody: `Todos os recursos de <strong>${guide[langKey].h1}</strong> rodam inteiramente no seu dispositivo usando WebAssembly, Web Crypto API e HTML5 Canvas. Sem envios para a nuvem nem retenção em disco externo, você garante máxima segurança em conformidade com a LGPD para contratos, comprovantes, códigos de produção e documentos pessoais.`
+    }
+  };
+  return specsByLang[langKey];
+}
+
 function renderLocalizedGuideHtml(guide, langKey) {
   const l = guide[langKey];
   const canonicalUrl = `https://omnitool.worldsneed.com/guides/${langKey}/${guide.id}`;
   const enUrl = `https://omnitool.worldsneed.com/guides/${guide.id}`;
   const esUrl = `https://omnitool.worldsneed.com/guides/es/${guide.id}`;
   const ptUrl = `https://omnitool.worldsneed.com/guides/pt/${guide.id}`;
+  const deUrl = `https://omnitool.worldsneed.com/guides/de/${guide.id}`;
+  const frUrl = `https://omnitool.worldsneed.com/guides/fr/${guide.id}`;
 
   const enNavHref = `/guides/${guide.id}`;
   const esNavHref = `/guides/es/${guide.id}`;
   const ptNavHref = `/guides/pt/${guide.id}`;
+  const deNavHref = `/guides/de/${guide.id}`;
+  const frNavHref = `/guides/fr/${guide.id}`;
+  const localizedExtra = buildLocalizedSpecsAndPrivacy(guide, langKey);
 
   const faqSchema = l.faqs.map(f => ({
     "@type": "Question",
@@ -417,10 +452,11 @@ function renderLocalizedGuideHtml(guide, langKey) {
     }
   }));
 
+  const stepWord = langKey === 'es' ? 'Paso' : 'Passo';
   const howToSteps = l.steps.map((s, idx) => ({
     "@type": "HowToStep",
     "position": idx + 1,
-    "name": `Paso ${idx + 1}`,
+    "name": `${stepWord} ${idx + 1}`,
     "text": s
   }));
 
@@ -439,6 +475,8 @@ function renderLocalizedGuideHtml(guide, langKey) {
   <link rel="alternate" hreflang="en" href="${enUrl}">
   <link rel="alternate" hreflang="es" href="${esUrl}">
   <link rel="alternate" hreflang="pt" href="${ptUrl}">
+  <link rel="alternate" hreflang="de" href="${deUrl}">
+  <link rel="alternate" hreflang="fr" href="${frUrl}">
   <link rel="alternate" hreflang="x-default" href="${enUrl}">
 
   <!-- Open Graph / Social Sharing -->
@@ -459,10 +497,14 @@ function renderLocalizedGuideHtml(guide, langKey) {
   <script>
     try {
       var h = window.location.hostname || '';
-      if (localStorage.getItem('omnitool_ga_optout') === 'true' ||
+      var ua = navigator.userAgent || '';
+      var isBot = Boolean(navigator.webdriver) || /bot|googlebot|google-inspectiontool|googleother|adsbot-google|mediapartners-google|storebot-google|crawler|spider|robot|crawling|lighthouse|pagespeed|chrome-lighthouse|bingbot|duckduckbot|yandex|baiduspider|ahrefs|semrush|petalbot|headlesschrome|slurp|ia_archiver/i.test(ua);
+      if (isBot) window.__IS_BOT_CRAWLER__ = true;
+      if (isBot ||
+          localStorage.getItem('omnitool_ga_optout') === 'true' ||
           window.location.protocol === 'file:' || h === 'localhost' || h === '127.0.0.1' ||
           h.startsWith('192.168.') || h.endsWith('.local') ||
-          (navigator.userAgent && (navigator.userAgent.includes('OmniToolAndroid') || navigator.userAgent.includes('wv'))) ||
+          (ua && (ua.includes('OmniToolAndroid') || ua.includes('wv'))) ||
           window.location.search.includes('no_track=1') || window.location.search.includes('optout=1')) {
         window['ga-disable-G-7FG02T8BFR'] = true;
         window.__GA_DISABLED__ = true;
@@ -544,7 +586,7 @@ function renderLocalizedGuideHtml(guide, langKey) {
         },
         "image": "https://omnitool.worldsneed.com/social_media_assets/opengraph_landscape_1200x630.png",
         "datePublished": "2026-06-27",
-        "dateModified": "2026-11-10",
+        "dateModified": "2026-12-17",
         "mainEntityOfPage": "${canonicalUrl}"
       },
       {
@@ -909,6 +951,34 @@ function renderLocalizedGuideHtml(guide, langKey) {
       line-height: 1.6;
       margin: 0;
     }
+    .specs-table-wrap {
+      overflow-x: auto;
+      margin: 24px 0 32px 0;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      background: rgba(10, 14, 23, 0.65);
+    }
+    .specs-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .specs-table th {
+      padding: 13px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      border-bottom: 1px solid var(--border-color);
+      background: rgba(0, 242, 254, 0.04);
+    }
+    .specs-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+    .specs-table tr:last-child td { border-bottom: none; }
   </style>
 </head>
 <body>
@@ -929,6 +999,8 @@ function renderLocalizedGuideHtml(guide, langKey) {
           <a href="${enNavHref}" class="lang-btn" title="English">EN</a>
           <a href="${esNavHref}" class="lang-btn ${langKey === 'es' ? 'active' : ''}" title="Español">ES</a>
           <a href="${ptNavHref}" class="lang-btn ${langKey === 'pt' ? 'active' : ''}" title="Português">PT</a>
+          <a href="${deNavHref}" class="lang-btn" title="Deutsch">DE</a>
+          <a href="${frNavHref}" class="lang-btn" title="Français">FR</a>
         </div>
         <a href="/guides/${langKey}/" class="nav-link-btn">${l.backToHub}</a>
         <a href="/tool/${guide.id}?lang=${langKey}" class="nav-launch-btn">${l.launchTool}</a>
@@ -938,10 +1010,10 @@ function renderLocalizedGuideHtml(guide, langKey) {
 
   <!-- Breadcrumbs -->
   <div class="breadcrumbs-wrap">
-    <nav class="breadcrumbs" aria-label="Ruta de navegación">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
       <a href="/?lang=${langKey}">OmniTool Hub</a>
       <span>&rsaquo;</span>
-      <a href="/guides/${langKey}/">Guías</a>
+      <a href="/guides/${langKey}/">${langKey === 'es' ? 'Guías' : 'Guias'}</a>
       <span>&rsaquo;</span>
       <span class="current">${l.h1}</span>
     </nav>
@@ -989,7 +1061,28 @@ function renderLocalizedGuideHtml(guide, langKey) {
         ${l.steps.map(s => `<li>${s}</li>`).join('\n        ')}
       </ol>
 
-      <h2>Preguntas Frecuentes (FAQ)</h2>
+      <h2>${localizedExtra.specsTitle}</h2>
+      <div class="specs-table-wrap">
+        <table class="specs-table">
+          <thead>
+            <tr>
+              <th>${localizedExtra.headers[0]}</th>
+              <th>${localizedExtra.headers[1]}</th>
+              <th>${localizedExtra.headers[2]}</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${localizedExtra.rows.map(r => `
+            <tr>
+              <td style="font-weight: 600; color: var(--text-main);">${r[0]}</td>
+              <td style="color: var(--accent-cyan); font-family: var(--font-mono); font-size: 12.5px;">${r[1]}</td>
+              <td>${r[2]}</td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+
+      <h2>${langKey === 'es' ? 'Preguntas Frecuentes (FAQ)' : 'Perguntas Frequentes (FAQ)'}</h2>
       <div class="faq-container">
         ${l.faqs.map(f => `
         <div class="faq-item">
@@ -997,6 +1090,11 @@ function renderLocalizedGuideHtml(guide, langKey) {
           <p>${f.a}</p>
         </div>`).join('\n')}
       </div>
+
+      <section style="margin-top: 28px; padding: 20px; border-radius: 12px; background: rgba(18, 24, 38, 0.55); border: 1px solid var(--border-color);">
+        <h2 style="margin-top: 0;">${localizedExtra.privacyTitle}</h2>
+        <p style="margin-bottom: 0;">${localizedExtra.privacyBody}</p>
+      </section>
     </article>
   </div>
 
@@ -1096,6 +1194,8 @@ function renderLocalizedHubHtml(langKey) {
   <link rel="alternate" hreflang="en" href="${enUrl}">
   <link rel="alternate" hreflang="es" href="${esUrl}">
   <link rel="alternate" hreflang="pt" href="${ptUrl}">
+  <link rel="alternate" hreflang="de" href="https://omnitool.worldsneed.com/guides/de/">
+  <link rel="alternate" hreflang="fr" href="https://omnitool.worldsneed.com/guides/fr/">
   <link rel="alternate" hreflang="x-default" href="${enUrl}">
 
   <!-- Open Graph -->
@@ -1286,6 +1386,8 @@ function renderLocalizedHubHtml(langKey) {
           <a href="${enNavHref}" class="lang-btn">EN</a>
           <a href="${esNavHref}" class="lang-btn ${langKey === 'es' ? 'active' : ''}">ES</a>
           <a href="${ptNavHref}" class="lang-btn ${langKey === 'pt' ? 'active' : ''}">PT</a>
+          <a href="/guides/de/" class="lang-btn">DE</a>
+          <a href="/guides/fr/" class="lang-btn">FR</a>
         </div>
         <a href="/?lang=${langKey}" style="color: #9ca3af; text-decoration: none; font-size: 13px;">${appBackText}</a>
       </div>
