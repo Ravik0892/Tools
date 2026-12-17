@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="index, follow">
-  <title>CSS Box Shadow Generator Guide & Layer Builder | OmniTool Hub</title>
+  <title>CSS Box Shadow Generator Guide & Layer Builder | OmniTool</title>
   <meta name="description" content="Master CSS box shadows visually. Learn multi-layer elevation, inset shadows, blur spread, ambient lighting, and generate clean cross-browser CSS code.">
   <meta name="keywords" content="CSS Box Shadow Generator, Box Shadow Builder, Drop Shadow CSS, Inset Shadow, Multi-Layer Box Shadow, CSS elevation, developer tools, client-side, offline, privacy">
   <link rel="canonical" href="https://omnitool.worldsneed.com/guides/box-shadow">
@@ -27,7 +27,11 @@
   <script>
     try {
       var h = window.location.hostname || '';
-      if (localStorage.getItem('omnitool_ga_optout') === 'true' ||
+      var ua = navigator.userAgent || '';
+      var isBot = Boolean(navigator.webdriver) || /bot|googlebot|google-inspectiontool|googleother|adsbot-google|mediapartners-google|storebot-google|crawler|spider|robot|crawling|lighthouse|pagespeed|chrome-lighthouse|bingbot|duckduckbot|yandex|baiduspider|ahrefs|semrush|petalbot|headlesschrome|slurp|ia_archiver/i.test(ua);
+      if (isBot) window.__IS_BOT_CRAWLER__ = true;
+      if (isBot ||
+          localStorage.getItem('omnitool_ga_optout') === 'true' ||
           window.location.protocol === 'file:' || h === 'localhost' || h === '127.0.0.1' ||
           h.startsWith('192.168.') || h.endsWith('.local') ||
           (navigator.userAgent && (navigator.userAgent.includes('OmniToolAndroid') || navigator.userAgent.includes('wv'))) ||

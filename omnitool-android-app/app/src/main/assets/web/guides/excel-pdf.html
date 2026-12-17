@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="index, follow">
-  <title>Excel to PDF & PDF to Excel Spreadsheet Converter Guide | OmniTool Hub</title>
+  <title>Excel to PDF & PDF to Excel Spreadsheet Converter | OmniTool</title>
   <meta name="description" content="Convert Excel spreadsheets (.xlsx, .csv) into clean paginated PDF reports or extract PDF data tables into structured Excel workbooks client-side.">
   <meta name="keywords" content="Excel to PDF, XLSX to PDF, PDF to Excel, spreadsheet to pdf, table to excel, client side spreadsheet converter">
   <link rel="canonical" href="https://omnitool.worldsneed.com/guides/excel-pdf">
@@ -27,7 +27,11 @@
   <script>
     try {
       var h = window.location.hostname || '';
-      if (localStorage.getItem('omnitool_ga_optout') === 'true' ||
+      var ua = navigator.userAgent || '';
+      var isBot = Boolean(navigator.webdriver) || /bot|googlebot|google-inspectiontool|googleother|adsbot-google|mediapartners-google|storebot-google|crawler|spider|robot|crawling|lighthouse|pagespeed|chrome-lighthouse|bingbot|duckduckbot|yandex|baiduspider|ahrefs|semrush|petalbot|headlesschrome|slurp|ia_archiver/i.test(ua);
+      if (isBot) window.__IS_BOT_CRAWLER__ = true;
+      if (isBot ||
+          localStorage.getItem('omnitool_ga_optout') === 'true' ||
           window.location.protocol === 'file:' || h === 'localhost' || h === '127.0.0.1' ||
           h.startsWith('192.168.') || h.endsWith('.local') ||
           (navigator.userAgent && (navigator.userAgent.includes('OmniToolAndroid') || navigator.userAgent.includes('wv'))) ||

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="index, follow">
-  <title>Comprimir PDF Online Grátis - Diminuir Tamanho de Arquivo PDF | OmniTool Hub</title>
+  <title>Comprimir PDF Online Grátis - Diminuir Tamanho | OmniTool</title>
   <meta name="description" content="Diminua o tamanho de documentos PDF para anexar em e-mails e portais online com compressão inteligente executada 100% no seu navegador sem enviar arquivos.">
   <meta name="keywords" content="comprimir pdf, diminuir tamanho pdf, reduzir pdf gratis, compressor de pdf online, diminuir arquivo pdf">
   <link rel="canonical" href="https://omnitool.worldsneed.com/guides/pt/compress-pdf">
@@ -35,10 +35,14 @@
   <script>
     try {
       var h = window.location.hostname || '';
-      if (localStorage.getItem('omnitool_ga_optout') === 'true' ||
+      var ua = navigator.userAgent || '';
+      var isBot = Boolean(navigator.webdriver) || /bot|googlebot|google-inspectiontool|googleother|adsbot-google|mediapartners-google|storebot-google|crawler|spider|robot|crawling|lighthouse|pagespeed|chrome-lighthouse|bingbot|duckduckbot|yandex|baiduspider|ahrefs|semrush|petalbot|headlesschrome|slurp|ia_archiver/i.test(ua);
+      if (isBot) window.__IS_BOT_CRAWLER__ = true;
+      if (isBot ||
+          localStorage.getItem('omnitool_ga_optout') === 'true' ||
           window.location.protocol === 'file:' || h === 'localhost' || h === '127.0.0.1' ||
           h.startsWith('192.168.') || h.endsWith('.local') ||
-          (navigator.userAgent && (navigator.userAgent.includes('OmniToolAndroid') || navigator.userAgent.includes('wv'))) ||
+          (ua && (ua.includes('OmniToolAndroid') || ua.includes('wv'))) ||
           window.location.search.includes('no_track=1') || window.location.search.includes('optout=1')) {
         window['ga-disable-G-7FG02T8BFR'] = true;
         window.__GA_DISABLED__ = true;
@@ -79,25 +83,25 @@
   {
     "@type": "HowToStep",
     "position": 1,
-    "name": "Paso 1",
+    "name": "Passo 1",
     "text": "Arraste e solte seu arquivo PDF na janela interativa acima ou selecione-o no seu dispositivo."
   },
   {
     "@type": "HowToStep",
     "position": 2,
-    "name": "Paso 2",
+    "name": "Passo 2",
     "text": "Escolha o nível de compressão desejado (Equilibrada, Alta Compressão ou Qualidade Máxima)."
   },
   {
     "@type": "HowToStep",
     "position": 3,
-    "name": "Paso 3",
+    "name": "Passo 3",
     "text": "Clique em 'Comprimir PDF' para executar a otimização na memória RAM do navegador."
   },
   {
     "@type": "HowToStep",
     "position": 4,
-    "name": "Paso 4",
+    "name": "Passo 4",
     "text": "Confira o percentual de redução obtido e baixe instantaneamente o documento otimizado."
   }
 ]
@@ -145,7 +149,7 @@
         },
         "image": "https://omnitool.worldsneed.com/social_media_assets/opengraph_landscape_1200x630.png",
         "datePublished": "2026-06-27",
-        "dateModified": "2026-11-10",
+        "dateModified": "2026-12-17",
         "mainEntityOfPage": "https://omnitool.worldsneed.com/guides/pt/compress-pdf"
       },
       {
@@ -535,6 +539,34 @@
       line-height: 1.6;
       margin: 0;
     }
+    .specs-table-wrap {
+      overflow-x: auto;
+      margin: 24px 0 32px 0;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      background: rgba(10, 14, 23, 0.65);
+    }
+    .specs-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .specs-table th {
+      padding: 13px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      border-bottom: 1px solid var(--border-color);
+      background: rgba(0, 242, 254, 0.04);
+    }
+    .specs-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+    .specs-table tr:last-child td { border-bottom: none; }
   </style>
 </head>
 <body>
@@ -566,10 +598,10 @@
 
   <!-- Breadcrumbs -->
   <div class="breadcrumbs-wrap">
-    <nav class="breadcrumbs" aria-label="Ruta de navegación">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
       <a href="/?lang=pt">OmniTool Hub</a>
       <span>&rsaquo;</span>
-      <a href="/guides/pt/">Guías</a>
+      <a href="/guides/pt/">Guias</a>
       <span>&rsaquo;</span>
       <span class="current">Compressor de PDF Online e Redutor de Tamanho</span>
     </nav>
@@ -620,7 +652,43 @@
         <li>Confira o percentual de redução obtido e baixe instantaneamente o documento otimizado.</li>
       </ol>
 
-      <h2>Preguntas Frecuentes (FAQ)</h2>
+      <h2>Especificações Técnicas e Desempenho</h2>
+      <div class="specs-table-wrap">
+        <table class="specs-table">
+          <thead>
+            <tr>
+              <th>Parâmetro</th>
+              <th>Padrão Técnico</th>
+              <th>Benefício Prático</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <tr>
+              <td style="font-weight: 600; color: var(--text-main);">Motor de Execução</td>
+              <td style="color: var(--accent-cyan); font-family: var(--font-mono); font-size: 12.5px;">WebAssembly + JS Nativo no Navegador</td>
+              <td>Zero latência de servidor; processamento imediato sem cadastros</td>
+            </tr>
+            <tr>
+              <td style="font-weight: 600; color: var(--text-main);">Privacidade de Dados</td>
+              <td style="color: var(--accent-cyan); font-family: var(--font-mono); font-size: 12.5px;">100% Memória Local (RAM)</td>
+              <td>Seus documentos e códigos nunca são enviados para servidores externos</td>
+            </tr>
+            <tr>
+              <td style="font-weight: 600; color: var(--text-main);">Compatibilidade</td>
+              <td style="color: var(--accent-cyan); font-family: var(--font-mono); font-size: 12.5px;">Chrome, Firefox, Safari, Edge e Mobile</td>
+              <td>Funciona sem instalação e sem marcas d’água em qualquer sistema</td>
+            </tr>
+            <tr>
+              <td style="font-weight: 600; color: var(--text-main);">Modo Offline (PWA)</td>
+              <td style="color: var(--accent-cyan); font-family: var(--font-mono); font-size: 12.5px;">Operação Completa Sem Internet</td>
+              <td>Ideal para documentos confidenciais, empresas e uso contínuo offline</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Perguntas Frequentes (FAQ)</h2>
       <div class="faq-container">
         
         <div class="faq-item">
@@ -638,6 +706,11 @@
           <p>Sim, basta informar a senha para liberar o documento na memória antes de realizar o processo de recompressão e salvamento.</p>
         </div>
       </div>
+
+      <section style="margin-top: 28px; padding: 20px; border-radius: 12px; background: rgba(18, 24, 38, 0.55); border: 1px solid var(--border-color);">
+        <h2 style="margin-top: 0;">Arquitetura 100% Privada no Navegador e Aplicações Práticas</h2>
+        <p style="margin-bottom: 0;">Todos os recursos de <strong>Compressor de PDF Online e Redutor de Tamanho</strong> rodam inteiramente no seu dispositivo usando WebAssembly, Web Crypto API e HTML5 Canvas. Sem envios para a nuvem nem retenção em disco externo, você garante máxima segurança em conformidade com a LGPD para contratos, comprovantes, códigos de produção e documentos pessoais.</p>
+      </section>
     </article>
   </div>
 

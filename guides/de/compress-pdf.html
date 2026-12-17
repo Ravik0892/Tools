@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="index, follow">
-  <title>PDF Online Komprimieren - PDF Dateigröße Kostenlos Verringern | OmniTool Hub</title>
+  <title>PDF Online Komprimieren - PDF Dateigröße | OmniTool</title>
   <meta name="description" content="Verringern Sie die Größe Ihrer PDF-Dokumente für E-Mail-Anhänge und Web-Uploads mit intelligenter client-seitiger Optimierung direkt im Browser.">
   <meta name="keywords" content="pdf komprimieren, pdf verkleinern, pdf dateigröße reduzieren, pdf kompressor kostenlos, pdf kleiner machen">
   <link rel="canonical" href="https://omnitool.worldsneed.com/guides/de/compress-pdf">
@@ -35,10 +35,14 @@
   <script>
     try {
       var h = window.location.hostname || '';
-      if (localStorage.getItem('omnitool_ga_optout') === 'true' ||
+      var ua = navigator.userAgent || '';
+      var isBot = Boolean(navigator.webdriver) || /bot|googlebot|google-inspectiontool|googleother|adsbot-google|mediapartners-google|storebot-google|crawler|spider|robot|crawling|lighthouse|pagespeed|chrome-lighthouse|bingbot|duckduckbot|yandex|baiduspider|ahrefs|semrush|petalbot|headlesschrome|slurp|ia_archiver/i.test(ua);
+      if (isBot) window.__IS_BOT_CRAWLER__ = true;
+      if (isBot ||
+          localStorage.getItem('omnitool_ga_optout') === 'true' ||
           window.location.protocol === 'file:' || h === 'localhost' || h === '127.0.0.1' ||
           h.startsWith('192.168.') || h.endsWith('.local') ||
-          (navigator.userAgent && (navigator.userAgent.includes('OmniToolAndroid') || navigator.userAgent.includes('wv'))) ||
+          (ua && (ua.includes('OmniToolAndroid') || ua.includes('wv'))) ||
           window.location.search.includes('no_track=1') || window.location.search.includes('optout=1')) {
         window['ga-disable-G-7FG02T8BFR'] = true;
         window.__GA_DISABLED__ = true;
@@ -522,6 +526,34 @@
       line-height: 1.6;
       margin: 0;
     }
+    .specs-table-wrap {
+      overflow-x: auto;
+      margin: 24px 0 32px 0;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      background: rgba(10, 14, 23, 0.65);
+    }
+    .specs-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .specs-table th {
+      padding: 13px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      border-bottom: 1px solid var(--border-color);
+      background: rgba(0, 242, 254, 0.04);
+    }
+    .specs-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+    .specs-table tr:last-child td { border-bottom: none; }
   </style>
 </head>
 <body>
@@ -606,6 +638,36 @@
         <li>Klicken Sie auf 'PDF komprimieren', um die Optimierung direkt im Arbeitsspeicher Ihres Browsers auszuführen.</li>
         <li>Überprüfen Sie die erreichte Ersparnis und laden Sie das optimierte Dokument sofort herunter.</li>
       </ol>
+
+      <h2>Technische Spezifikationen &amp; Vorteile</h2>
+      <div class="specs-table-wrap">
+        <table class="specs-table">
+          <thead>
+            <tr>
+              <th>Eigenschaft</th>
+              <th>Technischer Standard</th>
+              <th>Vorteil in der Praxis</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="font-weight: 600; color: var(--text-main);">Laufzeitumgebung</td>
+              <td style="color: var(--accent-cyan); font-family: var(--font-mono); font-size: 12.5px;">WebAssembly + Client-JS</td>
+              <td>Sofortige Verarbeitung im RAM ohne Server-Latenz oder Upload-Limits</td>
+            </tr>
+            <tr>
+              <td style="font-weight: 600; color: var(--text-main);">Datenschutz &amp; DSGVO</td>
+              <td style="color: var(--accent-cyan); font-family: var(--font-mono); font-size: 12.5px;">100% Lokal (Zero Upload)</td>
+              <td>Sensible Dateien, Keys und JSON-Payloads verlassen niemals Ihr Gerät</td>
+            </tr>
+            <tr>
+              <td style="font-weight: 600; color: var(--text-main);">Offline-Betrieb (PWA)</td>
+              <td style="color: var(--accent-cyan); font-family: var(--font-mono); font-size: 12.5px;">Service Worker Cache</td>
+              <td>Zuverlässige Nutzung auch ohne aktive Internetverbindung und ohne Konto</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <h2>FAQ</h2>
       <div class="faq-container">

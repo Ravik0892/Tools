@@ -460,46 +460,148 @@ for (const tool of appToolsList) {
   }
 }
 
+for (const [catKey, catObj] of Object.entries(categories)) {
+  const matching = appToolsList
+    .filter(t => t.category === catKey || t.subcategory === catKey)
+    .map(t => ({ id: t.id, name: t.name, desc: t.desc || '' }));
+  catObj.tools = matching;
+}
+
+function stripTagsPlain(str) {
+  return String(str || '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&rarr;/g, '->')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function extractGuideDetails(htmlPath) {
+  if (!fs.existsSync(htmlPath)) return null;
+  const h = fs.readFileSync(htmlPath, 'utf8');
+  const articleMatch = h.match(/<article[^>]*>([\s\S]*?)<\/article>/i);
+  const articleHtml = articleMatch ? articleMatch[1] : '';
+  const leadMatch = articleHtml.match(/<p[^>]*>([\s\S]*?)<\/p>/i);
+  const summary = leadMatch ? stripTagsPlain(leadMatch[1]).slice(0, 360) : '';
+
+  const features = [];
+  const tabRegex = /<div\s+class="tab-section"[\s\S]*?<div\s+class="tab-title"[^>]*>([\s\S]*?)<\/div>\s*<p[^>]*>([\s\S]*?)<\/p>/gi;
+  let tm;
+  while ((tm = tabRegex.exec(articleHtml)) !== null && features.length < 4) {
+    const titleSpan = tm[1].replace(/<span\s+class="tab-badge"[\s\S]*?<\/span>/i, '');
+    const title = stripTagsPlain(titleSpan).replace(/^\d+\.\s*/, '');
+    const desc = stripTagsPlain(tm[2]).slice(0, 220);
+    if (title && desc) features.push({ title, desc });
+  }
+
+  const steps = [];
+  const olMatch = articleHtml.match(/<ol[^>]*>([\s\S]*?)<\/ol>/i);
+  if (olMatch) {
+    for (const sm of olMatch[1].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/gi)) {
+      const txt = stripTagsPlain(sm[1]);
+      if (txt && steps.length < 5) steps.push(txt);
+    }
+  }
+
+  const faqs = [];
+  const faqRegex = /<div\s+class="faq-item"[^>]*>[\s\S]*?<h3[^>]*>([\s\S]*?)<\/h3>\s*<p[^>]*>([\s\S]*?)<\/p>/gi;
+  let fm;
+  while ((fm = faqRegex.exec(articleHtml)) !== null && faqs.length < 2) {
+    const q = stripTagsPlain(fm[1]);
+    const a = stripTagsPlain(fm[2]).slice(0, 260);
+    if (q && a) faqs.push({ q, a });
+  }
+
+  if (!summary && !features.length && !steps.length && !faqs.length) return null;
+  return { summary, features, steps, faqs };
+}
+
+const guideDetailsByPath = {};
+for (const file of fs.readdirSync(guidesDir).filter(f => f.endsWith('.html') && f !== 'index.html').sort()) {
+  const details = extractGuideDetails(path.join(guidesDir, file));
+  if (details) {
+    guideDetailsByPath[`/guides/${file.replace('.html', '')}`] = details;
+  }
+}
+
 const pages = {
   plans: {
     title: 'Membership Pricing Plans & PRO Pass | OmniTool Hub',
     desc: 'Unlock ad-free offline access to all OmniTool Hub suites and utilities with a one-time Lifetime Developer Pass or Monthly PRO plan.',
-    heading: 'Membership Pricing Plans & PRO Pass'
+    heading: 'Membership Pricing Plans & PRO Pass',
+    highlights: [
+      'Free Core Plan: 49+ browser utilities and 97 tutorials remain free with zero sign-up required.',
+      'PRO Monthly & Lifetime Developer Pass: ad-free desktop & mobile PWA mode, bulk offline pipelines, and priority license support.',
+      'Supports instant checkout via UPI, Razorpay, Gumroad, and PayPal with client-side HMAC token activation.'
+    ]
   },
   'payment-guide': {
     title: 'Payment & License Activation Guide | OmniTool Hub',
     desc: 'Step-by-step instructions for activating OmniTool Hub PRO using UPI, Razorpay, Gumroad license keys, or PayPal.',
-    heading: 'Payment & License Activation Guide'
+    heading: 'Payment & License Activation Guide',
+    highlights: [
+      'Pay safely via GPay, PhonePe, Paytm (12-digit UTR), Gumroad License Key, Razorpay, or PayPal.',
+      'Activate locally in your browser without creating cloud accounts or storing passwords.'
+    ]
   },
   privacy: {
     title: 'Privacy Policy & Data Protection | OmniTool Hub',
     desc: "OmniTool Hub's official Privacy Policy: zero-knowledge client-side processing, GDPR, CCPA, and analytics disclosures.",
-    heading: 'Privacy Policy & Data Protection'
+    heading: 'Privacy Policy & Data Protection',
+    highlights: [
+      '100% client-side execution: PDFs, JSON payloads, keys, and images stay strictly in browser memory.',
+      'No server uploads for any offline suite; optional AI PDF summarizer and Temp Mail clearly disclose third-party API transport when explicitly triggered.',
+      'Compliant with GDPR, CCPA, and opt-out telemetry controls via localStorage and ga-guard.'
+    ]
   },
   about: {
     title: 'About Us | OmniTool Hub',
     desc: 'Learn how OmniTool Hub delivers 49+ privacy-first browser utilities with WebAssembly and Web Crypto APIs under WorldsNeed.',
-    heading: 'About OmniTool Hub'
+    heading: 'About OmniTool Hub',
+    highlights: [
+      'Built by WorldsNeed as a zero-upload alternative to ad-heavy server-side web converters.',
+      'Consolidates 49 developer, PDF, CSS, cryptography, and media suites into one installable PWA.'
+    ]
   },
   contact: {
     title: 'Contact Us & Support | OmniTool Hub',
     desc: 'Contact the OmniTool Hub team for license support, bug reports, feature requests, and partnership inquiries.',
-    heading: 'Contact OmniTool Hub Support'
+    heading: 'Contact OmniTool Hub Support',
+    highlights: [
+      'Direct support for PRO license recovery, browser compatibility bug reports, and feature requests.',
+      'Open-source feedback and issue tracking integrated with our GitHub workflow.'
+    ]
   },
   terms: {
     title: 'Terms of Service & Licensing | OmniTool Hub',
     desc: 'Terms of Service, acceptable use, and Lifetime/Monthly PRO license terms for OmniTool Hub.',
-    heading: 'Terms of Service & Licensing'
+    heading: 'Terms of Service & Licensing',
+    highlights: [
+      'Defines free personal/commercial utility usage rights and PRO license device activation terms.',
+      'Client-side software provided with full transparency on local computation and liability.'
+    ]
   },
   refund: {
     title: 'Refund & Cancellation Policy | OmniTool Hub',
     desc: 'Refund eligibility, cancellation procedure, and billing support guidelines for OmniTool Hub PRO plans.',
-    heading: 'Refund & Cancellation Policy'
+    heading: 'Refund & Cancellation Policy',
+    highlights: [
+      'Clear 7-day technical issue refund resolution and simple monthly subscription cancellation instructions.'
+    ]
   },
   cookies: {
     title: 'Cookie & Local Storage Policy | OmniTool Hub',
     desc: 'How OmniTool Hub uses browser localStorage for preferences, favorites, and optional analytics cookies.',
-    heading: 'Cookie & Local Storage Policy'
+    heading: 'Cookie & Local Storage Policy',
+    highlights: [
+      'Uses browser localStorage purely for offline favorites, UI theme, language preference, and license state.',
+      'Includes instant opt-out controls for Google Analytics 4 telemetry.'
+    ]
   }
 };
 
@@ -509,7 +611,16 @@ for (const lang of ['en', 'es', 'pt', 'de', 'fr']) {
   langHome[lang] = {
     title: dict.pageTitle || 'OmniTool Hub | The Ultimate All-in-One Utility Suite',
     desc: dict.metaDesc || dict.heroSubtitle || 'A premium, free, privacy-first developer and utility tools web application running 100% client-side.',
-    heading: String(dict.heroTitle || 'All-in-One OmniTool Hub').replace(/<[^>]+>/g, '').trim()
+    heading: String(dict.heroTitle || 'All-in-One OmniTool Hub').replace(/<[^>]+>/g, '').trim(),
+    headingHtml: dict.heroTitle || 'All-in-One <span>OmniTool Hub</span>',
+    heroDesc: dict.heroDesc || '',
+    badgeText: dict.zeroServer || '',
+    offlineTools: dict.offlineTools || 'Offline Tools',
+    serverDelay: dict.serverDelay || 'Server Delay',
+    clientPrivacy: dict.clientPrivacy || 'Client Privacy',
+    surpriseMe: dict.surpriseMe || 'Surprise Me',
+    launchTool: dict.launchTool || 'Launch Tool',
+    toolCards: appObj?.toolTranslations?.[lang] || {}
   };
 }
 
@@ -543,6 +654,7 @@ const seoManifest = {
   categories,
   pages,
   langHome,
+  guideDetailsByPath,
   staticGuidePaths
 };
 

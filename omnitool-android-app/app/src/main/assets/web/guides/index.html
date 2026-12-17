@@ -34,7 +34,11 @@
   <script>
     try {
       var h = window.location.hostname || '';
-      if (localStorage.getItem('omnitool_ga_optout') === 'true' ||
+      var ua = navigator.userAgent || '';
+      var isBot = Boolean(navigator.webdriver) || /bot|googlebot|google-inspectiontool|googleother|adsbot-google|mediapartners-google|storebot-google|crawler|spider|robot|crawling|lighthouse|pagespeed|chrome-lighthouse|bingbot|duckduckbot|yandex|baiduspider|ahrefs|semrush|petalbot|headlesschrome|slurp|ia_archiver/i.test(ua);
+      if (isBot) window.__IS_BOT_CRAWLER__ = true;
+      if (isBot ||
+          localStorage.getItem('omnitool_ga_optout') === 'true' ||
           window.location.protocol === 'file:' || h === 'localhost' || h === '127.0.0.1' ||
           h.startsWith('192.168.') || h.endsWith('.local') ||
           (navigator.userAgent && (navigator.userAgent.includes('OmniToolAndroid') || navigator.userAgent.includes('wv'))) ||
@@ -1327,6 +1331,22 @@
         <button class="filter-btn" data-filter="math">🧮 Math &amp; Converters</button>
       </div>
     </header>
+
+    <section style="margin: 0 auto 30px; padding: 20px 24px; border-radius: 12px; background: rgba(18, 24, 38, 0.55); border: 1px solid var(--border-color); font-size: 14px; color: var(--text-muted); line-height: 1.7;">
+      <p style="margin-bottom: 12px;">
+        <strong style="color: var(--text-main);">Every tutorial below includes an embedded, live interactive client-side utility</strong> alongside technical specifications, step-by-step workflows, architecture diagrams, and FAQs. Browse directly by specialized hub:
+        <a href="/category/dev" style="color: var(--accent-cyan); font-weight: 600;">Developer &amp; Code Tools</a> &middot;
+        <a href="/category/text" style="color: var(--accent-cyan); font-weight: 600;">PDF &amp; Text Utilities</a> &middot;
+        <a href="/category/design" style="color: var(--accent-cyan); font-weight: 600;">CSS, Color &amp; Media Studio</a> &middot;
+        <a href="/category/math" style="color: var(--accent-cyan); font-weight: 600;">Math, Finance &amp; Network Calculators</a>.
+      </p>
+      <p style="margin: 0;">
+        Read in other languages: <a href="/guides/es/" style="color: var(--accent-cyan);">Guías en Español</a> &middot;
+        <a href="/guides/pt/" style="color: var(--accent-cyan);">Guias em Português</a> &middot;
+        <a href="/guides/de/" style="color: var(--accent-cyan);">Anleitungen auf Deutsch</a> &middot;
+        <a href="/guides/fr/" style="color: var(--accent-cyan);">Guides en Français</a>.
+      </p>
+    </section>
 
 <!-- Guides Card Grid -->
     <section class="guides-grid" id="guides-grid">
@@ -4483,7 +4503,7 @@
   </script>
   <!-- Cloudflare Web Analytics -->
   <script>
-    if (window.location.protocol.startsWith('http') && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+    if (!window.__IS_BOT_CRAWLER__ && !window['ga-disable-G-7FG02T8BFR'] && !window.__GA_DISABLED__ && window.location.protocol.startsWith('http') && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
       const cfScript = document.createElement('script');
       cfScript.src = 'https://static.cloudflareinsights.com/beacon.min.js';
       cfScript.setAttribute('data-cf-beacon', '{"token": "04e4415908c74ea3b38523f900e7a225"}');

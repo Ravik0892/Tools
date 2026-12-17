@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="index, follow">
-  <title>IPv4 Subnet CIDR Calculator & Network Planner Guide | OmniTool Hub</title>
+  <title>IPv4 Subnet CIDR Calculator & Network Planner | OmniTool</title>
   <meta name="description" content="Calculate IPv4 subnet masks, CIDR prefix notation (/24, /16), usable host IP ranges, network IDs, and broadcast addresses for network engineers.">
   <meta name="keywords" content="subnet calculator, ipv4 subnetting, cidr calculator, network mask calculator, usable ip range, ip address planner">
   <link rel="canonical" href="https://omnitool.worldsneed.com/guides/subnet-calculator">
@@ -27,7 +27,11 @@
   <script>
     try {
       var h = window.location.hostname || '';
-      if (localStorage.getItem('omnitool_ga_optout') === 'true' ||
+      var ua = navigator.userAgent || '';
+      var isBot = Boolean(navigator.webdriver) || /bot|googlebot|google-inspectiontool|googleother|adsbot-google|mediapartners-google|storebot-google|crawler|spider|robot|crawling|lighthouse|pagespeed|chrome-lighthouse|bingbot|duckduckbot|yandex|baiduspider|ahrefs|semrush|petalbot|headlesschrome|slurp|ia_archiver/i.test(ua);
+      if (isBot) window.__IS_BOT_CRAWLER__ = true;
+      if (isBot ||
+          localStorage.getItem('omnitool_ga_optout') === 'true' ||
           window.location.protocol === 'file:' || h === 'localhost' || h === '127.0.0.1' ||
           h.startsWith('192.168.') || h.endsWith('.local') ||
           (navigator.userAgent && (navigator.userAgent.includes('OmniToolAndroid') || navigator.userAgent.includes('wv'))) ||

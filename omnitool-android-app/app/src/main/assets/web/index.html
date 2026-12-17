@@ -55,7 +55,12 @@
                        window.location.hash.includes('embed=1') ||
                        window.location.hostname === 'appassets.androidplatform.net' ||
                        (navigator.userAgent && navigator.userAgent.includes('OmniToolAndroid'));
-      var isBot = Boolean(navigator.webdriver) || (navigator.userAgent && /bot|googlebot|google-inspectiontool|googleother|adsbot-google|mediapartners-google|storebot-google|crawler|spider|robot|crawling|lighthouse|pagespeed|chrome-lighthouse|slurp|ia_archiver/i.test(navigator.userAgent));
+      var isBot = Boolean(navigator.webdriver) || (navigator.userAgent && /bot|googlebot|google-inspectiontool|googleother|adsbot-google|mediapartners-google|storebot-google|crawler|spider|robot|crawling|lighthouse|pagespeed|chrome-lighthouse|bingbot|duckduckbot|yandex|baiduspider|ahrefs|semrush|petalbot|headlesschrome|slurp|ia_archiver/i.test(navigator.userAgent));
+      if (isBot) {
+        window.__IS_BOT_CRAWLER__ = true;
+        window['ga-disable-G-7FG02T8BFR'] = true;
+        window.__GA_DISABLED__ = true;
+      }
       if (isEmbedded || isBot) {
         var modeClass = isEmbedded ? 'app-embedded' : 'bot-fast-load';
         document.documentElement.classList.add(modeClass);
@@ -138,7 +143,7 @@
     gtag('js', new Date());
 
     // Only collect analytics in live HTTP/HTTPS environments (avoids local file:/// and dev server noise)
-    if (!window['ga-disable-G-7FG02T8BFR'] && !window.__GA_DISABLED__ && window.location.protocol.startsWith('http') && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+    if (!window.__IS_BOT_CRAWLER__ && !window['ga-disable-G-7FG02T8BFR'] && !window.__GA_DISABLED__ && window.location.protocol.startsWith('http') && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
       gtag('config', 'G-7FG02T8BFR', {
         anonymize_ip: true
       });
@@ -3428,7 +3433,7 @@
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     if (!window['ga-disable-G-7FG02T8BFR'] && !window.__GA_DISABLED__ &&
-        (window.location.hostname === 'omnitool-hub.vercel.app' || window.location.hostname.endsWith('.vercel.app'))) {
+        window.location.hostname.endsWith('.vercel.app')) {
       const script = document.createElement('script');
       script.src = '/_vercel/insights/script.js';
       script.defer = true;
@@ -3437,7 +3442,7 @@
   </script>
   <!-- Cloudflare Web Analytics -->
   <script>
-    if (!window['ga-disable-G-7FG02T8BFR'] && !window.__GA_DISABLED__ && window.location.protocol.startsWith('http') && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+    if (!window.__IS_BOT_CRAWLER__ && !window['ga-disable-G-7FG02T8BFR'] && !window.__GA_DISABLED__ && window.location.protocol.startsWith('http') && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
       const cfScript = document.createElement('script');
       cfScript.src = 'https://static.cloudflareinsights.com/beacon.min.js';
       cfScript.setAttribute('data-cf-beacon', '{"token": "04e4415908c74ea3b38523f900e7a225"}');

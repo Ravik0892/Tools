@@ -27,10 +27,14 @@
   <script>
     try {
       var h = window.location.hostname || '';
-      if (localStorage.getItem('omnitool_ga_optout') === 'true' ||
+      var ua = navigator.userAgent || '';
+      var isBot = Boolean(navigator.webdriver) || /bot|googlebot|google-inspectiontool|googleother|adsbot-google|mediapartners-google|storebot-google|crawler|spider|robot|crawling|lighthouse|pagespeed|chrome-lighthouse|bingbot|duckduckbot|yandex|baiduspider|ahrefs|semrush|petalbot|headlesschrome|slurp|ia_archiver/i.test(ua);
+      if (isBot) window.__IS_BOT_CRAWLER__ = true;
+      if (isBot ||
+          localStorage.getItem('omnitool_ga_optout') === 'true' ||
           window.location.protocol === 'file:' || h === 'localhost' || h === '127.0.0.1' ||
           h.startsWith('192.168.') || h.endsWith('.local') ||
-          (navigator.userAgent && (navigator.userAgent.includes('OmniToolAndroid') || navigator.userAgent.includes('wv'))) ||
+          (ua && (ua.includes('OmniToolAndroid') || ua.includes('wv'))) ||
           window.location.search.includes('no_track=1') || window.location.search.includes('optout=1')) {
         window['ga-disable-G-7FG02T8BFR'] = true;
         window.__GA_DISABLED__ = true;
@@ -106,14 +110,51 @@
         },
         "image": {
           "@type": "ImageObject",
-          "url": "https://omnitool.worldsneed.com/social_media_assets/omnitool_icon_512x512.png",
+          "url": "https://omnitool.worldsneed.com/social_media_assets/opengraph_landscape_1200x630.png",
           "width": 1200,
           "height": 630,
           "caption": "Modern Web Image Formats & Compression Matrix: AVIF vs WebP vs PNG vs SVG comparison, responsive picture ladder, and quality factor tuning."
         },
         "datePublished": "2026-06-27",
-        "dateModified": "2026-10-13",
+        "dateModified": "2026-12-17",
         "mainEntityOfPage": "https://omnitool.worldsneed.com/guides/image-converter"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+                  {
+                            "@type": "Question",
+                            "name": "Is Image Optimizer & Converter completely private and free to use without uploading files?",
+                            "acceptedAnswer": {
+                                      "@type": "Answer",
+                                      "text": "Yes. Image Optimizer & Converter executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server."
+                            }
+                  },
+                  {
+                            "@type": "Question",
+                            "name": "What core features are included in Image Optimizer & Converter?",
+                            "acceptedAnswer": {
+                                      "@type": "Answer",
+                                      "text": "The suite consolidates Converter, Optimizer: Convert image uploads between PNG, JPG, WebP, and GIF formats. Adjust dimensions and compile batches client-side."
+                            }
+                  },
+                  {
+                            "@type": "Question",
+                            "name": "Can I run Image Optimizer & Converter offline or on sensitive proprietary data?",
+                            "acceptedAnswer": {
+                                      "@type": "Answer",
+                                      "text": "Yes. Once cached by your browser or installed as a PWA, Image Optimizer & Converter works even in offline or air-gapped environments, making it safe for internal tokens, drafts, and regulated documents."
+                            }
+                  },
+                  {
+                            "@type": "Question",
+                            "name": "Are there daily limits or signup requirements?",
+                            "acceptedAnswer": {
+                                      "@type": "Answer",
+                                      "text": "No signup or throttling is imposed. Converting images to WebP can save up to 80% on file sizes, helping speed up website load times."
+                            }
+                  }
+        ]
       },
       {
         "@type": "HowTo",
@@ -1011,6 +1052,63 @@
       border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.1);
     }
+    .specs-table-wrap {
+      overflow-x: auto;
+      margin: 24px 0 32px 0;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      background: rgba(10, 14, 23, 0.65);
+    }
+    .specs-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .specs-table th {
+      padding: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--accent-cyan);
+      border-bottom: 1px solid var(--border-color);
+      background: rgba(0, 242, 254, 0.04);
+    }
+    .specs-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+    .specs-table tr:last-child td {
+      border-bottom: none;
+    }
+    .faq-accordion {
+      margin: 24px 0 36px 0;
+    }
+    .faq-item {
+      margin-bottom: 16px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 18px 20px;
+      background: rgba(255, 255, 255, 0.02);
+      transition: border-color 0.2s ease;
+    }
+    .faq-item:hover {
+      border-color: rgba(0, 242, 254, 0.3);
+    }
+    .faq-question {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      margin-bottom: 8px;
+    }
+    .faq-answer {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin: 0;
+    }
   </style>
 </head>
 <body>
@@ -1033,7 +1131,7 @@
           <a href="/guides/de/" class="lang-btn" title="Deutsch">DE</a>
           <a href="/guides/fr/" class="lang-btn" title="Français">FR</a>
         </div>
-        <a href="/guides/" class="nav-link-btn">📚 All 97 Guides</a>
+        <a href="/guides/" class="nav-link-btn">📚 All 50 Guides</a>
         <a href="/" class="nav-link-btn">🏠 Suite Dashboard</a>
         <a href="/tool/image-converter" class="nav-launch-btn">🚀 Launch Image Optimizer</a>
       </div>
@@ -1056,7 +1154,7 @@
       <div class="category-pill">🖼️ Files & PDFs</div>
       <h1>Image Optimizer & Converter Guide</h1>
       <div class="meta">
-        <span class="meta-tag">📅 Updated Oct 2026</span>
+        <span class="meta-tag">📅 Updated Dec 2026</span>
         <span class="meta-tag">🔒 100% Offline-Safe</span>
         <span class="meta-tag">🛠️ Graphics & Screen Studio</span>
       </div>
@@ -1147,10 +1245,76 @@
         Converting images to WebP can save up to 80% on file sizes, helping speed up website load times.
       </div>
 
+      <h2>Key Technical Specifications</h2>
+      <div class="specs-table-wrap">
+        <table class="specs-table">
+          <thead>
+            <tr>
+              <th>Parameter / Option</th>
+              <th>Technical Specification</th>
+              <th>Functional Benefit</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <tr>
+              <td style="font-weight: 600; color: var(--text-main); font-family: var(--font-mono); font-size: 13px;">Execution Architecture</td>
+              <td style="font-family: var(--font-mono); font-size: 12.5px; color: var(--accent-purple);">100% Client-Side Browser Engine</td>
+              <td>Runs Image Optimizer & Converter natively in volatile RAM with zero network uploads</td>
+            </tr>
+            <tr>
+              <td style="font-weight: 600; color: var(--text-main); font-family: var(--font-mono); font-size: 13px;">Supported Modes</td>
+              <td style="font-family: var(--font-mono); font-size: 12.5px; color: var(--accent-purple);">Converter • Optimizer</td>
+              <td>2 dedicated workflows tailored for Files & PDFs</td>
+            </tr>
+            <tr>
+              <td style="font-weight: 600; color: var(--text-main); font-family: var(--font-mono); font-size: 13px;">Data Privacy & Security</td>
+              <td style="font-family: var(--font-mono); font-size: 12.5px; color: var(--accent-purple);">Air-Gapped Sandbox • No Telemetry Payloads</td>
+              <td>Safe for private code, credentials, PDFs, and proprietary files</td>
+            </tr>
+            <tr>
+              <td style="font-weight: 600; color: var(--text-main); font-family: var(--font-mono); font-size: 13px;">Offline & Export</td>
+              <td style="font-family: var(--font-mono); font-size: 12.5px; color: var(--accent-purple);">PWA Offline Ready • Instant Copy & File Save</td>
+              <td>Zero cold starts or file-size paywalls; scales with local hardware</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Practical Workflows &amp; Common Use Cases</h2>
+      <p>
+        Developers, designers, and everyday users rely on Image Optimizer & Converter when security compliance, speed, or zero-install convenience matters:
+      </p>
+      <ul>
+        <li><strong>Format Converter (Converter):</strong> Ideal when you need fast client-side validation or transformation — convert image uploads between PNG, JPG, WebP, and GIF formats. Adjust dimensions and compile batches client-side.</li>
+        <li><strong>Compression Tuner (Optimizer):</strong> Ideal when you need fast client-side validation or transformation — adjust compression quality sliders to reduce file sizes. View real-time previews and file size comparisons.</li>
+      </ul>
+
       <h2>Step-by-Step Usage Guide</h2>
       <ol>
-        <li>Select and load your target image file.</li><li>Choose your desired output format and adjust quality sliders.</li><li>Set target dimensions if resizing.</li><li>Click **Convert Image** and download the optimized output.</li>
+        <li>Select and load your target image file.</li><li>Choose your desired output format and adjust quality sliders.</li><li>Set target dimensions if resizing.</li><li>Click <strong>Convert Image</strong> and download the optimized output.</li>
       </ol>
+
+      <h2>Frequently Asked Questions (FAQ)</h2>
+      <div class="faq-accordion">
+        
+        <div class="faq-item">
+          <h3 class="faq-question">Is Image Optimizer & Converter completely private and free to use without uploading files?</h3>
+          <p class="faq-answer">Yes. Image Optimizer & Converter executes 100% locally inside your browser using JavaScript, HTML5 Canvas, and native Web APIs. Your inputs and files never leave your device or touch a remote server.</p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-question">What core features are included in Image Optimizer & Converter?</h3>
+          <p class="faq-answer">The suite consolidates Converter, Optimizer: Convert image uploads between PNG, JPG, WebP, and GIF formats. Adjust dimensions and compile batches client-side.</p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-question">Can I run Image Optimizer & Converter offline or on sensitive proprietary data?</h3>
+          <p class="faq-answer">Yes. Once cached by your browser or installed as a PWA, Image Optimizer & Converter works even in offline or air-gapped environments, making it safe for internal tokens, drafts, and regulated documents.</p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-question">Are there daily limits or signup requirements?</h3>
+          <p class="faq-answer">No signup or throttling is imposed. Converting images to WebP can save up to 80% on file sizes, helping speed up website load times.</p>
+        </div>
+      </div>
     </article>
 
     <!-- Call to Action Banner -->
@@ -1159,14 +1323,14 @@
       <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 20px;">Zero server uploads. 100% private, instant execution.</p>
       <a href="/tool/image-converter" class="cta-btn">🚀 Launch Image Optimizer</a>
       <br>
-      <a href="/guides/" class="all-guides-cta">📚 Browse All 97 Tool Guides &rarr;</a>
+      <a href="/guides/" class="all-guides-cta">📚 Browse All 50 Tool Guides &rarr;</a>
     </div>
 
     <!-- Related Guides & Internal Links -->
     <section class="related-section">
       <div class="related-heading">
         <span>Explore Related Guides</span>
-        <a href="/guides/">View All 97 Guides &rarr;</a>
+        <a href="/guides/">View All 50 Guides &rarr;</a>
       </div>
       <div class="related-grid">
         
@@ -1260,7 +1424,7 @@
       },
       playSynthSound() {},
       getConfigValue(k, d) { return localStorage.getItem(k) || d; },
-      navigateToTool(id) { window.location.href = (window.location.protocol === 'file:' ? '../' + 'index.html#tool/' : '/tool/') + id; }
+      navigateToTool(id) { window.location.href = (window.location.protocol === 'file:' ? '../index.html#tool/' : '/tool/') + id; }
     };
 
     const targetModule = 'image-converter.js';
@@ -1496,7 +1660,7 @@
 
   <!-- Cloudflare Web Analytics -->
   <script>
-    if (window.location.protocol.startsWith('http') && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+    if (!window.__IS_BOT_CRAWLER__ && !window['ga-disable-G-7FG02T8BFR'] && !window.__GA_DISABLED__ && window.location.protocol.startsWith('http') && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
       const cfScript = document.createElement('script');
       cfScript.src = 'https://static.cloudflareinsights.com/beacon.min.js';
       cfScript.setAttribute('data-cf-beacon', '{"token": "04e4415908c74ea3b38523f900e7a225"}');
