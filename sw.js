@@ -1,5 +1,5 @@
 // Service Worker for OmniTool Hub PWA (Network-First Core for Instant Updates)
-const CACHE_NAME = "omnitool-v95";
+const CACHE_NAME = "omnitool-v96";
 const ASSETS_TO_CACHE = [
   "./",
   "index.html",
@@ -101,7 +101,8 @@ const ASSETS_TO_CACHE = [
   "tools/video-speed.js",
   "tools/video-to-gif.js",
   "tools/voice-recorder.js",
-  "tools/word-pdf.js"
+  "tools/word-pdf.js",
+  "tools/universal-converter.js"
 ];
 
 // Install Event - Pre-cache core shell assets and immediately take over

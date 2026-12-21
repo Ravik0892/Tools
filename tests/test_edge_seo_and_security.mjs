@@ -285,7 +285,7 @@ for (const [reqPath, expectedLoc] of [
   const guidesLdMatch = guidesIdxHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   const guidesLd = JSON.parse(guidesLdMatch[1]);
   const guidesList = guidesLd['@graph'].find(n => n['@type'] === 'ItemList');
-  check(guidesList.numberOfItems === 97 && guidesList.itemListElement.length === 97, 'guides/index.html ItemList numberOfItems matches itemListElement.length (97)');
+  check(guidesList.numberOfItems === 98 && guidesList.itemListElement.length === 98, 'guides/index.html ItemList numberOfItems matches itemListElement.length (98)');
   check(guidesList.itemListElement.every((item, i) => item.position === i + 1), 'guides/index.html ItemList positions are strictly contiguous 1..97');
 
   const headersTxt = fs.readFileSync(path.join(root, '_headers'), 'utf8');

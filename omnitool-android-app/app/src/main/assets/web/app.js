@@ -633,6 +633,18 @@ const app = {
       accentRgb: "99, 102, 241",
       monetization: "free",
       icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><path d="M13 6h3a2 2 0 0 1 2 2v7"></path><line x1="6" y1="9" x2="6" y2="21"></line></svg>`
+    },
+    {
+      id: "universal-converter",
+      name: "Universal File & PNG Converter Studio",
+      desc: "Convert Excel, Word, PowerPoint, PDF, HTML, Markdown, EPUB, Images (HEIC/SVG/WebP/BMP/ICO), Structured Data (JSON/CSV/YAML/XML/TOML/SQL), Subtitles, Audio & ZIP with automatic shortest-path chaining and crisp PNG image export.",
+      category: "text",
+      subcategory: "text-markdown",
+      subLabel: "All-In-One Converters",
+      accent: "#00f2fe",
+      accentRgb: "0, 242, 254",
+      monetization: "free",
+      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>`
     }
   ],
 
@@ -704,7 +716,8 @@ const app = {
     "pdf-editor-suite": ["sign pdf", "pdf signature", "digital signature", "fill and sign", "annotate pdf", "draw on pdf", "pdf highlighter", "markup pdf", "fill pdf", "pdf forms", "acroform", "form filler", "watermark pdf", "pdf page numbers", "add watermark", "redact pdf", "sanitize pdf", "black out pdf", "censor pdf", "pdf editor"],
     "pdf-security-suite": ["protect pdf", "unlock pdf", "encrypt pdf", "decrypt pdf", "pdf password", "secure pdf", "pdf permissions", "repair pdf", "fix pdf", "recover pdf", "corrupt pdf", "pdf reconstruct", "pdf to pdf/a", "pdfa converter", "iso 19005", "archival pdf"],
     "qr-studio": ["qr", "barcode", "generate qr", "scan qr", "art qr", "qr code generator", "qr scanner", "webcam qr", "decode qr", "barcode reader"],
-    "audio-suite": ["audio converter", "mp3 converter", "wav to mp3", "ogg converter", "transcode audio", "mp4 to mp3", "video to audio", "extract audio", "demux audio", "audio trimmer", "waveform"]
+    "audio-suite": ["audio converter", "mp3 converter", "wav to mp3", "ogg converter", "transcode audio", "mp4 to mp3", "video to audio", "extract audio", "demux audio", "audio trimmer", "waveform"],
+    "universal-converter": ["universal converter", "all file converter", "file to png", "excel to png", "xlsx to png", "word to png", "docx to png", "pptx to png", "powerpoint to png", "html to png", "markdown to png", "pdf to png", "csv to png", "heic converter", "yaml converter", "xml converter", "toml converter", "srt to vtt", "epub to pdf", "zip extractor", "auto chain converter", "any file converter"]
   },
 
   // Centralized Tool Benefits Registry for visual guide cards
@@ -993,6 +1006,10 @@ const app = {
     "box-shadow": [
       "<strong>Layered Ambient Shadows</strong>: Stack multiple soft shadows with fine-tuned X/Y offsets, blur radius, spread, and natural opacity.",
       "<strong>1-Click CSS Export</strong>: Instantly generate and copy clean, cross-browser CSS box-shadow declarations ready for modern UI design systems."
+    ],
+    "universal-converter": [
+      "<strong>Any File to PNG &amp; Image Export</strong>: Render multi-page Excel spreadsheets, Word docs, PowerPoint slides, HTML, Markdown, EPUB, and PDFs directly into crisp PNG, JPG, WebP, BMP, or ICO assets.",
+      "<strong>Automatic Shortest-Path Chaining</strong>: Smart graph routing connects 40+ document, image, structured data, subtitle, audio, and ZIP archive formats 100% client-side."
     ]
   },
 
@@ -1022,6 +1039,10 @@ const app = {
       "pdf-utilities": [
         "<strong>Extracción Multiformato</strong>: Divide y exporta páginas como PDFs combinados, PDFs individuales en ZIP, imágenes de alta resolución o texto.",
         "<strong>Unir, Rotar y Comprimir</strong>: Combina múltiples PDFs, rota o elimina páginas y reduce documentos pesados del lado del cliente."
+      ],
+      "universal-converter": [
+        "<strong>Cualquier Archivo a PNG</strong>: Renderiza hojas de Excel, documentos Word, diapositivas PowerPoint, HTML, Markdown, EPUB y PDF directamente a imágenes PNG, JPG y WebP.",
+        "<strong>Encadenamiento Automático Inteligente</strong>: Convierte más de 40 formatos entre documentos, datos estructurados, subtítulos, audio y archivos ZIP 100% sin conexión."
       ]
     },
     pt: {
@@ -1048,6 +1069,10 @@ const app = {
       "pdf-utilities": [
         "<strong>Extração Multiformato</strong>: Divida e exporte seleções de páginas como PDFs combinados, PDFs separados em ZIP, imagens de alta resolução ou texto.",
         "<strong>Juntar, Girar e Comprimir</strong>: Combine múltiplos PDFs, gire ou remova páginas e reduza o tamanho de arquivos pesados no navegador."
+      ],
+      "universal-converter": [
+        "<strong>Qualquer Arquivo para PNG</strong>: Renderize planilhas Excel, documentos Word, slides PowerPoint, HTML, Markdown, EPUB e PDF em imagens PNG, JPG e WebP de alta resolução.",
+        "<strong>Encadeamento Automático Inteligente</strong>: Conecta mais de 40 formatos entre documentos, dados estruturados, legendas, áudio e arquivos ZIP 100% offline."
       ]
     },
     de: {
@@ -1074,6 +1099,10 @@ const app = {
       "pdf-utilities": [
         "<strong>Multiformat-Extraktion</strong>: Extrahieren und exportieren Sie Seiten als kombinierte PDFs, ZIP-Dateien, hochauflösende Bilder oder Text.",
         "<strong>Zusammenfügen, Drehen & Komprimieren</strong>: Kombinieren Sie PDFs, rotieren oder löschen Sie Seiten und verkleinern Sie Dokumente clientseitig."
+      ],
+      "universal-converter": [
+        "<strong>Jede Datei zu PNG &amp; Bildexport</strong>: Rendert Excel-Tabellen, Word-Dokumente, PowerPoint-Folien, HTML, Markdown, EPUB und PDFs direkt als gestochen scharfe PNG-, JPG- oder WebP-Bilder.",
+        "<strong>Automatisches Routing-Chaining</strong>: Verbindet über 40 Formate für Dokumente, strukturierte Daten, Untertitel, Audio und ZIP-Archive 100% lokal im Browser."
       ]
     },
     fr: {
@@ -1100,6 +1129,10 @@ const app = {
       "pdf-utilities": [
         "<strong>Extraction Multi-Formats</strong>: Exportez vos pages sous forme de PDF fusionnés, PDF individuels en ZIP, images haute résolution ou texte brut.",
         "<strong>Fusionner, Pivoter & Compresser</strong>: Combinez plusieurs PDF, pivotez ou supprimez des pages et réduisez la taille sans téléversement."
+      ],
+      "universal-converter": [
+        "<strong>Tout Fichier vers PNG &amp; Images</strong>: Convertissez feuilles Excel, documents Word, diapositives PowerPoint, HTML, Markdown, EPUB et PDF en images PNG, JPG ou WebP haute définition.",
+        "<strong>Chaînage Automatique Intelligent</strong>: Relie plus de 40 formats de documents, données structurées, sous-titres, audio et archives ZIP 100% côté client."
       ]
     }
   },
@@ -1516,6 +1549,12 @@ const app = {
       { label: "Video Audio Demuxer", icon: "🎬", subtool: "mp4-to-mp3" },
       { label: "Visual Waveform Trimmer", icon: "📊" },
       { label: "Bitrates up to 320k", icon: "⚡" }
+    ],
+    "universal-converter": [
+      { label: "Any File ➔ PNG / WebP", icon: "🖼️", primary: true, subtool: "file-to-png" },
+      { label: "Excel, Word, PPTX & PDF", icon: "📄", subtool: "epub-to-pdf" },
+      { label: "JSON, YAML, XML & TOML", icon: "🧩", subtool: "yaml-converter" },
+      { label: "Auto-Chain Engine", icon: "🔗" }
     ]
   },
 
@@ -1804,6 +1843,11 @@ const app = {
     "pdf-to-pdfa": [
       { targetId: "repair-pdf", hint: "Inspect and repair stream errors prior to archiving" },
       { targetId: "pdf-security", hint: "Audit permissions and encryption parameters" }
+    ],
+    "universal-converter": [
+      { targetId: "pdf-utilities", hint: "Merge, split, compress, or rotate generated PDFs" },
+      { targetId: "image-converter", hint: "Batch resize or compress exported PNG/WebP images" },
+      { targetId: "formatter-suite", hint: "Lint and beautify converted JSON, YAML, XML, or SQL" }
     ]
   },
 
@@ -1917,6 +1961,7 @@ const app = {
     { id: "text-encoder-suite", fileName: "text-encoder-suite.html", title: "Text Cases & Encoder Suite Guide", description: "Learn how to convert case representations (UPPER, lower, camel, snake, kebab) and run Base64 or URL encoding/decoding operations.", url: "/guides/text-encoder-suite.html" },
     { id: "unit-converter", fileName: "unit-converter.html", title: "Unit Converter Guide", description: "Learn how to convert storage metrics, lengths, weights, and temperatures across global standards.", url: "/guides/unit-converter.html" },
     { id: "url-encoder", fileName: "url-encoder.html", title: "URL Percent-Encoder & Decoder Guide (RFC 3986)", description: "Encode and decode URL query strings, path segments, and special characters according to RFC 3986 with support for encodeURI and encodeURIComponent modes.", url: "/guides/url-encoder.html" },
+    { id: "universal-converter", fileName: "universal-converter.html", title: "Universal File & PNG Image Converter Studio Guide", description: "Convert Excel, Word, PowerPoint, PDF, HTML, Markdown, EPUB, Images, Structured Data (JSON/YAML/XML/TOML/SQL), Subtitles, Audio & ZIP with auto-chaining and direct PNG export client-side.", url: "/guides/universal-converter.html" },
     { id: "url-parser", fileName: "url-parser.html", title: "URL Query Parser & Builder Guide", description: "Learn how to parse web addresses, isolate domain routes, edit parameters in a grid, and generate clean links with UTM structures.", url: "/guides/url-parser.html" },
     { id: "uuid-generator", fileName: "uuid-generator.html", title: "RFC 4122 UUID v4 Bulk GUID Generator Guide", description: "Generate cryptographically unique RFC 4122 Version 4 UUIDs (GUIDs) in bulk with custom casing, hyphens, braces, and instant export formats.", url: "/guides/uuid-generator.html" },
     { id: "video-speed", fileName: "video-speed.html", title: "Video Playback Speed & Pitch Controller Guide", description: "Control video playback rates from 0.1x to 4.0x with pitch correction, single-frame stepping, and seamless A-B repeating loops.", url: "/guides/video-speed.html" },
@@ -2035,7 +2080,7 @@ const app = {
   },
 
   
-  // Centralized Curated Registry for Everyday / Beginner Mode (20 Essential Utilities)
+  // Centralized Curated Registry for Everyday / Beginner Mode (21 Essential Utilities)
   beginnerToolsConfig: {
     "pdf-utilities": {
       name: "Combine, Cut & Compress PDF",
@@ -2196,6 +2241,14 @@ const app = {
       categoryLabel: "Passwords & Text",
       badge: "✨ Creative Text",
       order: 19
+    },
+    "universal-converter": {
+      name: "Universal File & PNG Converter",
+      desc: "Convert Excel, Word, PowerPoint, PDF, photos, subtitles, and data files into PNG images, PDF, or other formats.",
+      category: "documents",
+      categoryLabel: "PDF & Documents",
+      badge: "🔄 Any File Converter",
+      order: 20
     }
   },
 
@@ -2568,7 +2621,21 @@ const app = {
 
     // Linux Chmod Permissions Calculator Aliases
     "chmod": { suiteId: "chmod-calculator" },
-    "permissions-calculator": { suiteId: "chmod-calculator" }
+    "permissions-calculator": { suiteId: "chmod-calculator" },
+
+    // Universal File & PNG Converter Studio Canonical Aliases
+    "file-to-png": { suiteId: "universal-converter", subtab: "png" },
+    "excel-to-png": { suiteId: "universal-converter", subtab: "png" },
+    "word-to-png": { suiteId: "universal-converter", subtab: "png" },
+    "pptx-to-png": { suiteId: "universal-converter", subtab: "png" },
+    "html-to-png": { suiteId: "universal-converter", subtab: "png" },
+    "markdown-to-png": { suiteId: "universal-converter", subtab: "png" },
+    "yaml-converter": { suiteId: "universal-converter", subtab: "yaml" },
+    "xml-converter": { suiteId: "universal-converter", subtab: "xml" },
+    "toml-converter": { suiteId: "universal-converter", subtab: "toml" },
+    "srt-to-vtt": { suiteId: "universal-converter", subtab: "vtt" },
+    "epub-to-pdf": { suiteId: "universal-converter", subtab: "pdf" },
+    "zip-extractor": { suiteId: "universal-converter", subtab: "zip" }
   },
 
   
@@ -3300,6 +3367,126 @@ const app = {
       category: "dev",
       subLabel: "Crypto & Security",
       guideUrl: "/guides/chmod-calculator.html"
+    },
+    "file-to-png": {
+      suiteId: "universal-converter",
+      name: "Convert Any File to PNG / Image",
+      title: "Convert Any File to PNG Image Offline | OmniTool Hub",
+      desc: "Render Excel, Word, PowerPoint, PDF, HTML, Markdown, EPUB, and SVG directly into crisp high-DPI PNG images 100% offline.",
+      keywords: "file to png, document to png, convert any file to image, spreadsheet to png, pdf to png",
+      category: "text",
+      subLabel: "All-In-One Converters",
+      guideUrl: "/guides/universal-converter.html"
+    },
+    "excel-to-png": {
+      suiteId: "universal-converter",
+      name: "Excel / CSV to PNG Image Converter",
+      title: "Excel & CSV Spreadsheet to PNG Converter | OmniTool Hub",
+      desc: "Turn multi-sheet Excel (.xlsx/.xls/.ods) and CSV tables into clean 2x/3x high-resolution PNG, JPG, or WebP images directly in your browser.",
+      keywords: "excel to png, xlsx to png, csv to png, spreadsheet to image, xls to png",
+      category: "text",
+      subLabel: "All-In-One Converters",
+      guideUrl: "/guides/universal-converter.html"
+    },
+    "word-to-png": {
+      suiteId: "universal-converter",
+      name: "Word DOCX to PNG Image Converter",
+      title: "Word DOCX Document to PNG Converter | OmniTool Hub",
+      desc: "Export Microsoft Word (.docx) document pages into crisp paginated PNG or WebP images privately with zero cloud uploads.",
+      keywords: "word to png, docx to png, doc to image, word document to jpg",
+      category: "text",
+      subLabel: "All-In-One Converters",
+      guideUrl: "/guides/universal-converter.html"
+    },
+    "pptx-to-png": {
+      suiteId: "universal-converter",
+      name: "PowerPoint PPTX to PNG Slide Converter",
+      title: "PowerPoint PPTX to PNG Slide Exporter | OmniTool Hub",
+      desc: "Render PowerPoint (.pptx) presentation slides into individual PNG/JPG images and bundle them in a downloadable ZIP offline.",
+      keywords: "pptx to png, powerpoint to png, slides to image, pptx to jpg",
+      category: "text",
+      subLabel: "All-In-One Converters",
+      guideUrl: "/guides/universal-converter.html"
+    },
+    "html-to-png": {
+      suiteId: "universal-converter",
+      name: "HTML & Webpage Code to PNG Converter",
+      title: "HTML Code to PNG Image Renderer | OmniTool Hub",
+      desc: "Render raw HTML snippets, invoices, and styled templates into retina-quality PNG images 100% client-side.",
+      keywords: "html to png, webpage to png, html snapshot to image, html to webp",
+      category: "text",
+      subLabel: "All-In-One Converters",
+      guideUrl: "/guides/universal-converter.html"
+    },
+    "markdown-to-png": {
+      suiteId: "universal-converter",
+      name: "Markdown Document to PNG Converter",
+      title: "Markdown to PNG Card & Image Converter | OmniTool Hub",
+      desc: "Transform Markdown (.md) notes, tables, and documentation directly into light or dark themed PNG images in your browser.",
+      keywords: "markdown to png, md to png, markdown to image, readme to png",
+      category: "text",
+      subLabel: "All-In-One Converters",
+      guideUrl: "/guides/universal-converter.html"
+    },
+    "yaml-converter": {
+      suiteId: "universal-converter",
+      name: "YAML <-> JSON / XML / TOML / CSV Converter",
+      title: "YAML to JSON, XML, TOML & CSV Converter | OmniTool Hub",
+      desc: "Convert configuration files seamlessly across YAML, JSON, XML, TOML, INI, CSV, and SQL with auto-chain detection client-side.",
+      keywords: "yaml converter, yaml to json, json to yaml, yaml to toml, yaml to xml",
+      category: "text",
+      subLabel: "All-In-One Converters",
+      guideUrl: "/guides/universal-converter.html"
+    },
+    "xml-converter": {
+      suiteId: "universal-converter",
+      name: "XML <-> JSON / YAML / CSV Converter",
+      title: "XML to JSON, YAML, CSV & Excel Converter | OmniTool Hub",
+      desc: "Parse XML feeds and transform structured hierarchies into clean JSON, YAML, CSV tables, or Excel workbooks offline.",
+      keywords: "xml converter, xml to json, json to xml, xml to csv, xml to xlsx",
+      category: "text",
+      subLabel: "All-In-One Converters",
+      guideUrl: "/guides/universal-converter.html"
+    },
+    "toml-converter": {
+      suiteId: "universal-converter",
+      name: "TOML <-> JSON / YAML / INI Converter",
+      title: "TOML Config Converter (JSON, YAML, INI) | OmniTool Hub",
+      desc: "Convert Cargo.toml and Python pyproject.toml configs directly to JSON, YAML, INI, or XML offline in browser memory.",
+      keywords: "toml converter, toml to json, json to toml, toml to yaml, ini to json",
+      category: "text",
+      subLabel: "All-In-One Converters",
+      guideUrl: "/guides/universal-converter.html"
+    },
+    "srt-to-vtt": {
+      suiteId: "universal-converter",
+      name: "SRT <-> WebVTT Subtitle Converter",
+      title: "SRT to WebVTT (.vtt) Subtitle Converter | OmniTool Hub",
+      desc: "Convert SubRip (.srt) captions to HTML5 WebVTT (.vtt), JSON timelines, CSV tables, or plain transcripts instantly offline.",
+      keywords: "srt to vtt, vtt to srt, subtitle converter, webvtt converter, captions to text",
+      category: "text",
+      subLabel: "All-In-One Converters",
+      guideUrl: "/guides/universal-converter.html"
+    },
+    "epub-to-pdf": {
+      suiteId: "universal-converter",
+      name: "EPUB eBook to PDF / PNG / Markdown Converter",
+      title: "EPUB eBook to PDF, PNG & Text Converter | OmniTool Hub",
+      desc: "Extract EPUB eBook chapters locally in your browser and convert into formatted PDF documents, Markdown, HTML, or PNG pages.",
+      keywords: "epub to pdf, epub to txt, epub to png, ebook converter offline",
+      category: "text",
+      subLabel: "All-In-One Converters",
+      guideUrl: "/guides/universal-converter.html"
+    },
+    "zip-extractor": {
+      suiteId: "universal-converter",
+      name: "In-Browser ZIP Archive Inspector & Extractor",
+      title: "Offline ZIP Archive Unpack & File Previewer | OmniTool Hub",
+      desc: "Inspect ZIP contents cleanly in memory and extract individual files, spreadsheets, docs, and images without server uploads.",
+      keywords: "zip extractor, unzip online offline, inspect zip archive, unpack zip browser",
+      category: "text",
+      subLabel: "All-In-One Converters",
+      guideUrl: "/guides/universal-converter.html"
     }
   },
 
@@ -3475,6 +3662,18 @@ const app = {
       "ratio-calculator": "aspect-ratio-calculator",
       "chmod": "chmod-calculator",
       "permissions-calculator": "chmod-calculator",
+      "file-to-png": "universal-converter",
+      "excel-to-png": "universal-converter",
+      "word-to-png": "universal-converter",
+      "pptx-to-png": "universal-converter",
+      "html-to-png": "universal-converter",
+      "markdown-to-png": "universal-converter",
+      "yaml-converter": "universal-converter",
+      "xml-converter": "universal-converter",
+      "toml-converter": "universal-converter",
+      "srt-to-vtt": "universal-converter",
+      "epub-to-pdf": "universal-converter",
+      "zip-extractor": "universal-converter",
       "browser-capture": "screenshot-capture",
       "screenshot": "screenshot-capture",
       "screen-capture": "screenshot-capture",
@@ -11261,6 +11460,10 @@ const app = {
       "gradient-generator": {
         "name": "Generador de Degradados CSS",
         "desc": "Construye degradados CSS lineales, radiales y cónicos con múltiples paradas de color y preajustes."
+      },
+      "universal-converter": {
+        "name": "Estudio Conversor Universal de Archivos y PNG",
+        "desc": "Convierte Excel, Word, PowerPoint, PDF, HTML, Markdown, EPUB, imágenes, JSON/YAML/XML/TOML, subtítulos, audio y ZIP con encadenamiento automático y exportación a PNG."
       }
     },
     "pt": {
@@ -11479,6 +11682,10 @@ const app = {
       "gradient-generator": {
         "name": "Gerador de Gradientes CSS",
         "desc": "Crie gradientes CSS lineares, radiais e cônicos com múltiplas paradas de cor e predefinições."
+      },
+      "universal-converter": {
+        "name": "Estúdio Conversor Universal de Arquivos e PNG",
+        "desc": "Converta Excel, Word, PowerPoint, PDF, HTML, Markdown, EPUB, imagens, JSON/YAML/XML/TOML, legendas, áudio e ZIP com encadeamento automático e exportação PNG."
       }
     },
     "de": {
@@ -11697,6 +11904,10 @@ const app = {
       "gradient-generator": {
         "name": "CSS Farbverlauf-Generator",
         "desc": "Erstellen Sie lineare, radiale und konische CSS-Verläufe mit Farbstopps und Presets."
+      },
+      "universal-converter": {
+        "name": "Universeller Datei- & PNG-Konverter",
+        "desc": "Konvertiert Excel, Word, PowerPoint, PDF, HTML, Markdown, EPUB, Bilder, JSON/YAML/XML/TOML, Untertitel, Audio & ZIP offline inklusive direktem PNG-Export."
       }
     },
     "fr": {
@@ -11915,6 +12126,10 @@ const app = {
       "gradient-generator": {
         "name": "Générateur de Dégradés CSS",
         "desc": "Créez des dégradés linéaires, radiaux et coniques avec plusieurs étapes de couleur et préréglages."
+      },
+      "universal-converter": {
+        "name": "Studio Convertisseur Universel de Fichiers & PNG",
+        "desc": "Convertissez Excel, Word, PowerPoint, PDF, HTML, Markdown, EPUB, images, JSON/YAML/XML/TOML, sous-titres, audio et ZIP hors ligne avec export PNG direct."
       }
     }
   },

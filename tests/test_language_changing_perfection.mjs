@@ -68,7 +68,7 @@ const previouslyMissingTools = [
 
 ['es', 'pt', 'de', 'fr'].forEach(lang => {
   const toolCount = Object.keys(ttObj[lang]).length;
-  assert(toolCount === 54, `Language [${lang}] translates all 54 registered tools (${toolCount}/54)`);
+  assert(toolCount === 55, `Language [${lang}] translates all 55 registered tools (${toolCount}/55)`);
   
   previouslyMissingTools.forEach(toolId => {
     const entry = ttObj[lang][toolId];

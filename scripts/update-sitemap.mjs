@@ -176,6 +176,19 @@ const guideHtmlFiles = fs.existsSync(guidesDir)
       .sort()
   : [];
 
+// Auto-discover dedicated SVG posters embedded directly in standalone custom guides
+for (const file of guideHtmlFiles) {
+  const toolId = file.replace('.html', '');
+  if (posterMap[toolId]) continue;
+  const html = fs.readFileSync(path.join(guidesDir, file), 'utf8');
+  const svgMatch = html.match(/src="\.\.\/(social_media_assets\/[^"]+\.svg)"/);
+  if (svgMatch) {
+    const capMatch = html.match(/<figcaption[\s\S]*?<\/strong>\s*([\s\S]*?)<\/span>/);
+    const caption = capMatch ? capMatch[1].replace(/<[^>]+>/g, '').trim() : `${toolId} technical reference diagram`;
+    posterMap[toolId] = { src: svgMatch[1], caption };
+  }
+}
+
 const guideEntries = guideHtmlFiles.map((file, idx) => {
   const toolId = file.replace('.html', '');
   const poster = posterMap[toolId];
@@ -319,7 +332,19 @@ const canonicalAliasMap = {
   'color-converter': 'color-lab',
   'diff-checker': 'text-diff',
   'css-minifier': 'css-studio',
-  'html-encoder': 'text-encoder-suite'
+  'html-encoder': 'text-encoder-suite',
+  'file-to-png': 'universal-converter',
+  'excel-to-png': 'universal-converter',
+  'word-to-png': 'universal-converter',
+  'pptx-to-png': 'universal-converter',
+  'html-to-png': 'universal-converter',
+  'markdown-to-png': 'universal-converter',
+  'yaml-converter': 'universal-converter',
+  'xml-converter': 'universal-converter',
+  'toml-converter': 'universal-converter',
+  'srt-to-vtt': 'universal-converter',
+  'epub-to-pdf': 'universal-converter',
+  'zip-extractor': 'universal-converter'
 };
 
 // Build XML document with standard sitemap and Google Image sitemap namespaces

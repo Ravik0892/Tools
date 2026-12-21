@@ -633,6 +633,18 @@ const app = {
       accentRgb: "99, 102, 241",
       monetization: "free",
       icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><path d="M13 6h3a2 2 0 0 1 2 2v7"></path><line x1="6" y1="9" x2="6" y2="21"></line></svg>`
+    },
+    {
+      id: "universal-converter",
+      name: "Universal File & PNG Converter Studio",
+      desc: "Convert Excel, Word, PowerPoint, PDF, HTML, Markdown, EPUB, Images (HEIC/SVG/WebP/BMP/ICO), Structured Data (JSON/CSV/YAML/XML/TOML/SQL), Subtitles, Audio & ZIP with automatic shortest-path chaining and crisp PNG image export.",
+      category: "text",
+      subcategory: "text-markdown",
+      subLabel: "All-In-One Converters",
+      accent: "#00f2fe",
+      accentRgb: "0, 242, 254",
+      monetization: "free",
+      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>`
     }
   ],
 
@@ -704,7 +716,8 @@ const app = {
     "pdf-editor-suite": ["sign pdf", "pdf signature", "digital signature", "fill and sign", "annotate pdf", "draw on pdf", "pdf highlighter", "markup pdf", "fill pdf", "pdf forms", "acroform", "form filler", "watermark pdf", "pdf page numbers", "add watermark", "redact pdf", "sanitize pdf", "black out pdf", "censor pdf", "pdf editor"],
     "pdf-security-suite": ["protect pdf", "unlock pdf", "encrypt pdf", "decrypt pdf", "pdf password", "secure pdf", "pdf permissions", "repair pdf", "fix pdf", "recover pdf", "corrupt pdf", "pdf reconstruct", "pdf to pdf/a", "pdfa converter", "iso 19005", "archival pdf"],
     "qr-studio": ["qr", "barcode", "generate qr", "scan qr", "art qr", "qr code generator", "qr scanner", "webcam qr", "decode qr", "barcode reader"],
-    "audio-suite": ["audio converter", "mp3 converter", "wav to mp3", "ogg converter", "transcode audio", "mp4 to mp3", "video to audio", "extract audio", "demux audio", "audio trimmer", "waveform"]
+    "audio-suite": ["audio converter", "mp3 converter", "wav to mp3", "ogg converter", "transcode audio", "mp4 to mp3", "video to audio", "extract audio", "demux audio", "audio trimmer", "waveform"],
+    "universal-converter": ["universal converter", "all file converter", "file to png", "excel to png", "xlsx to png", "word to png", "docx to png", "pptx to png", "powerpoint to png", "html to png", "markdown to png", "pdf to png", "csv to png", "heic converter", "yaml converter", "xml converter", "toml converter", "srt to vtt", "epub to pdf", "zip extractor", "auto chain converter", "any file converter"]
   },
 
   // Centralized Tool Benefits Registry for visual guide cards
@@ -993,6 +1006,10 @@ const app = {
     "box-shadow": [
       "<strong>Layered Ambient Shadows</strong>: Stack multiple soft shadows with fine-tuned X/Y offsets, blur radius, spread, and natural opacity.",
       "<strong>1-Click CSS Export</strong>: Instantly generate and copy clean, cross-browser CSS box-shadow declarations ready for modern UI design systems."
+    ],
+    "universal-converter": [
+      "<strong>Any File to PNG &amp; Image Export</strong>: Render multi-page Excel spreadsheets, Word docs, PowerPoint slides, HTML, Markdown, EPUB, and PDFs directly into crisp PNG, JPG, WebP, BMP, or ICO assets.",
+      "<strong>Automatic Shortest-Path Chaining</strong>: Smart graph routing connects 40+ document, image, structured data, subtitle, audio, and ZIP archive formats 100% client-side."
     ]
   },
 
@@ -1022,6 +1039,10 @@ const app = {
       "pdf-utilities": [
         "<strong>Extracción Multiformato</strong>: Divide y exporta páginas como PDFs combinados, PDFs individuales en ZIP, imágenes de alta resolución o texto.",
         "<strong>Unir, Rotar y Comprimir</strong>: Combina múltiples PDFs, rota o elimina páginas y reduce documentos pesados del lado del cliente."
+      ],
+      "universal-converter": [
+        "<strong>Cualquier Archivo a PNG</strong>: Renderiza hojas de Excel, documentos Word, diapositivas PowerPoint, HTML, Markdown, EPUB y PDF directamente a imágenes PNG, JPG y WebP.",
+        "<strong>Encadenamiento Automático Inteligente</strong>: Convierte más de 40 formatos entre documentos, datos estructurados, subtítulos, audio y archivos ZIP 100% sin conexión."
       ]
     },
     pt: {
@@ -1048,6 +1069,10 @@ const app = {
       "pdf-utilities": [
         "<strong>Extração Multiformato</strong>: Divida e exporte seleções de páginas como PDFs combinados, PDFs separados em ZIP, imagens de alta resolução ou texto.",
         "<strong>Juntar, Girar e Comprimir</strong>: Combine múltiplos PDFs, gire ou remova páginas e reduza o tamanho de arquivos pesados no navegador."
+      ],
+      "universal-converter": [
+        "<strong>Qualquer Arquivo para PNG</strong>: Renderize planilhas Excel, documentos Word, slides PowerPoint, HTML, Markdown, EPUB e PDF em imagens PNG, JPG e WebP de alta resolução.",
+        "<strong>Encadeamento Automático Inteligente</strong>: Conecta mais de 40 formatos entre documentos, dados estruturados, legendas, áudio e arquivos ZIP 100% offline."
       ]
     },
     de: {
@@ -1074,6 +1099,10 @@ const app = {
       "pdf-utilities": [
         "<strong>Multiformat-Extraktion</strong>: Extrahieren und exportieren Sie Seiten als kombinierte PDFs, ZIP-Dateien, hochauflösende Bilder oder Text.",
         "<strong>Zusammenfügen, Drehen & Komprimieren</strong>: Kombinieren Sie PDFs, rotieren oder löschen Sie Seiten und verkleinern Sie Dokumente clientseitig."
+      ],
+      "universal-converter": [
+        "<strong>Jede Datei zu PNG &amp; Bildexport</strong>: Rendert Excel-Tabellen, Word-Dokumente, PowerPoint-Folien, HTML, Markdown, EPUB und PDFs direkt als gestochen scharfe PNG-, JPG- oder WebP-Bilder.",
+        "<strong>Automatisches Routing-Chaining</strong>: Verbindet über 40 Formate für Dokumente, strukturierte Daten, Untertitel, Audio und ZIP-Archive 100% lokal im Browser."
       ]
     },
     fr: {
@@ -1100,6 +1129,10 @@ const app = {
       "pdf-utilities": [
         "<strong>Extraction Multi-Formats</strong>: Exportez vos pages sous forme de PDF fusionnés, PDF individuels en ZIP, images haute résolution ou texte brut.",
         "<strong>Fusionner, Pivoter & Compresser</strong>: Combinez plusieurs PDF, pivotez ou supprimez des pages et réduisez la taille sans téléversement."
+      ],
+      "universal-converter": [
+        "<strong>Tout Fichier vers PNG &amp; Images</strong>: Convertissez feuilles Excel, documents Word, diapositives PowerPoint, HTML, Markdown, EPUB et PDF en images PNG, JPG ou WebP haute définition.",
+        "<strong>Chaînage Automatique Intelligent</strong>: Relie plus de 40 formats de documents, données structurées, sous-titres, audio et archives ZIP 100% côté client."
       ]
     }
   },
@@ -1516,6 +1549,12 @@ const app = {
       { label: "Video Audio Demuxer", icon: "🎬", subtool: "mp4-to-mp3" },
       { label: "Visual Waveform Trimmer", icon: "📊" },
       { label: "Bitrates up to 320k", icon: "⚡" }
+    ],
+    "universal-converter": [
+      { label: "Any File ➔ PNG / WebP", icon: "🖼️", primary: true, subtool: "file-to-png" },
+      { label: "Excel, Word, PPTX & PDF", icon: "📄", subtool: "epub-to-pdf" },
+      { label: "JSON, YAML, XML & TOML", icon: "🧩", subtool: "yaml-converter" },
+      { label: "Auto-Chain Engine", icon: "🔗" }
     ]
   },
 
@@ -1804,6 +1843,11 @@ const app = {
     "pdf-to-pdfa": [
       { targetId: "repair-pdf", hint: "Inspect and repair stream errors prior to archiving" },
       { targetId: "pdf-security", hint: "Audit permissions and encryption parameters" }
+    ],
+    "universal-converter": [
+      { targetId: "pdf-utilities", hint: "Merge, split, compress, or rotate generated PDFs" },
+      { targetId: "image-converter", hint: "Batch resize or compress exported PNG/WebP images" },
+      { targetId: "formatter-suite", hint: "Lint and beautify converted JSON, YAML, XML, or SQL" }
     ]
   },
 
@@ -1917,6 +1961,7 @@ const app = {
     { id: "text-encoder-suite", fileName: "text-encoder-suite.html", title: "Text Cases & Encoder Suite Guide", description: "Learn how to convert case representations (UPPER, lower, camel, snake, kebab) and run Base64 or URL encoding/decoding operations.", url: "/guides/text-encoder-suite.html" },
     { id: "unit-converter", fileName: "unit-converter.html", title: "Unit Converter Guide", description: "Learn how to convert storage metrics, lengths, weights, and temperatures across global standards.", url: "/guides/unit-converter.html" },
     { id: "url-encoder", fileName: "url-encoder.html", title: "URL Percent-Encoder & Decoder Guide (RFC 3986)", description: "Encode and decode URL query strings, path segments, and special characters according to RFC 3986 with support for encodeURI and encodeURIComponent modes.", url: "/guides/url-encoder.html" },
+    { id: "universal-converter", fileName: "universal-converter.html", title: "Universal File & PNG Image Converter Studio Guide", description: "Convert Excel, Word, PowerPoint, PDF, HTML, Markdown, EPUB, Images, Structured Data (JSON/YAML/XML/TOML/SQL), Subtitles, Audio & ZIP with auto-chaining and direct PNG export client-side.", url: "/guides/universal-converter.html" },
     { id: "url-parser", fileName: "url-parser.html", title: "URL Query Parser & Builder Guide", description: "Learn how to parse web addresses, isolate domain routes, edit parameters in a grid, and generate clean links with UTM structures.", url: "/guides/url-parser.html" },
     { id: "uuid-generator", fileName: "uuid-generator.html", title: "RFC 4122 UUID v4 Bulk GUID Generator Guide", description: "Generate cryptographically unique RFC 4122 Version 4 UUIDs (GUIDs) in bulk with custom casing, hyphens, braces, and instant export formats.", url: "/guides/uuid-generator.html" },
     { id: "video-speed", fileName: "video-speed.html", title: "Video Playback Speed & Pitch Controller Guide", description: "Control video playback rates from 0.1x to 4.0x with pitch correction, single-frame stepping, and seamless A-B repeating loops.", url: "/guides/video-speed.html" },
@@ -2035,7 +2080,7 @@ const app = {
   },
 
   
-  // Centralized Curated Registry for Everyday / Beginner Mode (20 Essential Utilities)
+  // Centralized Curated Registry for Everyday / Beginner Mode (21 Essential Utilities)
   beginnerToolsConfig: {
     "pdf-utilities": {
       name: "Combine, Cut & Compress PDF",
@@ -2196,6 +2241,14 @@ const app = {
       categoryLabel: "Passwords & Text",
       badge: "✨ Creative Text",
       order: 19
+    },
+    "universal-converter": {
+      name: "Universal File & PNG Converter",
+      desc: "Convert Excel, Word, PowerPoint, PDF, photos, subtitles, and data files into PNG images, PDF, or other formats.",
+      category: "documents",
+      categoryLabel: "PDF & Documents",
+      badge: "🔄 Any File Converter",
+      order: 20
     }
   },
 
@@ -2568,7 +2621,21 @@ const app = {
 
     // Linux Chmod Permissions Calculator Aliases
     "chmod": { suiteId: "chmod-calculator" },
-    "permissions-calculator": { suiteId: "chmod-calculator" }
+    "permissions-calculator": { suiteId: "chmod-calculator" },
+
+    // Universal File & PNG Converter Studio Canonical Aliases
+    "file-to-png": { suiteId: "universal-converter", subtab: "png" },
+    "excel-to-png": { suiteId: "universal-converter", subtab: "png" },
+    "word-to-png": { suiteId: "universal-converter", subtab: "png" },
+    "pptx-to-png": { suiteId: "universal-converter", subtab: "png" },
+    "html-to-png": { suiteId: "universal-converter", subtab: "png" },
+    "markdown-to-png": { suiteId: "universal-converter", subtab: "png" },
+    "yaml-converter": { suiteId: "universal-converter", subtab: "yaml" },
+    "xml-converter": { suiteId: "universal-converter", subtab: "xml" },
+    "toml-converter": { suiteId: "universal-converter", subtab: "toml" },
+    "srt-to-vtt": { suiteId: "universal-converter", subtab: "vtt" },
+    "epub-to-pdf": { suiteId: "universal-converter", subtab: "pdf" },
+    "zip-extractor": { suiteId: "universal-converter", subtab: "zip" }
   },
 
   
@@ -3300,6 +3367,126 @@ const app = {
       category: "dev",
       subLabel: "Crypto & Security",
       guideUrl: "/guides/chmod-calculator.html"
+    },
+    "file-to-png": {
+      suiteId: "universal-converter",
+      name: "Convert Any File to PNG / Image",
+      title: "Convert Any File to PNG Image Offline | OmniTool Hub",
+      desc: "Render Excel, Word, PowerPoint, PDF, HTML, Markdown, EPUB, and SVG directly into crisp high-DPI PNG images 100% offline.",
+      keywords: "file to png, document to png, convert any file to image, spreadsheet to png, pdf to png",
+      category: "text",
+      subLabel: "All-In-One Converters",
+      guideUrl: "/guides/universal-converter.html"
+    },
+    "excel-to-png": {
+      suiteId: "universal-converter",
+      name: "Excel / CSV to PNG Image Converter",
+      title: "Excel & CSV Spreadsheet to PNG Converter | OmniTool Hub",
+      desc: "Turn multi-sheet Excel (.xlsx/.xls/.ods) and CSV tables into clean 2x/3x high-resolution PNG, JPG, or WebP images directly in your browser.",
+      keywords: "excel to png, xlsx to png, csv to png, spreadsheet to image, xls to png",
+      category: "text",
+      subLabel: "All-In-One Converters",
+      guideUrl: "/guides/universal-converter.html"
+    },
+    "word-to-png": {
+      suiteId: "universal-converter",
+      name: "Word DOCX to PNG Image Converter",
+      title: "Word DOCX Document to PNG Converter | OmniTool Hub",
+      desc: "Export Microsoft Word (.docx) document pages into crisp paginated PNG or WebP images privately with zero cloud uploads.",
+      keywords: "word to png, docx to png, doc to image, word document to jpg",
+      category: "text",
+      subLabel: "All-In-One Converters",
+      guideUrl: "/guides/universal-converter.html"
+    },
+    "pptx-to-png": {
+      suiteId: "universal-converter",
+      name: "PowerPoint PPTX to PNG Slide Converter",
+      title: "PowerPoint PPTX to PNG Slide Exporter | OmniTool Hub",
+      desc: "Render PowerPoint (.pptx) presentation slides into individual PNG/JPG images and bundle them in a downloadable ZIP offline.",
+      keywords: "pptx to png, powerpoint to png, slides to image, pptx to jpg",
+      category: "text",
+      subLabel: "All-In-One Converters",
+      guideUrl: "/guides/universal-converter.html"
+    },
+    "html-to-png": {
+      suiteId: "universal-converter",
+      name: "HTML & Webpage Code to PNG Converter",
+      title: "HTML Code to PNG Image Renderer | OmniTool Hub",
+      desc: "Render raw HTML snippets, invoices, and styled templates into retina-quality PNG images 100% client-side.",
+      keywords: "html to png, webpage to png, html snapshot to image, html to webp",
+      category: "text",
+      subLabel: "All-In-One Converters",
+      guideUrl: "/guides/universal-converter.html"
+    },
+    "markdown-to-png": {
+      suiteId: "universal-converter",
+      name: "Markdown Document to PNG Converter",
+      title: "Markdown to PNG Card & Image Converter | OmniTool Hub",
+      desc: "Transform Markdown (.md) notes, tables, and documentation directly into light or dark themed PNG images in your browser.",
+      keywords: "markdown to png, md to png, markdown to image, readme to png",
+      category: "text",
+      subLabel: "All-In-One Converters",
+      guideUrl: "/guides/universal-converter.html"
+    },
+    "yaml-converter": {
+      suiteId: "universal-converter",
+      name: "YAML <-> JSON / XML / TOML / CSV Converter",
+      title: "YAML to JSON, XML, TOML & CSV Converter | OmniTool Hub",
+      desc: "Convert configuration files seamlessly across YAML, JSON, XML, TOML, INI, CSV, and SQL with auto-chain detection client-side.",
+      keywords: "yaml converter, yaml to json, json to yaml, yaml to toml, yaml to xml",
+      category: "text",
+      subLabel: "All-In-One Converters",
+      guideUrl: "/guides/universal-converter.html"
+    },
+    "xml-converter": {
+      suiteId: "universal-converter",
+      name: "XML <-> JSON / YAML / CSV Converter",
+      title: "XML to JSON, YAML, CSV & Excel Converter | OmniTool Hub",
+      desc: "Parse XML feeds and transform structured hierarchies into clean JSON, YAML, CSV tables, or Excel workbooks offline.",
+      keywords: "xml converter, xml to json, json to xml, xml to csv, xml to xlsx",
+      category: "text",
+      subLabel: "All-In-One Converters",
+      guideUrl: "/guides/universal-converter.html"
+    },
+    "toml-converter": {
+      suiteId: "universal-converter",
+      name: "TOML <-> JSON / YAML / INI Converter",
+      title: "TOML Config Converter (JSON, YAML, INI) | OmniTool Hub",
+      desc: "Convert Cargo.toml and Python pyproject.toml configs directly to JSON, YAML, INI, or XML offline in browser memory.",
+      keywords: "toml converter, toml to json, json to toml, toml to yaml, ini to json",
+      category: "text",
+      subLabel: "All-In-One Converters",
+      guideUrl: "/guides/universal-converter.html"
+    },
+    "srt-to-vtt": {
+      suiteId: "universal-converter",
+      name: "SRT <-> WebVTT Subtitle Converter",
+      title: "SRT to WebVTT (.vtt) Subtitle Converter | OmniTool Hub",
+      desc: "Convert SubRip (.srt) captions to HTML5 WebVTT (.vtt), JSON timelines, CSV tables, or plain transcripts instantly offline.",
+      keywords: "srt to vtt, vtt to srt, subtitle converter, webvtt converter, captions to text",
+      category: "text",
+      subLabel: "All-In-One Converters",
+      guideUrl: "/guides/universal-converter.html"
+    },
+    "epub-to-pdf": {
+      suiteId: "universal-converter",
+      name: "EPUB eBook to PDF / PNG / Markdown Converter",
+      title: "EPUB eBook to PDF, PNG & Text Converter | OmniTool Hub",
+      desc: "Extract EPUB eBook chapters locally in your browser and convert into formatted PDF documents, Markdown, HTML, or PNG pages.",
+      keywords: "epub to pdf, epub to txt, epub to png, ebook converter offline",
+      category: "text",
+      subLabel: "All-In-One Converters",
+      guideUrl: "/guides/universal-converter.html"
+    },
+    "zip-extractor": {
+      suiteId: "universal-converter",
+      name: "In-Browser ZIP Archive Inspector & Extractor",
+      title: "Offline ZIP Archive Unpack & File Previewer | OmniTool Hub",
+      desc: "Inspect ZIP contents cleanly in memory and extract individual files, spreadsheets, docs, and images without server uploads.",
+      keywords: "zip extractor, unzip online offline, inspect zip archive, unpack zip browser",
+      category: "text",
+      subLabel: "All-In-One Converters",
+      guideUrl: "/guides/universal-converter.html"
     }
   },
 
@@ -3475,6 +3662,18 @@ const app = {
       "ratio-calculator": "aspect-ratio-calculator",
       "chmod": "chmod-calculator",
       "permissions-calculator": "chmod-calculator",
+      "file-to-png": "universal-converter",
+      "excel-to-png": "universal-converter",
+      "word-to-png": "universal-converter",
+      "pptx-to-png": "universal-converter",
+      "html-to-png": "universal-converter",
+      "markdown-to-png": "universal-converter",
+      "yaml-converter": "universal-converter",
+      "xml-converter": "universal-converter",
+      "toml-converter": "universal-converter",
+      "srt-to-vtt": "universal-converter",
+      "epub-to-pdf": "universal-converter",
+      "zip-extractor": "universal-converter",
       "browser-capture": "screenshot-capture",
       "screenshot": "screenshot-capture",
       "screen-capture": "screenshot-capture",
@@ -9267,257 +9466,6 @@ const app = {
         fab.innerHTML = `
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width: 16px; height: 16px;">
             <circle cx="12" cy="12" r="3"></circle>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-          </svg>
-          <span>Adjust Inputs</span>
-        `;
-        splitView.appendChild(fab);
-        fab.addEventListener("click", () => {
-          this.playSynthSound('click');
-          splitView.classList.toggle("drawer-open");
-        });
-      }
-
-      // 3. Get panels and inject a close button inside the drawer header
-      const panels = Array.from(splitView.querySelectorAll(".tool-panel:not(.tool-guide-card)"));
-      const drawer = panels[0];
-      const previewPanel = panels[1];
-      if (drawer) {
-        if (!drawer.querySelector(".floating-dock-header")) {
-          const dockHeader = document.createElement("div");
-          dockHeader.className = "floating-dock-header";
-          dockHeader.innerHTML = `
-            <div class="dock-title">
-              <span class="dock-dot"></span>
-              <span>Live Editor &amp; Controls</span>
-              <span class="dock-badge">Live Sync</span>
-            </div>
-            <div class="dock-actions">
-              <button type="button" class="dock-btn dock-size-btn" title="Toggle Compact / Wide View" aria-label="Toggle width">
-                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
-                <span>Width</span>
-              </button>
-              <button type="button" class="dock-btn dock-collapse-btn" title="Minimize to Corner" aria-label="Minimize editor">
-                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 14 10 14 10 20"></polyline><polyline points="20 10 14 10 14 4"></polyline></svg>
-                <span>Minimize</span>
-              </button>
-            </div>
-          `;
-          drawer.prepend(dockHeader);
-
-          dockHeader.querySelector(".dock-collapse-btn").addEventListener("click", () => {
-            this.playSynthSound('click');
-            splitView.classList.remove("drawer-open");
-          });
-
-          dockHeader.querySelector(".dock-size-btn").addEventListener("click", () => {
-            this.playSynthSound('click');
-            drawer.classList.toggle("dock-wide");
-          });
-        }
-
-        const header = drawer.querySelector(".panel-header");
-        if (header && !header.querySelector(".drawer-close-btn") && splitView.classList.contains("drawer-mode")) {
-          const closeBtn = document.createElement("button");
-          closeBtn.type = "button";
-          closeBtn.className = "drawer-close-btn";
-          closeBtn.setAttribute("title", "Close Drawer");
-          closeBtn.setAttribute("aria-label", "Close Drawer");
-          closeBtn.style.cssText = "background: none; border: none; color: var(--text-muted); cursor: pointer; display: none; align-items: center; justify-content: center; font-size: 18px; outline: none; margin-left: auto; padding: 4px;";
-          closeBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
-          header.appendChild(closeBtn);
-
-          closeBtn.addEventListener("click", () => {
-            this.playSynthSound('click');
-            splitView.classList.remove("drawer-open");
-          });
-        }
-
-        // Swipe gesture detector to close drawer (strictly horizontal left-swipe; never interfere with vertical scrolling or sliders)
-        let touchStartX = 0;
-        let touchStartY = 0;
-        let touchIgnoreSwipe = false;
-        drawer.addEventListener("touchstart", (e) => {
-          const touch = e.changedTouches?.[0];
-          if (!touch) return;
-          touchStartX = touch.clientX ?? touch.screenX;
-          touchStartY = touch.clientY ?? touch.screenY;
-          const target = e.target;
-          touchIgnoreSwipe = Boolean(
-            target &&
-            target.closest &&
-            target.closest('input[type="range"], canvas, select, [data-no-drawer-swipe]')
-          );
-        }, { passive: true });
-        drawer.addEventListener("touchend", (e) => {
-          if (touchIgnoreSwipe) return;
-          const touch = e.changedTouches?.[0];
-          if (!touch) return;
-          const endX = touch.clientX ?? touch.screenX;
-          const endY = touch.clientY ?? touch.screenY;
-          const dx = touchStartX - endX;
-          const dy = Math.abs(endY - touchStartY);
-          if (dx > 75 && dx > dy * 1.5) {
-            this.playSynthSound('click');
-            splitView.classList.remove("drawer-open");
-          }
-        }, { passive: true });
-      }
-
-      // 4. Inject Draggable Resizer & Reset Section Handler (Desktop Split View)
-      if (drawer && previewPanel) {
-        let resizer = splitView.querySelector(".split-view-resizer");
-        if (!resizer) {
-          resizer = document.createElement("div");
-          resizer.className = "split-view-resizer";
-          resizer.setAttribute("role", "separator");
-          resizer.setAttribute("aria-orientation", "vertical");
-          resizer.setAttribute("tabindex", "0");
-          resizer.setAttribute("title", "Drag to resize sections • Double-click to reset (50/50)");
-          resizer.innerHTML = `
-            <div class="resizer-track"></div>
-            <div class="resizer-handle">
-              <div class="resizer-dots">
-                <span></span><span></span><span></span>
-              </div>
-              <button class="resizer-reset-btn" title="Reset to 50/50 layout" aria-label="Reset layout">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="10" height="10"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><polyline points="3 3 3 8 8 8"></polyline></svg>
-                <span>Reset</span>
-              </button>
-            </div>
-            <div class="resizer-tooltip">50% | 50%</div>
-          `;
-          drawer.after(resizer);
-          splitView.classList.add("has-resizer");
-        }
-
-        // Restore saved custom split ratio if any
-        const savedRatio = localStorage.getItem("omnitool_split_" + toolId);
-        if (savedRatio && !isNaN(parseFloat(savedRatio))) {
-          const r = Math.min(80, Math.max(20, parseFloat(savedRatio)));
-          splitView.style.setProperty("--split-ratio", r);
-          const tooltip = resizer.querySelector(".resizer-tooltip");
-          if (tooltip) tooltip.innerText = `${Math.round(r)}% | ${Math.round(100 - r)}%`;
-        } else {
-          splitView.style.removeProperty("--split-ratio");
-        }
-
-        // Reset Section Helper Function
-        const resetSplit = () => {
-          this.playSynthSound('click');
-          splitView.classList.add("is-animating");
-          splitView.style.removeProperty("--split-ratio");
-          localStorage.removeItem("omnitool_split_" + toolId);
-          const tooltip = resizer.querySelector(".resizer-tooltip");
-          if (tooltip) tooltip.innerText = "50% | 50%";
-          setTimeout(() => {
-            splitView.classList.remove("is-animating");
-          }, 300);
-          this.showToast("Layout reset to default (50/50)", "info");
-        };
-
-        // Double-click to reset
-        resizer.addEventListener("dblclick", (e) => {
-          e.preventDefault();
-          resetSplit();
-        });
-
-        // Reset button on handle
-        const resetHandleBtn = resizer.querySelector(".resizer-reset-btn");
-        if (resetHandleBtn) {
-          resetHandleBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            resetSplit();
-          });
-        }
-
-        // Keyboard adjustment & reset
-        resizer.addEventListener("keydown", (e) => {
-          let current = parseFloat(getComputedStyle(splitView).getPropertyValue("--split-ratio")) || 50;
-          if (e.key === "ArrowLeft") {
-            e.preventDefault();
-            current = Math.max(20, current - 3);
-            splitView.style.setProperty("--split-ratio", current);
-            localStorage.setItem("omnitool_split_" + toolId, current);
-            const tooltip = resizer.querySelector(".resizer-tooltip");
-            if (tooltip) tooltip.innerText = `${Math.round(current)}% | ${Math.round(100 - current)}%`;
-          } else if (e.key === "ArrowRight") {
-            e.preventDefault();
-            current = Math.min(80, current + 3);
-            splitView.style.setProperty("--split-ratio", current);
-            localStorage.setItem("omnitool_split_" + toolId, current);
-            const tooltip = resizer.querySelector(".resizer-tooltip");
-            if (tooltip) tooltip.innerText = `${Math.round(current)}% | ${Math.round(100 - current)}%`;
-          } else if (e.key === "Enter" || e.key === " " || e.key === "Delete" || e.key === "0") {
-            e.preventDefault();
-            resetSplit();
-          }
-        });
-
-        // Pointer dragging logic with setPointerCapture
-        let isDragging = false;
-        const tooltip = resizer.querySelector(".resizer-tooltip");
-
-        resizer.addEventListener("pointerdown", (e) => {
-          if (e.target.closest(".resizer-reset-btn")) return;
-          isDragging = true;
-          resizer.setPointerCapture(e.pointerId);
-          resizer.classList.add("active");
-          splitView.classList.add("is-resizing");
-          splitView.classList.remove("is-animating");
-        });
-
-        resizer.addEventListener("pointermove", (e) => {
-          if (!isDragging) return;
-          const rect = splitView.getBoundingClientRect();
-          if (rect.width <= 0) return;
-          const offsetX = e.clientX - rect.left;
-          let ratio = (offsetX / rect.width) * 100;
-          ratio = Math.min(80, Math.max(20, ratio));
-          splitView.style.setProperty("--split-ratio", ratio.toFixed(1));
-          if (tooltip) {
-            tooltip.innerText = `${Math.round(ratio)}% | ${Math.round(100 - ratio)}%`;
-          }
-        });
-
-        const stopDragging = (e) => {
-          if (!isDragging) return;
-          isDragging = false;
-          try { resizer.releasePointerCapture(e.pointerId); } catch (_) {}
-          resizer.classList.remove("active");
-          splitView.classList.remove("is-resizing");
-          const finalRatio = parseFloat(getComputedStyle(splitView).getPropertyValue("--split-ratio")) || 50;
-          localStorage.setItem("omnitool_split_" + toolId, finalRatio.toFixed(1));
-        };
-
-        resizer.addEventListener("pointerup", stopDragging);
-        resizer.addEventListener("pointercancel", stopDragging);
-
-        // 5. Inject Reset Layout & Full Screen buttons in preview panel header
-        let previewHeader = previewPanel.querySelector(".panel-header");
-        if (!previewHeader) {
-          previewHeader = previewPanel.querySelector(".viewport-header, .studio-toolbar, .viewer-toolbar, div[style*=\"justify-content: space-between\"]");
-          if (previewHeader) {
-            previewHeader.classList.add("panel-header");
-          }
-        }
-        if (previewHeader) {
-          let actionsWrapper = previewHeader.querySelector(".preview-header-actions");
-          if (!actionsWrapper) {
-            actionsWrapper = document.createElement("div");
-            actionsWrapper.className = "preview-header-actions";
-            actionsWrapper.style.cssText = "display: inline-flex; align-items: center; gap: 6px; margin-left: auto; flex-shrink: 0;";
-            previewHeader.appendChild(actionsWrapper);
-          }
-
-          if (!actionsWrapper.querySelector(".reset-split-btn")) {
-            const resetHeaderBtn = document.createElement("button");
-            resetHeaderBtn.className = "reset-split-btn tool-btn secondary";
-            resetHeaderBtn.style.cssText = "font-size: 11px; padding: 4px 8px; gap: 4px; display: inline-flex; align-items: center;";
-            resetHeaderBtn.setAttribute("title", "Reset sections to 50/50 layout");
-            resetHeaderBtn.innerHTML = `
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="11" height="11">
-                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
                 <polyline points="3 3 3 8 8 8"></polyline>
               </svg>
               <span>Reset 50/50</span>
@@ -11261,6 +11209,10 @@ const app = {
       "gradient-generator": {
         "name": "Generador de Degradados CSS",
         "desc": "Construye degradados CSS lineales, radiales y cónicos con múltiples paradas de color y preajustes."
+      },
+      "universal-converter": {
+        "name": "Estudio Conversor Universal de Archivos y PNG",
+        "desc": "Convierte Excel, Word, PowerPoint, PDF, HTML, Markdown, EPUB, imágenes, JSON/YAML/XML/TOML, subtítulos, audio y ZIP con encadenamiento automático y exportación a PNG."
       }
     },
     "pt": {
@@ -11479,6 +11431,10 @@ const app = {
       "gradient-generator": {
         "name": "Gerador de Gradientes CSS",
         "desc": "Crie gradientes CSS lineares, radiais e cônicos com múltiplas paradas de cor e predefinições."
+      },
+      "universal-converter": {
+        "name": "Estúdio Conversor Universal de Arquivos e PNG",
+        "desc": "Converta Excel, Word, PowerPoint, PDF, HTML, Markdown, EPUB, imagens, JSON/YAML/XML/TOML, legendas, áudio e ZIP com encadeamento automático e exportação PNG."
       }
     },
     "de": {
@@ -11697,6 +11653,10 @@ const app = {
       "gradient-generator": {
         "name": "CSS Farbverlauf-Generator",
         "desc": "Erstellen Sie lineare, radiale und konische CSS-Verläufe mit Farbstopps und Presets."
+      },
+      "universal-converter": {
+        "name": "Universeller Datei- & PNG-Konverter",
+        "desc": "Konvertiert Excel, Word, PowerPoint, PDF, HTML, Markdown, EPUB, Bilder, JSON/YAML/XML/TOML, Untertitel, Audio & ZIP offline inklusive direktem PNG-Export."
       }
     },
     "fr": {
@@ -11915,6 +11875,10 @@ const app = {
       "gradient-generator": {
         "name": "Générateur de Dégradés CSS",
         "desc": "Créez des dégradés linéaires, radiaux et coniques avec plusieurs étapes de couleur et préréglages."
+      },
+      "universal-converter": {
+        "name": "Studio Convertisseur Universel de Fichiers & PNG",
+        "desc": "Convertissez Excel, Word, PowerPoint, PDF, HTML, Markdown, EPUB, images, JSON/YAML/XML/TOML, sous-titres, audio et ZIP hors ligne avec export PNG direct."
       }
     }
   },

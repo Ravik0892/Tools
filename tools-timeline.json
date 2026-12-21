@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-21",
+    "displayDate": "Dec 21, 2026",
+    "badge": "NEW",
+    "badgeColor": "var(--accent-cyan)",
+    "items": [
+      {
+        "id": "universal-converter",
+        "name": "Universal File & PNG Converter Studio",
+        "category": "text",
+        "categoryLabel": "Documents & Data",
+        "desc": "Unified 2-panel studio converting Excel, Word, PowerPoint, PDF, HTML, Markdown, EPUB, HEIC/SVG images, JSON/YAML/XML/TOML/SQL data, SRT/VTT subtitles, audio waveforms, and ZIP archives with automatic shortest-path chaining and crisp PNG image export.",
+        "icon": "🔄"
+      }
+    ]
+  },
+  {
     "date": "2026-11-23",
     "displayDate": "Nov 23, 2026",
     "badge": "NEW",

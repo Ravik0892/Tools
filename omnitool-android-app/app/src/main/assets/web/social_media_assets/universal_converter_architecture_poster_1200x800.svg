@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07090e"/>
+      <stop offset="50%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <radialGradient id="cyanGlow" cx="25%" cy="35%" r="45%">
+      <stop offset="0%" stop-color="rgba(0, 242, 254, 0.14)"/>
+      <stop offset="100%" stop-color="rgba(0, 242, 254, 0)"/>
+    </radialGradient>
+    <radialGradient id="emeraldGlow" cx="78%" cy="62%" r="45%">
+      <stop offset="0%" stop-color="rgba(16, 185, 129, 0.12)"/>
+      <stop offset="100%" stop-color="rgba(16, 185, 129, 0)"/>
+    </radialGradient>
+    <linearGradient id="accentBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f2fe"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <pattern id="gridPattern" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Canvas Background & Ambient Glows -->
+  <rect width="1200" height="800" fill="url(#bgGrad)"/>
+  <rect width="1200" height="800" fill="url(#gridPattern)"/>
+  <rect width="1200" height="800" fill="url(#cyanGlow)"/>
+  <rect width="1200" height="800" fill="url(#emeraldGlow)"/>
+
+  <!-- Top Brand Header -->
+  <rect x="48" y="34" width="286" height="30" rx="15" fill="rgba(0, 242, 254, 0.12)" stroke="rgba(0, 242, 254, 0.35)"/>
+  <text x="191" y="54" text-anchor="middle" fill="#00f2fe" font-size="12" font-weight="800" letter-spacing="1.2">OMNITOOL HUB • ZERO-UPLOAD ENGINE</text>
+
+  <rect x="930" y="34" width="222" height="30" rx="15" fill="rgba(16, 185, 129, 0.12)" stroke="rgba(16, 185, 129, 0.35)"/>
+  <text x="1041" y="54" text-anchor="middle" fill="#34d399" font-size="12" font-weight="800" letter-spacing="0.6">🔒 100% BROWSER MEMORY</text>
+
+  <text x="48" y="106" fill="#f8fafc" font-size="34" font-weight="800">Universal File &amp; PNG Image Converter Architecture</text>
+  <text x="48" y="136" fill="#94a3b8" font-size="16" font-weight="500">BFS Shortest-Path Auto-Chaining across 40+ Document, Spreadsheet, Image, Data, Subtitle &amp; Audio Formats</text>
+  <rect x="48" y="156" width="1104" height="3" rx="1.5" fill="url(#accentBar)" opacity="0.65"/>
+
+  <!-- COLUMN 1: ANY SOURCE INPUT -->
+  <rect x="48" y="184" width="328" height="494" rx="16" fill="rgba(17, 24, 39, 0.78)" stroke="rgba(255, 255, 255, 0.09)" stroke-width="1.5"/>
+  <rect x="48" y="184" width="328" height="46" rx="16" fill="rgba(0, 242, 254, 0.08)"/>
+  <text x="68" y="213" fill="#00f2fe" font-size="14" font-weight="800" letter-spacing="0.5">1. SOURCE INPUT DETECTION</text>
+
+  <!-- Source Cards -->
+  <rect x="68" y="246" width="288" height="74" rx="10" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)"/>
+  <text x="84" y="272" fill="#f1f5f9" font-size="13.5" font-weight="700">📊 Office, Spreadsheets &amp; Slides</text>
+  <text x="84" y="294" fill="#94a3b8" font-size="12">Excel (.xlsx, .xls, .ods, .csv, .tsv)</text>
+  <text x="84" y="311" fill="#64748b" font-size="11.5">Word (.docx) • PowerPoint (.pptx)</text>
+
+  <rect x="68" y="332" width="288" height="74" rx="10" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)"/>
+  <text x="84" y="358" fill="#f1f5f9" font-size="13.5" font-weight="700">📄 Documents &amp; Raster / Vector</text>
+  <text x="84" y="380" fill="#94a3b8" font-size="12">PDF • HTML • Markdown (.md) • EPUB</text>
+  <text x="84" y="397" fill="#64748b" font-size="11.5">HEIC • PNG • JPG • WebP • SVG • BMP • ICO</text>
+
+  <rect x="68" y="418" width="288" height="74" rx="10" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)"/>
+  <text x="84" y="444" fill="#f1f5f9" font-size="13.5" font-weight="700">🧩 Structured Configs &amp; Tables</text>
+  <text x="84" y="466" fill="#94a3b8" font-size="12">JSON • YAML • XML • TOML • INI / ENV</text>
+  <text x="84" y="483" fill="#64748b" font-size="11.5">Auto-detected AST + Delimiter Inference</text>
+
+  <rect x="68" y="504" width="288" height="74" rx="10" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)"/>
+  <text x="84" y="530" fill="#f1f5f9" font-size="13.5" font-weight="700">🎧 Subtitles, Audio, Video &amp; ZIP</text>
+  <text x="84" y="552" fill="#94a3b8" font-size="12">SRT • WebVTT (.vtt) • MP3 • WAV • OGG</text>
+  <text x="84" y="569" fill="#64748b" font-size="11.5">MP4 Audio Demux • GIF • Archive Unpack</text>
+
+  <rect x="68" y="592" width="288" height="68" rx="10" fill="rgba(0, 242, 254, 0.06)" stroke="rgba(0, 242, 254, 0.25)"/>
+  <text x="84" y="618" fill="#00f2fe" font-size="12.5" font-weight="700">Instant Magic-Byte &amp; AST Identification</text>
+  <text x="84" y="638" fill="#94a3b8" font-size="11.5">Detects worksheets, cues, JSON/YAML syntax,</text>
+  <text x="84" y="652" fill="#94a3b8" font-size="11.5">or pasted snippets automatically in RAM.</text>
+
+  <!-- Arrows Column 1 -> Column 2 -->
+  <path d="M 380 430 L 424 430" stroke="#00f2fe" stroke-width="3" stroke-dasharray="5 3"/>
+  <polygon points="424,423 438,430 424,437" fill="#00f2fe"/>
+
+  <!-- COLUMN 2: AUTO-CHAIN ENGINE -->
+  <rect x="442" y="184" width="332" height="494" rx="16" fill="rgba(17, 24, 39, 0.85)" stroke="rgba(56, 189, 248, 0.32)" stroke-width="1.5"/>
+  <rect x="442" y="184" width="332" height="46" rx="16" fill="rgba(56, 189, 248, 0.1)"/>
+  <text x="462" y="213" fill="#38bdf8" font-size="14" font-weight="800" letter-spacing="0.5">2. AUTO-CHAIN ROUTING ENGINE</text>
+
+  <rect x="462" y="246" width="292" height="96" rx="10" fill="rgba(15, 23, 42, 0.9)" stroke="rgba(56, 189, 248, 0.25)"/>
+  <text x="478" y="272" fill="#38bdf8" font-size="13.5" font-weight="700">🔗 BFS Shortest-Path Resolver</text>
+  <text x="478" y="294" fill="#cbd5e1" font-size="12">Finds lowest-cost direct or 2-step bridge:</text>
+  <text x="478" y="314" fill="#34d399" font-size="11.5" font-family="monospace">XLSX ➔ Sheet Table ➔ PNG (1x/2x/3x DPI)</text>
+  <text x="478" y="331" fill="#34d399" font-size="11.5" font-family="monospace">DOCX ➔ Mammoth HTML ➔ PDF / PNG</text>
+
+  <rect x="462" y="356" width="292" height="106" rx="10" fill="rgba(15, 23, 42, 0.9)" stroke="rgba(157, 78, 221, 0.3)"/>
+  <text x="478" y="382" fill="#c084fc" font-size="13.5" font-weight="700">🖼️ Offline Canvas Visual Rasterizer</text>
+  <text x="478" y="404" fill="#cbd5e1" font-size="12">Clean White Paper &amp; Dark Studio themes</text>
+  <text x="478" y="423" fill="#94a3b8" font-size="11.5">• Renders Excel tables w/ sticky headers</text>
+  <text x="478" y="440" fill="#94a3b8" font-size="11.5">• Extracts PPTX slides &amp; Doc text pages</text>
+  <text x="478" y="456" fill="#94a3b8" font-size="11.5">• Encodes 24-bit BMP &amp; Multi-size ICO</text>
+
+  <rect x="462" y="476" width="292" height="90" rx="10" fill="rgba(15, 23, 42, 0.9)" stroke="rgba(16, 185, 129, 0.28)"/>
+  <text x="478" y="502" fill="#34d399" font-size="13.5" font-weight="700">⚙️ Pure JS Codec &amp; AST Parsers</text>
+  <text x="478" y="523" fill="#94a3b8" font-size="11.5">RFC CSV/TSV • JSON • YAML • XML • TOML</text>
+  <text x="478" y="540" fill="#94a3b8" font-size="11.5">SQL INSERTs • SRT/VTT Cues • MD ⇄ HTML</text>
+  <text x="478" y="556" fill="#94a3b8" font-size="11.5">16-bit PCM WAV • LAME MP3 • Quantized GIF</text>
+
+  <rect x="462" y="580" width="292" height="80" rx="10" fill="rgba(255, 255, 255, 0.03)" stroke="rgba(255,255,255,0.08)"/>
+  <text x="478" y="604" fill="#f8fafc" font-size="12.5" font-weight="700">White-Hat GSC &amp; SEO Unified Suite</text>
+  <text x="478" y="624" fill="#94a3b8" font-size="11.5">1 canonical suite + alias routes pre-select</text>
+  <text x="478" y="641" fill="#94a3b8" font-size="11.5">target formats cleanly with zero doorway spam.</text>
+
+  <!-- Arrows Column 2 -> Column 3 -->
+  <path d="M 778 430 L 822 430" stroke="#10b981" stroke-width="3" stroke-dasharray="5 3"/>
+  <polygon points="822,423 836,430 822,437" fill="#10b981"/>
+
+  <!-- COLUMN 3: PREVIEW & EXPORT -->
+  <rect x="840" y="184" width="312" height="494" rx="16" fill="rgba(17, 24, 39, 0.78)" stroke="rgba(16, 185, 129, 0.32)" stroke-width="1.5"/>
+  <rect x="840" y="184" width="312" height="46" rx="16" fill="rgba(16, 185, 129, 0.1)"/>
+  <text x="860" y="213" fill="#34d399" font-size="14" font-weight="800" letter-spacing="0.5">3. LIVE PREVIEW &amp; EXPORT</text>
+
+  <rect x="860" y="246" width="272" height="106" rx="10" fill="rgba(16, 185, 129, 0.06)" stroke="rgba(16, 185, 129, 0.28)"/>
+  <text x="876" y="272" fill="#34d399" font-size="13.5" font-weight="700">🖼️ Crisp Multi-Page PNG / Image</text>
+  <text x="876" y="294" fill="#cbd5e1" font-size="12">Export Excel, Word, PPTX, HTML, MD,</text>
+  <text x="876" y="311" fill="#cbd5e1" font-size="12">EPUB &amp; PDF into PNG / JPG / WebP / BMP.</text>
+  <text x="876" y="334" fill="#94a3b8" font-size="11.5">✓ Page pills + 1-click ZIP bundle</text>
+
+  <rect x="860" y="366" width="272" height="92" rx="10" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)"/>
+  <text x="876" y="392" fill="#f1f5f9" font-size="13.5" font-weight="700">📑 Validated Docs &amp; Schemas</text>
+  <text x="876" y="414" fill="#94a3b8" font-size="11.5">• Standard A4/Letter PDF (AutoTable)</text>
+  <text x="876" y="431" fill="#94a3b8" font-size="11.5">• Formatted YAML, XML, TOML, SQL</text>
+  <text x="876" y="448" fill="#94a3b8" font-size="11.5">• Cleaned SRT/VTT + Copy Text</text>
+
+  <rect x="860" y="472" width="272" height="92" rx="10" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)"/>
+  <text x="876" y="498" fill="#f1f5f9" font-size="13.5" font-weight="700">🎛️ Audio &amp; Archive Workspace</text>
+  <text x="876" y="520" fill="#94a3b8" font-size="11.5">• In-page MP3/WAV player preview</text>
+  <text x="876" y="537" fill="#94a3b8" font-size="11.5">• Audio Waveform PNG Snapshot</text>
+  <text x="876" y="554" fill="#94a3b8" font-size="11.5">• Per-file ZIP extraction buttons</text>
+
+  <rect x="860" y="578" width="272" height="82" rx="10" fill="rgba(0, 242, 254, 0.06)" stroke="rgba(0, 242, 254, 0.25)"/>
+  <text x="876" y="604" fill="#00f2fe" font-size="12.5" font-weight="700">2-Panel Split-View Studio</text>
+  <text x="876" y="624" fill="#cbd5e1" font-size="11.5">Left Panel: Dropzone + Target Selector</text>
+  <text x="876" y="642" fill="#cbd5e1" font-size="11.5">Right Panel: Live Visual Preview &amp; Save</text>
+
+  <!-- Footer Strip -->
+  <rect x="48" y="704" width="1104" height="58" rx="12" fill="rgba(15, 23, 42, 0.85)" stroke="rgba(255, 255, 255, 0.08)"/>
+  <text x="72" y="738" fill="#94a3b8" font-size="13" font-weight="600">Canonical URL: <tspan fill="#00f2fe" font-family="monospace">https://omnitool.worldsneed.com/tool/universal-converter</tspan></text>
+  <text x="1128" y="738" text-anchor="end" fill="#34d399" font-size="13" font-weight="700">Free • Offline PWA • Zero Telemetry</text>
+</svg>

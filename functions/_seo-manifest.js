@@ -25,7 +25,19 @@ export const SEO_MANIFEST = {
     "color-converter": "color-lab",
     "diff-checker": "text-diff",
     "css-minifier": "css-studio",
-    "html-encoder": "text-encoder-suite"
+    "html-encoder": "text-encoder-suite",
+    "file-to-png": "universal-converter",
+    "excel-to-png": "universal-converter",
+    "word-to-png": "universal-converter",
+    "pptx-to-png": "universal-converter",
+    "html-to-png": "universal-converter",
+    "markdown-to-png": "universal-converter",
+    "yaml-converter": "universal-converter",
+    "xml-converter": "universal-converter",
+    "toml-converter": "universal-converter",
+    "srt-to-vtt": "universal-converter",
+    "epub-to-pdf": "universal-converter",
+    "zip-extractor": "universal-converter"
   },
   "tools": {
     "pipeline-builder": {
@@ -615,6 +627,18 @@ export const SEO_MANIFEST = {
       "subLabel": "PDF Power Tools",
       "keywords": "compare pdf, compare pdf documents, free online tool, privacy-first utility",
       "guidePath": "/guides/compare-pdf"
+    },
+    "universal-converter": {
+      "isPrimary": true,
+      "canonicalId": "universal-converter",
+      "name": "Universal File & PNG Converter Studio",
+      "title": "Universal File & PNG Converter Studio | OmniTool Hub",
+      "desc": "Convert Excel, Word, PowerPoint, PDF, HTML, Markdown, EPUB, Images (HEIC/SVG/WebP/BMP/ICO), Structured Data (JSON/CSV/YAML/XML/TOML/SQL), Subtitles, Audio & ZIP with automatic shortest-path chaining and crisp PNG image export.",
+      "category": "text",
+      "subcategory": "text-markdown",
+      "subLabel": "All-In-One Converters",
+      "keywords": "universal converter, universal file & png converter studio, free online tool, privacy-first utility",
+      "guidePath": "/guides/universal-converter"
     },
     "box-shadow": {
       "canonicalId": "box-shadow",
@@ -1246,6 +1270,126 @@ export const SEO_MANIFEST = {
       "keywords": "chmod calculator, linux permissions calculator, chmod 755, chmod 644, octal permissions, chmod command generator",
       "guidePath": "/guides/chmod-calculator"
     },
+    "file-to-png": {
+      "canonicalId": "universal-converter",
+      "name": "Convert Any File to PNG / Image",
+      "title": "Convert Any File to PNG Image Offline | OmniTool Hub",
+      "desc": "Render Excel, Word, PowerPoint, PDF, HTML, Markdown, EPUB, and SVG directly into crisp high-DPI PNG images 100% offline.",
+      "category": "text",
+      "subLabel": "All-In-One Converters",
+      "keywords": "file to png, document to png, convert any file to image, spreadsheet to png, pdf to png",
+      "guidePath": "/guides/universal-converter"
+    },
+    "excel-to-png": {
+      "canonicalId": "universal-converter",
+      "name": "Excel / CSV to PNG Image Converter",
+      "title": "Excel & CSV Spreadsheet to PNG Converter | OmniTool Hub",
+      "desc": "Turn multi-sheet Excel (.xlsx/.xls/.ods) and CSV tables into clean 2x/3x high-resolution PNG, JPG, or WebP images directly in your browser.",
+      "category": "text",
+      "subLabel": "All-In-One Converters",
+      "keywords": "excel to png, xlsx to png, csv to png, spreadsheet to image, xls to png",
+      "guidePath": "/guides/universal-converter"
+    },
+    "word-to-png": {
+      "canonicalId": "universal-converter",
+      "name": "Word DOCX to PNG Image Converter",
+      "title": "Word DOCX Document to PNG Converter | OmniTool Hub",
+      "desc": "Export Microsoft Word (.docx) document pages into crisp paginated PNG or WebP images privately with zero cloud uploads.",
+      "category": "text",
+      "subLabel": "All-In-One Converters",
+      "keywords": "word to png, docx to png, doc to image, word document to jpg",
+      "guidePath": "/guides/universal-converter"
+    },
+    "pptx-to-png": {
+      "canonicalId": "universal-converter",
+      "name": "PowerPoint PPTX to PNG Slide Converter",
+      "title": "PowerPoint PPTX to PNG Slide Exporter | OmniTool Hub",
+      "desc": "Render PowerPoint (.pptx) presentation slides into individual PNG/JPG images and bundle them in a downloadable ZIP offline.",
+      "category": "text",
+      "subLabel": "All-In-One Converters",
+      "keywords": "pptx to png, powerpoint to png, slides to image, pptx to jpg",
+      "guidePath": "/guides/universal-converter"
+    },
+    "html-to-png": {
+      "canonicalId": "universal-converter",
+      "name": "HTML & Webpage Code to PNG Converter",
+      "title": "HTML Code to PNG Image Renderer | OmniTool Hub",
+      "desc": "Render raw HTML snippets, invoices, and styled templates into retina-quality PNG images 100% client-side.",
+      "category": "text",
+      "subLabel": "All-In-One Converters",
+      "keywords": "html to png, webpage to png, html snapshot to image, html to webp",
+      "guidePath": "/guides/universal-converter"
+    },
+    "markdown-to-png": {
+      "canonicalId": "universal-converter",
+      "name": "Markdown Document to PNG Converter",
+      "title": "Markdown to PNG Card & Image Converter | OmniTool Hub",
+      "desc": "Transform Markdown (.md) notes, tables, and documentation directly into light or dark themed PNG images in your browser.",
+      "category": "text",
+      "subLabel": "All-In-One Converters",
+      "keywords": "markdown to png, md to png, markdown to image, readme to png",
+      "guidePath": "/guides/universal-converter"
+    },
+    "yaml-converter": {
+      "canonicalId": "universal-converter",
+      "name": "YAML <-> JSON / XML / TOML / CSV Converter",
+      "title": "YAML to JSON, XML, TOML & CSV Converter | OmniTool Hub",
+      "desc": "Convert configuration files seamlessly across YAML, JSON, XML, TOML, INI, CSV, and SQL with auto-chain detection client-side.",
+      "category": "text",
+      "subLabel": "All-In-One Converters",
+      "keywords": "yaml converter, yaml to json, json to yaml, yaml to toml, yaml to xml",
+      "guidePath": "/guides/universal-converter"
+    },
+    "xml-converter": {
+      "canonicalId": "universal-converter",
+      "name": "XML <-> JSON / YAML / CSV Converter",
+      "title": "XML to JSON, YAML, CSV & Excel Converter | OmniTool Hub",
+      "desc": "Parse XML feeds and transform structured hierarchies into clean JSON, YAML, CSV tables, or Excel workbooks offline.",
+      "category": "text",
+      "subLabel": "All-In-One Converters",
+      "keywords": "xml converter, xml to json, json to xml, xml to csv, xml to xlsx",
+      "guidePath": "/guides/universal-converter"
+    },
+    "toml-converter": {
+      "canonicalId": "universal-converter",
+      "name": "TOML <-> JSON / YAML / INI Converter",
+      "title": "TOML Config Converter (JSON, YAML, INI) | OmniTool Hub",
+      "desc": "Convert Cargo.toml and Python pyproject.toml configs directly to JSON, YAML, INI, or XML offline in browser memory.",
+      "category": "text",
+      "subLabel": "All-In-One Converters",
+      "keywords": "toml converter, toml to json, json to toml, toml to yaml, ini to json",
+      "guidePath": "/guides/universal-converter"
+    },
+    "srt-to-vtt": {
+      "canonicalId": "universal-converter",
+      "name": "SRT <-> WebVTT Subtitle Converter",
+      "title": "SRT to WebVTT (.vtt) Subtitle Converter | OmniTool Hub",
+      "desc": "Convert SubRip (.srt) captions to HTML5 WebVTT (.vtt), JSON timelines, CSV tables, or plain transcripts instantly offline.",
+      "category": "text",
+      "subLabel": "All-In-One Converters",
+      "keywords": "srt to vtt, vtt to srt, subtitle converter, webvtt converter, captions to text",
+      "guidePath": "/guides/universal-converter"
+    },
+    "epub-to-pdf": {
+      "canonicalId": "universal-converter",
+      "name": "EPUB eBook to PDF / PNG / Markdown Converter",
+      "title": "EPUB eBook to PDF, PNG & Text Converter | OmniTool Hub",
+      "desc": "Extract EPUB eBook chapters locally in your browser and convert into formatted PDF documents, Markdown, HTML, or PNG pages.",
+      "category": "text",
+      "subLabel": "All-In-One Converters",
+      "keywords": "epub to pdf, epub to txt, epub to png, ebook converter offline",
+      "guidePath": "/guides/universal-converter"
+    },
+    "zip-extractor": {
+      "canonicalId": "universal-converter",
+      "name": "In-Browser ZIP Archive Inspector & Extractor",
+      "title": "Offline ZIP Archive Unpack & File Previewer | OmniTool Hub",
+      "desc": "Inspect ZIP contents cleanly in memory and extract individual files, spreadsheets, docs, and images without server uploads.",
+      "category": "text",
+      "subLabel": "All-In-One Converters",
+      "keywords": "zip extractor, unzip online offline, inspect zip archive, unpack zip browser",
+      "guidePath": "/guides/universal-converter"
+    },
     "browser-capture": {
       "canonicalId": "screenshot-capture",
       "name": "Browser Screen & Window Screenshot Studio",
@@ -1529,6 +1673,11 @@ export const SEO_MANIFEST = {
           "id": "compare-pdf",
           "name": "Compare PDF Documents",
           "desc": "Compare two revisions of a PDF side-by-side, highlight layout differences with a pixel difference heatmap, wipe slider, or text clause diff."
+        },
+        {
+          "id": "universal-converter",
+          "name": "Universal File & PNG Converter Studio",
+          "desc": "Convert Excel, Word, PowerPoint, PDF, HTML, Markdown, EPUB, Images (HEIC/SVG/WebP/BMP/ICO), Structured Data (JSON/CSV/YAML/XML/TOML/SQL), Subtitles, Audio & ZIP with automatic shortest-path chaining and crisp PNG image export."
         }
       ]
     },
@@ -1773,6 +1922,11 @@ export const SEO_MANIFEST = {
           "id": "compare-pdf",
           "name": "Compare PDF Documents",
           "desc": "Compare two revisions of a PDF side-by-side, highlight layout differences with a pixel difference heatmap, wipe slider, or text clause diff."
+        },
+        {
+          "id": "universal-converter",
+          "name": "Universal File & PNG Converter Studio",
+          "desc": "Convert Excel, Word, PowerPoint, PDF, HTML, Markdown, EPUB, Images (HEIC/SVG/WebP/BMP/ICO), Structured Data (JSON/CSV/YAML/XML/TOML/SQL), Subtitles, Audio & ZIP with automatic shortest-path chaining and crisp PNG image export."
         }
       ]
     },
@@ -2296,6 +2450,10 @@ export const SEO_MANIFEST = {
         "gradient-generator": {
           "name": "Generador de Degradados CSS",
           "desc": "Construye degradados CSS lineales, radiales y cónicos con múltiples paradas de color y preajustes."
+        },
+        "universal-converter": {
+          "name": "Estudio Conversor Universal de Archivos y PNG",
+          "desc": "Convierte Excel, Word, PowerPoint, PDF, HTML, Markdown, EPUB, imágenes, JSON/YAML/XML/TOML, subtítulos, audio y ZIP con encadenamiento automático y exportación a PNG."
         }
       }
     },
@@ -2527,6 +2685,10 @@ export const SEO_MANIFEST = {
         "gradient-generator": {
           "name": "Gerador de Gradientes CSS",
           "desc": "Crie gradientes CSS lineares, radiais e cônicos com múltiplas paradas de cor e predefinições."
+        },
+        "universal-converter": {
+          "name": "Estúdio Conversor Universal de Arquivos e PNG",
+          "desc": "Converta Excel, Word, PowerPoint, PDF, HTML, Markdown, EPUB, imagens, JSON/YAML/XML/TOML, legendas, áudio e ZIP com encadeamento automático e exportação PNG."
         }
       }
     },
@@ -2758,6 +2920,10 @@ export const SEO_MANIFEST = {
         "gradient-generator": {
           "name": "CSS Farbverlauf-Generator",
           "desc": "Erstellen Sie lineare, radiale und konische CSS-Verläufe mit Farbstopps und Presets."
+        },
+        "universal-converter": {
+          "name": "Universeller Datei- & PNG-Konverter",
+          "desc": "Konvertiert Excel, Word, PowerPoint, PDF, HTML, Markdown, EPUB, Bilder, JSON/YAML/XML/TOML, Untertitel, Audio & ZIP offline inklusive direktem PNG-Export."
         }
       }
     },
@@ -2989,6 +3155,10 @@ export const SEO_MANIFEST = {
         "gradient-generator": {
           "name": "Générateur de Dégradés CSS",
           "desc": "Créez des dégradés linéaires, radiaux et coniques avec plusieurs étapes de couleur et préréglages."
+        },
+        "universal-converter": {
+          "name": "Studio Convertisseur Universel de Fichiers & PNG",
+          "desc": "Convertissez Excel, Word, PowerPoint, PDF, HTML, Markdown, EPUB, images, JSON/YAML/XML/TOML, sous-titres, audio et ZIP hors ligne avec export PNG direct."
         }
       }
     }
@@ -5986,6 +6156,38 @@ export const SEO_MANIFEST = {
         }
       ]
     },
+    "/guides/universal-converter": {
+      "summary": "Universal File & PNG Converter Studio unifies over 40 file, document, spreadsheet, image, subtitle, structured data, audio, and archive formats inside OmniTool Hub's clean 2-panel split-view workspace. Whether you need to turn a multi-sheet Excel workbook into paginated 2x PNG slides , convert a Word (.docx) contract or PowerPoint deck into crisp images , br",
+      "features": [
+        {
+          "title": "Spreadsheets to PNG / PDF / JSON (Excel .XLSX, .XLS, .ODS, .CSV, .TSV)",
+          "desc": "Pick any worksheet tab after dropping an Excel workbook. Our visual Canvas renderer formats headers, alternating zebra rows, and column dividers cleanly at 1x, 2x Retina, or 3x Ultra HD resolution in both Clean White Pap"
+        },
+        {
+          "title": "Documents, Books & Slides to PNG / PDF (Word .DOCX, PowerPoint .PPTX, EPUB, HTML, Markdown)",
+          "desc": "Word hierarchies parsed via Mammoth, PPTX OpenXML slide text/shapes extracted in browser RAM, EPUB eBook chapters, styled HTML invoices, and GFM Markdown notes can be exported directly as PDF documents or multi-page PNG,"
+        },
+        {
+          "title": "Shortest-Path Graph Chaining & Structured Data AST (JSON, YAML, XML, TOML, INI, SQL)",
+          "desc": "Rather than duplicating 100 thin webpages that trigger Search Console doorway/scaled-content penalties, every pair operates through a clean canonical graph. Drop TOML, INI, XML, YAML, CSV, or JSON and convert directly be"
+        },
+        {
+          "title": "Subtitles, Audio Waveforms & Archive Explorer (SRT, WebVTT, MP3, WAV, MP4, GIF, ZIP)",
+          "desc": "Normalize subtitles between SubRip (.srt) and WebVTT (.vtt), convert audio into 16-bit PCM WAV or LAME MP3 (up to 320 kbps), snapshot audio waveforms as PNG graphics, build animated GIF thumbnails from video clips, or un"
+        }
+      ],
+      "steps": [],
+      "faqs": [
+        {
+          "q": "Can this converter generate PNG or JPG images directly from Excel, Word, PowerPoint, and PDF files?",
+          "a": "Yes. Its HTML5 Canvas rasterizer renders Excel/CSV data grids with formatted headers, Word paragraphs, PowerPoint slides, HTML invoices, Markdown notes, EPUB chapters, SVG graphics, and multi-page PDFs into crisp 1x, 2x, or 3x DPI PNG, JPG, WebP, BMP, or ICO i"
+        },
+        {
+          "q": "How does automatic shortest-path conversion chaining work?",
+          "a": "Instead of forcing manual step-by-step conversions, a built-in Breadth-First Search (BFS) graph checks all compatible direct encoders and intermediate AST or Canvas bridges to compute the lowest-cost conversion path automatically."
+        }
+      ]
+    },
     "/guides/url-encoder": {
       "summary": "Passing spaces, ampersands, slashes, and international symbols through web query parameters without percent-encoding corrupts HTTP routing. OmniTool Hub provides real-time RFC 3986 percent-encoding and decoding with granular mode controls for complete URLs versus individual query parameter values.",
       "features": [
@@ -6337,6 +6539,7 @@ export const SEO_MANIFEST = {
     "/guides/text-diff",
     "/guides/text-encoder-suite",
     "/guides/unit-converter",
+    "/guides/universal-converter",
     "/guides/url-encoder",
     "/guides/url-parser",
     "/guides/uuid-generator",
