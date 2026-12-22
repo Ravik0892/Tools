@@ -65,6 +65,14 @@ html {
   max-width: 100%;
   overflow-x: hidden;
   box-sizing: border-box;
+  scroll-padding-top: 84px;
+}
+
+.tool-panel .tool-btn,
+.tool-panel .panel-header,
+.tool-panel select,
+.tool-panel input {
+  scroll-margin-top: 84px;
 }
 
 * {

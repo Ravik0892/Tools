@@ -977,125 +977,796 @@ export async function encodeIcoFromCanvas(sourceCanvas) {
 }
 
 // ============================================================================
-// Pure Canvas Visual Renderers (Works 100% Offline for Excel/CSV/Slides/Text!)
+// Pure Canvas Visual Renderers & Smart Excel Fidelity Engine
 // ============================================================================
 
-function renderSpreadsheetCanvases(headers, rows, sheetTitle, options = {}) {
+const EXCEL_THEME_COLORS = [
+  '#ffffff', '#000000', '#e7e6e6', '#44546a', '#4472c4',
+  '#ed7d31', '#a5a5a5', '#ffc000', '#5b9bd5', '#70ad47'
+];
+
+function applyTintToHex(hex, tint) {
+  if (!hex || !tint) return hex;
+  const clean = hex.replace('#', '');
+  if (clean.length !== 6) return hex;
+  const r = parseInt(clean.slice(0, 2), 16);
+  const g = parseInt(clean.slice(2, 4), 16);
+  const b = parseInt(clean.slice(4, 6), 16);
+  const adj = (ch) => Math.max(0, Math.min(255, Math.round(tint > 0 ? ch + (255 - ch) * tint : ch * (1 + tint))));
+  return `#${[adj(r), adj(g), adj(b)].map(v => v.toString(16).padStart(2, '0')).join('')}`;
+}
+
+function resolveExcelColor(colorObj) {
+  if (!colorObj || typeof colorObj !== 'object') return null;
+  if (colorObj.argb) {
+    const a = String(colorObj.argb).trim();
+    if (a.length === 8) {
+      if (a.slice(0, 2).toUpperCase() === '00') return null; // transparent
+      return `#${a.slice(2).toLowerCase()}`;
+    }
+    if (a.length === 6) return `#${a.toLowerCase()}`;
+  }
+  if (typeof colorObj.theme === 'number' && EXCEL_THEME_COLORS[colorObj.theme]) {
+    const base = EXCEL_THEME_COLORS[colorObj.theme];
+    return colorObj.tint ? applyTintToHex(base, colorObj.tint) : base;
+  }
+  return null;
+}
+
+function colIndexToLetters(idx) {
+  let n = idx + 1;
+  let out = '';
+  while (n > 0) {
+    const rem = (n - 1) % 26;
+    out = String.fromCharCode(65 + rem) + out;
+    n = Math.floor((n - 1) / 26);
+  }
+  return out;
+}
+
+function parseA1Merge(ref) {
+  const m = String(ref || '').match(/^([A-Z]+)(\d+):([A-Z]+)(\d+)$/i);
+  if (!m) return null;
+  const colNum = (letters) => {
+    let n = 0;
+    for (const ch of letters.toUpperCase()) n = n * 26 + (ch.charCodeAt(0) - 64);
+    return n - 1;
+  };
+  return {
+    s: { r: parseInt(m[2], 10) - 1, c: colNum(m[1]) },
+    e: { r: parseInt(m[4], 10) - 1, c: colNum(m[3]) }
+  };
+}
+
+export function buildSheetGridModel(rawMatrix, merges = [], opts = {}) {
+  const totalRowsIn = Array.isArray(rawMatrix) ? rawMatrix.length : 0;
+  const totalColsIn = rawMatrix.reduce((mx, row) => Math.max(mx, Array.isArray(row) ? row.length : 0), 0);
+  if (totalRowsIn === 0 || totalColsIn === 0) {
+    return { rows: [], colWidths: [], rowHeights: [], colLabels: [], rowLabels: [], totalSourceRows: 0, truncatedRows: 0 };
+  }
+
+  const colWidthsIn = opts.colWidths || [];
+  const rowHeightsIn = opts.rowHeights || [];
+  const colLabelsIn = opts.colLabels || Array.from({ length: totalColsIn }, (_, i) => colIndexToLetters(i));
+  const rowLabelsIn = opts.rowLabels || Array.from({ length: totalRowsIn }, (_, i) => String(i + 1));
+
+  // Normalize 2D cell grid
+  const grid = Array.from({ length: totalRowsIn }, (_, r) =>
+    Array.from({ length: totalColsIn }, (_, c) => {
+      const srcCell = rawMatrix[r]?.[c];
+      if (srcCell && typeof srcCell === 'object' && 'text' in srcCell) {
+        return {
+          text: String(srcCell.text ?? ''),
+          isNumeric: Boolean(srcCell.isNumeric),
+          rowSpan: 1,
+          colSpan: 1,
+          skip: false,
+          style: srcCell.style || {}
+        };
+      }
+      const txt = String(srcCell ?? '');
+      const cleanNum = txt.replace(/[₹$€£,\s%]/g, '');
+      return {
+        text: txt,
+        isNumeric: txt !== '' && /^-?\d+(\.\d+)?$/.test(cleanNum),
+        rowSpan: 1,
+        colSpan: 1,
+        skip: false,
+        style: {}
+      };
+    })
+  );
+
+  // Apply merge ranges onto master cells
+  const validMerges = [];
+  for (const m of (merges || [])) {
+    if (!m?.s || !m?.e) continue;
+    const r0 = Math.max(0, m.s.r), c0 = Math.max(0, m.s.c);
+    const r1 = Math.min(totalRowsIn - 1, m.e.r), c1 = Math.min(totalColsIn - 1, m.e.c);
+    if (r1 < r0 || c1 < c0) continue;
+    if (r0 === r1 && c0 === c1) continue;
+    validMerges.push({ r0, c0, r1, c1 });
+    grid[r0][c0].rowSpan = r1 - r0 + 1;
+    grid[r0][c0].colSpan = c1 - c0 + 1;
+    for (let r = r0; r <= r1; r++) {
+      for (let c = c0; c <= c1; c++) {
+        if (r !== r0 || c !== c0) grid[r][c].skip = true;
+      }
+    }
+  }
+
+  const cellHasVisual = (cell) => {
+    if (!cell || cell.skip) return false;
+    if (cell.text.trim() !== '') return true;
+    const st = cell.style || {};
+    return Boolean(st.fill || st.borderTop || st.borderRight || st.borderBottom || st.borderLeft);
+  };
+
+  // Always trim completely empty trailing rows and trailing columns (prevents giant XFD phantom blanks)
+  let lastDataRow = -1;
+  let lastDataCol = -1;
+  for (let r = 0; r < totalRowsIn; r++) {
+    for (let c = 0; c < totalColsIn; c++) {
+      const cell = grid[r][c];
+      if (cell.text.trim() !== '' || (opts.keepTrailingStyled && cellHasVisual(cell))) {
+        lastDataRow = Math.max(lastDataRow, r + cell.rowSpan - 1);
+        lastDataCol = Math.max(lastDataCol, c + cell.colSpan - 1);
+      }
+    }
+  }
+  if (lastDataRow < 0 || lastDataCol < 0) {
+    return { rows: [], colWidths: [], rowHeights: [], colLabels: [], rowLabels: [], totalSourceRows: totalRowsIn, truncatedRows: 0 };
+  }
+
+  // Decide which rows and columns stay
+  const trimBlanks = Boolean(opts.trimBlanks);
+  const keepRows = [];
+  const keepCols = [];
+
+  for (let r = 0; r <= lastDataRow; r++) {
+    if (!trimBlanks) {
+      keepRows.push(r);
+    } else {
+      const hasAnyText = grid[r].slice(0, lastDataCol + 1).some(cell => !cell.skip && cell.text.trim() !== '');
+      if (hasAnyText) keepRows.push(r);
+    }
+  }
+  for (let c = 0; c <= lastDataCol; c++) {
+    if (!trimBlanks) {
+      keepCols.push(c);
+    } else {
+      const hasAnyText = keepRows.some(r => {
+        const cell = grid[r][c];
+        return !cell.skip && cell.text.trim() !== '';
+      });
+      if (hasAnyText) keepCols.push(c);
+    }
+  }
+
+  // Optional row cap for very large ledgers
+  const maxRows = typeof opts.maxRows === 'number' && opts.maxRows > 0 ? opts.maxRows : 0;
+  const totalPopulatedRows = keepRows.length;
+  const finalRows = maxRows > 0 && keepRows.length > maxRows ? keepRows.slice(0, maxRows) : keepRows;
+  const truncatedRows = totalPopulatedRows - finalRows.length;
+
+  const rowMap = new Map(finalRows.map((oldR, newR) => [oldR, newR]));
+  const colMap = new Map(keepCols.map((oldC, newC) => [oldC, newC]));
+
+  // Rebuild sliced matrix and recompute merge spans on kept indices
+  const outRows = finalRows.map((oldR) =>
+    keepCols.map((oldC) => {
+      const src = grid[oldR][oldC];
+      return { ...src, rowSpan: 1, colSpan: 1, skip: false };
+    })
+  );
+
+  for (const m of validMerges) {
+    const keptR = [];
+    for (let r = m.r0; r <= m.r1; r++) if (rowMap.has(r)) keptR.push(rowMap.get(r));
+    const keptC = [];
+    for (let c = m.c0; c <= m.c1; c++) if (colMap.has(c)) keptC.push(colMap.get(c));
+    if (!keptR.length || !keptC.length) continue;
+    const mr0 = keptR[0], mc0 = keptC[0];
+    const mr1 = keptR[keptR.length - 1], mc1 = keptC[keptC.length - 1];
+    outRows[mr0][mc0].rowSpan = mr1 - mr0 + 1;
+    outRows[mr0][mc0].colSpan = mc1 - mc0 + 1;
+    for (let r = mr0; r <= mr1; r++) {
+      for (let c = mc0; c <= mc1; c++) {
+        if (r !== mr0 || c !== mc0) outRows[r][c].skip = true;
+      }
+    }
+  }
+
+  return {
+    rows: outRows,
+    colWidths: keepCols.map(c => colWidthsIn[c] || 0),
+    rowHeights: finalRows.map(r => rowHeightsIn[r] || 0),
+    colLabels: keepCols.map(c => colLabelsIn[c]),
+    rowLabels: finalRows.map(r => rowLabelsIn[r]),
+    totalSourceRows: totalPopulatedRows,
+    truncatedRows
+  };
+}
+
+export function extractSheetJsGrid(ws, XLSX, opts = {}) {
+  if (!ws || !ws['!ref'] || !XLSX?.utils?.decode_range) {
+    return buildSheetGridModel([], [], opts);
+  }
+  const range = XLSX.utils.decode_range(ws['!ref']);
+  const maxC = Math.min(range.e.c, 40);
+  const maxR = Math.min(range.e.r, opts.maxScanRows || 1500);
+  const hiddenRows = ws['!rows'] || [];
+  const colsMeta = ws['!cols'] || [];
+
+  const matrix = [];
+  const rowHeights = [];
+  const rowLabels = [];
+  const rIndexMap = new Map();
+
+  for (let R = range.s.r; R <= maxR; R++) {
+    if (hiddenRows[R]?.hidden) continue;
+    const newRowIdx = matrix.length;
+    rIndexMap.set(R, newRowIdx);
+    rowLabels.push(String(R + 1));
+    rowHeights.push(hiddenRows[R]?.hpx || (hiddenRows[R]?.hpt ? hiddenRows[R].hpt * 1.33 : 0));
+
+    const rowArr = [];
+    for (let C = range.s.c; C <= maxC; C++) {
+      if (colsMeta[C]?.hidden) continue;
+      const addr = XLSX.utils.encode_cell({ r: R, c: C });
+      const cell = ws[addr];
+      const text = cell ? String(cell.w !== undefined ? cell.w : (cell.v ?? '')) : '';
+      rowArr.push({
+        text,
+        isNumeric: Boolean(cell && (cell.t === 'n' || (cell.t === 'f' && typeof cell.v === 'number'))),
+        style: {}
+      });
+    }
+    matrix.push(rowArr);
+  }
+
+  const keptCols = [];
+  const colWidths = [];
+  const colLabels = [];
+  const cIndexMap = new Map();
+  for (let C = range.s.c; C <= maxC; C++) {
+    if (colsMeta[C]?.hidden) continue;
+    cIndexMap.set(C, keptCols.length);
+    keptCols.push(C);
+    const meta = colsMeta[C];
+    const px = meta?.wpx || (meta?.wch ? Math.round(meta.wch * 8.2) : 0);
+    colWidths.push(px);
+    colLabels.push(colIndexToLetters(C));
+  }
+
+  const merges = (ws['!merges'] || []).map(m => {
+    const r0 = rIndexMap.get(m.s.r), r1 = rIndexMap.get(m.e.r);
+    const c0 = cIndexMap.get(m.s.c), c1 = cIndexMap.get(m.e.c);
+    if (r0 === undefined || r1 === undefined || c0 === undefined || c1 === undefined) return null;
+    return { s: { r: r0, c: c0 }, e: { r: r1, c: c1 } };
+  }).filter(Boolean);
+
+  return buildSheetGridModel(matrix, merges, { ...opts, colWidths, rowHeights, colLabels, rowLabels });
+}
+
+export function extractExcelJsGrid(worksheet, opts = {}) {
+  if (!worksheet) return buildSheetGridModel([], [], opts);
+  const rawRowCnt = Math.min(worksheet.rowCount || 0, opts.maxScanRows || 1500);
+  const rawColCnt = Math.min(worksheet.columnCount || 0, 40);
+  if (!rawRowCnt || !rawColCnt) return buildSheetGridModel([], [], opts);
+
+  const sheetJsWs = opts.sheetJsWs || null;
+  const XLSXLib = opts.XLSX || (typeof window !== 'undefined' ? window.XLSX : null);
+
+  const keptCols = [];
+  const colWidths = [];
+  const colLabels = [];
+  const cMap = new Map();
+  for (let C = 1; C <= rawColCnt; C++) {
+    const colObj = worksheet.getColumn(C);
+    if (colObj?.hidden) continue;
+    cMap.set(C - 1, keptCols.length);
+    keptCols.push(C);
+    colWidths.push(colObj?.width ? Math.round(colObj.width * 8.2) : 0);
+    colLabels.push(colIndexToLetters(C - 1));
+  }
+
+  const matrix = [];
+  const rowHeights = [];
+  const rowLabels = [];
+  const rMap = new Map();
+
+  for (let R = 1; R <= rawRowCnt; R++) {
+    const rowObj = worksheet.getRow(R);
+    if (rowObj?.hidden) continue;
+    rMap.set(R - 1, matrix.length);
+    rowLabels.push(String(R));
+    rowHeights.push(rowObj?.height ? Math.round(rowObj.height * 1.38) : 0);
+
+    const rowArr = [];
+    for (const C of keptCols) {
+      const cell = rowObj.getCell(C);
+      const sjAddr = XLSXLib?.utils?.encode_cell
+        ? XLSXLib.utils.encode_cell({ r: R - 1, c: C - 1 })
+        : `${colIndexToLetters(C - 1)}${R}`;
+      const sjCell = sheetJsWs?.[sjAddr] || null;
+
+      let rawVal;
+      let richTxt;
+      const val = cell?.value;
+      if (val && typeof val === 'object' && !(val instanceof Date)) {
+        if ('result' in val && val.result !== undefined) {
+          rawVal = val.result;
+        } else if (Array.isArray(val.richText)) {
+          richTxt = val.richText.map(rt => rt.text || '').join('');
+        } else if ('text' in val && val.text !== undefined) {
+          rawVal = val.text;
+        } else if ('hyperlink' in val) {
+          rawVal = val.text || val.hyperlink;
+        } else if (sjCell && sjCell.v !== undefined) {
+          rawVal = sjCell.v;
+        }
+      } else if (val !== undefined && val !== null) {
+        rawVal = val;
+      } else if (sjCell && sjCell.v !== undefined) {
+        rawVal = sjCell.v;
+      }
+
+      const isNumeric = typeof rawVal === 'number' || Boolean(sjCell && sjCell.t === 'n' && typeof sjCell.v === 'number');
+      const numVal = typeof rawVal === 'number' ? rawVal : (sjCell && typeof sjCell.v === 'number' ? sjCell.v : null);
+      const numFmt = (cell?.numFmt && cell.numFmt !== 'General') ? cell.numFmt : ((sjCell?.z && sjCell.z !== 'General') ? sjCell.z : '');
+
+      let text = '';
+      if (richTxt !== undefined) {
+        text = richTxt;
+      } else if (isNumeric && numVal !== null) {
+        // Prefer SheetJS SSF formatted output (₹3,30,000 / 12.0% / 0) since ExcelJS cell.text ignores numFmt & drops cached formula zeros
+        if (sjCell?.w !== undefined && sjCell.w !== '') {
+          text = String(sjCell.w);
+        } else if (numFmt && XLSXLib?.SSF?.format) {
+          try { text = String(XLSXLib.SSF.format(numFmt, numVal)); } catch (_) { text = String(numVal); }
+        } else {
+          text = String(numVal);
+        }
+      } else if (sjCell?.w !== undefined && sjCell.w !== '' && !(val instanceof Date)) {
+        text = String(sjCell.w);
+      } else {
+        let fallbackText = '';
+        try {
+          if (cell?.text !== undefined && cell.text !== null && cell.text !== '') {
+            fallbackText = String(cell.text);
+          } else if (rawVal !== undefined && rawVal !== null) {
+            fallbackText = String(rawVal);
+          }
+        } catch (_) {
+          fallbackText = rawVal !== undefined && rawVal !== null ? String(rawVal) : '';
+        }
+        text = fallbackText;
+      }
+
+      const fill = (cell.fill?.type === 'pattern' && cell.fill.pattern !== 'none')
+        ? resolveExcelColor(cell.fill.fgColor)
+        : null;
+      const fontColor = resolveExcelColor(cell.font?.color);
+      const bdr = cell.border || {};
+      const hasBorder = (side) => Boolean(bdr[side] && bdr[side].style && bdr[side].style !== 'none');
+
+      rowArr.push({
+        text,
+        isNumeric,
+        style: {
+          fill,
+          fontColor,
+          bold: Boolean(cell.font?.bold),
+          italic: Boolean(cell.font?.italic),
+          fontSize: cell.font?.size ? Math.max(9, Math.min(22, Math.round(cell.font.size * 1.05))) : null,
+          alignH: cell.alignment?.horizontal || '',
+          alignV: cell.alignment?.vertical || 'middle',
+          borderTop: hasBorder('top') ? (resolveExcelColor(bdr.top.color) || true) : false,
+          borderRight: hasBorder('right') ? (resolveExcelColor(bdr.right.color) || true) : false,
+          borderBottom: hasBorder('bottom') ? (resolveExcelColor(bdr.bottom.color) || true) : false,
+          borderLeft: hasBorder('left') ? (resolveExcelColor(bdr.left.color) || true) : false
+        }
+      });
+    }
+    matrix.push(rowArr);
+  }
+
+  const merges = (worksheet.model?.merges || []).map(ref => {
+    const parsed = parseA1Merge(ref);
+    if (!parsed) return null;
+    const r0 = rMap.get(parsed.s.r), r1 = rMap.get(parsed.e.r);
+    const c0 = cMap.get(parsed.s.c), c1 = cMap.get(parsed.e.c);
+    if (r0 === undefined || r1 === undefined || c0 === undefined || c1 === undefined) return null;
+    return { s: { r: r0, c: c0 }, e: { r: r1, c: c1 } };
+  }).filter(Boolean);
+
+  return buildSheetGridModel(matrix, merges, { ...opts, colWidths, rowHeights, colLabels, rowLabels });
+}
+
+function wrapTextToLines(ctx, text, maxWidth) {
+  const str = String(text ?? '');
+  if (!str) return [];
+  const rawParagraphs = str.replace(/\r\n/g, '\n').split('\n');
+  const lines = [];
+  for (const para of rawParagraphs) {
+    if (!para) { lines.push(''); continue; }
+    const words = para.split(/(\s+)/);
+    let current = '';
+    for (const part of words) {
+      const candidate = current + part;
+      if (ctx.measureText(candidate).width <= maxWidth) {
+        current = candidate;
+      } else {
+        if (current.trim()) lines.push(current.trimEnd());
+        if (ctx.measureText(part.trimStart()).width > maxWidth) {
+          // Break very long unbroken token (URL / ID) cleanly
+          let chunk = '';
+          for (const ch of part.trimStart()) {
+            if (ctx.measureText(chunk + ch).width > maxWidth && chunk) {
+              lines.push(chunk);
+              chunk = ch;
+            } else {
+              chunk += ch;
+            }
+          }
+          current = chunk;
+        } else {
+          current = part.trimStart();
+        }
+      }
+    }
+    if (current.trim() || lines.length === 0) lines.push(current.trimEnd());
+  }
+  return lines;
+}
+
+function hexLuminance(hex) {
+  if (!hex || hex.length !== 7) return 128;
+  const r = parseInt(hex.slice(1, 3), 16);
+  const g = parseInt(hex.slice(3, 5), 16);
+  const b = parseInt(hex.slice(5, 7), 16);
+  return (0.299 * r + 0.587 * g + 0.114 * b);
+}
+
+function renderExcelGridCanvases(gridModel, sheetTitle, options = {}) {
+  const rows = gridModel?.rows || [];
+  if (!rows.length || !rows[0]?.length) {
+    return renderDocumentTextCanvases(sheetTitle || 'Empty Sheet', '(This worksheet contains no printable cells)', options);
+  }
+
+  const mode = options.sheetMode || 'exact'; // 'exact' | 'data' | 'pdf-page' | 'classic'
+  const sheetFit = options.sheetFit || 'fit'; // 'fit' | 'native' | 'landscape' | 'portrait'
   const scale = options.scale || 2;
   const darkTheme = options.theme === 'dark';
-  const bg = darkTheme ? '#0f172a' : '#ffffff';
-  const headerBg = darkTheme ? '#1e293b' : '#0f172a';
-  const headerText = '#38bdf8';
-  const stripeBg = darkTheme ? '#131c31' : '#f8fafc';
-  const borderCol = darkTheme ? '#334155' : '#e2e8f0';
-  const textCol = darkTheme ? '#e2e8f0' : '#1e293b';
-  const mutedCol = darkTheme ? '#94a3b8' : '#64748b';
+  const wrapText = options.wrapText !== false;
+  const showGrid = options.showGrid !== false;
+  const showRulers = Boolean(options.showRulers);
 
-  const maxCols = Math.min(Math.max(headers.length, 1), 16);
-  const visibleHeaders = headers.slice(0, maxCols);
-  const rowsPerPage = 28;
-  const totalPages = Math.max(1, Math.ceil(rows.length / rowsPerPage));
-
-  // Measure column widths cleanly
+  const numCols = rows[0].length;
+  const numRows = rows.length;
   const probe = document.createElement('canvas').getContext('2d');
-  probe.font = 'bold 13px system-ui, -apple-system, sans-serif';
-  const colWidths = visibleHeaders.map((h, ci) => {
-    let w = probe.measureText(String(h || '')).width + 28;
-    for (let r = 0; r < Math.min(rows.length, 40); r++) {
-      const cell = String(rows[r]?.[ci] ?? '');
-      w = Math.max(w, Math.min(260, probe.measureText(cell).width + 26));
-    }
-    return Math.max(84, Math.min(260, Math.ceil(w)));
-  });
 
-  const padX = 28;
-  const padY = 26;
-  const titleH = 44;
-  const rowH = 30;
+  // Determine target page geometry if PDF-Print fit is selected
+  const pdfSize = options.pdfSize === 'letter' ? { w: 816, h: 1056 } : { w: 794, h: 1123 };
+  const isPdfFit = mode === 'pdf-page' || sheetFit === 'landscape' || sheetFit === 'portrait';
+  const useLandscape = sheetFit === 'landscape' || (mode === 'pdf-page' && options.pdfOrient === 'landscape') || (mode === 'pdf-page' && !options.pdfOrient && numCols > 6);
+  const pageBoxW = useLandscape ? pdfSize.h : pdfSize.w;
+  const pageBoxH = useLandscape ? pdfSize.w : pdfSize.h;
+
+  const padX = isPdfFit ? 32 : 24;
+  const padY = isPdfFit ? 28 : 22;
+  const rulerW = showRulers ? 34 : 0;
+  const rulerH = showRulers ? 24 : 0;
+  const headerBarH = isPdfFit ? 38 : 34;
   const footerH = 26;
-  const tableW = Math.max(540, colWidths.reduce((a, b) => a + b, 0));
-  const width = tableW + padX * 2;
-  const canvases = [];
 
-  for (let p = 0; p < totalPages; p++) {
-    const slice = rows.slice(p * rowsPerPage, (p + 1) * rowsPerPage);
-    const height = padY * 2 + titleH + rowH * (slice.length + 1) + footerH;
+  // Measure natural column widths from UNMERGED cells + Excel !cols hints (never let wide merged banners distort Col A!)
+  const rawColWidths = new Array(numCols).fill(68);
+  for (let c = 0; c < numCols; c++) {
+    let w = gridModel.colWidths?.[c] ? Math.max(46, Math.min(340, gridModel.colWidths[c])) : 0;
+    let measured = 0;
+    for (let r = 0; r < Math.min(numRows, 120); r++) {
+      const cell = rows[r]?.[c];
+      if (!cell || cell.skip || cell.colSpan > 1 || !cell.text) continue;
+      const fs = cell.style?.fontSize || (r === 0 ? 13 : 12);
+      probe.font = `${cell.style?.bold ? 'bold ' : ''}${fs}px system-ui, -apple-system, sans-serif`;
+      const firstLine = cell.text.split('\n')[0];
+      measured = Math.max(measured, Math.min(260, probe.measureText(firstLine).width + 20));
+    }
+    if (sheetFit === 'native' && w > 0) {
+      rawColWidths[c] = Math.max(46, w);
+    } else {
+      rawColWidths[c] = Math.max(52, w > 0 ? Math.max(w, Math.min(measured, 240)) : Math.max(72, measured));
+    }
+  }
+
+  // Fit column widths cleanly inside printable width when in fit or PDF-page mode
+  let colWidths = [...rawColWidths];
+  const rawSum = colWidths.reduce((a, b) => a + b, 0);
+  if (isPdfFit) {
+    const availW = pageBoxW - padX * 2 - rulerW;
+    const factor = availW / Math.max(1, rawSum);
+    colWidths = colWidths.map(w => Math.max(36, Math.floor(w * factor)));
+    const diff = availW - colWidths.reduce((a, b) => a + b, 0);
+    if (diff !== 0 && colWidths.length > 0) colWidths[colWidths.length - 1] += diff;
+  } else if (sheetFit === 'fit' && rawSum > 1180) {
+    const factor = 1180 / rawSum;
+    colWidths = colWidths.map(w => Math.max(48, Math.floor(w * factor)));
+  } else if (sheetFit === 'fit' && rawSum < 620) {
+    const factor = 640 / Math.max(1, rawSum);
+    colWidths = colWidths.map(w => Math.floor(w * factor));
+  }
+
+  const tableW = colWidths.reduce((a, b) => a + b, 0);
+  const canvasW = isPdfFit ? pageBoxW : (tableW + padX * 2 + rulerW);
+
+  // Detect whether classic/data mode should highlight Row 0 as a data header bar
+  const firstRowUnmergedCount = rows[0].filter(c => !c.skip && c.colSpan === 1 && c.text.trim() !== '').length;
+  const firstRowHasWideMerge = rows[0].some(c => !c.skip && c.colSpan >= Math.max(2, Math.floor(numCols / 2)));
+  const useStyledFirstRowHeader = (mode === 'classic' || mode === 'data') && !firstRowHasWideMerge && firstRowUnmergedCount >= 2;
+
+  // Measure wrapped text lines and expand row heights dynamically (ZERO truncated text!)
+  const cellLinesCache = new Map();
+  const rowHeights = new Array(numRows).fill(28);
+  for (let r = 0; r < numRows; r++) {
+    let minRowH = gridModel.rowHeights?.[r] ? Math.max(24, Math.min(90, gridModel.rowHeights[r])) : 26;
+    for (let c = 0; c < numCols; c++) {
+      const cell = rows[r][c];
+      if (!cell || cell.skip || !cell.text) continue;
+      let spanW = 0;
+      for (let sc = 0; sc < cell.colSpan && c + sc < numCols; sc++) spanW += colWidths[c + sc];
+      const fs = cell.style?.fontSize || (r === 0 && useStyledFirstRowHeader ? 12.5 : 11.5);
+      const isBold = cell.style?.bold || (r === 0 && useStyledFirstRowHeader);
+      probe.font = `${cell.style?.italic ? 'italic ' : ''}${isBold ? 'bold ' : ''}${fs}px system-ui, -apple-system, sans-serif`;
+      const innerMaxW = Math.max(20, spanW - 14);
+      const lines = wrapText ? wrapTextToLines(probe, cell.text, innerMaxW) : [cell.text.replace(/\n+/g, ' ')];
+      cellLinesCache.set(`${r},${c}`, { lines, fs, isBold });
+      if (cell.rowSpan === 1) {
+        const lineH = Math.round(fs * 1.42);
+        minRowH = Math.max(minRowH, lines.length * lineH + 10);
+      }
+    }
+    rowHeights[r] = Math.ceil(minRowH);
+  }
+
+  // Paginate rows safely (never tear a rowSpan > 1 block across pages, fit full dashboards cleanly)
+  const maxBodyH = isPdfFit ? (pageBoxH - padY * 2 - headerBarH - footerH - rulerH) : 1680;
+  const pages = [];
+  let rCursor = 0;
+  while (rCursor < numRows) {
+    const startR = rCursor;
+    let accH = 0;
+    while (rCursor < numRows) {
+      let spanEnd = rCursor;
+      for (let c = 0; c < numCols; c++) {
+        const cell = rows[rCursor][c];
+        if (cell && !cell.skip && cell.rowSpan > 1) {
+          spanEnd = Math.max(spanEnd, rCursor + cell.rowSpan - 1);
+        }
+      }
+      let blockH = 0;
+      for (let k = rCursor; k <= Math.min(spanEnd, numRows - 1); k++) blockH += rowHeights[k];
+      if (rCursor > startR && accH + blockH > maxBodyH) break;
+      accH += blockH;
+      rCursor = Math.min(spanEnd, numRows - 1) + 1;
+    }
+    pages.push({ startR, endR: rCursor - 1, bodyH: accH });
+  }
+
+  const pageBg = darkTheme ? '#0f172a' : '#ffffff';
+  const defaultSheetText = darkTheme ? '#e2e8f0' : '#0f172a';
+  const mutedText = darkTheme ? '#94a3b8' : '#64748b';
+  const defaultGridColor = darkTheme ? '#334155' : '#e2e8f0';
+  const stripeBg = darkTheme ? '#162033' : '#f8fafc';
+  const headerBarBg = darkTheme ? '#1e293b' : '#0f172a';
+  const headerBarText = '#38bdf8';
+
+  return pages.map((pg, pIdx) => {
+    const canvasH = isPdfFit ? pageBoxH : (padY * 2 + headerBarH + rulerH + pg.bodyH + footerH);
     const canvas = document.createElement('canvas');
-    canvas.width = Math.round(width * scale);
-    canvas.height = Math.round(height * scale);
+    canvas.width = Math.round(canvasW * scale);
+    canvas.height = Math.round(canvasH * scale);
     const ctx = canvas.getContext('2d');
     ctx.scale(scale, scale);
 
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, width, height);
+    ctx.fillStyle = pageBg;
+    ctx.fillRect(0, 0, canvasW, canvasH);
 
-    // Title Bar
-    ctx.fillStyle = darkTheme ? '#f8fafc' : '#0f172a';
-    ctx.font = 'bold 17px system-ui, -apple-system, sans-serif';
-    ctx.fillText(sheetTitle || 'Spreadsheet Table', padX, padY + 18);
+    // Top Document Header
+    ctx.fillStyle = defaultSheetText;
+    ctx.font = 'bold 15px system-ui, -apple-system, sans-serif';
+    ctx.fillText(sheetTitle || 'Spreadsheet View', padX, padY + 14);
 
-    ctx.fillStyle = mutedCol;
-    ctx.font = '11px system-ui, -apple-system, sans-serif';
-    ctx.fillText(`${rows.length} rows × ${headers.length} columns • Page ${p + 1}/${totalPages}`, padX, padY + 35);
+    ctx.fillStyle = mutedText;
+    ctx.font = '10.5px system-ui, -apple-system, sans-serif';
+    const modeNameMap = { exact: 'Exact Excel Look', data: 'Data-Only Compact', 'pdf-page': 'PDF Print Fit', classic: 'Classic Report' };
+    const truncNote = gridModel.truncatedRows > 0 ? ` • Showing first ${numRows} rows (${gridModel.truncatedRows} more hidden by row cap)` : '';
+    ctx.fillText(`${numRows} rows × ${numCols} cols • ${modeNameMap[mode] || mode} • Page ${pIdx + 1}/${pages.length}${truncNote}`, padX, padY + 29);
 
-    // Header Row
-    let y = padY + titleH;
-    ctx.fillStyle = headerBg;
-    ctx.fillRect(padX, y, tableW, rowH);
-    ctx.strokeStyle = borderCol;
-    ctx.lineWidth = 1;
-    ctx.strokeRect(padX, y, tableW, rowH);
+    const originX = padX + rulerW;
+    const originY = padY + headerBarH + rulerH;
 
-    let x = padX;
-    ctx.font = 'bold 12px system-ui, -apple-system, sans-serif';
-    visibleHeaders.forEach((h, ci) => {
-      const cw = colWidths[ci];
-      ctx.fillStyle = headerText;
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(x + 6, y, cw - 12, rowH);
-      ctx.clip();
-      ctx.fillText(String(h ?? ''), x + 10, y + 19);
-      ctx.restore();
-      x += cw;
-      if (ci < visibleHeaders.length - 1) {
-        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + rowH); ctx.stroke();
+    // Optional Excel Column Rulers (A, B, C...)
+    if (showRulers) {
+      let rx = originX;
+      ctx.fillStyle = darkTheme ? '#1e293b' : '#f1f5f9';
+      ctx.fillRect(originX, originY - rulerH, tableW, rulerH);
+      ctx.strokeStyle = defaultGridColor;
+      ctx.lineWidth = 1;
+      for (let c = 0; c < numCols; c++) {
+        ctx.strokeRect(rx, originY - rulerH, colWidths[c], rulerH);
+        ctx.fillStyle = mutedText;
+        ctx.font = 'bold 10.5px system-ui, -apple-system, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(gridModel.colLabels?.[c] || colIndexToLetters(c), rx + colWidths[c] / 2, originY - 8);
+        rx += colWidths[c];
       }
-    });
+      ctx.textAlign = 'left';
+    }
 
-    // Body Rows
-    ctx.font = '12px system-ui, -apple-system, sans-serif';
-    slice.forEach((r, rIdx) => {
-      y += rowH;
-      ctx.fillStyle = rIdx % 2 === 1 ? stripeBg : bg;
-      ctx.fillRect(padX, y, tableW, rowH);
-      ctx.strokeStyle = borderCol;
-      ctx.strokeRect(padX, y, tableW, rowH);
+    // Compute Y offsets for rows on this page
+    const rowYMap = new Map();
+    let curY = originY;
+    for (let r = pg.startR; r <= pg.endR; r++) {
+      rowYMap.set(r, curY);
+      curY += rowHeights[r];
+    }
 
-      let cx = padX;
-      visibleHeaders.forEach((_, ci) => {
-        const cw = colWidths[ci];
-        ctx.fillStyle = textCol;
+    // Optional Excel Row Numbers Ruler (1, 2, 3...)
+    if (showRulers) {
+      for (let r = pg.startR; r <= pg.endR; r++) {
+        const ry = rowYMap.get(r);
+        const rh = rowHeights[r];
+        ctx.fillStyle = darkTheme ? '#1e293b' : '#f1f5f9';
+        ctx.fillRect(padX, ry, rulerW, rh);
+        ctx.strokeStyle = defaultGridColor;
+        ctx.strokeRect(padX, ry, rulerW, rh);
+        ctx.fillStyle = mutedText;
+        ctx.font = '10.5px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(gridModel.rowLabels?.[r] || String(r + 1), padX + rulerW / 2, ry + rh / 2 + 4);
+      }
+      ctx.textAlign = 'left';
+    }
+
+    // Compute column X offsets
+    const colX = [];
+    let cxAcc = originX;
+    for (let c = 0; c < numCols; c++) {
+      colX.push(cxAcc);
+      cxAcc += colWidths[c];
+    }
+
+    // Pass 1: Cell Fills & Subtle Gridlines
+    for (let r = pg.startR; r <= pg.endR; r++) {
+      for (let c = 0; c < numCols; c++) {
+        const cell = rows[r][c];
+        if (!cell || cell.skip) continue;
+        const x = colX[c];
+        const y = rowYMap.get(r);
+        let w = 0;
+        for (let sc = 0; sc < cell.colSpan && c + sc < numCols; sc++) w += colWidths[c + sc];
+        let h = 0;
+        for (let sr = 0; sr < cell.rowSpan && r + sr <= pg.endR; sr++) h += rowHeights[r + sr];
+
+        let cellBg = cell.style?.fill || null;
+        if (!cellBg && useStyledFirstRowHeader && r === 0) {
+          cellBg = headerBarBg;
+        } else if (!cellBg && (mode === 'classic' || mode === 'data') && r % 2 === 1) {
+          cellBg = stripeBg;
+        }
+        if (cellBg) {
+          ctx.fillStyle = cellBg;
+          ctx.fillRect(x, y, w, h);
+        }
+
+        if (showGrid) {
+          ctx.strokeStyle = defaultGridColor;
+          ctx.lineWidth = 0.8;
+          ctx.strokeRect(x, y, w, h);
+        }
+      }
+    }
+
+    // Pass 2: Explicit Excel Borders (top/right/bottom/left) so thick/colored borders win cleanly
+    for (let r = pg.startR; r <= pg.endR; r++) {
+      for (let c = 0; c < numCols; c++) {
+        const cell = rows[r][c];
+        if (!cell || cell.skip) continue;
+        const st = cell.style || {};
+        if (!st.borderTop && !st.borderRight && !st.borderBottom && !st.borderLeft) continue;
+        const x = colX[c], y = rowYMap.get(r);
+        let w = 0;
+        for (let sc = 0; sc < cell.colSpan && c + sc < numCols; sc++) w += colWidths[c + sc];
+        let h = 0;
+        for (let sr = 0; sr < cell.rowSpan && r + sr <= pg.endR; sr++) h += rowHeights[r + sr];
+        ctx.lineWidth = 1.1;
+        const drawSide = (cond, x1, y1, x2, y2) => {
+          if (!cond) return;
+          ctx.strokeStyle = typeof cond === 'string' ? cond : (darkTheme ? '#64748b' : '#475569');
+          ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        };
+        drawSide(st.borderTop, x, y, x + w, y);
+        drawSide(st.borderRight, x + w, y, x + w, y + h);
+        drawSide(st.borderBottom, x, y + h, x + w, y + h);
+        drawSide(st.borderLeft, x, y, x, y + h);
+      }
+    }
+
+    // Pass 3: Wrapped Text & Smart Alignments
+    for (let r = pg.startR; r <= pg.endR; r++) {
+      for (let c = 0; c < numCols; c++) {
+        const cell = rows[r][c];
+        if (!cell || cell.skip || !cell.text) continue;
+        const cached = cellLinesCache.get(`${r},${c}`);
+        if (!cached || !cached.lines.length) continue;
+
+        const x = colX[c], y = rowYMap.get(r);
+        let w = 0;
+        for (let sc = 0; sc < cell.colSpan && c + sc < numCols; sc++) w += colWidths[c + sc];
+        let h = 0;
+        for (let sr = 0; sr < cell.rowSpan && r + sr <= pg.endR; sr++) h += rowHeights[r + sr];
+
+        const { lines, fs, isBold } = cached;
+        const effBg = cell.style?.fill || (useStyledFirstRowHeader && r === 0 ? headerBarBg : pageBg);
+        let txtColor = cell.style?.fontColor || null;
+        if (useStyledFirstRowHeader && r === 0 && !txtColor) {
+          txtColor = headerBarText;
+        } else if (!txtColor || (effBg === pageBg && darkTheme && hexLuminance(txtColor) < 70)) {
+          txtColor = hexLuminance(effBg) < 120 ? '#f8fafc' : '#0f172a';
+        }
+
+        ctx.fillStyle = txtColor;
+        ctx.font = `${cell.style?.italic ? 'italic ' : ''}${isBold ? 'bold ' : ''}${fs}px system-ui, -apple-system, sans-serif`;
+
+        const align = cell.style?.alignH || (cell.isNumeric ? 'right' : (cell.colSpan > 2 && r <= 2 ? 'center' : 'left'));
+        const lineH = Math.round(fs * 1.42);
+        const totalTxtH = lines.length * lineH;
+        let textStartY = y + Math.max(fs + 2, (h - totalTxtH) / 2 + fs - 2);
+
         ctx.save();
         ctx.beginPath();
-        ctx.rect(cx + 6, y, cw - 12, rowH);
+        ctx.rect(x + 2, y + 1, Math.max(1, w - 4), Math.max(1, h - 2));
         ctx.clip();
-        ctx.fillText(String(r?.[ci] ?? ''), cx + 10, y + 19);
+
+        lines.forEach((ln, li) => {
+          const ly = textStartY + li * lineH;
+          if (align === 'right') {
+            ctx.textAlign = 'right';
+            ctx.fillText(ln, x + w - 7, ly);
+          } else if (align === 'center') {
+            ctx.textAlign = 'center';
+            ctx.fillText(ln, x + w / 2, ly);
+          } else {
+            ctx.textAlign = 'left';
+            ctx.fillText(ln, x + 7, ly);
+          }
+        });
+        ctx.textAlign = 'left';
         ctx.restore();
-        cx += cw;
-        if (ci < visibleHeaders.length - 1) {
-          ctx.beginPath(); ctx.moveTo(cx, y); ctx.lineTo(cx, y + rowH); ctx.stroke();
-        }
-      });
-    });
+      }
+    }
 
     // Footer
-    ctx.fillStyle = mutedCol;
+    ctx.fillStyle = mutedText;
     ctx.font = '10px system-ui, -apple-system, sans-serif';
-    ctx.fillText('Generated 100% locally by OmniTool Hub Universal Converter', padX, height - 14);
-    canvases.push(canvas);
-  }
-  return canvases;
+    ctx.fillText('Generated 100% locally by OmniTool Hub Universal Converter', padX, canvasH - 10);
+    return canvas;
+  });
+}
+
+function renderSpreadsheetCanvases(headers, rows, sheetTitle, options = {}) {
+  const showHeader = options.sheetMode === 'classic' || options.sheetMode === 'data';
+  const matrix = showHeader ? [headers, ...rows] : [headers, ...rows];
+  const gridModel = buildSheetGridModel(matrix, [], {
+    trimBlanks: options.trimBlanks ?? (options.sheetMode === 'data'),
+    maxRows: options.maxRows || 300
+  });
+  return renderExcelGridCanvases(gridModel, sheetTitle, {
+    ...options,
+    sheetMode: options.sheetMode || 'classic'
+  });
 }
 
 function renderSlidesCanvases(slides, options = {}) {
@@ -1288,15 +1959,19 @@ export default {
   // Runtime state
   inputMode: 'file', // 'file' | 'text'
   sourceFile: null,
+  batchFiles: [], // Multiple queued files for batch conversion or ZIP archiving
   sourceBuffer: null,
   sourceText: '',
   sourceName: 'sample-data',
   sourceFormat: '',
   targetFormat: '',
   workbook: null,
+  excelJsWorkbook: null,
   sheetNames: [],
   activeSheet: '',
+  convertAllSheets: false,
   zipArchiveEntries: [],
+  _onDocPaste: null,
 
   // Conversion results
   outputItems: [], // [{ name, blob, url, mime, width, height, textPreview }]
@@ -1375,11 +2050,11 @@ export default {
           <div id="uc-file-zone" style="display: ${this.inputMode === 'file' ? 'flex' : 'none'}; flex-direction: column; gap: 10px;">
             <div id="uc-dropzone" style="border: 2px dashed rgba(0, 242, 254, 0.35); background: rgba(255, 255, 255, 0.02); border-radius: 12px; padding: 26px 16px; text-align: center; cursor: pointer; transition: border-color 0.2s;">
               <div style="font-size: 32px; margin-bottom: 6px;">🔄</div>
-              <div style="font-size: 13.5px; font-weight: 700; color: var(--text-main);" id="uc-drop-title">Drop ANY file here or click to browse</div>
+              <div style="font-size: 13.5px; font-weight: 700; color: var(--text-main);" id="uc-drop-title">Drop ANY file(s) here, click to browse, or press Ctrl+V</div>
               <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px; line-height: 1.5;" id="uc-drop-sub">
-                Excel (.xlsx/.csv/.ods), Word (.docx), PowerPoint (.pptx), PDF, HTML, Markdown, EPUB, PNG/JPG/WebP/SVG/HEIC/BMP, JSON/YAML/XML/TOML/INI, SRT/VTT, MP3/WAV/MP4, ZIP
+                Batch supported • Excel (.xlsx/.csv/.ods), Word (.docx), PowerPoint (.pptx), PDF, HTML, Markdown, EPUB, PNG/JPG/WebP/SVG/HEIC/BMP, JSON/YAML/XML/TOML/INI, SRT/VTT, MP3/WAV/MP4, ZIP
               </div>
-              <input type="file" id="uc-file-input" accept=".xlsx,.xls,.ods,.csv,.tsv,.docx,.pptx,.pdf,.html,.htm,.md,.markdown,.txt,.epub,.json,.yaml,.yml,.xml,.toml,.ini,.env,.srt,.vtt,.png,.jpg,.jpeg,.webp,.svg,.heic,.heif,.bmp,.gif,.ico,.mp3,.wav,.ogg,.m4a,.aac,.flac,.webm,.mp4,.mov,.zip,image/*,audio/*,video/*" style="display: none;">
+              <input type="file" id="uc-file-input" multiple accept=".xlsx,.xls,.ods,.csv,.tsv,.docx,.pptx,.pdf,.html,.htm,.md,.markdown,.txt,.epub,.json,.yaml,.yml,.xml,.toml,.ini,.env,.srt,.vtt,.png,.jpg,.jpeg,.webp,.svg,.heic,.heif,.bmp,.gif,.ico,.mp3,.wav,.ogg,.m4a,.aac,.flac,.webm,.mp4,.mov,.zip,image/*,audio/*,video/*" style="display: none;">
             </div>
 
             <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center;">
@@ -1422,10 +2097,17 @@ export default {
               <span id="uc-detected-badge" style="font-size: 12px; font-weight: 700; color: var(--accent-cyan);">Detected: -</span>
               <span id="uc-source-size" style="font-size: 11px; color: var(--text-muted); font-family: var(--font-mono);">-</span>
             </div>
-            <div id="uc-sheet-picker" style="display: none; align-items: center; gap: 8px; flex-wrap: wrap;">
-              <label for="uc-sheet-select" style="font-size: 11px; color: var(--text-muted); margin: 0;">Worksheet:</label>
-              <select id="uc-sheet-select" class="form-select" style="flex: 1; font-size: 11.5px; padding: 4px 8px;"></select>
+            <div id="uc-sheet-picker" style="display: none; flex-direction: column; gap: 6px;">
+              <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                <label for="uc-sheet-select" style="font-size: 11px; color: var(--text-muted); margin: 0;">Worksheet:</label>
+                <select id="uc-sheet-select" class="form-select" style="flex: 1; font-size: 11.5px; padding: 4px 8px;"></select>
+              </div>
+              <label id="uc-all-sheets-row" class="checkbox-label" style="display: none; font-size: 11px; color: var(--accent-cyan);">
+                <input type="checkbox" id="uc-all-sheets">
+                <span id="uc-all-sheets-lbl">Convert all worksheets in workbook</span>
+              </label>
             </div>
+            <div id="uc-batch-list" style="display: none; font-size: 11px; color: var(--text-muted); line-height: 1.45;"></div>
           </div>
 
           <!-- Target Format Selection & Auto-Chain Route -->
@@ -1441,6 +2123,45 @@ export default {
 
           <!-- Context Options -->
           <div id="uc-options-box" style="display: none; flex-direction: column; gap: 10px; padding: 12px; background: rgba(0, 0, 0, 0.2); border: 1px solid var(--border-color); border-radius: 8px;">
+            <!-- Smart Spreadsheet & Document Layout Controls -->
+            <div id="uc-opt-sheet-group" style="display: none; flex-direction: column; gap: 9px; padding-bottom: 10px; border-bottom: 1px dashed var(--border-color);">
+              <div class="form-group" style="margin: 0;">
+                <label for="uc-sheet-mode" style="font-size: 11px; color: var(--accent-cyan);">Spreadsheet &amp; Print Layout Mode</label>
+                <select id="uc-sheet-mode" class="form-select" style="font-size: 11.5px; padding: 5px 8px;">
+                  <option value="exact" selected>🎨 Exact Excel Look (Styled, Colors &amp; Merges)</option>
+                  <option value="data">📄 Data Only (Skip Blanks &amp; Compact)</option>
+                  <option value="pdf-page">📑 Same as PDF Page (A4 / Letter Fit)</option>
+                  <option value="classic">📊 Classic Report Table (Zebra Grid)</option>
+                </select>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div class="form-group" style="margin: 0;">
+                  <label for="uc-sheet-fit" style="font-size: 11px;">Column Fit &amp; Width</label>
+                  <select id="uc-sheet-fit" class="form-select" style="font-size: 11.5px; padding: 5px 8px;">
+                    <option value="fit" selected>Auto Fit Readable</option>
+                    <option value="native">Original Excel Widths</option>
+                    <option value="landscape">Fit Landscape Page</option>
+                    <option value="portrait">Fit Portrait Page</option>
+                  </select>
+                </div>
+                <div class="form-group" style="margin: 0;">
+                  <label for="uc-max-rows" style="font-size: 11px;">Max Rows Per Sheet</label>
+                  <select id="uc-max-rows" class="form-select" style="font-size: 11.5px; padding: 5px 8px;">
+                    <option value="300" selected>Smart Auto (Up to 300)</option>
+                    <option value="60">Quick Preview (First 60)</option>
+                    <option value="1000">Extended (Up to 1,000)</option>
+                    <option value="0">Full Sheet (Unlimited)</option>
+                  </select>
+                </div>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px;">
+                <label class="checkbox-label" style="font-size: 11px;"><input type="checkbox" id="uc-wrap-text" checked> Wrap long text (no clip)</label>
+                <label class="checkbox-label" style="font-size: 11px;"><input type="checkbox" id="uc-show-grid" checked> Show Excel gridlines</label>
+                <label class="checkbox-label" style="font-size: 11px;"><input type="checkbox" id="uc-trim-blanks"> Skip blank rows &amp; cols</label>
+                <label class="checkbox-label" style="font-size: 11px;"><input type="checkbox" id="uc-excel-rulers"> Rulers (A,B,C / 1,2,3)</label>
+              </div>
+            </div>
+
             <div id="uc-opt-image-group" style="display: none; flex-direction: column; gap: 10px;">
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
                 <div class="form-group" style="margin: 0;">
@@ -1516,6 +2237,7 @@ export default {
             <h3>Live Preview &amp; Export</h3>
             <div style="display: flex; gap: 6px; align-items: center;">
               <button type="button" class="tool-btn secondary" id="uc-copy-btn" style="display: none; font-size: 11.5px; padding: 5px 10px;">📋 Copy Text</button>
+              <button type="button" class="tool-btn secondary" id="uc-copy-img-btn" style="display: none; font-size: 11.5px; padding: 5px 10px;">🖼️ Copy PNG</button>
               <button type="button" class="tool-btn accent-emerald" id="uc-download-btn" disabled style="font-size: 12px; padding: 6px 14px;">📥 Download</button>
             </div>
           </div>
@@ -1552,10 +2274,21 @@ export default {
             </div>
 
             <!-- Image / Multi-Page Gallery Output -->
-            <div id="uc-image-output" style="display: none; flex-direction: column; gap: 12px; width: 100%;">
+            <div id="uc-image-output" style="display: none; flex-direction: column; gap: 10px; width: 100%;">
               <div id="uc-page-pills" style="display: none; gap: 6px; flex-wrap: wrap;"></div>
-              <div style="background: #0b0f19; border: 1px solid var(--border-color); border-radius: 8px; padding: 12px; display: flex; align-items: center; justify-content: center; min-height: 260px;">
-                <img id="uc-preview-img" alt="Converted preview" style="max-width: 100%; max-height: 440px; object-fit: contain; border-radius: 4px; box-shadow: 0 4px 18px rgba(0,0,0,0.4);">
+              <div id="uc-pager-bar" style="display: none; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding: 6px 10px; background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 8px;">
+                <div style="display: flex; align-items: center; gap: 6px;">
+                  <button type="button" class="tool-btn secondary" id="uc-prev-page" style="font-size: 11px; padding: 3px 9px;">← Prev</button>
+                  <span id="uc-pager-label" style="font-size: 11.5px; color: var(--text-muted); font-family: var(--font-mono);">-</span>
+                  <button type="button" class="tool-btn secondary" id="uc-next-page" style="font-size: 11px; padding: 3px 9px;">Next →</button>
+                </div>
+                <div style="display: flex; align-items: center; gap: 6px;">
+                  <button type="button" class="tool-btn secondary" id="uc-zoom-img-btn" aria-pressed="false" style="font-size: 11px; padding: 3px 9px;">🔍 Actual Size</button>
+                  <button type="button" class="tool-btn secondary" id="uc-save-single-btn" style="font-size: 11px; padding: 3px 9px;">💾 Save This Image</button>
+                </div>
+              </div>
+              <div id="uc-img-frame" style="background: #0b0f19; border: 1px solid var(--border-color); border-radius: 8px; padding: 12px; display: flex; align-items: flex-start; justify-content: center; min-height: 260px; overflow: auto; max-height: 560px;">
+                <img id="uc-preview-img" alt="Converted preview" style="max-width: 100%; max-height: 520px; margin: 0 auto; object-fit: contain; border-radius: 4px; box-shadow: 0 4px 18px rgba(0,0,0,0.4); cursor: zoom-in;">
               </div>
             </div>
 
@@ -1640,10 +2373,22 @@ export default {
       sourceSize: q('#uc-source-size'),
       sheetPicker: q('#uc-sheet-picker'),
       sheetSelect: q('#uc-sheet-select'),
+      allSheetsRow: q('#uc-all-sheets-row'),
+      allSheetsChk: q('#uc-all-sheets'),
+      allSheetsLbl: q('#uc-all-sheets-lbl'),
+      batchList: q('#uc-batch-list'),
       targetSelect: q('#uc-target-select'),
       quickTargets: q('#uc-quick-targets'),
       routePill: q('#uc-route-pill'),
       optionsBox: q('#uc-options-box'),
+      optSheetGroup: q('#uc-opt-sheet-group'),
+      sheetMode: q('#uc-sheet-mode'),
+      sheetFit: q('#uc-sheet-fit'),
+      maxRows: q('#uc-max-rows'),
+      wrapText: q('#uc-wrap-text'),
+      showGrid: q('#uc-show-grid'),
+      trimBlanks: q('#uc-trim-blanks'),
+      excelRulers: q('#uc-excel-rulers'),
       optImageGroup: q('#uc-opt-image-group'),
       optPdfGroup: q('#uc-opt-pdf-group'),
       optAudioGroup: q('#uc-opt-audio-group'),
@@ -1658,6 +2403,7 @@ export default {
       mp3Bitrate: q('#uc-mp3-bitrate'),
       convertBtn: q('#uc-convert-btn'),
       copyBtn: q('#uc-copy-btn'),
+      copyImgBtn: q('#uc-copy-img-btn'),
       downloadBtn: q('#uc-download-btn'),
       statsBar: q('#uc-stats-bar'),
       statFormat: q('#uc-stat-format'),
@@ -1668,6 +2414,13 @@ export default {
       loadingMsg: q('#uc-loading-msg'),
       imageOutput: q('#uc-image-output'),
       pagePills: q('#uc-page-pills'),
+      pagerBar: q('#uc-pager-bar'),
+      prevPageBtn: q('#uc-prev-page'),
+      nextPageBtn: q('#uc-next-page'),
+      pagerLabel: q('#uc-pager-label'),
+      zoomImgBtn: q('#uc-zoom-img-btn'),
+      saveSingleBtn: q('#uc-save-single-btn'),
+      imgFrame: q('#uc-img-frame'),
       previewImg: q('#uc-preview-img'),
       textOutput: q('#uc-text-output'),
       audioOutput: q('#uc-audio-output'),
@@ -1717,6 +2470,7 @@ export default {
       if (els.archiveOutput) els.archiveOutput.style.display = 'none';
       if (els.fileReadyCard) els.fileReadyCard.style.display = 'none';
       if (els.copyBtn) els.copyBtn.style.display = 'none';
+      if (els.copyImgBtn) els.copyImgBtn.style.display = 'none';
     };
 
     const detectTextFormat = (raw) => {
@@ -1752,7 +2506,11 @@ export default {
         return;
       }
 
-      const targets = findConversionTargets(this.sourceFormat);
+      const targets = [...findConversionTargets(this.sourceFormat)];
+      // Allow bundling any input or batch directly into a ZIP archive
+      if (this.sourceFormat !== 'zip' && !targets.some(t => t.to === 'zip')) {
+        targets.push({ from: this.sourceFormat, to: 'zip', cost: 1, viaLabel: this.batchFiles.length > 1 ? 'Batch File Packager (.ZIP)' : 'ZIP Archive Compressor' });
+      }
       const groups = {};
       targets.forEach(edge => {
         const meta = FORMAT_META[edge.to] || { label: edge.to.toUpperCase(), group: 'Other' };
@@ -1827,13 +2585,17 @@ export default {
       const isImg = ['png', 'jpg', 'webp', 'bmp', 'ico'].includes(dst);
       const isPdf = dst === 'pdf';
       const isMp3 = dst === 'mp3';
+      const isSheetOrTableSrc = SPREADSHEET_INPUTS.includes(this.sourceFormat) || ['json', 'yaml', 'xml', 'toml', 'ini'].includes(this.sourceFormat);
+      const showSheetGroup = isSheetOrTableSrc && (isImg || isPdf);
 
       if (els.optionsBox) {
-        els.optionsBox.style.display = (isImg || isPdf || isMp3) ? 'flex' : 'none';
+        els.optionsBox.style.display = (isImg || isPdf || isMp3 || showSheetGroup) ? 'flex' : 'none';
       }
+      if (els.optSheetGroup) els.optSheetGroup.style.display = showSheetGroup ? 'flex' : 'none';
       if (els.optImageGroup) els.optImageGroup.style.display = isImg ? 'flex' : 'none';
       if (els.imgQualityRow) els.imgQualityRow.style.display = (dst === 'jpg' || dst === 'webp') ? 'flex' : 'none';
-      if (els.optPdfGroup) els.optPdfGroup.style.display = isPdf ? 'grid' : 'none';
+      const sheetModeVal = els.sheetMode?.value || 'exact';
+      if (els.optPdfGroup) els.optPdfGroup.style.display = (isPdf || (showSheetGroup && sheetModeVal === 'pdf-page')) ? 'grid' : 'none';
       if (els.optAudioGroup) els.optAudioGroup.style.display = isMp3 ? 'grid' : 'none';
     };
 
@@ -1856,6 +2618,7 @@ export default {
 
     const ensureLibs = {
       sheetjs: () => loadScriptOnce('XLSX', 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'),
+      exceljs: () => loadScriptOnce('ExcelJS', 'https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js'),
       mammoth: () => loadScriptOnce('mammoth', 'https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js'),
       jszip: () => loadScriptOnce('JSZip', 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'),
       pdflib: () => loadScriptOnce('PDFLib', 'https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js'),
@@ -1883,15 +2646,28 @@ export default {
       lamejs: () => loadScriptOnce('lamejs', 'https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js')
     };
 
-    const setSourceFromFile = async (file) => {
+    const setSourceFromFiles = async (fileList) => {
+      const files = Array.from(fileList || []).filter(Boolean);
+      if (!files.length) return;
+      this.batchFiles = files;
+      const primary = files[0];
+      await setSourceFromFile(primary, files);
+    };
+
+    const setSourceFromFile = async (file, allFiles = null) => {
       if (!file) return;
+      const queue = allFiles || [file];
+      this.batchFiles = queue;
       this.sourceFile = file;
       const ext = normalizeFormat(file.name.split('.').pop());
-      this.sourceName = file.name.replace(/\.[^/.]+$/, '') || 'converted';
+      this.sourceName = queue.length > 1 ? `batch_${queue.length}_files` : (file.name.replace(/\.[^/.]+$/, '') || 'converted');
       this.sourceFormat = FORMAT_META[ext] ? ext : 'txt';
       this.workbook = null;
+      this.excelJsWorkbook = null;
       this.sheetNames = [];
       if (els.sheetPicker) els.sheetPicker.style.display = 'none';
+      if (els.allSheetsRow) els.allSheetsRow.style.display = 'none';
+      if (els.allSheetsChk) els.allSheetsChk.checked = false;
 
       this.sourceBuffer = await file.arrayBuffer();
       const textFormats = ['csv', 'tsv', 'json', 'yaml', 'xml', 'toml', 'ini', 'html', 'md', 'txt', 'svg', 'srt', 'vtt'];
@@ -1901,22 +2677,45 @@ export default {
         this.sourceText = '';
       }
 
-      if (els.dropTitle) els.dropTitle.textContent = file.name;
-      if (els.dropSub) els.dropSub.textContent = `${this.sourceFormat.toUpperCase()} • ${formatBytes(file.size)}`;
+      const totalSize = queue.reduce((s, f) => s + (f.size || 0), 0);
+      if (queue.length > 1) {
+        if (els.dropTitle) els.dropTitle.textContent = `${queue.length} files queued for conversion`;
+        if (els.dropSub) els.dropSub.textContent = `${queue.slice(0, 3).map(f => f.name).join(', ')}${queue.length > 3 ? ` (+${queue.length - 3} more)` : ''}`;
+        if (els.detectedBadge) els.detectedBadge.textContent = `Batch Queue: ${queue.length} files (Primary: ${this.sourceFormat.toUpperCase()})`;
+        if (els.batchList) {
+          els.batchList.style.display = 'block';
+          els.batchList.innerHTML = queue.slice(0, 6).map((f, i) => `<code>${i + 1}. ${escapeHtml(f.name)}</code>`).join(' • ') + (queue.length > 6 ? ` <span>+${queue.length - 6} more</span>` : '');
+        }
+      } else {
+        if (els.dropTitle) els.dropTitle.textContent = file.name;
+        if (els.dropSub) els.dropSub.textContent = `${this.sourceFormat.toUpperCase()} • ${formatBytes(file.size)}`;
+        if (els.detectedBadge) els.detectedBadge.textContent = `Detected: ${FORMAT_META[this.sourceFormat]?.label || this.sourceFormat.toUpperCase()}`;
+        if (els.batchList) els.batchList.style.display = 'none';
+      }
       if (els.sourceCard) els.sourceCard.style.display = 'flex';
-      if (els.detectedBadge) els.detectedBadge.textContent = `Detected: ${FORMAT_META[this.sourceFormat]?.label || this.sourceFormat.toUpperCase()}`;
-      if (els.sourceSize) els.sourceSize.textContent = formatBytes(file.size);
+      if (els.sourceSize) els.sourceSize.textContent = formatBytes(totalSize);
+      if (els.sheetMode && ['xlsx', 'xls', 'ods'].includes(this.sourceFormat)) {
+        els.sheetMode.value = 'exact';
+        if (els.trimBlanks) els.trimBlanks.checked = false;
+      } else if (els.sheetMode && ['csv', 'tsv'].includes(this.sourceFormat)) {
+        els.sheetMode.value = 'classic';
+        if (els.trimBlanks) els.trimBlanks.checked = false;
+      }
 
-      if (['xlsx', 'xls', 'ods'].includes(this.sourceFormat)) {
+      if (queue.length === 1 && ['xlsx', 'xls', 'ods'].includes(this.sourceFormat)) {
         try {
           await ensureLibs.sheetjs();
-          const wb = window.XLSX.read(new Uint8Array(this.sourceBuffer), { type: 'array' });
+          const wb = window.XLSX.read(new Uint8Array(this.sourceBuffer), { type: 'array', cellNF: true, cellDates: true });
           this.workbook = wb;
           this.sheetNames = wb.SheetNames || [];
           this.activeSheet = this.sheetNames[0] || '';
           if (this.sheetNames.length > 0 && els.sheetPicker && els.sheetSelect) {
             els.sheetSelect.innerHTML = this.sheetNames.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
             els.sheetPicker.style.display = 'flex';
+            if (this.sheetNames.length > 1 && els.allSheetsRow && els.allSheetsLbl) {
+              els.allSheetsRow.style.display = 'flex';
+              els.allSheetsLbl.textContent = `Convert all ${this.sheetNames.length} worksheets (ZIP / Multi-Page)`;
+            }
             if (els.detectedBadge) {
               els.detectedBadge.textContent = `Detected: ${this.sourceFormat.toUpperCase()} (${this.sheetNames.length} sheet${this.sheetNames.length > 1 ? 's' : ''})`;
             }
@@ -1930,10 +2729,12 @@ export default {
 
     const setSourceFromText = (rawText, manualFmt = 'auto', customName = 'pasted-content') => {
       this.sourceFile = null;
+      this.batchFiles = [];
       this.sourceBuffer = null;
       this.workbook = null;
       this.sheetNames = [];
       if (els.sheetPicker) els.sheetPicker.style.display = 'none';
+      if (els.batchList) els.batchList.style.display = 'none';
       this.sourceText = rawText;
       this.sourceName = customName;
       const trimmed = String(rawText || '').trim();
@@ -1947,6 +2748,10 @@ export default {
       if (els.sourceCard) els.sourceCard.style.display = 'flex';
       if (els.detectedBadge) els.detectedBadge.textContent = `Detected: ${FORMAT_META[this.sourceFormat]?.label || this.sourceFormat.toUpperCase()}`;
       if (els.sourceSize) els.sourceSize.textContent = formatBytes(new Blob([trimmed]).size);
+      if (els.sheetMode) {
+        els.sheetMode.value = 'classic';
+        if (els.trimBlanks) els.trimBlanks.checked = false;
+      }
       refreshTargets();
     };
 
@@ -1978,6 +2783,22 @@ export default {
       return items;
     };
 
+    const sliceTallCanvas = (canvas, scale = 2) => {
+      const pageH = Math.round(1140 * scale);
+      if (canvas.height <= Math.round(pageH * 1.15)) return [canvas];
+      const pages = [];
+      for (let sy = 0; sy < canvas.height; sy += pageH) {
+        const sh = Math.min(pageH, canvas.height - sy);
+        const pageCanvas = document.createElement('canvas');
+        pageCanvas.width = canvas.width;
+        pageCanvas.height = sh;
+        const pCtx = pageCanvas.getContext('2d');
+        pCtx.drawImage(canvas, 0, sy, canvas.width, sh, 0, 0, canvas.width, sh);
+        pages.push(pageCanvas);
+      }
+      return pages;
+    };
+
     const renderHtmlToCanvases = async (htmlContent, titleText, options) => {
       try {
         await ensureLibs.html2canvas();
@@ -1995,17 +2816,17 @@ export default {
           backgroundColor: dark ? '#0f172a' : '#ffffff'
         });
         host.remove();
-        return [canvas];
+        return sliceTallCanvas(canvas, options.scale || 2);
       } catch (err) {
         return renderDocumentTextCanvases(titleText, htmlToPlainText(htmlContent), options);
       }
     };
 
-    const parseStructuredInput = async () => {
+    const parseStructuredInput = async (overrideSheet = null) => {
       const fmt = this.sourceFormat;
       if (['xlsx', 'xls', 'ods'].includes(fmt)) {
         await ensureLibs.sheetjs();
-        const sheetName = els.sheetSelect?.value || this.activeSheet || this.sheetNames[0];
+        const sheetName = overrideSheet || els.sheetSelect?.value || this.activeSheet || this.sheetNames[0];
         const ws = this.workbook.Sheets[sheetName];
         const aoa = window.XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
         if (!aoa.length) return [];
@@ -2055,13 +2876,99 @@ export default {
       const theme = els.renderTheme?.value || 'light';
       const pdfSize = els.pdfSize?.value || 'a4';
       const pdfOrient = els.pdfOrient?.value || 'portrait';
-      const opts = { scale, quality, theme, pdfSize, pdfOrient };
+      const sheetMode = els.sheetMode?.value || (SPREADSHEET_INPUTS.includes(src) ? 'exact' : 'classic');
+      const sheetFit = els.sheetFit?.value || 'fit';
+      const maxRowsVal = parseInt(els.maxRows?.value ?? '300', 10);
+      const maxRows = Number.isNaN(maxRowsVal) ? 300 : maxRowsVal;
+      const wrapText = els.wrapText ? els.wrapText.checked : true;
+      const showGrid = els.showGrid ? els.showGrid.checked : true;
+      const trimBlanks = els.trimBlanks ? els.trimBlanks.checked : (sheetMode === 'data');
+      const showRulers = els.excelRulers ? els.excelRulers.checked : false;
+      const opts = {
+        scale, quality, theme, pdfSize, pdfOrient,
+        sheetMode, sheetFit, maxRows, wrapText, showGrid, trimBlanks, showRulers
+      };
 
-      try {
+      const getExcelJsWorkbook = async () => {
+        if (this.sourceFormat !== 'xlsx' || !this.sourceBuffer) return null;
+        if (this.excelJsWorkbook) return this.excelJsWorkbook;
+        try {
+          await ensureLibs.exceljs();
+          const wb = new window.ExcelJS.Workbook();
+          await wb.xlsx.load(this.sourceBuffer);
+          this.excelJsWorkbook = wb;
+          return wb;
+        } catch (e) {
+          console.warn('ExcelJS fidelity loader fallback to SheetJS:', e?.message);
+          return null;
+        }
+      };
+
+      const buildGridForSource = async (curSrc, sheetToRead) => {
+        const gridOpts = { trimBlanks, maxRows, maxScanRows: maxRows > 0 ? Math.max(maxRows + 80, 1200) : 5000 };
+        if (['xlsx', 'xls', 'ods'].includes(curSrc)) {
+          await ensureLibs.sheetjs();
+          const ws = this.workbook?.Sheets?.[sheetToRead];
+          if (curSrc === 'xlsx') {
+            const ewb = await getExcelJsWorkbook();
+            const ews = ewb?.getWorksheet(sheetToRead || this.sheetNames[0]);
+            if (ews) return extractExcelJsGrid(ews, { ...gridOpts, sheetJsWs: ws, XLSX: window.XLSX });
+          }
+          return extractSheetJsGrid(ws, window.XLSX, gridOpts);
+        }
+        if (curSrc === 'csv' || curSrc === 'tsv') {
+          const delim = curSrc === 'tsv' ? '\t' : ',';
+          const clean = String(this.sourceText || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+          const rows = [];
+          let row = [], cur = '', inQ = false;
+          for (let i = 0; i < clean.length; i++) {
+            const ch = clean[i];
+            if (ch === '"') { if (inQ && clean[i + 1] === '"') { cur += '"'; i++; } else { inQ = !inQ; } }
+            else if (ch === delim && !inQ) { row.push(cur); cur = ''; }
+            else if (ch === '\n' && !inQ) { row.push(cur); if (row.some(x => x !== '')) rows.push(row); row = []; cur = ''; }
+            else { cur += ch; }
+          }
+          row.push(cur);
+          if (row.some(x => x !== '')) rows.push(row);
+          return buildSheetGridModel(rows, [], gridOpts);
+        }
+        const parsed = await parseStructuredInput(sheetToRead);
+        const { headers, rows } = toTabularRows(parsed);
+        return buildSheetGridModel([headers, ...rows], [], gridOpts);
+      };
+
+      const renderCanvasesToPdfBlob = async (canvases, orientationOpt = 'portrait') => {
+        const jsPDF = await ensureLibs.jspdf();
+        const firstC = canvases[0];
+        const autoLandscape = orientationOpt === 'landscape' || (firstC && firstC.width > firstC.height);
+        const doc = new jsPDF({
+          orientation: autoLandscape ? 'landscape' : 'portrait',
+          unit: 'pt',
+          format: pdfSize
+        });
+        canvases.forEach((c, idx) => {
+          const cLand = c.width > c.height;
+          if (idx > 0) doc.addPage(pdfSize, cLand ? 'landscape' : 'portrait');
+          const curPw = doc.internal.pageSize.getWidth();
+          const curPh = doc.internal.pageSize.getHeight();
+          const margin = 16;
+          const ratio = Math.min((curPw - margin * 2) / c.width, (curPh - margin * 2) / c.height);
+          const dw = c.width * ratio;
+          const dh = c.height * ratio;
+          doc.addImage(c.toDataURL('image/png'), 'PNG', (curPw - dw) / 2, margin, dw, dh);
+        });
+        return doc.output('blob');
+      };
+
+      const runSingleTarget = async (overrideSheet = null, customPrefix = '') => {
+        const curSrc = this.sourceFormat;
+        const baseOutName = customPrefix || this.sourceName;
+        this.outputItems = [];
+
         // 1. Raster / Vector Image source
-        if (RASTER_INPUTS.includes(src)) {
+        if (RASTER_INPUTS.includes(curSrc)) {
           let workFile = this.sourceFile;
-          if (src === 'heic' && workFile) {
+          if (curSrc === 'heic' && workFile) {
             await ensureLibs.heic2any();
             const conv = await window.heic2any({ blob: workFile, toType: 'image/jpeg', quality: 0.94 });
             workFile = Array.isArray(conv) ? conv[0] : conv;
@@ -2086,12 +2993,12 @@ export default {
           if (workFile) URL.revokeObjectURL(imgUrl);
 
           if (['png', 'jpg', 'webp', 'bmp', 'ico'].includes(dst)) {
-            this.outputItems = await canvasesToImageOutputs([canvas], this.sourceName, dst, quality);
+            this.outputItems = await canvasesToImageOutputs([canvas], baseOutName, dst, quality);
           } else if (dst === 'svg') {
             const pngUri = canvas.toDataURL('image/png');
             const svgStr = `<svg xmlns="http://www.w3.org/2000/svg" width="${canvas.width}" height="${canvas.height}" viewBox="0 0 ${canvas.width} ${canvas.height}">\n  <image href="${pngUri}" width="${canvas.width}" height="${canvas.height}" />\n</svg>`;
             const blob = new Blob([svgStr], { type: 'image/svg+xml' });
-            this.outputItems = [{ name: `${this.sourceName}.svg`, blob, url: URL.createObjectURL(blob), mime: 'image/svg+xml', textPreview: svgStr }];
+            this.outputItems = [{ name: `${baseOutName}.svg`, blob, url: URL.createObjectURL(blob), mime: 'image/svg+xml', textPreview: svgStr }];
           } else if (dst === 'pdf') {
             await ensureLibs.pdflib();
             const pdfDoc = await window.PDFLib.PDFDocument.create();
@@ -2101,44 +3008,68 @@ export default {
             page.drawImage(embedded, { x: 0, y: 0, width: canvas.width, height: canvas.height });
             const pdfBytes = await pdfDoc.save();
             const blob = new Blob([pdfBytes], { type: 'application/pdf' });
-            this.outputItems = [{ name: `${this.sourceName}.pdf`, blob, url: URL.createObjectURL(blob), mime: 'application/pdf' }];
+            this.outputItems = [{ name: `${baseOutName}.pdf`, blob, url: URL.createObjectURL(blob), mime: 'application/pdf' }];
           } else if (dst === 'txt') {
             const uri = canvas.toDataURL('image/png');
             const blob = new Blob([uri], { type: 'text/plain' });
-            this.outputItems = [{ name: `${this.sourceName}_base64.txt`, blob, url: URL.createObjectURL(blob), mime: 'text/plain', textPreview: uri }];
+            this.outputItems = [{ name: `${baseOutName}_base64.txt`, blob, url: URL.createObjectURL(blob), mime: 'text/plain', textPreview: uri }];
           }
+          return this.outputItems;
         }
 
-        // 2. Spreadsheets & Structured Data (xlsx, xls, ods, csv, tsv, json, yaml, xml, toml, ini)
-        else if (SPREADSHEET_INPUTS.includes(src) || ['json', 'yaml', 'xml', 'toml', 'ini'].includes(src)) {
-          const parsed = await parseStructuredInput();
-          const { headers, rows } = toTabularRows(parsed);
-          const titleLabel = els.sheetSelect?.value ? `${this.sourceName} — ${els.sheetSelect.value}` : this.sourceName;
+        // 2. Spreadsheets & Structured Data
+        if (SPREADSHEET_INPUTS.includes(curSrc) || ['json', 'yaml', 'xml', 'toml', 'ini'].includes(curSrc)) {
+          const sheetToRead = overrideSheet || els.sheetSelect?.value || this.activeSheet;
+          const titleLabel = sheetToRead ? `${this.sourceName} — ${sheetToRead}` : this.sourceName;
+          const shortLabel = sheetToRead || this.sourceName;
 
           if (['png', 'jpg', 'webp', 'bmp'].includes(dst)) {
-            const canvases = renderSpreadsheetCanvases(headers, rows, titleLabel, opts);
-            this.outputItems = await canvasesToImageOutputs(canvases, this.sourceName, dst, quality);
-          } else if (dst === 'pdf') {
-            const jsPDF = await ensureLibs.jspdf();
-            const doc = new jsPDF({ orientation: pdfOrient === 'landscape' ? 'landscape' : (headers.length > 5 ? 'landscape' : pdfOrient), unit: 'pt', format: pdfSize });
-            doc.autoTable({
-              head: [headers],
-              body: rows.map(r => r.map(c => String(c ?? ''))),
-              theme: 'striped',
-              styles: { fontSize: 8, cellPadding: 4 },
-              headStyles: { fillColor: [15, 23, 42], textColor: [56, 189, 248] }
+            const gridModel = await buildGridForSource(curSrc, sheetToRead);
+            const canvases = renderExcelGridCanvases(gridModel, titleLabel, opts);
+            const items = await canvasesToImageOutputs(canvases, baseOutName, dst, quality);
+            items.forEach((it, idx) => {
+              it.label = canvases.length > 1 ? `${shortLabel} (${idx + 1}/${canvases.length})` : shortLabel;
             });
-            const blob = doc.output('blob');
-            this.outputItems = [{ name: `${this.sourceName}.pdf`, blob, url: URL.createObjectURL(blob), mime: 'application/pdf' }];
+            this.outputItems = items;
+          } else if (dst === 'pdf') {
+            const gridModel = await buildGridForSource(curSrc, sheetToRead);
+            if (sheetMode === 'exact' || sheetMode === 'pdf-page') {
+              const pdfCanvases = renderExcelGridCanvases(gridModel, titleLabel, {
+                ...opts,
+                sheetMode: 'pdf-page',
+                scale: Math.max(2, scale)
+              });
+              const blob = await renderCanvasesToPdfBlob(pdfCanvases, sheetFit === 'landscape' ? 'landscape' : (sheetFit === 'portrait' ? 'portrait' : pdfOrient));
+              this.outputItems = [{ name: `${baseOutName}.pdf`, blob, url: URL.createObjectURL(blob), mime: 'application/pdf' }];
+            } else {
+              const textRows = gridModel.rows.map(r => r.map(c => (c.skip ? '' : c.text)));
+              const jsPDF = await ensureLibs.jspdf();
+              const numCols = textRows[0]?.length || 1;
+              const doc = new jsPDF({ orientation: pdfOrient === 'landscape' ? 'landscape' : (numCols > 5 ? 'landscape' : pdfOrient), unit: 'pt', format: pdfSize });
+              const hasHdr = textRows.length > 1 && textRows[0].filter(Boolean).length >= 2;
+              doc.autoTable({
+                head: hasHdr ? [textRows[0]] : undefined,
+                body: hasHdr ? textRows.slice(1) : textRows,
+                theme: 'striped',
+                styles: { fontSize: 8, cellPadding: 4 },
+                headStyles: { fillColor: [15, 23, 42], textColor: [56, 189, 248] }
+              });
+              const blob = doc.output('blob');
+              this.outputItems = [{ name: `${baseOutName}.pdf`, blob, url: URL.createObjectURL(blob), mime: 'application/pdf' }];
+            }
           } else if (dst === 'xlsx') {
+            const parsed = await parseStructuredInput(sheetToRead);
+            const { headers, rows } = toTabularRows(parsed);
             await ensureLibs.sheetjs();
             const ws = window.XLSX.utils.aoa_to_sheet([headers, ...rows]);
             const wb = window.XLSX.utils.book_new();
-            window.XLSX.utils.book_append_sheet(wb, ws, 'Sheet1');
+            window.XLSX.utils.book_append_sheet(wb, ws, sheetToRead || 'Sheet1');
             const outBytes = window.XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
             const blob = new Blob([outBytes], { type: FORMAT_META.xlsx.mime });
-            this.outputItems = [{ name: `${this.sourceName}.xlsx`, blob, url: URL.createObjectURL(blob), mime: FORMAT_META.xlsx.mime }];
+            this.outputItems = [{ name: `${baseOutName}.xlsx`, blob, url: URL.createObjectURL(blob), mime: FORMAT_META.xlsx.mime }];
           } else {
+            const parsed = await parseStructuredInput(sheetToRead);
+            const { headers, rows } = toTabularRows(parsed);
             let textOut = '';
             if (dst === 'json') textOut = JSON.stringify(parsed, null, 2);
             else if (dst === 'csv') textOut = serializeDelimited(parsed, ',');
@@ -2147,7 +3078,7 @@ export default {
             else if (dst === 'xml') textOut = serializeXml(parsed, 'dataset');
             else if (dst === 'toml') textOut = serializeToml(parsed);
             else if (dst === 'ini') textOut = serializeIni(parsed);
-            else if (dst === 'sql') textOut = serializeSql(parsed, this.sourceName.replace(/[^\w]/g, '_') || 'table_data');
+            else if (dst === 'sql') textOut = serializeSql(parsed, baseOutName.replace(/[^\w]/g, '_') || 'table_data');
             else if (dst === 'md') {
               textOut = `| ${headers.join(' | ')} |\n| ${headers.map(() => '---').join(' | ')} |\n` +
                 rows.map(r => `| ${r.map(c => String(c ?? '').replace(/\|/g, '\\|')).join(' | ')} |`).join('\n');
@@ -2157,12 +3088,19 @@ export default {
               textOut = JSON.stringify(parsed, null, 2);
             }
             const blob = new Blob([textOut], { type: FORMAT_META[dst]?.mime || 'text/plain' });
-            this.outputItems = [{ name: `${this.sourceName}.${dst}`, blob, url: URL.createObjectURL(blob), mime: blob.type, textPreview: textOut }];
+            this.outputItems = [{ name: `${baseOutName}.${dst}`, blob, url: URL.createObjectURL(blob), mime: blob.type, textPreview: textOut }];
           }
+          return this.outputItems;
         }
 
-        // 3. PDF Source
-        else if (src === 'pdf') {
+        // Delegate remaining formats to standard handlers using active source properties
+        return null;
+      };
+
+      try {
+        const runExtendedFormatBranch = async (src) => {
+          // 3. PDF Source
+          if (src === 'pdf') {
           await ensureLibs.pdfjs();
           const pdf = await window.pdfjsLib.getDocument({ data: new Uint8Array(this.sourceBuffer) }).promise;
 
@@ -2550,6 +3488,124 @@ export default {
           this.zipArchiveEntries = entries;
           this.outputItems = entries.map(e => ({ name: e.name, blob: e.blob, url: URL.createObjectURL(e.blob), mime: e.blob.type || 'application/octet-stream' }));
         }
+        };
+
+        // Branch A: Compress single or multiple queued files directly into a .ZIP archive
+        if (dst === 'zip' && src !== 'zip') {
+          await ensureLibs.jszip();
+          const zip = new window.JSZip();
+          if (this.batchFiles.length > 0) {
+            for (const f of this.batchFiles) {
+              zip.file(f.name, await f.arrayBuffer());
+            }
+          } else {
+            zip.file(`${this.sourceName}.${src || 'txt'}`, this.sourceBuffer || this.sourceText || '');
+          }
+          const zipBlob = await zip.generateAsync({ type: 'blob' });
+          this.zipArchiveEntries = [];
+          this.outputItems = [{ name: `${this.sourceName}_bundle.zip`, blob: zipBlob, url: URL.createObjectURL(zipBlob), mime: 'application/zip' }];
+        }
+        // Branch B: Multi-file batch conversion queue (2+ files dropped)
+        else if (this.batchFiles.length > 1) {
+          const allOutputs = [];
+          const snap = {
+            sourceFile: this.sourceFile,
+            sourceBuffer: this.sourceBuffer,
+            sourceText: this.sourceText,
+            sourceName: this.sourceName,
+            sourceFormat: this.sourceFormat,
+            workbook: this.workbook
+          };
+          for (let i = 0; i < this.batchFiles.length; i++) {
+            const f = this.batchFiles[i];
+            if (els.loadingMsg) els.loadingMsg.textContent = `Batch converting (${i + 1}/${this.batchFiles.length}): ${f.name}...`;
+            this.sourceFile = f;
+            const ext = normalizeFormat(f.name.split('.').pop());
+            this.sourceFormat = FORMAT_META[ext] ? ext : 'txt';
+            this.sourceName = f.name.replace(/\.[^/.]+$/, '') || `file_${i + 1}`;
+            this.excelJsWorkbook = null;
+            this.sourceBuffer = await f.arrayBuffer();
+            const textFmts = ['csv', 'tsv', 'json', 'yaml', 'xml', 'toml', 'ini', 'html', 'md', 'txt', 'svg', 'srt', 'vtt'];
+            this.sourceText = textFmts.includes(this.sourceFormat) ? new TextDecoder().decode(this.sourceBuffer) : '';
+            if (['xlsx', 'xls', 'ods'].includes(this.sourceFormat)) {
+              await ensureLibs.sheetjs();
+              this.workbook = window.XLSX.read(new Uint8Array(this.sourceBuffer), { type: 'array', cellNF: true, cellDates: true });
+              this.activeSheet = this.workbook.SheetNames?.[0] || '';
+            } else {
+              this.workbook = null;
+            }
+            const res = await runSingleTarget();
+            if (res && res.length) {
+              allOutputs.push(...res);
+            } else {
+              await runExtendedFormatBranch(this.sourceFormat);
+              allOutputs.push(...this.outputItems);
+            }
+          }
+          Object.assign(this, snap);
+          this.outputItems = allOutputs;
+        }
+        // Branch C: All Worksheets export for multi-tab Excel workbooks
+        else if (['xlsx', 'xls', 'ods'].includes(src) && els.allSheetsChk?.checked && this.sheetNames.length > 1) {
+          if (dst === 'pdf' && (sheetMode === 'exact' || sheetMode === 'pdf-page')) {
+            const allPdfCanvases = [];
+            for (let si = 0; si < this.sheetNames.length; si++) {
+              const sName = this.sheetNames[si];
+              if (els.loadingMsg) els.loadingMsg.textContent = `Rendering worksheet ${si + 1}/${this.sheetNames.length}: ${sName}...`;
+              await new Promise(r => setTimeout(r, 0));
+              const gm = await buildGridForSource(src, sName);
+              const sheetCanvases = renderExcelGridCanvases(gm, `${this.sourceName} — ${sName}`, {
+                ...opts,
+                sheetMode: 'pdf-page',
+                scale: Math.max(2, scale)
+              });
+              allPdfCanvases.push(...sheetCanvases);
+            }
+            const blob = await renderCanvasesToPdfBlob(allPdfCanvases, sheetFit === 'landscape' ? 'landscape' : (sheetFit === 'portrait' ? 'portrait' : pdfOrient));
+            this.outputItems = [{ name: `${this.sourceName}_all_sheets.pdf`, blob, url: URL.createObjectURL(blob), mime: 'application/pdf' }];
+          } else if (dst === 'pdf') {
+            const jsPDF = await ensureLibs.jspdf();
+            const doc = new jsPDF({ orientation: 'landscape', unit: 'pt', format: pdfSize });
+            for (let si = 0; si < this.sheetNames.length; si++) {
+              const sName = this.sheetNames[si];
+              if (si > 0) doc.addPage();
+              doc.setFontSize(13);
+              doc.setTextColor(2, 132, 199);
+              doc.text(`${this.sourceName} — ${sName}`, 40, 32);
+              const gm = await buildGridForSource(src, sName);
+              const textRows = gm.rows.map(r => r.map(c => (c.skip ? '' : c.text)));
+              const hasHdr = textRows.length > 1 && textRows[0].filter(Boolean).length >= 2;
+              doc.autoTable({
+                startY: 42,
+                head: hasHdr ? [textRows[0]] : undefined,
+                body: hasHdr ? textRows.slice(1) : textRows,
+                theme: 'striped',
+                styles: { fontSize: 8, cellPadding: 4 },
+                headStyles: { fillColor: [15, 23, 42], textColor: [56, 189, 248] }
+              });
+            }
+            const blob = doc.output('blob');
+            this.outputItems = [{ name: `${this.sourceName}_all_sheets.pdf`, blob, url: URL.createObjectURL(blob), mime: 'application/pdf' }];
+          } else {
+            const allOutputs = [];
+            for (let si = 0; si < this.sheetNames.length; si++) {
+              const sName = this.sheetNames[si];
+              const safeSheet = sName.replace(/[^\w-]/g, '_');
+              if (els.loadingMsg) els.loadingMsg.textContent = `Rendering worksheet ${si + 1}/${this.sheetNames.length}: ${sName}...`;
+              await new Promise(r => setTimeout(r, 0));
+              const items = await runSingleTarget(sName, `${this.sourceName}_${safeSheet}`);
+              if (items) allOutputs.push(...items);
+            }
+            this.outputItems = allOutputs;
+          }
+        }
+        // Branch D: Standard single-file conversion
+        else {
+          const handled = await runSingleTarget();
+          if (!handled) {
+            await runExtendedFormatBranch(src);
+          }
+        }
 
         this.lastDurationMs = Math.max(1, Math.round(performance.now() - t0));
         const edge = findConversionTargets(src).find(t => t.to === dst);
@@ -2586,14 +3642,17 @@ export default {
       els.downloadBtn.disabled = false;
 
       const first = this.outputItems[0];
-      const isArchiveMode = dst === 'zip' && this.zipArchiveEntries.length > 0;
       const isImageMode = ['png', 'jpg', 'webp', 'bmp', 'ico'].includes(dst) || dst === 'gif';
+      const isArchiveMode = (dst === 'zip' && this.zipArchiveEntries.length > 0) || (this.outputItems.length > 1 && !isImageMode);
       const isAudioMode = ['mp3', 'wav'].includes(dst);
 
       if (isArchiveMode && els.archiveOutput) {
         els.archiveOutput.style.display = 'flex';
+        const archHeading = this.zipArchiveEntries.length > 0
+          ? `Extracted ${this.outputItems.length} Files from Archive:`
+          : `Converted ${this.outputItems.length} Files Ready:`;
         els.archiveOutput.innerHTML = `
-          <div style="font-size: 12px; font-weight: 700; color: var(--accent-cyan); margin-bottom: 4px;">Extracted ${this.outputItems.length} Files from Archive:</div>
+          <div style="font-size: 12px; font-weight: 700; color: var(--accent-cyan); margin-bottom: 4px;">${archHeading}</div>
           ${this.outputItems.map((it, idx) => `
             <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 6px; gap: 10px;">
               <span style="font-size: 12px; color: var(--text-main); font-family: var(--font-mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${escapeHtml(it.name)}</span>
@@ -2611,47 +3670,107 @@ export default {
           });
         });
         els.downloadBtn.textContent = '📥 Download .ZIP';
+        els.downloadBtn.dataset.origText = els.downloadBtn.textContent;
       } else if (isImageMode && els.imageOutput && els.previewImg) {
         els.imageOutput.style.display = 'flex';
-        this.activePreviewIdx = 0;
-        els.previewImg.src = first.url;
+        if (els.copyImgBtn && dst !== 'gif') els.copyImgBtn.style.display = 'inline-flex';
+        this.isImageZoomed = false;
+        const applyPreviewZoom = () => {
+          if (this.isImageZoomed) {
+            if (els.imgFrame) {
+              els.imgFrame.style.justifyContent = 'flex-start';
+              els.imgFrame.style.alignItems = 'flex-start';
+              els.imgFrame.scrollLeft = 0;
+              els.imgFrame.scrollTop = 0;
+            }
+            els.previewImg.style.maxWidth = 'none';
+            els.previewImg.style.maxHeight = 'none';
+            els.previewImg.style.margin = '0';
+            els.previewImg.style.cursor = 'zoom-out';
+            if (els.zoomImgBtn) {
+              els.zoomImgBtn.textContent = '🔎 Fit Frame';
+              els.zoomImgBtn.dataset.origText = '🔎 Fit Frame';
+              els.zoomImgBtn.setAttribute('aria-pressed', 'true');
+            }
+          } else {
+            if (els.imgFrame) {
+              els.imgFrame.style.justifyContent = 'center';
+              els.imgFrame.style.alignItems = 'flex-start';
+            }
+            els.previewImg.style.maxWidth = '100%';
+            els.previewImg.style.maxHeight = '520px';
+            els.previewImg.style.margin = '0 auto';
+            els.previewImg.style.cursor = 'zoom-in';
+            if (els.zoomImgBtn) {
+              els.zoomImgBtn.textContent = '🔍 Actual Size';
+              els.zoomImgBtn.dataset.origText = '🔍 Actual Size';
+              els.zoomImgBtn.setAttribute('aria-pressed', 'false');
+            }
+          }
+        };
+        const selectPreviewIdx = (idx) => {
+          const i = Math.max(0, Math.min(this.outputItems.length - 1, idx));
+          this.activePreviewIdx = i;
+          const activeItem = this.outputItems[i];
+          els.previewImg.src = activeItem.url;
+          if (els.pagePills) {
+            els.pagePills.querySelectorAll('.uc-page-pill').forEach((p, pi) => p.classList.toggle('active', pi === i));
+          }
+          if (els.pagerLabel) {
+            const dimInfo = activeItem.width ? ` (${activeItem.width}×${activeItem.height})` : '';
+            els.pagerLabel.textContent = `${i + 1} / ${this.outputItems.length} • ${activeItem.label || activeItem.name}${dimInfo}`;
+          }
+          if (els.prevPageBtn) els.prevPageBtn.disabled = i === 0;
+          if (els.nextPageBtn) els.nextPageBtn.disabled = i >= this.outputItems.length - 1;
+        };
+
+        applyPreviewZoom();
+        if (els.pagerBar) {
+          els.pagerBar.style.display = 'flex';
+          if (els.prevPageBtn) els.prevPageBtn.style.display = this.outputItems.length > 1 ? 'inline-flex' : 'none';
+          if (els.nextPageBtn) els.nextPageBtn.style.display = this.outputItems.length > 1 ? 'inline-flex' : 'none';
+          if (els.saveSingleBtn) els.saveSingleBtn.style.display = this.outputItems.length > 1 ? 'inline-flex' : 'none';
+        }
         if (els.pagePills) {
           if (this.outputItems.length > 1) {
             els.pagePills.style.display = 'flex';
             els.pagePills.innerHTML = this.outputItems.map((it, idx) => `
-              <button type="button" class="keyboard-tab ${idx === 0 ? 'active' : ''} uc-page-pill" data-idx="${idx}" style="font-size: 11px; padding: 3px 9px;">Page ${idx + 1}</button>
+              <button type="button" class="keyboard-tab ${idx === 0 ? 'active' : ''} uc-page-pill" data-idx="${idx}" title="${escapeHtml(it.name)}" style="font-size: 11px; padding: 3px 9px;">${escapeHtml(it.label || `Page ${idx + 1}`)}</button>
             `).join('');
             els.pagePills.querySelectorAll('.uc-page-pill').forEach(btn => {
-              btn.addEventListener('click', () => {
-                const i = parseInt(btn.dataset.idx, 10);
-                this.activePreviewIdx = i;
-                els.previewImg.src = this.outputItems[i].url;
-                els.pagePills.querySelectorAll('.uc-page-pill').forEach((p, pi) => p.classList.toggle('active', pi === i));
-              });
+              btn.addEventListener('click', () => selectPreviewIdx(parseInt(btn.dataset.idx, 10)));
             });
           } else {
             els.pagePills.style.display = 'none';
           }
         }
+        this._selectPreviewIdx = selectPreviewIdx;
+        this._togglePreviewZoom = () => { this.isImageZoomed = !this.isImageZoomed; applyPreviewZoom(); };
+        selectPreviewIdx(0);
+
         els.downloadBtn.textContent = (this.outputItems.length > 1 && els.bundleZip?.checked)
           ? `📥 Download ${this.outputItems.length} ${dst.toUpperCase()}s (.ZIP)`
           : `📥 Download .${dst.toUpperCase()}`;
+        els.downloadBtn.dataset.origText = els.downloadBtn.textContent;
       } else if (first.textPreview !== undefined && els.textOutput) {
         this.lastTextOutput = first.textPreview;
         els.textOutput.value = first.textPreview;
         els.textOutput.style.display = 'block';
         if (els.copyBtn) els.copyBtn.style.display = 'inline-flex';
         els.downloadBtn.textContent = `📥 Download .${dst.toUpperCase()}`;
+        els.downloadBtn.dataset.origText = els.downloadBtn.textContent;
       } else if (isAudioMode && els.audioOutput && els.audioPlayer) {
         els.audioOutput.style.display = 'block';
         if (els.audioTitle) els.audioTitle.textContent = first.name;
         els.audioPlayer.src = first.url;
         els.downloadBtn.textContent = `📥 Download .${dst.toUpperCase()}`;
+        els.downloadBtn.dataset.origText = els.downloadBtn.textContent;
       } else if (els.fileReadyCard) {
         els.fileReadyCard.style.display = 'block';
         if (els.fileReadyTitle) els.fileReadyTitle.textContent = `${first.name} Ready!`;
         if (els.fileReadyDesc) els.fileReadyDesc.textContent = `${formatBytes(first.blob.size)} • ${this.lastChainLabel}`;
         els.downloadBtn.textContent = `📥 Download .${dst.toUpperCase()}`;
+        els.downloadBtn.dataset.origText = els.downloadBtn.textContent;
       }
     };
 
@@ -2695,10 +3814,10 @@ export default {
     els.dropzone?.addEventListener('drop', (e) => {
       e.preventDefault();
       els.dropzone.style.borderColor = 'rgba(0, 242, 254, 0.35)';
-      if (e.dataTransfer?.files?.[0]) setSourceFromFile(e.dataTransfer.files[0]);
+      if (e.dataTransfer?.files?.length) setSourceFromFiles(e.dataTransfer.files);
     });
     els.fileInput?.addEventListener('change', (e) => {
-      if (e.target?.files?.[0]) setSourceFromFile(e.target.files[0]);
+      if (e.target?.files?.length) setSourceFromFiles(e.target.files);
     });
 
     els.textInput?.addEventListener('input', () => {
@@ -2729,6 +3848,42 @@ export default {
       if (els.imgQualityVal) els.imgQualityVal.textContent = `${e.target.value}%`;
     });
 
+    // Live option updates & smart defaults
+    let liveReconvertTimer = null;
+    const scheduleLiveReconvert = () => {
+      if (this.isConverting || !this.sourceFormat || !this.outputItems.length) return;
+      if (!['png', 'jpg', 'webp', 'bmp', 'pdf'].includes(this.targetFormat)) return;
+      clearTimeout(liveReconvertTimer);
+      liveReconvertTimer = setTimeout(() => { if (!this.isConverting) executeConversion(); }, 180);
+    };
+
+    els.sheetMode?.addEventListener('change', () => {
+      if (els.trimBlanks) {
+        if (els.sheetMode.value === 'data') els.trimBlanks.checked = true;
+        else if (els.sheetMode.value === 'exact') els.trimBlanks.checked = false;
+      }
+      if (els.sheetFit && els.sheetMode.value === 'pdf-page') {
+        els.sheetFit.value = 'landscape';
+      }
+      updateTargetContext();
+      scheduleLiveReconvert();
+    });
+    [els.sheetFit, els.maxRows, els.wrapText, els.showGrid, els.trimBlanks, els.excelRulers, els.renderTheme, els.imgScale, els.pdfSize, els.pdfOrient, els.sheetSelect, els.allSheetsChk].forEach(ctrl => {
+      ctrl?.addEventListener('change', scheduleLiveReconvert);
+    });
+
+    els.prevPageBtn?.addEventListener('click', () => this._selectPreviewIdx?.(this.activePreviewIdx - 1));
+    els.nextPageBtn?.addEventListener('click', () => this._selectPreviewIdx?.(this.activePreviewIdx + 1));
+    els.zoomImgBtn?.addEventListener('click', () => this._togglePreviewZoom?.());
+    els.previewImg?.addEventListener('click', () => this._togglePreviewZoom?.());
+    els.saveSingleBtn?.addEventListener('click', () => {
+      const item = this.outputItems[this.activePreviewIdx] || this.outputItems[0];
+      if (item) {
+        triggerBlobDownload(item.blob, item.name);
+        this.app?.showToast?.(`Saved ${item.name}!`, 'success');
+      }
+    });
+
     els.convertBtn.addEventListener('click', executeConversion);
     els.downloadBtn.addEventListener('click', downloadCurrentOutput);
     els.heroDownloadBtn?.addEventListener('click', downloadCurrentOutput);
@@ -2736,20 +3891,84 @@ export default {
       if (this.lastTextOutput) this.app?.copyText?.(this.lastTextOutput);
     });
 
+    els.copyImgBtn?.addEventListener('click', async () => {
+      const item = this.outputItems[this.activePreviewIdx] || this.outputItems[0];
+      if (!item?.blob || typeof ClipboardItem === 'undefined' || !navigator.clipboard?.write) {
+        this.app?.showToast?.('Clipboard image copy unavailable in this browser — use Download!', 'info');
+        return;
+      }
+      try {
+        let pngBlob = item.blob;
+        if (pngBlob.type !== 'image/png') {
+          const bmpUrl = URL.createObjectURL(item.blob);
+          const img = await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = bmpUrl; });
+          const c = document.createElement('canvas');
+          c.width = img.naturalWidth || 800;
+          c.height = img.naturalHeight || 600;
+          c.getContext('2d').drawImage(img, 0, 0);
+          URL.revokeObjectURL(bmpUrl);
+          pngBlob = await new Promise(r => c.toBlob(r, 'image/png'));
+        }
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': pngBlob })]);
+        this.app?.showToast?.('Copied PNG image to clipboard!', 'success');
+      } catch (err) {
+        this.app?.showToast?.('Copy blocked by browser permissions — use Download instead.', 'error');
+      }
+    });
+
+    if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+      this._onDocPaste = (e) => {
+        if (typeof document.contains === 'function' && els.dropzone && !document.contains(els.dropzone)) return;
+        const active = document.activeElement;
+        if (active && (active === els.textInput || ['INPUT', 'TEXTAREA', 'SELECT'].includes(active.tagName))) return;
+        const items = Array.from(e.clipboardData?.items || []);
+        const fileItems = items.map(it => (it.kind === 'file' ? it.getAsFile() : null)).filter(Boolean);
+        if (fileItems.length) {
+          e.preventDefault();
+          this.inputMode = 'file';
+          els.modeFileBtn?.classList.add('active');
+          els.modeTextBtn?.classList.remove('active');
+          if (els.fileZone) els.fileZone.style.display = 'flex';
+          if (els.textZone) els.textZone.style.display = 'none';
+          setSourceFromFiles(fileItems);
+          this.app?.showToast?.(`Loaded ${fileItems.length} file(s) from clipboard!`, 'success');
+          return;
+        }
+        const txt = e.clipboardData?.getData?.('text') || '';
+        if (txt.trim()) {
+          e.preventDefault();
+          this.inputMode = 'text';
+          els.modeTextBtn?.classList.add('active');
+          els.modeFileBtn?.classList.remove('active');
+          if (els.textZone) els.textZone.style.display = 'flex';
+          if (els.fileZone) els.fileZone.style.display = 'none';
+          if (els.textInput) els.textInput.value = txt;
+          setSourceFromText(txt, els.textFmt?.value || 'auto');
+          this.app?.showToast?.(`Pasted & auto-detected ${this.sourceFormat.toUpperCase()}!`, 'info');
+        }
+      };
+      document.addEventListener('paste', this._onDocPaste);
+    }
+
     els.resetBtn?.addEventListener('click', () => {
       revokeOutputs();
       hideAllOutputs();
       this.sourceFile = null;
+      this.batchFiles = [];
       this.sourceBuffer = null;
       this.sourceText = '';
       this.sourceFormat = '';
       this.targetFormat = '';
       this.presetTarget = null;
       this.workbook = null;
+      this.excelJsWorkbook = null;
       if (els.fileInput) els.fileInput.value = '';
       if (els.textInput) els.textInput.value = '';
-      if (els.dropTitle) els.dropTitle.textContent = 'Drop ANY file here or click to browse';
-      if (els.dropSub) els.dropSub.textContent = 'Excel (.xlsx/.csv/.ods), Word (.docx), PowerPoint (.pptx), PDF, HTML, Markdown, EPUB, PNG/JPG/WebP/SVG/HEIC/BMP, JSON/YAML/XML/TOML/INI, SRT/VTT, MP3/WAV/MP4, ZIP';
+      if (els.allSheetsRow) els.allSheetsRow.style.display = 'none';
+      if (els.allSheetsChk) els.allSheetsChk.checked = false;
+      if (els.batchList) els.batchList.style.display = 'none';
+      if (els.dropTitle) els.dropTitle.textContent = 'Drop ANY file(s) here, click to browse, or press Ctrl+V';
+      if (els.dropSub) els.dropSub.textContent = 'Batch supported • Excel (.xlsx/.csv/.ods), Word (.docx), PowerPoint (.pptx), PDF, HTML, Markdown, EPUB, PNG/JPG/WebP/SVG/HEIC/BMP, JSON/YAML/XML/TOML/INI, SRT/VTT, MP3/WAV/MP4, ZIP';
       if (els.sourceCard) els.sourceCard.style.display = 'none';
       if (els.statsBar) els.statsBar.style.display = 'none';
       if (els.emptyPreview) els.emptyPreview.style.display = 'block';
@@ -2771,6 +3990,10 @@ export default {
   },
 
   cleanup() {
+    if (this._onDocPaste && typeof document !== 'undefined' && typeof document.removeEventListener === 'function') {
+      document.removeEventListener('paste', this._onDocPaste);
+      this._onDocPaste = null;
+    }
     (this.outputItems || []).forEach(it => {
       if (it?.url && typeof URL !== 'undefined' && typeof URL.revokeObjectURL === 'function') {
         try { URL.revokeObjectURL(it.url); } catch (_) {}

@@ -344,7 +344,12 @@ const canonicalAliasMap = {
   'toml-converter': 'universal-converter',
   'srt-to-vtt': 'universal-converter',
   'epub-to-pdf': 'universal-converter',
-  'zip-extractor': 'universal-converter'
+  'zip-extractor': 'universal-converter',
+  'receipt-maker': 'invoice-generator',
+  'gst-invoice-generator': 'invoice-generator',
+  'quote-generator': 'invoice-generator',
+  'estimate-maker': 'invoice-generator',
+  'proforma-invoice': 'invoice-generator'
 };
 
 // Build XML document with standard sitemap and Google Image sitemap namespaces
@@ -560,7 +565,7 @@ const pages = {
     desc: 'Unlock ad-free offline access to all OmniTool Hub suites and utilities with a one-time Lifetime Developer Pass or Monthly PRO plan.',
     heading: 'Membership Pricing Plans & PRO Pass',
     highlights: [
-      'Free Core Plan: 49+ browser utilities and 97 tutorials remain free with zero sign-up required.',
+      'Free Core Plan: 50+ suite hubs (90+ browser utilities) and 98 tutorials remain free with zero sign-up required.',
       'PRO Monthly & Lifetime Developer Pass: ad-free desktop & mobile PWA mode, bulk offline pipelines, and priority license support.',
       'Supports instant checkout via UPI, Razorpay, Gumroad, and PayPal with client-side HMAC token activation.'
     ]
@@ -586,11 +591,11 @@ const pages = {
   },
   about: {
     title: 'About Us | OmniTool Hub',
-    desc: 'Learn how OmniTool Hub delivers 49+ privacy-first browser utilities with WebAssembly and Web Crypto APIs under WorldsNeed.',
+    desc: 'Learn how OmniTool Hub delivers 50+ privacy-first browser suites (90+ utilities) with WebAssembly and Web Crypto APIs under WorldsNeed.',
     heading: 'About OmniTool Hub',
     highlights: [
       'Built by WorldsNeed as a zero-upload alternative to ad-heavy server-side web converters.',
-      'Consolidates 49 developer, PDF, CSS, cryptography, and media suites into one installable PWA.'
+      'Consolidates 50 developer, PDF, CSS, cryptography, and media suites into one installable PWA.'
     ]
   },
   contact: {

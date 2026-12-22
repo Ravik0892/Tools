@@ -645,10 +645,23 @@ const app = {
       accentRgb: "0, 242, 254",
       monetization: "free",
       icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>`
+    },
+    {
+      id: "invoice-generator",
+      name: "Invoice, Receipt & Tax Quote Studio",
+      desc: "Create invoices, GST/VAT bills (CGST+SGST & IGST), 80mm POS receipts, and quotes with payment QR codes, drawn signatures, amount-in-words, and Retina PDF/PNG export 100% locally.",
+      category: "math",
+      subcategory: "math-calc",
+      subLabel: "Finance & Billing",
+      accent: "#10b981",
+      accentRgb: "16, 185, 129",
+      monetization: "free",
+      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>`
     }
   ],
 
-  // (Consolidated 97-guide registry defined below under guidesList)truetrue  // Centralized Tool Keywords mapping for enhanced search functionality
+  // (Consolidated guide registry defined below under guidesList)
+  // Centralized Tool Keywords mapping for enhanced search functionality
   toolKeywords: {
     "pipeline-builder": ["smart chain", "pipeline", "stack", "sequence", "chain", "text transform", "uppercase", "lowercase", "base64", "json", "url", "combiner", "flow"],
     "formatter-suite": ["json", "yaml", "csv", "sql", "beautifier", "formatter", "converter", "validator", "minify", "minify json", "format json", "xml"],
@@ -717,7 +730,8 @@ const app = {
     "pdf-security-suite": ["protect pdf", "unlock pdf", "encrypt pdf", "decrypt pdf", "pdf password", "secure pdf", "pdf permissions", "repair pdf", "fix pdf", "recover pdf", "corrupt pdf", "pdf reconstruct", "pdf to pdf/a", "pdfa converter", "iso 19005", "archival pdf"],
     "qr-studio": ["qr", "barcode", "generate qr", "scan qr", "art qr", "qr code generator", "qr scanner", "webcam qr", "decode qr", "barcode reader"],
     "audio-suite": ["audio converter", "mp3 converter", "wav to mp3", "ogg converter", "transcode audio", "mp4 to mp3", "video to audio", "extract audio", "demux audio", "audio trimmer", "waveform"],
-    "universal-converter": ["universal converter", "all file converter", "file to png", "excel to png", "xlsx to png", "word to png", "docx to png", "pptx to png", "powerpoint to png", "html to png", "markdown to png", "pdf to png", "csv to png", "heic converter", "yaml converter", "xml converter", "toml converter", "srt to vtt", "epub to pdf", "zip extractor", "auto chain converter", "any file converter"]
+    "universal-converter": ["universal converter", "all file converter", "file to png", "excel to png", "xlsx to png", "word to png", "docx to png", "pptx to png", "powerpoint to png", "html to png", "markdown to png", "pdf to png", "csv to png", "heic converter", "yaml converter", "xml converter", "toml converter", "srt to vtt", "epub to pdf", "zip extractor", "auto chain converter", "any file converter"],
+    "invoice-generator": ["invoice generator", "receipt maker", "tax invoice", "gst invoice", "cgst", "sgst", "igst", "quote maker", "estimate generator", "proforma invoice", "purchase order", "credit note", "bill maker", "pos thermal receipt", "upi qr invoice", "invoice pdf", "invoice png", "billing software", "freelance invoice", "hsn invoice"]
   },
 
   // Centralized Tool Benefits Registry for visual guide cards
@@ -1010,6 +1024,10 @@ const app = {
     "universal-converter": [
       "<strong>Any File to PNG &amp; Image Export</strong>: Render multi-page Excel spreadsheets, Word docs, PowerPoint slides, HTML, Markdown, EPUB, and PDFs directly into crisp PNG, JPG, WebP, BMP, or ICO assets.",
       "<strong>Automatic Shortest-Path Chaining</strong>: Smart graph routing connects 40+ document, image, structured data, subtitle, audio, and ZIP archive formats 100% client-side."
+    ],
+    "invoice-generator": [
+      "<strong>Full GST/VAT &amp; Receipt Engine</strong>: Build invoices, CGST+SGST/IGST tax bills, 80mm thermal POS receipts, and quotes with inclusive/exclusive tax, HSN codes, and Amount in Words.",
+      "<strong>Payment QR, Signature &amp; Local Vault</strong>: Embed offline UPI or Stripe payment QR codes, draw or type authorized signatures, save clients locally, and export Retina PDF/PNG or CSV."
     ]
   },
 
@@ -1043,6 +1061,10 @@ const app = {
       "universal-converter": [
         "<strong>Cualquier Archivo a PNG</strong>: Renderiza hojas de Excel, documentos Word, diapositivas PowerPoint, HTML, Markdown, EPUB y PDF directamente a imágenes PNG, JPG y WebP.",
         "<strong>Encadenamiento Automático Inteligente</strong>: Convierte más de 40 formatos entre documentos, datos estructurados, subtítulos, audio y archivos ZIP 100% sin conexión."
+      ],
+      "invoice-generator": [
+        "<strong>Facturación Completa IVA/GST</strong>: Crea facturas, recibos POS de 80mm y presupuestos con impuestos inclusivos/exclusivos, códigos HSN y total en letras.",
+        "<strong>QR de Pago, Firma y Historial Local</strong>: Añade códigos QR de pago sin conexión, firma manuscrita y exporta al instante en PDF A4, PNG Retina o CSV."
       ]
     },
     pt: {
@@ -1073,6 +1095,10 @@ const app = {
       "universal-converter": [
         "<strong>Qualquer Arquivo para PNG</strong>: Renderize planilhas Excel, documentos Word, slides PowerPoint, HTML, Markdown, EPUB e PDF em imagens PNG, JPG e WebP de alta resolução.",
         "<strong>Encadeamento Automático Inteligente</strong>: Conecta mais de 40 formatos entre documentos, dados estruturados, legendas, áudio e arquivos ZIP 100% offline."
+      ],
+      "invoice-generator": [
+        "<strong>Motor Fiscal e Recibos 80mm</strong>: Emita faturas, orçamentos e recibos com impostos inclusivos/exclusivos, descontos e valor por extenso.",
+        "<strong>QR de Pagamento, Assinatura e Cofre Local</strong>: Inclua QR codes de pagamento offline, assinatura desenhada e exporte em PDF A4, PNG ou CSV."
       ]
     },
     de: {
@@ -1103,6 +1129,10 @@ const app = {
       "universal-converter": [
         "<strong>Jede Datei zu PNG &amp; Bildexport</strong>: Rendert Excel-Tabellen, Word-Dokumente, PowerPoint-Folien, HTML, Markdown, EPUB und PDFs direkt als gestochen scharfe PNG-, JPG- oder WebP-Bilder.",
         "<strong>Automatisches Routing-Chaining</strong>: Verbindet über 40 Formate für Dokumente, strukturierte Daten, Untertitel, Audio und ZIP-Archive 100% lokal im Browser."
+      ],
+      "invoice-generator": [
+        "<strong>Rechnungen, MwSt. &amp; 80mm-Kassenbons</strong>: Erstellen Sie professionelle Rechnungen, Angebote und Quittungen inklusive Rabatten und Summen in Worten.",
+        "<strong>Zahlungs-QR, Signatur &amp; Lokaler Tresor</strong>: Integrieren Sie Offline-Zahlungs-QRs, gezeichnete Unterschriften und exportieren Sie PDF, PNG oder CSV."
       ]
     },
     fr: {
@@ -1133,6 +1163,10 @@ const app = {
       "universal-converter": [
         "<strong>Tout Fichier vers PNG &amp; Images</strong>: Convertissez feuilles Excel, documents Word, diapositives PowerPoint, HTML, Markdown, EPUB et PDF en images PNG, JPG ou WebP haute définition.",
         "<strong>Chaînage Automatique Intelligent</strong>: Relie plus de 40 formats de documents, données structurées, sous-titres, audio et archives ZIP 100% côté client."
+      ],
+      "invoice-generator": [
+        "<strong>Facturation Complète TVA/GST &amp; Reçus</strong>: Créez factures, devis et reçus POS 80mm avec taxes incluses/exclues, remises et montant en lettres.",
+        "<strong>QR Code, Signature &amp; Sauvegarde Locale</strong>: Générez des QR de paiement hors ligne, signez au stylet et exportez en PDF A4, PNG ou CSV."
       ]
     }
   },
@@ -1555,6 +1589,12 @@ const app = {
       { label: "Excel, Word, PPTX & PDF", icon: "📄", subtool: "epub-to-pdf" },
       { label: "JSON, YAML, XML & TOML", icon: "🧩", subtool: "yaml-converter" },
       { label: "Auto-Chain Engine", icon: "🔗" }
+    ],
+    "invoice-generator": [
+      { label: "A4 PDF & 2x PNG Export", icon: "📄", primary: true },
+      { label: "GST / VAT & Amount Words", icon: "🧮", subtool: "gst-invoice-generator" },
+      { label: "Offline Payment QR & Sign", icon: "📱" },
+      { label: "80mm POS Receipt Mode", icon: "🧾", subtool: "receipt-maker" }
     ]
   },
 
@@ -1848,6 +1888,11 @@ const app = {
       { targetId: "pdf-utilities", hint: "Merge, split, compress, or rotate generated PDFs" },
       { targetId: "image-converter", hint: "Batch resize or compress exported PNG/WebP images" },
       { targetId: "formatter-suite", hint: "Lint and beautify converted JSON, YAML, XML, or SQL" }
+    ],
+    "invoice-generator": [
+      { targetId: "finance-calculator", hint: "Calculate loan EMIs, compound interest, or tax returns" },
+      { targetId: "universal-converter", hint: "Convert exported invoice CSVs into Excel workbooks or PNGs" },
+      { targetId: "pdf-utilities", hint: "Merge multiple generated invoice PDFs into one monthly packet" }
     ]
   },
 
@@ -1906,6 +1951,7 @@ const app = {
     { id: "html-to-pdf", fileName: "html-to-pdf.html", title: "HTML & Webpage to PDF Studio Converter Guide", description: "Render raw HTML, CSS styles, web components, or live URLs into paginated, print-perfect vector PDF documents client-side.", url: "/guides/html-to-pdf.html" },
     { id: "image-converter", fileName: "image-converter.html", title: "Image Optimizer & Converter Guide", description: "Learn how to compress file sizes, resize dimensions, and convert formats client-side.", url: "/guides/image-converter.html" },
     { id: "images-to-pdf", fileName: "images-to-pdf.html", title: "Images to PDF & Photo to PDF Compiler Guide (JPG, PNG, WebP)", description: "Combine multiple JPG, PNG, WebP, GIF, and SVG images into a single clean PDF document with custom margins, orientations, and page sizes.", url: "/guides/images-to-pdf.html" },
+    { id: "invoice-generator", fileName: "invoice-generator.html", title: "Invoice, GST Tax & Receipt Generator Guide (PDF/PNG/UPI QR)", description: "Create GST/VAT invoices, 80mm POS thermal receipts, and quotes 100% locally with payment QR codes, drawn signatures, amount-in-words, and A4 PDF/PNG export.", url: "/guides/invoice-generator.html" },
     { id: "ip-subnet-calculator", fileName: "ip-subnet-calculator.html", title: "IP Subnet & MAC Address Calculator Guide", description: "Learn how to calculate IPv4 CIDR subnets, discover usable host ranges, inspect wildcard masks, and look up MAC OUI vendors client-side.", url: "/guides/ip-subnet-calculator.html" },
     { id: "json-formatter", fileName: "json-formatter.html", title: "JSON, SQL & CSV Data Formatter Suite Guide", description: "Learn how to format, validate, and convert JSON, SQL, and CSV datasets entirely client-side using OmniTool Hub", url: "/guides/json-formatter.html" },
     { id: "json-to-types", fileName: "json-to-types.html", title: "JSON to TypeScript, Python & Go Interface Converter Guide", description: "Automatically infer JSON types and compile schemas into TypeScript interfaces, Python Pydantic models, Go structs, and Rust Serde types.", url: "/guides/json-to-types.html" },
@@ -2080,7 +2126,7 @@ const app = {
   },
 
   
-  // Centralized Curated Registry for Everyday / Beginner Mode (21 Essential Utilities)
+  // Centralized Curated Registry for Everyday / Beginner Mode (22 Essential Utilities)
   beginnerToolsConfig: {
     "pdf-utilities": {
       name: "Combine, Cut & Compress PDF",
@@ -2249,6 +2295,14 @@ const app = {
       categoryLabel: "PDF & Documents",
       badge: "🔄 Any File Converter",
       order: 20
+    },
+    "invoice-generator": {
+      name: "Invoice, Receipt & Quote Maker",
+      desc: "Create clean PDF & PNG invoices, GST bills, and 80mm receipts with payment QR codes & zero uploads.",
+      category: "math",
+      categoryLabel: "Math & Numbers",
+      badge: "🧾 Invoice & Receipt",
+      order: 21
     }
   },
 
@@ -2428,7 +2482,7 @@ const app = {
           <div class="hero-mode-banner">
             <span>💻 Need code formatters, JWT, or developer utilities?</span>
             <button type="button" class="hero-mode-banner-btn" onclick="app.setUiMode('developer')">
-              <span>Switch to Developer Mode (49+ suites &bull; 85+ tools) &rarr;</span>
+              <span>Switch to Developer Mode (50+ suites &bull; 90+ tools) &rarr;</span>
             </button>
           </div>
         `;
@@ -2635,7 +2689,14 @@ const app = {
     "toml-converter": { suiteId: "universal-converter", subtab: "toml" },
     "srt-to-vtt": { suiteId: "universal-converter", subtab: "vtt" },
     "epub-to-pdf": { suiteId: "universal-converter", subtab: "pdf" },
-    "zip-extractor": { suiteId: "universal-converter", subtab: "zip" }
+    "zip-extractor": { suiteId: "universal-converter", subtab: "zip" },
+
+    // Invoice, Receipt & Tax Quote Studio Canonical Aliases
+    "receipt-maker": { suiteId: "invoice-generator", subtab: "receipt" },
+    "gst-invoice-generator": { suiteId: "invoice-generator", subtab: "gst" },
+    "quote-generator": { suiteId: "invoice-generator", subtab: "quote" },
+    "estimate-maker": { suiteId: "invoice-generator", subtab: "quote" },
+    "proforma-invoice": { suiteId: "invoice-generator", subtab: "proforma" }
   },
 
   
@@ -3487,6 +3548,61 @@ const app = {
       category: "text",
       subLabel: "All-In-One Converters",
       guideUrl: "/guides/universal-converter.html"
+    },
+    "receipt-maker": {
+      suiteId: "invoice-generator",
+      subtab: "receipt",
+      name: "POS Receipt & Payment Receipt Generator",
+      title: "Online Payment Receipt & 80mm POS Receipt Maker | OmniTool Hub",
+      desc: "Create printable 80mm POS thermal receipts and official payment receipts with Paid stamps, payment QR codes, and instant PDF/PNG export locally.",
+      keywords: "receipt generator, payment receipt maker, pos receipt 80mm, free receipt pdf, offline receipt builder",
+      category: "math",
+      subLabel: "Finance & Billing",
+      guideUrl: "/guides/invoice-generator.html"
+    },
+    "gst-invoice-generator": {
+      suiteId: "invoice-generator",
+      subtab: "gst",
+      name: "GST Tax Invoice Generator (CGST + SGST & IGST)",
+      title: "Free India GST Tax Invoice Generator (HSN/SAC, CGST/SGST) | OmniTool Hub",
+      desc: "Generate compliant India GST invoices with CGST+SGST or IGST tax splits, HSN/SAC codes, ₹ Lakhs Amount in Words, and UPI Scan & Pay QR offline.",
+      keywords: "gst invoice generator, cgst sgst invoice maker, hsn sac invoice, upi qr invoice, india gst billing pdf",
+      category: "math",
+      subLabel: "Finance & Billing",
+      guideUrl: "/guides/invoice-generator.html"
+    },
+    "quote-generator": {
+      suiteId: "invoice-generator",
+      subtab: "quote",
+      name: "Free Quote & Project Estimate Maker",
+      title: "Free Project Quote & Estimate Generator (PDF/PNG) | OmniTool Hub",
+      desc: "Create detailed business quotes and project estimates with per-item taxes, discounts, net payment terms, and signature approval locally.",
+      keywords: "quote generator, estimate maker, business proposal quote pdf, freelance estimate creator",
+      category: "math",
+      subLabel: "Finance & Billing",
+      guideUrl: "/guides/invoice-generator.html"
+    },
+    "estimate-maker": {
+      suiteId: "invoice-generator",
+      subtab: "quote",
+      name: "Client-Side Business Estimate Maker",
+      title: "Free Business Estimate & Cost Quote Maker Offline | OmniTool Hub",
+      desc: "Build clear client cost estimates and quotes in 11 currencies with instant PDF/PNG download and local draft saving.",
+      keywords: "estimate maker, job estimate generator, cost estimate pdf",
+      category: "math",
+      subLabel: "Finance & Billing",
+      guideUrl: "/guides/invoice-generator.html"
+    },
+    "proforma-invoice": {
+      suiteId: "invoice-generator",
+      subtab: "proforma",
+      name: "Proforma Invoice Generator Offline",
+      title: "Free Proforma Invoice Maker (PDF, PNG & UPI QR) | OmniTool Hub",
+      desc: "Create official Proforma Invoices before shipment or milestone work in your browser with zero cloud uploads.",
+      keywords: "proforma invoice generator, proforma invoice template pdf, export proforma invoice",
+      category: "math",
+      subLabel: "Finance & Billing",
+      guideUrl: "/guides/invoice-generator.html"
     }
   },
 
@@ -4376,7 +4492,7 @@ const app = {
           "Try 'Date, Age & Time Calculator'"
         ],
         dev: [
-          "Search 49+ developer suites (85+ tools)... (e.g. 'JSON', 'JWT', 'Base64', 'Regex')",
+          "Search 50+ developer suites (90+ tools)... (e.g. 'JSON', 'JWT', 'Base64', 'Regex')",
           "Try 'Smart Chain Pipeline Builder'",
           "Try 'JWT Token Decoder & Inspector'",
           "Try 'Cryptography & AES-256 Suite'",
@@ -4399,7 +4515,7 @@ const app = {
           "Prueba 'Calculadora de Fechas y Tiempo'"
         ],
         dev: [
-          "Buscar 49+ suites de desarrollo... (ej. 'JSON', 'JWT', 'Base64')",
+          "Buscar 50+ suites de desarrollo... (ej. 'JSON', 'JWT', 'Base64')",
           "Prueba 'Constructor de Pipeline en Cadena'",
           "Prueba 'Decodificador e Inspector JWT'",
           "Prueba 'Suite de Criptografía y AES-256'",
@@ -4422,7 +4538,7 @@ const app = {
           "Experimente 'Calculadora de Datas e Idade'"
         ],
         dev: [
-          "Pesquisar 49+ suítes de desenvolvedor... (ex: 'JSON', 'JWT', 'Base64')",
+          "Pesquisar 50+ suítes de desenvolvedor... (ex: 'JSON', 'JWT', 'Base64')",
           "Experimente 'Criador de Fluxos em Cadeia'",
           "Experimente 'Decodificador e Inspetor JWT'",
           "Experimente 'Suíte de Criptografia e AES-256'",
@@ -4445,7 +4561,7 @@ const app = {
           "Probieren Sie 'Datums- und Zeitrechner'"
         ],
         dev: [
-          "49+ Entwickler-Suiten durchsuchen... (z. B. 'JSON', 'JWT', 'Base64')",
+          "50+ Entwickler-Suiten durchsuchen... (z. B. 'JSON', 'JWT', 'Base64')",
           "Probieren Sie 'Pipeline-Ketten-Builder'",
           "Probieren Sie 'JWT-Token-Decoder & Inspektor'",
           "Probieren Sie 'Kryptographie- & AES-256-Suite'",
@@ -4468,7 +4584,7 @@ const app = {
           "Essayez 'Calculateur de dates et durées'"
         ],
         dev: [
-          "Rechercher 49+ suites pour développeurs... (ex. 'JSON', 'JWT', 'Base64')",
+          "Rechercher 50+ suites pour développeurs... (ex. 'JSON', 'JWT', 'Base64')",
           "Essayez 'Créateur de pipelines en chaîne'",
           "Essayez 'Décodeur et inspecteur de jetons JWT'",
           "Essayez 'Suite de cryptographie & AES-256'",
@@ -4509,12 +4625,12 @@ const app = {
     if (btn) {
       btn.innerHTML = isHidden
         ? `<span>▴ Collapse to Featured Guides</span>`
-        : `<span>✨ Show All <span class="dynamic-guides-count">${this.guidesList ? this.guidesList.length : 97}</span> Guides &amp; Full Catalog</span> <span style="font-size: 11px;">▾</span>`;
+        : `<span>✨ Show All <span class="dynamic-guides-count">${this.guidesList ? this.guidesList.length : 98}</span> Guides &amp; Full Catalog</span> <span style="font-size: 11px;">▾</span>`;
     }
   },
 
   syncGuidesUI() {
-    const count = this.guidesList ? this.guidesList.length : 97;
+    const count = this.guidesList ? this.guidesList.length : 98;
 
     // 1. Guides count in metrics / badges
     const sfcGuides = document.getElementById("sfc-count-guides");
@@ -11464,6 +11580,10 @@ const app = {
       "universal-converter": {
         "name": "Estudio Conversor Universal de Archivos y PNG",
         "desc": "Convierte Excel, Word, PowerPoint, PDF, HTML, Markdown, EPUB, imágenes, JSON/YAML/XML/TOML, subtítulos, audio y ZIP con encadenamiento automático y exportación a PNG."
+      },
+      "invoice-generator": {
+        "name": "Generador de Facturas, Recibos y Presupuestos",
+        "desc": "Crea facturas PDF/PNG, recibos térmicos POS y presupuestos con impuestos IVA/GST, código QR de pago y firma digital sin subir datos."
       }
     },
     "pt": {
@@ -11686,6 +11806,10 @@ const app = {
       "universal-converter": {
         "name": "Estúdio Conversor Universal de Arquivos e PNG",
         "desc": "Converta Excel, Word, PowerPoint, PDF, HTML, Markdown, EPUB, imagens, JSON/YAML/XML/TOML, legendas, áudio e ZIP com encadeamento automático e exportação PNG."
+      },
+      "invoice-generator": {
+        "name": "Gerador de Faturas, Recibos e Orçamentos",
+        "desc": "Emita faturas PDF/PNG, recibos 80mm e orçamentos com cálculo de impostos, QR de pagamento e assinatura local no navegador."
       }
     },
     "de": {
@@ -11908,6 +12032,10 @@ const app = {
       "universal-converter": {
         "name": "Universeller Datei- & PNG-Konverter",
         "desc": "Konvertiert Excel, Word, PowerPoint, PDF, HTML, Markdown, EPUB, Bilder, JSON/YAML/XML/TOML, Untertitel, Audio & ZIP offline inklusive direktem PNG-Export."
+      },
+      "invoice-generator": {
+        "name": "Rechnungs-, Quittungs- & Angebots-Generator",
+        "desc": "Erstellen Sie professionelle PDF/PNG-Rechnungen, 80mm-Kassenbons und Angebote mit MwSt., Zahlungs-QR und Signatur 100% lokal."
       }
     },
     "fr": {
@@ -12130,6 +12258,10 @@ const app = {
       "universal-converter": {
         "name": "Studio Convertisseur Universel de Fichiers & PNG",
         "desc": "Convertissez Excel, Word, PowerPoint, PDF, HTML, Markdown, EPUB, images, JSON/YAML/XML/TOML, sous-titres, audio et ZIP hors ligne avec export PNG direct."
+      },
+      "invoice-generator": {
+        "name": "Générateur de Factures, Reçus et Devis",
+        "desc": "Créez des factures PDF/PNG, reçus POS 80mm et devis avec TVA, QR code de paiement et signature manuscrite 100% sans serveur."
       }
     }
   },
@@ -12774,7 +12906,198 @@ const app = {
   "Data Formatter & Converter Suite": {"es":"Suite de Formateador y Conversor de Datos","pt":"Suíte de Formatador e Conversor de Dados","de":"Datenformatierer- & Konverter-Suite","fr":"Suite de Formatage et Conversion de Données"},
   "Text Cases & Encoder Suite": {"es":"Suite de Codificador y Casos de Texto","pt":"Suíte de Codificador e Casos de Texto","de":"Text-Cases- & Encoder-Suite","fr":"Suite d'Encodage et Casse de Texte"},
   "Format or convert pipeline JSON/CSV outputs": {"es":"Formatea o convierte salidas JSON/CSV del pipeline","pt":"Formate ou converta saídas JSON/CSV do pipeline","de":"Formatieren oder konvertieren Sie JSON/CSV-Ausgaben der Pipeline","fr":"Formatez ou convertissez les sorties JSON/CSV du pipeline"},
-  "Apply additional Base64 or URL transformations": {"es":"Aplica transformaciones adicionales Base64 o URL","pt":"Aplique transformações adicionais em Base64 ou URL","de":"Wenden Sie zusätzliche Base64- oder URL-Transformationen an","fr":"Appliquez des transformations Base64 ou URL supplémentaires"}
+  "Apply additional Base64 or URL transformations": {"es":"Aplica transformaciones adicionales Base64 o URL","pt":"Aplique transformações adicionais em Base64 ou URL","de":"Wenden Sie zusätzliche Base64- oder URL-Transformationen an","fr":"Appliquez des transformations Base64 ou URL supplémentaires"},
+
+  // Invoice, Receipt & Quote Studio UI
+  "Invoice & Receipt Studio": {"es":"Estudio de Facturas y Recibos","pt":"Estúdio de Faturas e Recibos","de":"Rechnungs- & Beleg-Studio","fr":"Studio Factures & Reçus"},
+  "Pro Finance": {"es":"Finanzas Pro","pt":"Finanças Pro","de":"Pro Finanzen","fr":"Finance Pro"},
+  "Details": {"es":"Detalles","pt":"Detalhes","de":"Details","fr":"Détails"},
+  "Items & Tax": {"es":"Artículos e Impuestos","pt":"Itens e Impostos","de":"Posten & Steuern","fr":"Articles & Taxes"},
+  "Style, QR & Sign": {"es":"Estilo, QR y Firma","pt":"Estilo, QR e Assinatura","de":"Stil, QR & Signatur","fr":"Style, QR & Signature"},
+  "Saved Vault": {"es":"Bóveda Guardada","pt":"Cofre Salvo","de":"Gespeicherter Tresor","fr":"Coffre Sauvegardé"},
+  "Quick Start": {"es":"Inicio rápido","pt":"Início rápido","de":"Schnellstart","fr":"Démarrage rapide"},
+  "SaaS / Freelance": {"es":"SaaS / Freelance","pt":"SaaS / Freelance","de":"SaaS / Freelance","fr":"SaaS / Freelance"},
+  "🇮🇳 GST Invoice": {"es":"🇮🇳 Factura GST","pt":"🇮🇳 Fatura GST","de":"🇮🇳 GST-Rechnung","fr":"🇮🇳 Facture GST"},
+  "POS Receipt": {"es":"Recibo TPV","pt":"Recibo PDV","de":"Kassenbon (POS)","fr":"Ticket de Caisse"},
+  "Euro Quote": {"es":"Presupuesto Euro","pt":"Orçamento Euro","de":"Euro-Angebot","fr":"Devis Euro"},
+  "Document Type": {"es":"Tipo de Documento","pt":"Tipo de Documento","de":"Dokumenttyp","fr":"Type de Document"},
+  "INVOICE": {"es":"FACTURA","pt":"FATURA","de":"RECHNUNG","fr":"FACTURE"},
+  "TAX INVOICE": {"es":"FACTURA FISCAL","pt":"FATURA FISCAL","de":"STEUERRECHNUNG","fr":"FACTURE FISCALE"},
+  "PAYMENT RECEIPT": {"es":"RECIBO DE PAGO","pt":"RECIBO DE PAGAMENTO","de":"ZAHLUNGSBELEG","fr":"REÇU DE PAIEMENT"},
+  "QUOTE / ESTIMATE": {"es":"PRESUPUESTO / COTIZACIÓN","pt":"ORÇAMENTO / ESTIMATIVA","de":"ANGEBOT / KOSTENVORANSCHLAG","fr":"DEVIS / ESTIMATION"},
+  "PROFORMA INVOICE": {"es":"FACTURA PROFORMA","pt":"FATURA PROFORMA","de":"PROFORMARECHNUNG","fr":"FACTURE PROFORMA"},
+  "PURCHASE ORDER": {"es":"ORDEN DE COMPRA","pt":"ORDEM DE COMPRA","de":"BESTELLUNG","fr":"BON DE COMMANDE"},
+  "CREDIT NOTE": {"es":"NOTA DE CRÉDITO","pt":"NOTA DE CRÉDITO","de":"GUTSCHRIFT","fr":"AVOIR / NOTE DE CRÉDIT"},
+  "Currency & Locale": {"es":"Moneda y Región","pt":"Moeda e Localidade","de":"Währung & Region","fr":"Devise & Paramètres régionaux"},
+  "USD ($) — Dollar": {"es":"USD ($) — Dólar","pt":"USD ($) — Dólar","de":"USD ($) — Dollar","fr":"USD ($) — Dollar"},
+  "INR (₹) — Indian Rupee": {"es":"INR (₹) — Rupia India","pt":"INR (₹) — Rúpia Indiana","de":"INR (₹) — Indische Rupie","fr":"INR (₹) — Roupie Indienne"},
+  "EUR (€) — Euro": {"es":"EUR (€) — Euro","pt":"EUR (€) — Euro","de":"EUR (€) — Euro","fr":"EUR (€) — Euro"},
+  "GBP (£) — Pound": {"es":"GBP (£) — Libra","pt":"GBP (£) — Libra","de":"GBP (£) — Pfund","fr":"GBP (£) — Livre Sterling"},
+  "AED — UAE Dirham": {"es":"AED — Dirham de EAU","pt":"AED — Dirham dos EAU","de":"AED — VAE-Dirham","fr":"AED — Dirham des Émirats"},
+  "AUD (A$) — Aust. Dollar": {"es":"AUD (A$) — Dólar Aust.","pt":"AUD (A$) — Dólar Aust.","de":"AUD (A$) — Austr. Dollar","fr":"AUD (A$) — Dollar Aust."},
+  "CAD (C$) — Can. Dollar": {"es":"CAD (C$) — Dólar Can.","pt":"CAD (C$) — Dólar Can.","de":"CAD (C$) — Kan. Dollar","fr":"CAD (C$) — Dollar Can."},
+  "SGD (S$) — Sing. Dollar": {"es":"SGD (S$) — Dólar Sing.","pt":"SGD (S$) — Dólar Sing.","de":"SGD (S$) — Sing.-Dollar","fr":"SGD (S$) — Dollar Sing."},
+  "JPY (¥) — Japanese Yen": {"es":"JPY (¥) — Yen Japonés","pt":"JPY (¥) — Iene Japonês","de":"JPY (¥) — Japanischer Yen","fr":"JPY (¥) — Yen Japonais"},
+  "CHF — Swiss Franc": {"es":"CHF — Franco Suizo","pt":"CHF — Franco Suíço","de":"CHF — Schweizer Franken","fr":"CHF — Franc Suisse"},
+  "SAR — Saudi Riyal": {"es":"SAR — Riyal Saudí","pt":"SAR — Riyal Saudita","de":"SAR — Saudi-Riyal","fr":"SAR — Riyal Saoudien"},
+  "Document #": {"es":"N.º de Documento","pt":"Nº do Documento","de":"Dokument-Nr.","fr":"N° de Document"},
+  "PO / Ref #": {"es":"N.º Orden / Ref","pt":"Nº Pedido / Ref","de":"Bestell- / Ref.-Nr.","fr":"N° Commande / Réf"},
+  "Optional": {"es":"Opcional","pt":"Opcional","de":"Optional","fr":"Optionnel"},
+  "Status Label": {"es":"Estado","pt":"Status","de":"Status","fr":"Statut"},
+  "Pending": {"es":"Pendiente","pt":"Pendente","de":"Ausstehend","fr":"En attente"},
+  "Paid": {"es":"Pagado","pt":"Pago","de":"Bezahlt","fr":"Payé"},
+  "Partially Paid": {"es":"Pago Parcial","pt":"Parcialmente Pago","de":"Teilweise bezahlt","fr":"Partiellement payé"},
+  "Overdue": {"es":"Vencido","pt":"Atrasado","de":"Überfällig","fr":"En retard"},
+  "Draft": {"es":"Borrador","pt":"Rascunho","de":"Entwurf","fr":"Brouillon"},
+  "Issue Date": {"es":"Fecha de Emisión","pt":"Data de Emissão","de":"Ausstellungsdatum","fr":"Date d'émission"},
+  "Terms": {"es":"Plazo","pt":"Prazo","de":"Zahlungsziel","fr":"Conditions"},
+  "Due on Receipt": {"es":"Al Recibir","pt":"Contra Recebimento","de":"Sofort fällig","fr":"À réception"},
+  "Net 7 Days": {"es":"Neto 7 días","pt":"Líquido 7 dias","de":"Netto 7 Tage","fr":"Net 7 jours"},
+  "Net 15 Days": {"es":"Neto 15 días","pt":"Líquido 15 dias","de":"Netto 15 Tage","fr":"Net 15 jours"},
+  "Net 30 Days": {"es":"Neto 30 días","pt":"Líquido 30 dias","de":"Netto 30 Tage","fr":"Net 30 jours"},
+  "Net 60 Days": {"es":"Neto 60 días","pt":"Líquido 60 dias","de":"Netto 60 Tage","fr":"Net 60 jours"},
+  "Custom Due Date": {"es":"Fecha Personalizada","pt":"Vencimento Personalizado","de":"Benutzerdefiniertes Datum","fr":"Date personnalisée"},
+  "Due Date": {"es":"Fecha de Vencimiento","pt":"Data de Vencimento","de":"Fälligkeitsdatum","fr":"Date d'échéance"},
+  "From (Your Business)": {"es":"De (Tu Empresa)","pt":"De (Sua Empresa)","de":"Von (Ihr Unternehmen)","fr":"De (Votre Entreprise)"},
+  "Upload Business Logo": {"es":"Subir Logo de Empresa","pt":"Enviar Logo da Empresa","de":"Firmenlogo hochladen","fr":"Téléverser Logo"},
+  "Remove Logo": {"es":"Quitar Logo","pt":"Remover Logo","de":"Logo entfernen","fr":"Supprimer Logo"},
+  "Business / Legal Name": {"es":"Nombre Comercial / Legal","pt":"Razão Social / Nome","de":"Firmenname / Rechtlicher Name","fr":"Raison Sociale / Nom"},
+  "GSTIN / VAT / EIN": {"es":"NIF / IVA / RFC / GSTIN","pt":"CNPJ / NIF / IVA","de":"USt-IdNr. / Steuernummer","fr":"SIRET / N° TVA / NIF"},
+  "Optional tax ID": {"es":"ID fiscal opcional","pt":"ID fiscal opcional","de":"Optionale Steuer-ID","fr":"N° fiscal optionnel"},
+  "Email": {"es":"Correo electrónico","pt":"E-mail","de":"E-Mail","fr":"E-mail"},
+  "Phone": {"es":"Teléfono","pt":"Telefone","de":"Telefon","fr":"Téléphone"},
+  "Tagline / Subtitle": {"es":"Eslogan / Subtítulo","pt":"Slogan / Subtítulo","de":"Slogan / Untertitel","fr":"Slogan / Sous-titre"},
+  "Business Address": {"es":"Dirección Comercial","pt":"Endereço Comercial","de":"Geschäftsadresse","fr":"Adresse Professionnelle"},
+  "Bill To (Client / Customer)": {"es":"Facturar a (Cliente)","pt":"Cobrar a (Cliente)","de":"Rechnung an (Kunde)","fr":"Facturer à (Client)"},
+  "Client / Company Name": {"es":"Nombre del Cliente / Empresa","pt":"Nome do Cliente / Empresa","de":"Kunden- / Firmenname","fr":"Nom du Client / Entreprise"},
+  "Attention / Contact Person": {"es":"Atención / Persona de Contacto","pt":"Aos Cuidados / Contato","de":"Ansprechpartner","fr":"À l'attention de / Contact"},
+  "Client Email": {"es":"Correo del Cliente","pt":"E-mail do Cliente","de":"Kunden-E-Mail","fr":"E-mail du Client"},
+  "Client GSTIN / VAT": {"es":"NIF / IVA del Cliente","pt":"CNPJ / IVA do Cliente","de":"Kunden-USt-IdNr.","fr":"N° TVA du Client"},
+  "Billing Address": {"es":"Dirección de Facturación","pt":"Endereço de Cobrança","de":"Rechnungsadresse","fr":"Adresse de Facturation"},
+  "Add Separate Shipping Address": {"es":"Añadir Dirección de Envío Distinta","pt":"Adicionar Endereço de Entrega Separado","de":"Separate Lieferadresse hinzufügen","fr":"Ajouter une adresse de livraison distincte"},
+  "Ship To Address": {"es":"Dirección de Envío","pt":"Endereço de Entrega","de":"Lieferadresse","fr":"Adresse de Livraison"},
+  "Delivery address if different from billing...": {"es":"Dirección de entrega si difiere de facturación...","pt":"Endereço de entrega se diferente da cobrança...","de":"Lieferadresse falls abweichend...","fr":"Adresse de livraison si différente..."},
+  "Tax & Column Rules": {"es":"Reglas de Impuestos y Columnas","pt":"Regras de Impostos e Colunas","de":"Steuer- & Spaltenregeln","fr":"Règles de Taxes & Colonnes"},
+  "Tax Mode": {"es":"Modo de Impuestos","pt":"Modo de Imposto","de":"Steuermodus","fr":"Mode de Taxe"},
+  "Flat Document Tax %": {"es":"Impuesto Fijo % del Documento","pt":"Taxa Fixa % do Documento","de":"Pauschalsteuer % pro Dokument","fr":"Taxe Globale % du Document"},
+  "Per-Item Tax % (VAT/Sales)": {"es":"Impuesto por Artículo % (IVA)","pt":"Imposto por Item % (IVA/ICMS)","de":"Steuer pro Posten % (MwSt.)","fr":"Taxe par Article % (TVA)"},
+  "India GST (CGST + SGST Split)": {"es":"GST India (CGST + SGST)","pt":"GST Índia (CGST + SGST)","de":"Indien GST (CGST + SGST)","fr":"GST Inde (CGST + SGST)"},
+  "India GST (Interstate IGST)": {"es":"GST India (IGST Interestatal)","pt":"GST Índia (IGST Interestadual)","de":"Indien GST (IGST)","fr":"GST Inde (IGST Inter-États)"},
+  "No Tax (0%)": {"es":"Sin Impuestos (0%)","pt":"Sem Imposto (0%)","de":"Steuerfrei (0%)","fr":"Sans Taxe (0%)"},
+  "Rate (%)": {"es":"Tasa (%)","pt":"Alíquota (%)","de":"Satz (%)","fr":"Taux (%)"},
+  "Calculation": {"es":"Cálculo","pt":"Cálculo","de":"Berechnung","fr":"Calcul"},
+  "Tax Exclusive (+Add)": {"es":"Sin IVA (+Sumar)","pt":"Imposto Exclusivo (+Somar)","de":"Netto (+MwSt. aufschlagen)","fr":"Hors Taxes (+Ajouter TVA)"},
+  "Tax Inclusive": {"es":"Impuesto Incluido","pt":"Imposto Incluso","de":"Brutto (inkl. MwSt.)","fr":"Taxes Comprises (TTC)"},
+  "Show HSN / SKU Col": {"es":"Mostrar Col. HSN / SKU","pt":"Mostrar Col. HSN / SKU","de":"HSN / SKU-Spalte anzeigen","fr":"Afficher Col. HSN / SKU"},
+  "Item Discount %": {"es":"Descuento % por Artículo","pt":"Desconto % por Item","de":"Rabatt % pro Posten","fr":"Remise % par Article"},
+  "Show Unit (hrs/pcs)": {"es":"Mostrar Unidad (h/ud)","pt":"Mostrar Unidade (h/un)","de":"Einheit anzeigen (Std./Stk.)","fr":"Afficher Unité (h/pcs)"},
+  "Line Items": {"es":"Conceptos / Artículos","pt":"Itens da Fatura","de":"Rechnungspositionen","fr":"Lignes de Facture"},
+  "+ Add Line Item": {"es":"+ Añadir Concepto","pt":"+ Adicionar Item","de":"+ Position hinzufügen","fr":"+ Ajouter une ligne"},
+  "Discounts, Shipping & Advance Payment": {"es":"Descuentos, Envío y Anticipo","pt":"Descontos, Frete e Adiantamento","de":"Rabatte, Versand & Anzahlung","fr":"Remises, Livraison & Acompte"},
+  "Discount Type": {"es":"Tipo de Descuento","pt":"Tipo de Desconto","de":"Rabattart","fr":"Type de Remise"},
+  "% Percent": {"es":"% Porcentaje","pt":"% Porcentagem","de":"% Prozent","fr":"% Pourcentage"},
+  "Flat Amount": {"es":"Monto Fijo","pt":"Valor Fixo","de":"Fester Betrag","fr":"Montant Fixe"},
+  "Discount Val": {"es":"Valor Descuento","pt":"Valor do Desconto","de":"Rabattwert","fr":"Valeur Remise"},
+  "Shipping": {"es":"Envío","pt":"Frete","de":"Versand","fr":"Livraison"},
+  "Paid / Deposit": {"es":"Pagado / Anticipo","pt":"Pago / Depósito","de":"Bezahlt / Anzahlung","fr":"Payé / Acompte"},
+  "Show Amount in Words": {"es":"Mostrar Importe en Letras","pt":"Mostrar Valor por Extenso","de":"Betrag in Worten anzeigen","fr":"Afficher Montant en Lettres"},
+  "Auto Round-Off Total": {"es":"Redondeo Automático","pt":"Arredondamento Automático","de":"Gesamtbetrag runden","fr":"Arrondi Automatique du Total"},
+  "Invoice Template Layout": {"es":"Diseño de Plantilla","pt":"Layout do Modelo","de":"Rechnungsvorlage","fr":"Modèle de Mise en Page"},
+  "Executive Navy": {"es":"Ejecutivo Azul Marino","pt":"Executivo Marinho","de":"Executive Marineblau","fr":"Exécutif Bleu Marine"},
+  "Modern Stripe": {"es":"Moderno Stripe","pt":"Stripe Moderno","de":"Modern Stripe","fr":"Moderne Stripe"},
+  "GST Compliance Grid": {"es":"Cuadrícula Fiscal GST","pt":"Grade Fiscal GST","de":"GST-Compliance-Raster","fr":"Grille Fiscale GST"},
+  "POS Receipt (80mm)": {"es":"Ticket TPV (80mm)","pt":"Recibo PDV (80mm)","de":"Kassenbon (80mm)","fr":"Ticket de Caisse (80mm)"},
+  "Studio Accent Bar": {"es":"Barra Lateral Studio","pt":"Barra Lateral Studio","de":"Studio Akzentbalken","fr":"Barre d'Accent Studio"},
+  "Typography Style": {"es":"Estilo Tipográfico","pt":"Estilo Tipográfico","de":"Schriftstil","fr":"Style Typographique"},
+  "Modern Sans (Jakarta)": {"es":"Sans Moderna (Jakarta)","pt":"Sans Moderna (Jakarta)","de":"Modern Sans (Jakarta)","fr":"Sans Moderne (Jakarta)"},
+  "Executive Classic Serif": {"es":"Serif Clásica Ejecutiva","pt":"Serif Clássica Executiva","de":"Klassische Serif-Schrift","fr":"Serif Classique Exécutive"},
+  "Receipt / Technical Mono": {"es":"Monoespaciada / Ticket","pt":"Monoespaçada / Recibo","de":"Beleg- / Monospace-Schrift","fr":"Ticket / Mono Technique"},
+  "Paper Size": {"es":"Tamaño de Papel","pt":"Tamanho do Papel","de":"Papierformat","fr":"Format de Papier"},
+  "A4 Portrait (210×297mm)": {"es":"A4 Vertical (210×297mm)","pt":"A4 Retrato (210×297mm)","de":"A4 Hochformat (210×297mm)","fr":"A4 Portrait (210×297mm)"},
+  "US Letter (8.5×11 in)": {"es":"Carta EE. UU. (8.5×11 in)","pt":"Carta EUA (8.5×11 in)","de":"US Letter (8,5×11 Zoll)","fr":"US Letter (8,5×11 po)"},
+  "Accent": {"es":"Acento","pt":"Destaque","de":"Akzent","fr":"Accent"},
+  "Auto (Paid / Overdue)": {"es":"Auto (Pagado / Vencido)","pt":"Auto (Pago / Atrasado)","de":"Auto (Bezahlt / Überfällig)","fr":"Auto (Payé / En retard)"},
+  "No Stamp": {"es":"Sin Sello","pt":"Sem Carimbo","de":"Kein Stempel","fr":"Sans Tampon"},
+  "PAID": {"es":"PAGADO","pt":"PAGO","de":"BEZAHLT","fr":"PAYÉ"},
+  "DRAFT": {"es":"BORRADOR","pt":"RASCUNHO","de":"ENTWURF","fr":"BROUILLON"},
+  "VOID": {"es":"ANULADO","pt":"ANULADO","de":"UNGÜLTIG","fr":"ANNULÉ"},
+  "OVERDUE": {"es":"VENCIDO","pt":"ATRASADO","de":"ÜBERFÄLLIG","fr":"EN RETARD"},
+  "Offline Payment QR Code": {"es":"Código QR de Pago Sin Conexión","pt":"QR Code de Pagamento Offline","de":"Offline-Zahlungs-QR-Code","fr":"QR Code de Paiement Hors Ligne"},
+  "QR Payment Mode": {"es":"Modo de Pago QR","pt":"Modo de Pagamento QR","de":"QR-Zahlungsmodus","fr":"Mode de Paiement QR"},
+  "Payment Link URL (Stripe/PayPal)": {"es":"URL de Enlace de Pago (Stripe/PayPal)","pt":"URL Link de Pagamento (Stripe/PayPal)","de":"Zahlungslink-URL (Stripe/PayPal)","fr":"Lien de Paiement URL (Stripe/PayPal)"},
+  "UPI Scan & Pay (India NPCI)": {"es":"Escanear y Pagar UPI (India NPCI)","pt":"UPI Scan & Pay (Índia NPCI)","de":"UPI Scan & Pay (Indien NPCI)","fr":"UPI Scan & Pay (Inde NPCI)"},
+  "No QR Code": {"es":"Sin Código QR","pt":"Sem QR Code","de":"Kein QR-Code","fr":"Sans QR Code"},
+  "Merchant UPI ID (VPA)": {"es":"ID UPI Comercial (VPA)","pt":"ID UPI Comercial (VPA)","de":"Händler-UPI-ID (VPA)","fr":"ID UPI Marchand (VPA)"},
+  "Payment Link URL": {"es":"URL de Enlace de Pago","pt":"URL de Link de Pagamento","de":"Zahlungslink-URL","fr":"URL du Lien de Paiement"},
+  "Authorized Signature": {"es":"Firma Autorizada","pt":"Assinatura Autorizada","de":"Autorisierte Unterschrift","fr":"Signature Autorisée"},
+  "Signature Method": {"es":"Método de Firma","pt":"Método de Assinatura","de":"Signaturmethode","fr":"Méthode de Signature"},
+  "Typed Cursive Name": {"es":"Nombre en Cursiva","pt":"Nome em Cursiva","de":"Getippte Schreibschrift","fr":"Nom en Cursive"},
+  "Draw Signature Below": {"es":"Dibujar Firma Abajo","pt":"Desenhar Assinatura Abaixo","de":"Unten unterschreiben","fr":"Dessiner la Signature"},
+  "Upload Signature Image": {"es":"Subir Imagen de Firma","pt":"Enviar Imagem da Assinatura","de":"Unterschriftsbild hochladen","fr":"Téléverser Image de Signature"},
+  "Hide Signature Block": {"es":"Ocultar Bloque de Firma","pt":"Ocultar Bloco de Assinatura","de":"Signaturblock ausblenden","fr":"Masquer le Bloc Signature"},
+  "Title / Label": {"es":"Cargo / Etiqueta","pt":"Cargo / Rótulo","de":"Titel / Bezeichnung","fr":"Titre / Libellé"},
+  "Signatory Name": {"es":"Nombre del Firmante","pt":"Nome do Signatário","de":"Name des Unterzeichners","fr":"Nom du Signataire"},
+  "Clear Pad": {"es":"Limpiar Trazo","pt":"Limpar Quadro","de":"Feld leeren","fr":"Effacer le Tracés"},
+  "Bank / Wire / Payment Instructions": {"es":"Instrucciones Bancarias / Pago","pt":"Instruções Bancárias / Pagamento","de":"Bank- / Zahlungsanweisungen","fr":"Coordonnées Bancaires / Paiement"},
+  "Customer Notes": {"es":"Notas para el Cliente","pt":"Notas ao Cliente","de":"Kundenhinweise","fr":"Notes Client"},
+  "Terms & Conditions": {"es":"Términos y Condiciones","pt":"Termos e Condições","de":"Geschäftsbedingungen","fr":"Conditions Générales"},
+  "Save to History": {"es":"Guardar en Historial","pt":"Salvar no Histórico","de":"Im Verlauf speichern","fr":"Enregistrer dans l'Historique"},
+  "Convert to Paid Receipt": {"es":"Convertir en Recibo Pagado","pt":"Converter em Recibo Pago","de":"In Bezahlten Beleg umwandeln","fr":"Convertir en Reçu Payé"},
+  "New Blank": {"es":"Nuevo en Blanco","pt":"Novo em Branco","de":"Neu (Leer)","fr":"Nouveau Vierge"},
+  "Business Profiles": {"es":"Perfiles de Empresa","pt":"Perfis da Empresa","de":"Unternehmensprofile","fr":"Profils d'Entreprise"},
+  "Saved Clients": {"es":"Clientes Guardados","pt":"Clientes Salvos","de":"Gespeicherte Kunden","fr":"Clients Sauvegardés"},
+  "Saved Invoices & Receipts (Local Browser Storage)": {"es":"Facturas y Recibos Guardados (Almacenamiento Local)","pt":"Faturas e Recibos Salvos (Armazenamento Local)","de":"Gespeicherte Rechnungen & Belege (Lokal)","fr":"Factures & Reçus Sauvegardés (Local)"},
+  "JSON Backup": {"es":"Copia JSON","pt":"Backup JSON","de":"JSON-Backup","fr":"Sauvegarde JSON"},
+  "Restore JSON": {"es":"Restaurar JSON","pt":"Restaurar JSON","de":"JSON wiederherstellen","fr":"Restaurer JSON"},
+  "Zero Cloud Accounting Risk": {"es":"Cero Riesgo Contable en la Nube","pt":"Risco Zero de Contabilidade na Nuvem","de":"Kein Cloud-Buchhaltungsrisiko","fr":"Zéro Risque Comptable Cloud"},
+  "Live Invoice Preview": {"es":"Vista Previa en Vivo","pt":"Prévia da Fatura ao Vivo","de":"Live-Rechnungsvorschau","fr":"Aperçu Facture en Direct"},
+  "Copy Text": {"es":"Copiar Texto","pt":"Copiar Texto","de":"Text kopieren","fr":"Copier le Texte"},
+  "CSV": {"es":"CSV","pt":"CSV","de":"CSV","fr":"CSV"},
+  "Print": {"es":"Imprimir","pt":"Imprimir","de":"Drucken","fr":"Imprimer"},
+  "PNG": {"es":"PNG","pt":"PNG","de":"PNG","fr":"PNG"},
+  "SUBTOTAL": {"es":"SUBTOTAL","pt":"SUBTOTAL","de":"ZWISCHENSUMME","fr":"SOUS-TOTAL"},
+  "DISCOUNT": {"es":"DESCUENTO","pt":"DESCONTO","de":"RABATT","fr":"REMISE"},
+  "TAX TOTAL": {"es":"TOTAL IMPUESTOS","pt":"TOTAL IMPOSTOS","de":"STEUERN GESAMT","fr":"TOTAL TAXES"},
+  "BALANCE DUE": {"es":"SALDO PENDIENTE","pt":"SALDO DEVEDOR","de":"RESTBETRAG","fr":"SOLDE DÛ"},
+  "PAID IN FULL": {"es":"PAGADO TOTALMENTE","pt":"PAGO INTEGRALMENTE","de":"VOLLSTÄNDIG BEZAHLT","fr":"PAYÉ INTÉGRALEMENT"},
+  "TOTAL ESTIMATE": {"es":"TOTAL PRESUPUESTO","pt":"TOTAL ORÇAMENTO","de":"ANGEBOTSSUMME","fr":"TOTAL DU DEVIS"},
+  "Quick Guide: Client-Side Invoice, Receipt & Tax Quote Studio": {"es":"Guía Rápida: Estudio de Facturas, Recibos y Presupuestos 100% Local","pt":"Guia Rápido: Estúdio Local de Faturas, Recibos e Orçamentos","de":"Kurzanleitung: Lokales Rechnungs-, Beleg- & Angebotsstudio","fr":"Guide Rapide : Studio Factures, Reçus & Devis 100 % Local"},
+  "Choose Preset & Enter Parties": {"es":"Elige Plantilla e Ingresa Partes","pt":"Escolha o Modelo e Insira as Partes","de":"Vorlage wählen & Parteien eingeben","fr":"Choisir un Modèle & Saisir les Parties"},
+  "Add Line Items & Tax Rules": {"es":"Añade Artículos y Reglas Fiscales","pt":"Adicione Itens e Regras Fiscais","de":"Positionen & Steuerregeln hinzufügen","fr":"Ajouter Articles & Règles Fiscales"},
+  "Add Payment QR & Export Locally": {"es":"Añade QR de Pago y Exporta Localmente","pt":"Adicione QR de Pagamento e Exporte","de":"Zahlungs-QR hinzufügen & Lokal exportieren","fr":"Ajouter QR de Paiement & Exporter Localement"},
+  "INV-2026-001": {"es":"FAC-2026-001","pt":"FAT-2026-001","de":"RE-2026-001","fr":"FAC-2026-001"},
+  "merchant@okaxis": {"es":"comercio@okaxis","pt":"empresa@okaxis","de":"haendler@okaxis","fr":"marchand@okaxis"},
+  "https://buy.stripe.com/...": {"es":"https://buy.stripe.com/...","pt":"https://buy.stripe.com/...","de":"https://buy.stripe.com/...","fr":"https://buy.stripe.com/..."},
+  "Authorized Signatory": {"es":"Firma Autorizada","pt":"Signatário Autorizado","de":"Unterschriftsberechtigter","fr":"Signataire Autorisé"},
+  "Quote / Estimate": {"es":"Presupuesto / Estimación","pt":"Orçamento / Estimativa","de":"Angebot / Kostenvoranschlag","fr":"Devis / Estimation"},
+  "Quote → Invoice": {"es":"Presupuesto → Factura","pt":"Orçamento → Fatura","de":"Angebot → Rechnung","fr":"Devis → Facture"},
+  "WhatsApp": {"es":"WhatsApp","pt":"WhatsApp","de":"WhatsApp","fr":"WhatsApp"},
+  "Clone": {"es":"Clonar","pt":"Clonar","de":"Klonen","fr":"Cloner"},
+  "Load": {"es":"Cargar","pt":"Carregar","de":"Laden","fr":"Charger"},
+  "Custom Currency (Symbol / Code)": {"es":"Moneda Personalizada (Símbolo / Código)","pt":"Moeda Personalizada (Símbolo / Código)","de":"Benutzerdefinierte Währung","fr":"Devise Personnalisée (Symbole / Code)"},
+  "Symbol": {"es":"Símbolo","pt":"Símbolo","de":"Symbol","fr":"Symbole"},
+  "ISO Code": {"es":"Código ISO","pt":"Código ISO","de":"ISO-Code","fr":"Code ISO"},
+  "Decimals": {"es":"Decimales","pt":"Decimais","de":"Dezimalstellen","fr":"Décimales"},
+  "2 (0.00)": {"es":"2 (0.00)","pt":"2 (0.00)","de":"2 (0.00)","fr":"2 (0.00)"},
+  "0 (Whole)": {"es":"0 (Entero)","pt":"0 (Inteiro)","de":"0 (Ganzzahl)","fr":"0 (Entier)"},
+  "Word Unit": {"es":"Unidad en Letras","pt":"Unidade por Extenso","de":"Währunsgeinheit (Text)","fr":"Unité en Lettres"},
+  "Document Language": {"es":"Idioma del Documento","pt":"Idioma do Documento","de":"Dokumentsprache","fr":"Langue du Document"},
+  "English (Document Output)": {"es":"Inglés (Salida del Documento)","pt":"Inglês (Saída do Documento)","de":"Englisch (Dokumentausgabe)","fr":"Anglais (Document)"},
+  "Español (Documento)": {"es":"Español (Documento)","pt":"Espanhol (Documento)","de":"Spanisch (Dokument)","fr":"Espagnol (Document)"},
+  "Português (Documento)": {"es":"Portugués (Documento)","pt":"Português (Documento)","de":"Portugiesisch (Dokument)","fr":"Portugais (Document)"},
+  "Deutsch (Dokument)": {"es":"Alemán (Documento)","pt":"Alemão (Documento)","de":"Deutsch (Dokument)","fr":"Allemand (Document)"},
+  "Français (Document)": {"es":"Francés (Documento)","pt":"Francês (Documento)","de":"Französisch (Dokument)","fr":"Français (Document)"},
+  "Custom Title Override": {"es":"Título Personalizado","pt":"Título Personalizado","de":"Eigener Dokumenttitel","fr":"Titre Personnalisé"},
+  "Custom Tax Label": {"es":"Etiqueta de Impuesto","pt":"Rótulo do Imposto","de":"Steuerbezeichnung","fr":"Libellé de Taxe"},
+  "TDS / Withholding %": {"es":"Retención / TDS %","pt":"Retenção / TDS %","de":"Quellensteuer / TDS %","fr":"Retenue / TDS %"},
+  "Reverse Charge": {"es":"Inversión Sujeto Pasivo","pt":"Autoliquidação","de":"Reverse Charge","fr":"Autoliquidation"},
+  "Custom Bottom Footer (White-Label)": {"es":"Pie Personalizado (Marca Blanca)","pt":"Rodapé Personalizado (White-Label)","de":"Eigene Fußzeile (White-Label)","fr":"Pied de Page Personnalisé"},
+  "No watermarks by default": {"es":"Sin marcas de agua por defecto","pt":"Sem marcas d'água por padrão","de":"Keine Wasserzeichen standardmäßig","fr":"Sans filigrane par défaut"},
+  "R$, ₦, zł": {"es":"R$, ₦, zł","pt":"R$, ₦, zł","de":"R$, ₦, zł","fr":"R$, ₦, zł"},
+  "Reais / Units": {"es":"Reales / Unidades","pt":"Reais / Unidades","de":"Einheiten","fr":"Unités"},
+  "Auto (or e.g. Statement, Retainer)": {"es":"Auto (ej. Estado de Cuenta, Anticipo)","pt":"Auto (ex. Demonstrativo, Fatura)","de":"Auto (z. B. Abrechnung)","fr":"Auto (ex. Relevé, Acompte)"},
+  "Tax (or VAT, HST, IVA, MwSt)": {"es":"IVA, IGIC, Impuesto...","pt":"ISS, ICMS, IVA...","de":"MwSt., USt., Steuer...","fr":"TVA, Taxe..."},
+  "e.g. Company Reg #992814 • bank.example.com • Thank you!": {"es":"ej. NIF B12345678 • Registro Mercantil • ¡Gracias!","pt":"ex. CNPJ / Reg. • Obrigado pela preferência!","de":"z. B. HRB 12345 • Vielen Dank für Ihren Auftrag!","fr":"ex. RCS / SIRET • Merci pour votre confiance !"}
 },
 
   translateToolViewport(viewport, lang) {
@@ -12893,7 +13216,7 @@ const app = {
     });
 
     // 4. Translate panel headings, badges, and node strong titles
-    viewport.querySelectorAll("h2, h3, h4, .panel-header h3, .tool-badge-pill, .panel-title, .node-header strong, .pipeline-node strong, .node-header span, .pipeline-node span, span.node-title, .pipeline-node-header span, .pipeline-flow-badge, .pipeline-flow-op, .pipeline-flow-header span").forEach(heading => {
+    viewport.querySelectorAll("h2, h3, h4, .panel-header h3, .tool-badge-pill, .panel-title, .node-header strong, .pipeline-node strong, .node-header span, .pipeline-node span, span.node-title, .pipeline-node-header span, .pipeline-flow-badge, .pipeline-flow-op, .pipeline-flow-header span, legend, .inv-badge-pill, .inv-subhead-label, .inv-vault-box strong, #inv-tab-items strong, .inv-privacy-banner strong, .inv-preset-bar > span, .inv-kpi-card > div:first-child, #inv-kpi-due-lbl").forEach(heading => {
       let foundTextNode = false;
       for (const node of heading.childNodes) {
         if (node.nodeType === 3 && node.textContent.trim()) {
@@ -15706,6 +16029,22 @@ const app = {
 
   getTimelineFallbackData() {
     return [
+      {
+        date: "2026-12-22",
+        displayDate: "Dec 22, 2026",
+        badge: "UPGRADED",
+        badgeColor: "var(--accent-emerald)",
+        items: [
+          {
+            id: "invoice-generator",
+            name: "Invoice, Receipt & Quote Maker",
+            category: "everyday",
+            categoryLabel: "Everyday Life",
+            desc: "White-label PDFs (zero watermarks, 100% offline engine), custom currencies, 5-language document output, TDS withholding, Reverse Charge, ISO QR payments, GST HSN/SAC summaries, and 390px mobile parity.",
+            icon: "🧾"
+          }
+        ]
+      },
       {
         date: "2026-11-23",
         displayDate: "Nov 23, 2026",

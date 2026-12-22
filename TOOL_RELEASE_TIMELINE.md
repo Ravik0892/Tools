@@ -14,6 +14,9 @@
 
 ## 🗓️ Release History by Date
 
+### ✨ December 22, 2026 (Invoice, GST Tax & Payment QR Overhaul)
+- **Invoice, Receipt & Quote Maker (`invoice-generator`)**: Upgraded ISO/IEC 18004 QR code generator for scannable UPI & URL payment QRs, zero-watermark white-label footers, 100% offline PDF generation fallback, custom currency & tax labels, 5-language document output, TDS withholding & Reverse Charge, GST HSN/SAC summary tables, US Letter & A4 unclipped multi-page exports, Quote-to-Invoice conversion, history cloning, line reordering, Light Mode & 390px mobile preview parity.
+
 ### 🚀 November 23, 2026 (Creator, DevOps & Media Upgrade)
 | Date | Tool Name | Tool ID | Category | Key Capabilities & Highlights |
 | :--- | :--- | :--- | :--- | :--- |

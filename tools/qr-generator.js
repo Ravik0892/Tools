@@ -1,18 +1,31 @@
 // Standalone Offline QR Code Generator Module for OmniTool Hub
 // Contains a self-contained minimal QR Code matrix compiler.
 
-// --- SELF-CONTAINED COMPACT QR CODE GENERATOR (QRCode) ---
+// --- SELF-CONTAINED ISO/IEC 18004 QR CODE GENERATOR (QRCode) ---
 const QRCode = (() => {
-  // Minimal QR code implementation
   const PAD0 = 0xec;
   const PAD1 = 0x11;
 
-  function QRPolynomial(num, shift) {
-    if (num.length === undefined) throw new Error(num.length + "/" + shift);
-    let offset = 0;
-    while (offset < num.length && num[offset] === 0) {
-      offset++;
+  const EXP_TABLE = new Int32Array(256);
+  const LOG_TABLE = new Int32Array(256);
+  for (let i = 0; i < 8; i++) EXP_TABLE[i] = 1 << i;
+  for (let i = 8; i < 256; i++) {
+    EXP_TABLE[i] = EXP_TABLE[i - 4] ^ EXP_TABLE[i - 5] ^ EXP_TABLE[i - 6] ^ EXP_TABLE[i - 8];
+  }
+  for (let i = 0; i < 255; i++) LOG_TABLE[EXP_TABLE[i]] = i;
+
+  const QRMath = {
+    glog(n) { return n < 1 ? 0 : LOG_TABLE[n]; },
+    gexp(n) {
+      while (n < 0) n += 255;
+      while (n >= 255) n -= 255;
+      return EXP_TABLE[n];
     }
+  };
+
+  function QRPolynomial(num, shift) {
+    let offset = 0;
+    while (offset < num.length && num[offset] === 0) offset++;
     this.num = new Int32Array(num.length - offset + shift);
     for (let i = 0; i < num.length - offset; i++) {
       this.num[i] = num[offset + i];
@@ -32,11 +45,10 @@ const QRCode = (() => {
     },
     mod(e) {
       if (this.getLength() - e.getLength() < 0) return this;
+      if (this.getAt(0) === 0) return new QRPolynomial(this.num.slice(1), 0).mod(e);
       const ratio = QRMath.glog(this.getAt(0)) - QRMath.glog(e.getAt(0));
       const num = new Int32Array(this.getLength());
-      for (let i = 0; i < this.getLength(); i++) {
-        num[i] = this.getAt(i);
-      }
+      for (let i = 0; i < this.getLength(); i++) num[i] = this.getAt(i);
       for (let i = 0; i < e.getLength(); i++) {
         num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i)) + ratio);
       }
@@ -44,140 +56,44 @@ const QRCode = (() => {
     }
   };
 
-  const QRMath = {
-    glog(n) {
-      if (n < 1) return 0;
-      return LOG_TABLE[n];
-    },
-    gexp(n) {
-      while (n < 0) n += 255;
-      while (n >= 255) n -= 255;
-      return EXP_TABLE[n];
-    }
-  };
-
-  const EXP_TABLE = new Int32Array(256);
-  const LOG_TABLE = new Int32Array(256);
-  for (let i = 0; i < 8; i++) EXP_TABLE[i] = 1 << i;
-  for (let i = 8; i < 256; i++) {
-    EXP_TABLE[i] = EXP_TABLE[i - 4] ^ EXP_TABLE[i - 5] ^ EXP_TABLE[i - 6] ^ EXP_TABLE[i - 8];
-  }
-  for (let i = 0; i < 255; i++) LOG_TABLE[EXP_TABLE[i]] = i;
-
-  // RS Block Table
+  // ISO/IEC 18004 RS Blocks [count, totalCount, dataCount, ...] for Versions 1..14 (L, M, Q, H)
   const RS_BLOCK_TABLE = [
-    // L, M, Q, H
-    [1, 26, 19], [1, 26, 16], [1, 26, 13], [1, 26, 9], // Version 1
-    [1, 44, 34], [1, 44, 28], [1, 44, 22], [1, 44, 16], // Version 2
-    [1, 70, 55], [1, 70, 44], [2, 35, 17], [2, 35, 13], // Version 3
-    [1, 100, 80], [2, 50, 32], [2, 50, 24], [4, 25, 9], // Version 4
-    [1, 134, 108], [2, 67, 43], [2, 33, 15, 2, 34, 16], [2, 33, 11, 2, 34, 12] // Version 5
+    [1, 26, 19], [1, 26, 16], [1, 26, 13], [1, 26, 9],                                         // V1
+    [1, 44, 34], [1, 44, 28], [1, 44, 22], [1, 44, 16],                                         // V2
+    [1, 70, 55], [1, 70, 44], [2, 35, 17], [2, 35, 13],                                         // V3
+    [1, 100, 80], [2, 50, 32], [2, 50, 24], [4, 25, 9],                                         // V4
+    [1, 134, 108], [2, 67, 43], [2, 33, 15, 2, 34, 16], [2, 33, 11, 2, 34, 12],                 // V5
+    [2, 86, 68], [4, 43, 27], [4, 43, 19], [4, 43, 15],                                         // V6
+    [2, 98, 78], [4, 49, 31], [2, 32, 14, 4, 33, 15], [4, 39, 13, 1, 40, 14],                   // V7
+    [2, 121, 97], [2, 60, 38, 2, 61, 39], [4, 40, 18, 2, 41, 19], [4, 40, 14, 2, 41, 15],       // V8
+    [2, 146, 116], [3, 58, 36, 2, 59, 37], [4, 36, 16, 4, 37, 17], [4, 36, 12, 4, 37, 13],      // V9
+    [2, 86, 68, 2, 87, 69], [4, 69, 43, 1, 70, 44], [6, 43, 19, 2, 44, 20], [6, 43, 15, 2, 44, 16], // V10
+    [4, 101, 81], [1, 80, 50, 4, 81, 51], [4, 50, 22, 4, 51, 23], [3, 36, 12, 8, 37, 13],       // V11
+    [2, 116, 92, 2, 117, 93], [6, 58, 36, 2, 59, 37], [4, 46, 20, 6, 47, 21], [7, 42, 14, 4, 43, 15], // V12
+    [4, 133, 107], [8, 59, 37, 1, 60, 38], [8, 44, 20, 4, 45, 21], [12, 33, 11, 4, 34, 12],     // V13
+    [3, 145, 115, 1, 146, 116], [4, 64, 40, 5, 65, 41], [11, 36, 16, 5, 37, 17], [11, 36, 12, 5, 37, 13] // V14
   ];
 
+  const ALIGNMENT_PATTERN_TABLE = [
+    [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34],
+    [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50],
+    [6, 30, 54], [6, 32, 58], [6, 34, 62], [6, 26, 46, 66]
+  ];
+
+  const EC_FORMAT_BITS = { L: 1, M: 0, Q: 3, H: 2 };
+
   function getRSBlocks(version, errorCorrectionLevel) {
-    const ec = { L: 0, M: 1, Q: 2, H: 3 }[errorCorrectionLevel];
+    const ec = { L: 0, M: 1, Q: 2, H: 3 }[errorCorrectionLevel] ?? 1;
     const offset = (version - 1) * 4 + ec;
     const blockData = RS_BLOCK_TABLE[offset];
     const list = [];
-    if (blockData.length === 3) {
-      const [count, total, data] = blockData;
-      for (let i = 0; i < count; i++) list.push({ totalCount: total, dataCount: data });
-    } else {
-      const [c1, t1, d1, c2, t2, d2] = blockData;
-      for (let i = 0; i < c1; i++) list.push({ totalCount: t1, dataCount: d1 });
-      for (let i = 0; i < c2; i++) list.push({ totalCount: t2, dataCount: d2 });
+    for (let i = 0; i < blockData.length; i += 3) {
+      const count = blockData[i];
+      const total = blockData[i + 1];
+      const data = blockData[i + 2];
+      for (let j = 0; j < count; j++) list.push({ totalCount: total, dataCount: data });
     }
     return list;
-  }
-
-  function createData(version, ecLevel, text) {
-    const rsBlocks = getRSBlocks(version, ecLevel);
-    const buffer = [];
-    
-    // Mode indicator: Byte mode (0100)
-    buffer.push(4); // Mode byte is 4 (binary 0100)
-    
-    // Character count indicator (assuming byte count)
-    const bytes = new TextEncoder().encode(text);
-    const count = bytes.length;
-    buffer.push((count >> 8) & 0xff);
-    buffer.push(count & 0xff);
-
-    // Data bits
-    for (let i = 0; i < count; i++) {
-      buffer.push(bytes[i]);
-    }
-
-    // Calculate total data bits cap
-    let totalDataCount = 0;
-    rsBlocks.forEach(b => totalDataCount += b.dataCount);
-
-    // Padding
-    const dataBytes = new Uint8Array(totalDataCount);
-    // Write header
-    dataBytes[0] = 0x40; // Byte mode binary start
-    dataBytes[1] = count; // Byte size
-    for (let i = 0; i < count; i++) {
-      if (i + 2 < totalDataCount) dataBytes[i + 2] = bytes[i];
-    }
-    
-    // Fill remaining bytes with alternating pad bytes
-    let padSelect = false;
-    for (let i = count + 2; i < totalDataCount; i++) {
-      dataBytes[i] = padSelect ? PAD1 : PAD0;
-      padSelect = !padSelect;
-    }
-
-    // RS Code block calculation
-    const totalBlocks = rsBlocks.length;
-    const rsPoly = getErrorCorrectionPolynomial(rsBlocks[0].totalCount - rsBlocks[0].dataCount);
-    
-    const blockDataList = [];
-    let byteOffset = 0;
-    for (let b = 0; b < totalBlocks; b++) {
-      const block = rsBlocks[b];
-      const data = new Int32Array(block.dataCount);
-      for (let i = 0; i < block.dataCount; i++) {
-        data[i] = dataBytes[byteOffset + i];
-      }
-      byteOffset += block.dataCount;
-      
-      const poly = new QRPolynomial(data, rsPoly.getLength() - 1);
-      const modPoly = poly.mod(rsPoly);
-      const ecLength = rsPoly.getLength() - 1;
-      const ecc = new Int32Array(ecLength);
-      const diff = ecLength - modPoly.getLength();
-      for (let i = 0; i < modPoly.getLength(); i++) {
-        ecc[diff + i] = modPoly.getAt(i);
-      }
-      blockDataList.push({ data, ecc });
-    }
-
-    // Interleave
-    const finalData = [];
-    let maxData = 0;
-    let maxEcc = 0;
-    blockDataList.forEach(b => {
-      maxData = Math.max(maxData, b.data.length);
-      maxEcc = Math.max(maxEcc, b.ecc.length);
-    });
-
-    for (let i = 0; i < maxData; i++) {
-      for (let b = 0; b < totalBlocks; b++) {
-        if (i < blockDataList[b].data.length) {
-          finalData.push(blockDataList[b].data[i]);
-        }
-      }
-    }
-    for (let i = 0; i < maxEcc; i++) {
-      for (let b = 0; b < totalBlocks; b++) {
-        if (i < blockDataList[b].ecc.length) {
-          finalData.push(blockDataList[b].ecc[i]);
-        }
-      }
-    }
-
-    return finalData;
   }
 
   function getErrorCorrectionPolynomial(eccLength) {
@@ -188,15 +104,228 @@ const QRCode = (() => {
     return a;
   }
 
+  function getBchDigit(data) {
+    let digit = 0;
+    while (data !== 0) { digit++; data >>>= 1; }
+    return digit;
+  }
+
+  function getBchFormatInfo(ecLevel, maskPattern) {
+    const data = ((EC_FORMAT_BITS[ecLevel] ?? 0) << 3) | maskPattern;
+    let d = data << 10;
+    const g = 0x537;
+    while (getBchDigit(d) - getBchDigit(g) >= 0) {
+      d ^= g << (getBchDigit(d) - getBchDigit(g));
+    }
+    return ((data << 10) | d) ^ 0x5412;
+  }
+
+  function getBchVersionInfo(version) {
+    let d = version << 12;
+    const g = 0x1f25;
+    while (getBchDigit(d) - getBchDigit(g) >= 0) {
+      d ^= g << (getBchDigit(d) - getBchDigit(g));
+    }
+    return (version << 12) | d;
+  }
+
+  function createData(version, ecLevel, bytes) {
+    const rsBlocks = getRSBlocks(version, ecLevel);
+    let totalDataCount = 0;
+    for (const b of rsBlocks) totalDataCount += b.dataCount;
+    const totalBits = totalDataCount * 8;
+
+    const bitBuf = [];
+    const putBits = (num, length) => {
+      for (let i = length - 1; i >= 0; i--) {
+        bitBuf.push(((num >>> i) & 1) === 1);
+      }
+    };
+
+    // Byte Mode (0100) + Character Count Indicator (8 bits for V1..9, 16 bits for V10..26)
+    putBits(0x4, 4);
+    putBits(bytes.length, version <= 9 ? 8 : 16);
+    for (let i = 0; i < bytes.length; i++) putBits(bytes[i], 8);
+
+    if (bitBuf.length > totalBits) {
+      throw new Error(`QR payload (${bytes.length} bytes) exceeds V${version}-${ecLevel}`);
+    }
+
+    // Terminator (up to 4 zero bits)
+    for (let i = 0; i < 4 && bitBuf.length < totalBits; i++) bitBuf.push(false);
+    // Byte align
+    while (bitBuf.length % 8 !== 0) bitBuf.push(false);
+
+    // Pack into data codewords
+    const dataBytes = new Uint8Array(totalDataCount);
+    let bytePos = 0;
+    for (let i = 0; i < bitBuf.length; i += 8) {
+      let val = 0;
+      for (let b = 0; b < 8; b++) {
+        val = (val << 1) | (bitBuf[i + b] ? 1 : 0);
+      }
+      dataBytes[bytePos++] = val;
+    }
+
+    // Pad remaining capacity with alternating 0xEC, 0x11
+    let padToggle = true;
+    while (bytePos < totalDataCount) {
+      dataBytes[bytePos++] = padToggle ? PAD0 : PAD1;
+      padToggle = !padToggle;
+    }
+
+    const blockDataList = [];
+    let byteOffset = 0;
+    for (const block of rsBlocks) {
+      const data = new Int32Array(block.dataCount);
+      for (let i = 0; i < block.dataCount; i++) data[i] = dataBytes[byteOffset + i];
+      byteOffset += block.dataCount;
+
+      const ecLength = block.totalCount - block.dataCount;
+      const rsPoly = getErrorCorrectionPolynomial(ecLength);
+      const poly = new QRPolynomial(data, ecLength);
+      const modPoly = poly.mod(rsPoly);
+      const ecc = new Int32Array(ecLength);
+      const diff = ecLength - modPoly.getLength();
+      for (let i = 0; i < modPoly.getLength(); i++) {
+        if (diff + i >= 0) ecc[diff + i] = modPoly.getAt(i);
+      }
+      blockDataList.push({ data, ecc });
+    }
+
+    const finalData = [];
+    let maxData = 0;
+    let maxEcc = 0;
+    for (const b of blockDataList) {
+      if (b.data.length > maxData) maxData = b.data.length;
+      if (b.ecc.length > maxEcc) maxEcc = b.ecc.length;
+    }
+    for (let i = 0; i < maxData; i++) {
+      for (const b of blockDataList) {
+        if (i < b.data.length) finalData.push(b.data[i]);
+      }
+    }
+    for (let i = 0; i < maxEcc; i++) {
+      for (const b of blockDataList) {
+        if (i < b.ecc.length) finalData.push(b.ecc[i]);
+      }
+    }
+    return finalData;
+  }
+
+  function evalMaskBit(maskPattern, r, c) {
+    switch (maskPattern) {
+      case 0: return (r + c) % 2 === 0;
+      case 1: return r % 2 === 0;
+      case 2: return c % 3 === 0;
+      case 3: return (r + c) % 3 === 0;
+      case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+      case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
+      case 6: return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
+      case 7: return (((r * c) % 3) + ((r + c) % 2)) % 2 === 0;
+      default: return false;
+    }
+  }
+
+  function computePenaltyScore(modules, size) {
+    let score = 0;
+    // Rule 1: 5+ consecutive same-color modules in row/col
+    for (let r = 0; r < size; r++) {
+      let runLen = 1;
+      for (let c = 1; c < size; c++) {
+        if (modules[r][c] === modules[r][c - 1]) {
+          runLen++;
+        } else {
+          if (runLen >= 5) score += 3 + (runLen - 5);
+          runLen = 1;
+        }
+      }
+      if (runLen >= 5) score += 3 + (runLen - 5);
+    }
+    for (let c = 0; c < size; c++) {
+      let runLen = 1;
+      for (let r = 1; r < size; r++) {
+        if (modules[r][c] === modules[r - 1][c]) {
+          runLen++;
+        } else {
+          if (runLen >= 5) score += 3 + (runLen - 5);
+          runLen = 1;
+        }
+      }
+      if (runLen >= 5) score += 3 + (runLen - 5);
+    }
+    // Rule 2: 2x2 blocks
+    for (let r = 0; r < size - 1; r++) {
+      for (let c = 0; c < size - 1; c++) {
+        const v = modules[r][c];
+        if (v === modules[r][c + 1] && v === modules[r + 1][c] && v === modules[r + 1][c + 1]) {
+          score += 3;
+        }
+      }
+    }
+    // Rule 3: 1:1:3:1:1 finder-like ratio with 4 light modules on either side
+    const matchFinderPattern = (line) => {
+      let hits = 0;
+      for (let i = 0; i <= line.length - 11; i++) {
+        const p1 = line[i] && !line[i+1] && line[i+2] && line[i+3] && line[i+4] && !line[i+5] && line[i+6] && !line[i+7] && !line[i+8] && !line[i+9] && !line[i+10];
+        const p2 = !line[i] && !line[i+1] && !line[i+2] && !line[i+3] && line[i+4] && !line[i+5] && line[i+6] && line[i+7] && line[i+8] && !line[i+9] && line[i+10];
+        if (p1 || p2) hits += 40;
+      }
+      return hits;
+    };
+    for (let r = 0; r < size; r++) score += matchFinderPattern(modules[r]);
+    for (let c = 0; c < size; c++) {
+      const col = new Array(size);
+      for (let r = 0; r < size; r++) col[r] = modules[r][c];
+      score += matchFinderPattern(col);
+    }
+    // Rule 4: dark ratio balance
+    let darkCount = 0;
+    for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) if (modules[r][c]) darkCount++;
+    const k = Math.floor(Math.abs(darkCount * 100 / (size * size) - 50) / 5);
+    score += k * 10;
+    return score;
+  }
+
   return {
-    generate(text, ecLevel = "H", forcedVersion = 4) {
-      // Setup grid modules
-      const version = forcedVersion;
+    generate(text, ecLevel = "M", minVersion = 1) {
+      const requestedEc = { L: "L", M: "M", Q: "Q", H: "H" }[String(ecLevel || "M").toUpperCase()] || "M";
+      let bytes = new TextEncoder().encode(String(text || ""));
+      const startVer = Math.max(1, Math.min(14, Number(minVersion) || 1));
+
+      const ecFallbackOrder = [requestedEc, "Q", "M", "L"].filter((v, i, a) => a.indexOf(v) === i);
+      let ec = requestedEc;
+      let version = null;
+
+      for (const candidateEc of ecFallbackOrder) {
+        for (let v = startVer; v <= 14; v++) {
+          const rsBlocks = getRSBlocks(v, candidateEc);
+          let totalDataCount = 0;
+          for (const b of rsBlocks) totalDataCount += b.dataCount;
+          const headerBits = 4 + (v <= 9 ? 8 : 16);
+          if (headerBits + bytes.length * 8 <= totalDataCount * 8) {
+            ec = candidateEc;
+            version = v;
+            break;
+          }
+        }
+        if (version !== null) break;
+      }
+
+      if (version === null) {
+        ec = "L";
+        version = 14;
+        const rsBlocks = getRSBlocks(14, "L");
+        let maxData = 0;
+        for (const b of rsBlocks) maxData += b.dataCount;
+        bytes = bytes.slice(0, maxData - 3);
+      }
+
       const size = version * 4 + 17;
-      const modules = Array(size).fill(null).map(() => Array(size).fill(false));
+      const baseModules = Array(size).fill(null).map(() => Array(size).fill(false));
       const reserved = Array(size).fill(null).map(() => Array(size).fill(false));
 
-      // 1. Finder patterns (eyes)
+      // 1. Finder patterns (7x7) + 1px light separators
       const drawFinder = (row, col) => {
         for (let r = -1; r <= 7; r++) {
           for (let c = -1; c <= 7; c++) {
@@ -206,8 +335,8 @@ const QRCode = (() => {
               reserved[tr][tc] = true;
               const isOuterBorder = (r === 0 || r === 6 || c === 0 || c === 6);
               const isInnerDot = (r >= 2 && r <= 4 && c >= 2 && c <= 4);
-              if ((r >= 0 && r <= 6 && c >= 0 && c <= 6) && (isOuterBorder || isInnerDot)) {
-                modules[tr][tc] = true;
+              if (r >= 0 && r <= 6 && c >= 0 && c <= 6 && (isOuterBorder || isInnerDot)) {
+                baseModules[tr][tc] = true;
               }
             }
           }
@@ -217,82 +346,134 @@ const QRCode = (() => {
       drawFinder(size - 7, 0);
       drawFinder(0, size - 7);
 
-      // 2. Alignment patterns (version >= 2)
+      // 2. Alignment patterns
       const drawAlignment = (row, col) => {
         for (let r = -2; r <= 2; r++) {
           for (let c = -2; c <= 2; c++) {
             const tr = row + r;
             const tc = col + c;
             reserved[tr][tc] = true;
-            const isBorder = (Math.abs(r) === 2 || Math.abs(c) === 2);
-            const isCenter = (r === 0 && c === 0);
-            if (isBorder || isCenter) {
-              modules[tr][tc] = true;
-            }
+            baseModules[tr][tc] = (Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0));
           }
         }
       };
-      if (version >= 2) {
-        drawAlignment(size - 9, size - 9);
+      const coords = ALIGNMENT_PATTERN_TABLE[version - 1] || [];
+      for (const r of coords) {
+        for (const c of coords) {
+          if (reserved[r][c]) continue;
+          drawAlignment(r, c);
+        }
       }
 
       // 3. Timing patterns
       for (let i = 8; i < size - 8; i++) {
         const isBlack = (i % 2 === 0);
-        modules[6][i] = isBlack;
-        modules[i][6] = isBlack;
+        baseModules[6][i] = isBlack;
+        baseModules[i][6] = isBlack;
         reserved[6][i] = true;
         reserved[i][6] = true;
       }
 
-      // 4. Dark module
-      modules[4 * version + 9][8] = true;
+      // 4. Dark module & reserve Format Information areas
+      baseModules[4 * version + 9][8] = true;
       reserved[4 * version + 9][8] = true;
 
-      // Compile data
-      let data = [];
-      try {
-        data = createData(version, ecLevel, text);
-      } catch (err) {
-        // Fallback version bump
-        return this.generate(text, ecLevel, Math.min(version + 1, 5));
+      for (let i = 0; i < 9; i++) {
+        if (i !== 6) {
+          reserved[8][i] = true;
+          reserved[i][8] = true;
+        }
+      }
+      for (let i = size - 8; i < size; i++) {
+        reserved[8][i] = true;
+      }
+      for (let i = size - 7; i < size; i++) {
+        reserved[i][8] = true;
       }
 
-      // 5. Populate data with basic grid masking (mask 0)
-      let byteIndex = 0;
-      let bitIndex = 7;
-      
-      const evalMask = (r, c) => {
-        // Mask pattern 0: (row + col) % 2 === 0
-        return (r + c) % 2 === 0;
-      };
-
-      for (let c = size - 1; c > 0; c -= 2) {
-        if (c === 6) c--; // Skip vertical timing line
-        for (let r_dir = 0; r_dir < size; r_dir++) {
-          const r = (c & 2) ? (size - 1 - r_dir) : r_dir; // alternate directions
-          for (let colOffset = 0; colOffset < 2; colOffset++) {
-            const col = c - colOffset;
-            if (!reserved[r][col]) {
-              let bit = false;
-              if (byteIndex < data.length) {
-                bit = ((data[byteIndex] >>> bitIndex) & 1) === 1;
-              }
-              // Apply mask
-              const mask = evalMask(r, col);
-              modules[r][col] = bit !== mask;
-              
-              bitIndex--;
-              if (bitIndex < 0) {
-                bitIndex = 7;
-                byteIndex++;
-              }
-            }
-          }
+      // 5. Version Information (for Version >= 7)
+      if (version >= 7) {
+        const vBits = getBchVersionInfo(version);
+        for (let i = 0; i < 18; i++) {
+          const mod = ((vBits >> i) & 1) === 1;
+          const a = Math.floor(i / 3);
+          const b = (i % 3) + size - 11;
+          baseModules[a][b] = mod;
+          baseModules[b][a] = mod;
+          reserved[a][b] = true;
+          reserved[b][a] = true;
         }
       }
 
-      return { size, modules };
+      const data = createData(version, ec, bytes);
+
+      // Helper to apply a candidate mask pattern (0..7) and write Format Information
+      const buildCandidate = (maskPattern) => {
+        const modules = baseModules.map(row => row.slice());
+        const fmtBits = getBchFormatInfo(ec, maskPattern);
+
+        // Format Copy 1 (top-left) + Copy 2 (top-right / bottom-left)
+        for (let i = 0; i < 15; i++) {
+          const mod = ((fmtBits >> i) & 1) === 1;
+          // Copy 1 (vertical)
+          if (i < 6) modules[i][8] = mod;
+          else if (i < 8) modules[i + 1][8] = mod;
+          else modules[size - 15 + i][8] = mod;
+
+          // Copy 2 (horizontal)
+          if (i < 8) modules[8][size - i - 1] = mod;
+          else if (i < 9) modules[8][15 - i] = mod;
+          else modules[8][15 - i - 1] = mod;
+        }
+
+        // Zig-zag data placement (bottom-to-top, then top-to-bottom per 2-col strip)
+        let inc = -1;
+        let row = size - 1;
+        let bitIndex = 7;
+        let byteIndex = 0;
+
+        for (let col = size - 1; col > 0; col -= 2) {
+          if (col === 6) col--;
+          while (true) {
+            for (let c = 0; c < 2; c++) {
+              const curCol = col - c;
+              if (!reserved[row][curCol]) {
+                let dark = false;
+                if (byteIndex < data.length) {
+                  dark = ((data[byteIndex] >>> bitIndex) & 1) === 1;
+                }
+                if (evalMaskBit(maskPattern, row, curCol)) dark = !dark;
+                modules[row][curCol] = dark;
+                bitIndex--;
+                if (bitIndex === -1) {
+                  byteIndex++;
+                  bitIndex = 7;
+                }
+              }
+            }
+            row += inc;
+            if (row < 0 || size <= row) {
+              row -= inc;
+              inc = -inc;
+              break;
+            }
+          }
+        }
+        return modules;
+      };
+
+      let bestModules = null;
+      let bestScore = Infinity;
+      for (let m = 0; m < 8; m++) {
+        const cand = buildCandidate(m);
+        const s = computePenaltyScore(cand, size);
+        if (s < bestScore) {
+          bestScore = s;
+          bestModules = cand;
+        }
+      }
+
+      return { size, modules: bestModules };
     }
   };
 })();

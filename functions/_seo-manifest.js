@@ -37,7 +37,12 @@ export const SEO_MANIFEST = {
     "toml-converter": "universal-converter",
     "srt-to-vtt": "universal-converter",
     "epub-to-pdf": "universal-converter",
-    "zip-extractor": "universal-converter"
+    "zip-extractor": "universal-converter",
+    "receipt-maker": "invoice-generator",
+    "gst-invoice-generator": "invoice-generator",
+    "quote-generator": "invoice-generator",
+    "estimate-maker": "invoice-generator",
+    "proforma-invoice": "invoice-generator"
   },
   "tools": {
     "pipeline-builder": {
@@ -639,6 +644,18 @@ export const SEO_MANIFEST = {
       "subLabel": "All-In-One Converters",
       "keywords": "universal converter, universal file & png converter studio, free online tool, privacy-first utility",
       "guidePath": "/guides/universal-converter"
+    },
+    "invoice-generator": {
+      "isPrimary": true,
+      "canonicalId": "invoice-generator",
+      "name": "Invoice, Receipt & Tax Quote Studio",
+      "title": "Invoice, Receipt & Tax Quote Studio | OmniTool Hub",
+      "desc": "Create invoices, GST/VAT bills (CGST+SGST & IGST), 80mm POS receipts, and quotes with payment QR codes, drawn signatures, amount-in-words, and Retina PDF/PNG export 100% locally.",
+      "category": "math",
+      "subcategory": "math-calc",
+      "subLabel": "Finance & Billing",
+      "keywords": "invoice generator, invoice, receipt & tax quote studio, free online tool, privacy-first utility",
+      "guidePath": "/guides/invoice-generator"
     },
     "box-shadow": {
       "canonicalId": "box-shadow",
@@ -1390,6 +1407,56 @@ export const SEO_MANIFEST = {
       "keywords": "zip extractor, unzip online offline, inspect zip archive, unpack zip browser",
       "guidePath": "/guides/universal-converter"
     },
+    "receipt-maker": {
+      "canonicalId": "invoice-generator",
+      "name": "POS Receipt & Payment Receipt Generator",
+      "title": "Online Payment Receipt & 80mm POS Receipt Maker | OmniTool Hub",
+      "desc": "Create printable 80mm POS thermal receipts and official payment receipts with Paid stamps, payment QR codes, and instant PDF/PNG export locally.",
+      "category": "math",
+      "subLabel": "Finance & Billing",
+      "keywords": "receipt generator, payment receipt maker, pos receipt 80mm, free receipt pdf, offline receipt builder",
+      "guidePath": "/guides/invoice-generator"
+    },
+    "gst-invoice-generator": {
+      "canonicalId": "invoice-generator",
+      "name": "GST Tax Invoice Generator (CGST + SGST & IGST)",
+      "title": "Free India GST Tax Invoice Generator (HSN/SAC, CGST/SGST) | OmniTool Hub",
+      "desc": "Generate compliant India GST invoices with CGST+SGST or IGST tax splits, HSN/SAC codes, ₹ Lakhs Amount in Words, and UPI Scan & Pay QR offline.",
+      "category": "math",
+      "subLabel": "Finance & Billing",
+      "keywords": "gst invoice generator, cgst sgst invoice maker, hsn sac invoice, upi qr invoice, india gst billing pdf",
+      "guidePath": "/guides/invoice-generator"
+    },
+    "quote-generator": {
+      "canonicalId": "invoice-generator",
+      "name": "Free Quote & Project Estimate Maker",
+      "title": "Free Project Quote & Estimate Generator (PDF/PNG) | OmniTool Hub",
+      "desc": "Create detailed business quotes and project estimates with per-item taxes, discounts, net payment terms, and signature approval locally.",
+      "category": "math",
+      "subLabel": "Finance & Billing",
+      "keywords": "quote generator, estimate maker, business proposal quote pdf, freelance estimate creator",
+      "guidePath": "/guides/invoice-generator"
+    },
+    "estimate-maker": {
+      "canonicalId": "invoice-generator",
+      "name": "Client-Side Business Estimate Maker",
+      "title": "Free Business Estimate & Cost Quote Maker Offline | OmniTool Hub",
+      "desc": "Build clear client cost estimates and quotes in 11 currencies with instant PDF/PNG download and local draft saving.",
+      "category": "math",
+      "subLabel": "Finance & Billing",
+      "keywords": "estimate maker, job estimate generator, cost estimate pdf",
+      "guidePath": "/guides/invoice-generator"
+    },
+    "proforma-invoice": {
+      "canonicalId": "invoice-generator",
+      "name": "Proforma Invoice Generator Offline",
+      "title": "Free Proforma Invoice Maker (PDF, PNG & UPI QR) | OmniTool Hub",
+      "desc": "Create official Proforma Invoices before shipment or milestone work in your browser with zero cloud uploads.",
+      "category": "math",
+      "subLabel": "Finance & Billing",
+      "keywords": "proforma invoice generator, proforma invoice template pdf, export proforma invoice",
+      "guidePath": "/guides/invoice-generator"
+    },
     "browser-capture": {
       "canonicalId": "screenshot-capture",
       "name": "Browser Screen & Window Screenshot Studio",
@@ -1787,6 +1854,11 @@ export const SEO_MANIFEST = {
           "id": "ip-subnet-calculator",
           "name": "IP Subnet & MAC Address Suite",
           "desc": "Calculate subnet CIDR parameters, inspect host ranges, format MAC addresses, and perform local manufacturer OUI lookups."
+        },
+        {
+          "id": "invoice-generator",
+          "name": "Invoice, Receipt & Tax Quote Studio",
+          "desc": "Create invoices, GST/VAT bills (CGST+SGST & IGST), 80mm POS receipts, and quotes with payment QR codes, drawn signatures, amount-in-words, and Retina PDF/PNG export 100% locally."
         }
       ]
     },
@@ -2007,6 +2079,11 @@ export const SEO_MANIFEST = {
           "id": "ip-subnet-calculator",
           "name": "IP Subnet & MAC Address Suite",
           "desc": "Calculate subnet CIDR parameters, inspect host ranges, format MAC addresses, and perform local manufacturer OUI lookups."
+        },
+        {
+          "id": "invoice-generator",
+          "name": "Invoice, Receipt & Tax Quote Studio",
+          "desc": "Create invoices, GST/VAT bills (CGST+SGST & IGST), 80mm POS receipts, and quotes with payment QR codes, drawn signatures, amount-in-words, and Retina PDF/PNG export 100% locally."
         }
       ]
     },
@@ -2138,7 +2215,7 @@ export const SEO_MANIFEST = {
       "desc": "Unlock ad-free offline access to all OmniTool Hub suites and utilities with a one-time Lifetime Developer Pass or Monthly PRO plan.",
       "heading": "Membership Pricing Plans & PRO Pass",
       "highlights": [
-        "Free Core Plan: 49+ browser utilities and 97 tutorials remain free with zero sign-up required.",
+        "Free Core Plan: 50+ suite hubs (90+ browser utilities) and 98 tutorials remain free with zero sign-up required.",
         "PRO Monthly & Lifetime Developer Pass: ad-free desktop & mobile PWA mode, bulk offline pipelines, and priority license support.",
         "Supports instant checkout via UPI, Razorpay, Gumroad, and PayPal with client-side HMAC token activation."
       ]
@@ -2164,11 +2241,11 @@ export const SEO_MANIFEST = {
     },
     "about": {
       "title": "About Us | OmniTool Hub",
-      "desc": "Learn how OmniTool Hub delivers 49+ privacy-first browser utilities with WebAssembly and Web Crypto APIs under WorldsNeed.",
+      "desc": "Learn how OmniTool Hub delivers 50+ privacy-first browser suites (90+ utilities) with WebAssembly and Web Crypto APIs under WorldsNeed.",
       "heading": "About OmniTool Hub",
       "highlights": [
         "Built by WorldsNeed as a zero-upload alternative to ad-heavy server-side web converters.",
-        "Consolidates 49 developer, PDF, CSS, cryptography, and media suites into one installable PWA."
+        "Consolidates 50 developer, PDF, CSS, cryptography, and media suites into one installable PWA."
       ]
     },
     "contact": {
@@ -2210,7 +2287,7 @@ export const SEO_MANIFEST = {
   "langHome": {
     "en": {
       "title": "OmniTool Hub | The Ultimate All-in-One Utility Suite",
-      "desc": "Free, privacy-first developer & PDF utility hub. 49 suites (85+ offline tools) running 100% client-side with zero server uploads.",
+      "desc": "Free, privacy-first developer & PDF utility hub. 50 suites (90+ offline tools) running 100% client-side with zero server uploads.",
       "heading": "All-in-One OmniTool Hub",
       "headingHtml": "All-in-One <span>OmniTool Hub</span>",
       "heroDesc": "Instant, offline-first client-side web utility tools with maximum privacy. Press <strong>Ctrl + K</strong> to search.",
@@ -2454,6 +2531,10 @@ export const SEO_MANIFEST = {
         "universal-converter": {
           "name": "Estudio Conversor Universal de Archivos y PNG",
           "desc": "Convierte Excel, Word, PowerPoint, PDF, HTML, Markdown, EPUB, imágenes, JSON/YAML/XML/TOML, subtítulos, audio y ZIP con encadenamiento automático y exportación a PNG."
+        },
+        "invoice-generator": {
+          "name": "Generador de Facturas, Recibos y Presupuestos",
+          "desc": "Crea facturas PDF/PNG, recibos térmicos POS y presupuestos con impuestos IVA/GST, código QR de pago y firma digital sin subir datos."
         }
       }
     },
@@ -2689,6 +2770,10 @@ export const SEO_MANIFEST = {
         "universal-converter": {
           "name": "Estúdio Conversor Universal de Arquivos e PNG",
           "desc": "Converta Excel, Word, PowerPoint, PDF, HTML, Markdown, EPUB, imagens, JSON/YAML/XML/TOML, legendas, áudio e ZIP com encadeamento automático e exportação PNG."
+        },
+        "invoice-generator": {
+          "name": "Gerador de Faturas, Recibos e Orçamentos",
+          "desc": "Emita faturas PDF/PNG, recibos 80mm e orçamentos com cálculo de impostos, QR de pagamento e assinatura local no navegador."
         }
       }
     },
@@ -2924,6 +3009,10 @@ export const SEO_MANIFEST = {
         "universal-converter": {
           "name": "Universeller Datei- & PNG-Konverter",
           "desc": "Konvertiert Excel, Word, PowerPoint, PDF, HTML, Markdown, EPUB, Bilder, JSON/YAML/XML/TOML, Untertitel, Audio & ZIP offline inklusive direktem PNG-Export."
+        },
+        "invoice-generator": {
+          "name": "Rechnungs-, Quittungs- & Angebots-Generator",
+          "desc": "Erstellen Sie professionelle PDF/PNG-Rechnungen, 80mm-Kassenbons und Angebote mit MwSt., Zahlungs-QR und Signatur 100% lokal."
         }
       }
     },
@@ -3159,6 +3248,10 @@ export const SEO_MANIFEST = {
         "universal-converter": {
           "name": "Studio Convertisseur Universel de Fichiers & PNG",
           "desc": "Convertissez Excel, Word, PowerPoint, PDF, HTML, Markdown, EPUB, images, JSON/YAML/XML/TOML, sous-titres, audio et ZIP hors ligne avec export PNG direct."
+        },
+        "invoice-generator": {
+          "name": "Générateur de Factures, Reçus et Devis",
+          "desc": "Créez des factures PDF/PNG, reçus POS 80mm et devis avec TVA, QR code de paiement et signature manuscrite 100% sans serveur."
         }
       }
     }
@@ -4357,6 +4450,38 @@ export const SEO_MANIFEST = {
         {
           "q": "Will my image resolution be compressed or degraded?",
           "a": "By default, images are embedded at their native resolution without lossy recompression. You can also select compression presets if you need a smaller file size."
+        }
+      ]
+    },
+    "/guides/invoice-generator": {
+      "summary": "Most online invoice websites upload your client roster, tax IDs, rates, and bank account details to remote cloud servers—or gate PDF exports behind monthly subscriptions and intrusive watermarks. OmniTool Hub's Client-Side Invoice, Receipt & Tax Quote Studio executes every calculation, UPI/Stripe QR code matrix, hand-drawn signature, GST tax split, and high-",
+      "features": [
+        {
+          "title": "Seven Financial Documents & Five Printable Templates",
+          "desc": "Switch effortlessly between Invoice , Tax Invoice , Payment Receipt , Quote / Estimate , Proforma Invoice , Purchase Order , and Credit Note . Render onto Executive Navy , Modern Stripe , GST Compliance Grid , 80mm Therm"
+        },
+        {
+          "title": "Tax Inclusive / Exclusive Math & India GST Split (CGST + SGST / IGST)",
+          "desc": "Supports per-item or document-level tax percentages, automatic 50/50 CGST + SGST or interstate IGST breakdowns, HSN/SAC columns, item & global discounts, shipping, automatic rounding, advance deposits (`Balance Due`), an"
+        },
+        {
+          "title": "Embedded Payment QR Codes & Signature Pad",
+          "desc": "Generate compliant upi://pay QR codes pre-filled with your VPA and unpaid balance—or custom Stripe/PayPal payment URLs—directly on the invoice without external servers. Add typed, uploaded, or mouse/touch drawn authorize"
+        },
+        {
+          "title": "Local Business & Client Vault + Multi-Format Exports",
+          "desc": "Save multiple business profiles, recurring clients, and invoice history privately in browser localStorage with JSON backup/restore. Convert any invoice into a Paid Receipt in 1 click , and export crisp A4 multi-page PDF,"
+        }
+      ],
+      "steps": [],
+      "faqs": [
+        {
+          "q": "Does this invoice generator support GST CGST/SGST and IGST splits with Amount in Words?",
+          "a": "Yes. Choose India GST (CGST + SGST Split) or Interstate IGST, enable HSN/SAC and tax-inclusive/exclusive calculation, and toggle Indian Rupee formatting (₹ Lakhs/Crores words) right inside the live workspace."
+        },
+        {
+          "q": "Can I embed a scannable UPI or Stripe Payment QR code on exported PDF and PNG invoices?",
+          "a": "Yes. An offline QR matrix engine builds standard upi://pay payment URIs (pre-filled with your exact Balance Due) or custom payment link QR codes inside your browser with zero third-party API calls."
         }
       ]
     },
@@ -6486,6 +6611,7 @@ export const SEO_MANIFEST = {
     "/guides/html-to-pdf",
     "/guides/image-converter",
     "/guides/images-to-pdf",
+    "/guides/invoice-generator",
     "/guides/ip-subnet-calculator",
     "/guides/json-formatter",
     "/guides/json-to-types",
@@ -6549,27 +6675,35 @@ export const SEO_MANIFEST = {
     "/guides/word-pdf",
     "/guides/es/",
     "/guides/es/compress-pdf",
+    "/guides/es/invoice-generator",
     "/guides/es/json-formatter",
     "/guides/es/password-generator",
     "/guides/es/pdf-utilities",
     "/guides/es/qr-studio",
+    "/guides/es/universal-converter",
     "/guides/pt/",
     "/guides/pt/compress-pdf",
+    "/guides/pt/invoice-generator",
     "/guides/pt/json-formatter",
     "/guides/pt/password-generator",
     "/guides/pt/pdf-utilities",
     "/guides/pt/qr-studio",
+    "/guides/pt/universal-converter",
     "/guides/de/",
     "/guides/de/compress-pdf",
+    "/guides/de/invoice-generator",
     "/guides/de/json-formatter",
     "/guides/de/password-generator",
     "/guides/de/pdf-utilities",
     "/guides/de/qr-studio",
+    "/guides/de/universal-converter",
     "/guides/fr/",
     "/guides/fr/compress-pdf",
+    "/guides/fr/invoice-generator",
     "/guides/fr/json-formatter",
     "/guides/fr/password-generator",
     "/guides/fr/pdf-utilities",
-    "/guides/fr/qr-studio"
+    "/guides/fr/qr-studio",
+    "/guides/fr/universal-converter"
   ]
 };
